@@ -1107,6 +1107,53 @@ def style_kana_to_kanji_u(text: str, hakubun: str = "") -> str:
 
 
 # ---------------------------------------------------------------------------
+# Rule V（N119・拍板夜）：假名 → 汉字（第十七批）。項 7 嗟や→嗟乎（収録線破线の
+# 個別拍板＝ユーザー 2026-11-28 点选 N118 §3.4 選肢①・N69 収録線 Δ≤−0.001 を
+# 項 7 限定で撤廃する個別拍板。回帰预期は変差 0 のまま＝拍板が破るのは収録線のみ）。
+#
+# 收录（night118_sim 実績・基线 night116_results_8165.json・N94→N109→N113→N118 の
+# 4 夜 byte 稳定・N119 実跑との逐位一致は night119_eval_* で确认）：
+#   嗟や→嗟乎（guard 嗟）——ENGINE（udkundoku 读み層）が 乎 を や と読んで産出する
+#     嗟や の後処理規則（N118 §3.1 trace 実測＝既有 21 規則は嗟や を産出も消費も
+#     せず・全 21 stage 生存）。実測 3 改写 3 改善 0 変差 same 8162（fired＝
+#     enjaku-3 12→11・shiwaonore-2 51→50・shika-1 77→76・全部 4000 内・Δ8165
+#     −0.000367＝−3 字・Δ4000 −0.001）・幂等 bad 0・guard miss 0・exp_嗟や 0
+#     （expected 側に嗟や を書く行はゼロ＝改写は exp 系全行に中立）。0 変差の純改善
+#     ＝歎詞データ欠の後処理補填（非 scan scramble patch・収録線の設計目的に抵触
+#     しない）が破线拍板の根拠（N118 §3.4①）。
+#   禁区（本夜も一字不動）：なかれ复活・は系・がため/何のごとく・ことなき・ことなく・
+#   N84 遗留（夹注残渣/echo）——別拍板。
+V_KANA_TO_KANJI = [
+    ("嗟や", "嗟乎", ("嗟",)),               # 白文 嗟〜 の嗟や（N118 拍板項 7・0 変差 3 改善）
+]
+
+# Rule V 的词界护栏（与 E〜U 分开维护）。V_LONGER_WORDS は空壳（night118_sim 実測で
+# 嗟や 後続成形語なし＝got_嗟や 3 行は全部発火で消費＝guard miss 0・U_LONGER_WORDS
+# 同款の空壳構造）。嗟 は新旧変異なし（guard_forms 并查＝同形・SHINJITAI_MAP 両方向
+# に無し＝N118 §3.2 実測）。嗟乎 は定形歎詞で後继字分化なし＝follow_map 不設
+# （N118 §3.2 (c) 不適判定の通り）。
+V_LONGER_WORDS = {
+    "嗟や": (),
+}
+
+
+def style_kana_to_kanji_v(text: str, hakubun: str = "") -> str:
+    """假名 → 汉字（第十七批）。N119 Rule V（拍板夜・項 7 破线実施・変差 0 行）。
+
+    与 E〜U 同构的两道护栏，用 V 自己的更长词表。guard は白文含字の正条件
+    （空白文で発火＝E〜K 世代同语义）。嗟乎 は定形歎詞（repl 単形・構造冪等＝
+    repl 嗟乎 に 嗟や 非含有で再発火なし）。
+    全 1 条＝night118_sim 変差 0 行（N113/N109 実測 ID 一致）・幂等 bad 0。
+    """
+    hb = re.sub(r"\s+", "", hakubun) if hakubun else ""
+    for kana, repl, guard in V_KANA_TO_KANJI:
+        if guard and hb and not any(g in hb for g in guard):
+            continue
+        text = _replace_word_boundary(text, kana, repl, V_LONGER_WORDS)
+    return text
+
+
+# ---------------------------------------------------------------------------
 # 守り字后继字機構（N111・用户拍板 2026-11-28：「(d) follow_map 実施夜」）。N106 §1
 # 機構設計＋§2.3 原型実測、N109 §2(d) 逐位再验済みの実装（tools/night111_sim.py が
 # 同一アルゴリズムの sim 先行・硬断言全过後に収録＝N73 方法論）。
@@ -1252,6 +1299,7 @@ def style_fix_with_hakubun(text: str, hakubun: str) -> str:
     t = style_kana_to_kanji_s(t, hakubun)   # N96 Rule S
     t = style_kana_to_kanji_t(t, hakubun)   # N99 Rule T
     t = style_kana_to_kanji_u(t, hakubun)   # N104 Rule U
+    t = style_kana_to_kanji_v(t, hakubun)   # N119 Rule V（項 7 嗟や→嗟乎・拍板夜）
     t = style_guard_followup(t, hakubun)    # N111 守り字後继字機構（链尾追加・N106 §1.2 差し替え接続）
     return t
 
