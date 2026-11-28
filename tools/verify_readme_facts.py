@@ -2,8 +2,8 @@
 """verify_readme_facts.py — 为 README.md（Night 65 合并后同步版）核对当前事实数字。只读。
 
 打印的每个数字都与 README.md 的「数字」一节一一对应，改 README 前先跑这个：
-  SHINJITAI_MAP / MERGE_WORDS / Rule E/F/G/H/I/J/K/L/M/N/O/Q/R/S/T/U / night116 评测（N116 實施夜 剥夹注管線
-  収録後の golden_4000 口径——N78/N111 先例同款：登记归档切换＝README 数字行更新の必要伴随）
+  SHINJITAI_MAP / MERGE_WORDS / Rule E/F/G/H/I/J/K/L/M/N/O/Q/R/S/T/U/V / night119 评测（N119 實施夜 Rule V
+  収録後の golden_4000 口径——N78/N107/N111/N116 先例同款：登记归档切换＝README 数字行更新の必要伴随）
   / golden_4000 与 golden_7908 构成 / OCR GT 行数 / 割注右先率基线（night50 归档）／
   pytest 收集计数（N73 新增断言——N70 テスト行漂移漏网的再発防止＝N72 移交⑥）。
 """
@@ -23,7 +23,7 @@ from backend.kundoku_rules import (SHINJITAI_MAP, MERGE_WORDS, E_KANA_TO_KANJI, 
                                    L_KANA_TO_KANJI, M_KANA_TO_KANJI,
                                    N_KANA_TO_KANJI, O_KANA_TO_KANJI,
                                    Q_KANA_TO_KANJI, R_KANA_TO_KANJI, S_KANA_TO_KANJI,
-                                   T_KANA_TO_KANJI, U_KANA_TO_KANJI,
+                                   T_KANA_TO_KANJI, U_KANA_TO_KANJI, V_KANA_TO_KANJI,
                                    GUARD_FOLLOWUP_RULES)
 
 print("SHINJITAI_MAP:", len(SHINJITAI_MAP), "对")
@@ -41,9 +41,10 @@ print("Rule R 假名→汉字:", len(R_KANA_TO_KANJI), "条")
 print("Rule S 假名→汉字:", len(S_KANA_TO_KANJI), "条")
 print("Rule T 假名→汉字:", len(T_KANA_TO_KANJI), "条")
 print("Rule U 假名→汉字:", len(U_KANA_TO_KANJI), "条")
-s = json.load(io.open(os.path.join(ROOT, "eval/night116_results_4000.json"), encoding="utf-8"))
+print("Rule V 假名→汉字:", len(V_KANA_TO_KANJI), "条")
+s = json.load(io.open(os.path.join(ROOT, "eval/night119_results_4000.json"), encoding="utf-8"))
 sm = s["summary"]
-print("night116(golden_4000): total=%s n=%s exact=%s avgDist=%s errors=%s"
+print("night119(golden_4000): total=%s n=%s exact=%s avgDist=%s errors=%s"
       % (s.get("total"), sm["n"], sm["exact"], sm["avg_edit_distance"], sm["errors"]))
 g = json.load(io.open(os.path.join(ROOT, "eval/golden_4000_stats.json"), encoding="utf-8"))
 print("golden_4000: total=%s uniq_hakubun=%s" % (g["total"], g["uniq_hakubun"]))
@@ -75,6 +76,14 @@ _FOLLOWMAP_NEEDLE = ("N111 で守り字後继字機構を収録（%s guard %s・
                      "default %s・链尾追加）"
                      % (_GUARD_FOLLOWUP[0], "/".join(_GUARD_FOLLOWUP[1]),
                         len(_GUARD_FOLLOWUP[2]), _GUARD_FOLLOWUP[3]))
+
+# N119 新增：Rule V 収録断言（実施夜・項 7 収録線破线拍板・N107/N111 同款の実施伴随
+# 检查——新基线事実＝3 行 d 值 11/50/76 は night119 归档から実測取得）
+_V_ROWS = {r["id"]: r["edit_distance"] for r in s["results"]
+           if r["id"] in ("enjaku-3", "shiwaonore-2", "shika-1")}
+_V_NEEDLE = ("N119 で Rule V（嗟や→嗟乎・guard 嗟）を収録（3 行改写・変差 0・d "
+             "%d/%d/%d＝enjaku-3/shiwaonore-2/shika-1）"
+             % (_V_ROWS["enjaku-3"], _V_ROWS["shiwaonore-2"], _V_ROWS["shika-1"]))
 
 cer = json.load(io.open(os.path.join(ROOT, "eval/night68_gt_cer.json"), encoding="utf-8"))
 README = io.open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
@@ -110,6 +119,7 @@ CHECKS = [
     ("Rule U 語数", "**%d 語**" % len(U_KANA_TO_KANJI)),
     ("N107 guard 変体字拡張", _GUARD_NEEDLE),
     ("N111 守り字後继字機構", _FOLLOWMAP_NEEDLE),
+    ("N119 Rule V 収録", _V_NEEDLE),
 ]
 
 # N73 新增：テスト行の pytest 計数断言（N72 移交⑥；--collect-only で実行せず数える）
