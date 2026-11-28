@@ -11,7 +11,7 @@
 
 ---
 
-## 数字（2026-11-28 時点、night119-item7-impl（Night 119 実施夜：項 7 Rule V（嗟や→嗟乎・かな→漢字第 17 系列・収録線破线実施＝ユーザー 2026-11-28 点选 N118 §3.4 選肢①）＋tests（test_night119_rule_v.py 8 条＋followmap 链序 19 個）・分支起点 e6f01d0＝N117 合并夜 master）のコード／アーカイブから実測）
+## 数字（2026-11-29 時点、master（Night 120 合并夜：night118-item7-decision（6c4a907 項 7 嗟や→嗟乎 决策夜（報告-only）＋a8ec509・wrap-up）＋night119-item7-impl（7528dcf 項 7 Rule V 実施夜＋c2cf046・wrap-up）を --no-ff 順次合流＝N108 先例・合并提交 b8bca34＋ca112f3・分支起点 e6f01d0）のコード／アーカイブから実測）
 
 | 項目 | 数値 |
 | --- | --- |
