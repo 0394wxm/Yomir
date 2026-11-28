@@ -1,0 +1,68 @@
+== G0 归档前提 PASS（8165/4000 行序・包含・白文/expected 一致・summary 自报 13.454/30/0/sum 109852・13.455/24/0）==
+
+== ① TestClient 全链 true run 8165 行（/api/kundoku・db モック）==
+  ... 1000/8165 済 56s
+  ... 2000/8165 済 88s
+  ... 3000/8165 済 113s
+  ... 4000/8165 済 140s
+  ... 5000/8165 済 164s
+  ... 6000/8165 済 186s
+  ... 7000/8165 済 234s
+  ... 8000/8165 済 315s
+
+== ② vs night116_results_8165.json 全行 byte-identical gate ==
+  diff 0 行＝8165 全行 byte-identical（管道現状＝night116 归档・実測成立）
+  8165: avg 13.454 / exact 30 / sum 109852・4000: avg 13.455 / exact 24（禁抄旧数 実測成立）
+
+== ⑦ 嗟や 3 発火行 direct 層再現（_kundoku_result_for use_cache=False・seg=defaultdict）==
+  enjaku-3: direct 再現 byte-identical ✓（剥注記 branch 適用 False）
+  shika-1: direct 再現 byte-identical ✓（剥注記 branch 適用 False）
+  shiwaonore-2: direct 再現 byte-identical ✓（剥注記 branch 適用 False）
+  嗟や を含む got 行＝全 3 行 ['enjaku-3', 'shika-1', 'shiwaonore-2']
+
+== ⑥ 嗟や 来源 trace（ENGINE raw→規則链各 stage・発火行）==
+  enjaku-3: hb 嗟乎=True・exp 嗟乎=True・ENGINE raw 嗟や=True・全 stage 生存=True
+  shika-1: hb 嗟乎=True・exp 嗟乎=True・ENGINE raw 嗟や=True・全 stage 生存=True
+  shiwaonore-2: hb 嗟乎=True・exp 嗟乎=True・ENGINE raw 嗟や=True・全 stage 生存=True
+
+== ④ 項 7 嗟や→嗟乎 候补測定（guard 嗟・longer ()）==
+  改写 3（4000 内 3）better 3/3 worse 0/0 same 8162 | Δ8165 -0.000367（-3 字）Δ4000 -0.001 | pred_exact 30/24
+  fired ['enjaku-3', 'shika-1', 'shiwaonore-2']
+    enjaku-3 12→11（改善）| got 陳渉は太く息みて曰く、嗟や、燕雀が安んぞ鴻鵠のを知りて志か。
+    shiwaonore-2 51→50（改善）| got 趙襄の子は最に智の伯を怨む、其の頭を漆して以て飲器を為す。予譲して遁逃して山の中に曰く、嗟や、士は己を知る者たりて死す、
+    shika-1 77→76（改善）| got 上曰く、如し淮陰の侯に教して反すや。対えて曰く、然り、臣は固く之に教す。豎の子は臣の策を用せず、故に自らを此に夷するをし
+  口径分布: 4000 内 3 行 ['enjaku-3', 'shiwaonore-2', 'shika-1']／8165 内（=全体）3 行・4000 外 []
+  幂等 bad 0（N113 H6 同款）
+  census {'exp_嗟乎': 3, 'exp_嗟夫': 0, 'exp_呜呼': 0, 'exp_于嗟': 0, 'exp_嗟哉': 0, 'exp_嗟や': 0, 'got_嗟': 12, 'exp_嗟': 12, 'got_嗟や': 3}（拡張参照 {'exp_嗚呼': 7, 'exp_於嗟': 0}）
+  guard miss（got 嗟や ∧ 白文非嗟）＝0 行 []
+
+== ⑤ drift 对照（N113 記録 eval/night113_sim.json a_zaiya・報数制＝不停夜）==
+  [OK] a_zaiya.changed = 3（N113 一致）
+  [OK] a_zaiya.better = 3（N113 一致）
+  [OK] a_zaiya.worse = 0（N113 一致）
+  [OK] a_zaiya.same = 8162（N113 一致）
+  [OK] a_zaiya.changed4000 = 3（N113 一致）
+  [OK] a_zaiya.better4000 = 3（N113 一致）
+  [OK] a_zaiya.worse4000 = 0（N113 一致）
+  [OK] a_zaiya.chars8165 = -3（N113 一致）
+  [OK] a_zaiya.delta8165 = -0.0（N113 一致）
+  [OK] a_zaiya.delta8165_round6 = -0.000367（N113 一致）
+  [OK] a_zaiya.delta4000 = -0.001（N113 一致）
+  [OK] a_zaiya.pred_exact8165 = 30（N113 一致）
+  [OK] a_zaiya.pred_exact4000 = 24（N113 一致）
+  [OK] a_zaiya.fired = ['enjaku-3', 'shika-1', 'shiwaonore-2']（N113 一致）
+  [OK] a_zaiya.per_row.old/new = {'enjaku-3': [12, 11], 'shika-1': [77, 76], 'shiwaonore-2': [51, 50]}（N113 一致）
+  [OK] a_zaiya.census.exp_嗟乎 = 3（N113 一致）
+  [OK] a_zaiya.census.exp_嗟夫 = 0（N113 一致）
+  [OK] a_zaiya.census.exp_呜呼 = 0（N113 一致）
+  [OK] a_zaiya.census.exp_于嗟 = 0（N113 一致）
+  [OK] a_zaiya.census.exp_嗟哉 = 0（N113 一致）
+  [OK] a_zaiya.census.got_嗟 = 12（N113 一致）
+  [OK] a_zaiya.census.exp_嗟 = 12（N113 一致）
+  [NEW] N118 追加観測: exp_嗟や 0・got_嗟や 3（N113 記録外＝本夜初測）
+  [OK] a_zaiya.census_ext.exp_嗚呼 = 7（N113 一致）
+  [OK] a_zaiya.census_ext.exp_於嗟 = 0（N113 一致）
+  drift 0 項（0 なら N113 記録どおり＝重测一致）
+
+== 判定 ==
+  byte-identical vs night116 ✓・基线再計算 ✓・幂等 bad 0 ✓・変差 0・got_嗟や 3＝改写 3・guard miss 0 → PASS
