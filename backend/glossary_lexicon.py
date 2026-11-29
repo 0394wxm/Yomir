@@ -151,10 +151,8 @@ GLOSSARY_LEXICON = [
     {"word": "陋巷", "reading": "ろうこう", "meaning": "狭い路地（「陋巷に在り」・顔回）。"},
     {"word": "鄙夫", "reading": "ひふ", "meaning": "田舎者・卑しい男（論語）。"},
     {"word": "異端", "reading": "いたん", "meaning": "正しくない道（論語「異端を攻むるは害あるのみ」）。"},
-    {"word": "㡯", "reading": "とこ", "meaning": "※异体字につき通常「途」を用いる。"},
     # ---- 文語動詞追加 ----
     {"word": "食らう", "reading": "くらう", "meaning": "食べる（「子は敢えて我を食らうこと無かれ」）。"},
-    {"word": "食ぶ", "reading": "くらう", "meaning": "※「食らう」の文語表記（虎が狐を食ぶ）。"},
     {"word": "遷さず", "reading": "うつさず", "meaning": "「遷す」＝移す（「怒りを遷さず」＝怒りを他に移さない）。"},
     {"word": "弐びす", "reading": "ふたたびす", "meaning": "ふたごする・重ねて過ちを犯す（「過ちを弐びせず」）。"},
     {"word": "御する", "reading": "ぎょする", "meaning": "統治する・驭する（「御馬」）。"},
@@ -241,6 +239,7 @@ GLOSSARY_LEXICON = [
 ]
 
 # ---- D3 扩充：209 → 500（新增 291 条，全部经 200 条语料硬校验） ----
+# N127 拍板实施：死条目 2 条削除（U+386F・食ぶ）→ 本体 old 209→207・全体 498（REPORT_NIGHT127 §2・tools/night127_dead_build.py 生成）
 # 文件由 tools/build_lexicon_extra.py 从 eval/lexicon_extra_src.txt 生成；
 # 未人工校对，来源说明见 glossary_lexicon_extra.LEXICON_EXTRA_SOURCE。
 from backend.glossary_lexicon_extra import as_dicts as _extra_dicts  # noqa: E402
