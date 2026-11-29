@@ -1,0 +1,342 @@
+[[1350] 金玉  freq=2 h=0 k=2 len=2 status=OK bytes=262896
+  corpus: 金玉、堂に満つれば、之を能く守る莫し。; 時に百穀草木を播き、鳥獣蟲蛾を淳化し、日月・星辰・水波・土石・金玉を旁羅し、心力耳目を労勤し
+  [src] 金玉の意味・解説
+  def: デジタル大辞泉
+  def: きん‐ぎょく【金玉】
+  [read] 読み方：きんぎょく
+  [read] 読み方：きんたま
+  [read] 読み方：キンタマ（ｋｉｎｔａｍａ）
+  [read] 読み方：きんたま
+  [wikibody-cut] ウィキペディア
+
+[[1351] 金罍  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 我姑く彼の金罍に酌み; 金罍の美酒満座の春
+  [no-real-dict-region]
+
+[[1352] 金輿  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 当時金輿に侍せしもの; 復た見る金輿の紫微より出づるを
+  [no-real-dict-region]
+
+[[1353] 金鐸  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 甚雨の利有り、三軍故無く、旌旗前に指し、金鐸の声、揚がりて以て清く、鼙鼓の声、宛として以て鳴; えて属かず、戎馬驚き奔り
+  [no-real-dict-region]
+
+[[1354] 金陵  freq=2 h=0 k=2 len=2 status=OK bytes=193568
+  corpus: 未だ厭せず金陵の気; 金陵の駅路楚雲の西
+  [src] 金陵の意味・解説
+  def: デジタル大辞泉
+  def: きんりょう【金陵】
+  [read] 読み方：きんりょう
+  [wikibody-cut] ウィキペディア
+
+[[1355] 鈞天  freq=2 h=0 k=2 len=2 status=OK bytes=182641
+  corpus: 来って鈞天の楽に預かり; 觴を称げ寿を献じて鈞天を楽しまん
+  [src] 鈞天の意味・解説
+  def: デジタル大辞泉
+  def: きん‐てん【×鈞天】
+  [read] 読み方：きんてん
+  [read] 読み方：キンテン（ｋｉｎｔｅｎ）
+
+[[1356] 鉄杙  freq=2 h=1 k=1 len=2 status=HTTP404 bytes=0
+  corpus: 八斤、柄の長さ六尺なるもの三百枚。委環の鉄杙、長さ三尺以上なるもの三百枚。杙を椓つ大鎚、重さ
+  hbcorpus: [hb]、車（くるま）ごとに一（いち）具（ぐ）、鉄杙（てつよく）を以（もっ）て之（これ）
+  [no-real-dict-region]
+
+[[1357] 鉄篭  freq=2 h=1 k=1 len=2 status=HTTP404 bytes=0
+  corpus: 其の宗人をして尽く其の車軸の末を断ちて鉄篭を傅けしむ。
+  hbcorpus: [hb]田単（でんたん）の宗人（そうじん）のみ、鉄篭（てつろう）を以（もっ）ての故（ゆえ
+  [no-real-dict-region]
+
+[[1358] 鉄騎  freq=2 h=0 k=2 len=2 status=OK bytes=309224
+  corpus: 鉄騎竜城を繞る; 朕、親ら鉄騎を以て南原より馳せ下りて、横ざまに之を突く。老生の兵、後ろを断たれて、大いに潰ゆ
+  [src] 鉄騎の意味・解説
+  def: デジタル大辞泉
+  def: てっ‐き【鉄騎】
+  [read] 読み方：てっき
+  [wikibody-cut] ウィキペディア
+
+[[1359] 銀燭  freq=2 h=0 k=2 len=2 status=OK bytes=182934
+  corpus: 光は銀燭に添いて朝衣を晃かす; 銀燭青煙を吐き
+  [src] 銀燭の意味・解説
+  def: デジタル大辞泉
+  def: ぎん‐しょく【銀×燭】
+  [read] 読み方：ぎんしょく
+
+[[1360] 鋤耰  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 鋤耰・棘矜は、鉤戟・長鎩より銛きに非ざるなり。謫戍の衆は、九国の師に抗するに非ざるなり。; 蒺藜なり。馬牛車輿は、其の営
+  [no-real-dict-region]
+
+[[1361] 錦江  freq=2 h=0 k=2 len=2 status=OK bytes=210069
+  corpus: 地は錦江を転じて渭水と成し; 錦江の春色天地に来たり
+  [src] 錦江の意味・解説
+  def: デジタル大辞泉
+  def: きん‐こう〔‐カウ〕【錦江】
+  [read] 読み方：きんこう
+  [read] 読み方：キンコウ（ｋｉｎｋｏｕ）
+  [wikibody-cut] ウィキペディア
+
+[[1362] 鐘声  freq=2 h=0 k=2 len=2 status=OK bytes=189985
+  corpus: 長楽の鐘声花外に尽き; 夜半の鐘声客船に到る
+  [src] 鐘声の意味・解説
+  def: デジタル大辞泉
+  def: しょう‐せい【鐘声】
+  [read] 読み方：しょうせい
+
+[[1363] 鐘磬  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 惟だ鐘磬の音を聞くのみ; 鐘磬笙歌に雑わる
+  [no-real-dict-region]
+
+[[1364] 鑾輿  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 鑾輿出狩して回る; 鑾輿迥かに出づ千門の柳
+  [no-real-dict-region]
+
+[[1365] 長城  freq=2 h=0 k=2 len=2 status=OK bytes=243500
+  corpus: 髑髏尽く是れ長城の卒; 馬に飲えば長城の窟更に寒し
+  [src] 長城の意味・解説
+  def: デジタル大辞泉
+  def: ちょう‐じょう〔チヤウジヤウ〕【長城】
+  [read] 読み方：ちょうじょう
+  [wikibody-cut] ウィキペディア
+
+[[1366] 長堤  freq=2 h=0 k=2 len=2 status=OK bytes=189261
+  corpus: 長堤春樹発き; 行人長堤に上って望むこと莫かれ
+  [src] 長堤の意味・解説
+  def: デジタル大辞泉
+  def: ちょう‐てい〔チヤウ‐〕【長堤】
+  [read] 読み方：ちょうてい
+  [read] 読み方：ナガツツミ（ｎａｇａｔｓｕｔｓｕｍｉ）
+
+[[1367] 長夜  freq=2 h=0 k=2 len=2 status=OK bytes=199257
+  corpus: 酒を以て池と為し、肉を縣けて林と為し、男女をして倮にして、其の間に相逐わしめ、長夜の飲を為す; 長夜羅衣を縫う
+  [src] 長夜の意味・解説
+  def: デジタル大辞泉
+  def: じょう‐や〔ヂヤウ‐〕【▽長夜】
+  [read] 読み方：じょうや
+  [read] 読み方：ちょうや
+  [read] 読み方：ながよ
+  [read] 読み方：ながよ
+  [read] 読み方：チョウヤ（ｃｈｏｕｙａ）
+
+[[1368] 長幼  freq=2 h=0 k=2 len=2 status=OK bytes=194642
+  corpus: 則ち行れり。子路曰く、仕えざれば義無し。長幼の節は、廃す可からざるなり。君臣の義は、之を如何; 子路曰く、仕えざれば義無し。長幼の節は、廃す可からざるなり。君臣の義は、之を如何ぞ其れ之を廃
+  [src] 長幼の意味・解説
+  def: 実用日本語表現辞典
+  def: 長幼
+  [read] 読み方：ちょうよう
+  [read] 読み方：ちょうよう
+
+[[1369] 長楊  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 旌旗十万長楊に宿す; 故人は今已に長楊を賦したり
+  [no-real-dict-region]
+
+[[1370] 長楽  freq=2 h=0 k=2 len=2 status=OK bytes=203407
+  corpus: 長楽宵鐘尽き; 長楽の鐘声花外に尽き
+  [src] 長楽の意味・解説
+  def: デジタル大辞泉
+  def: ちょう‐らく〔チヤウ‐〕【長楽】
+  [read] 読み方：ちょうらく
+  [read] 読み方：チョウラク（ｃｈｏｕｒａｋｕ）
+  [read] 読み方：ナガラク（ｎａｇａｒａｋｕ）
+  [wikibody-cut] ウィキペディア
+
+[[1371] 長歌  freq=2 h=0 k=2 len=2 status=OK bytes=241987
+  corpus: 長歌采薇を懐う; 一曲の長歌楚水の西
+  [src] 長歌の意味・解説
+  def: デジタル大辞泉
+  def: なが‐うた【長唄／長歌】
+  [read] 読み方：ながうた
+  [read] 読み方：ちょうか
+  [read] 読み方：チョウカ（ｃｈｏｕｋａ），　ナガウタ（ｎａｇａｕｔａ）
+  [wikibody-cut] ウィキペディア
+
+[[1372] 長沮  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 長沮・桀溺耦して耕す。孔子之を過ぎ、子路をして津を問わしむ。長沮曰く、夫の輿を執る者は誰と為; 長沮・桀溺耦して耕す。孔
+  [no-real-dict-region]
+
+[[1373] 長河  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 長河落日円かなり; 長河暁天に没す
+  [no-real-dict-region]
+
+[[1374] 長者  freq=2 h=0 k=2 len=2 status=OK bytes=306739
+  corpus: 長者問う有りと雖も; 高祖曰く、某、之を封ずることを忘れたるに非ざるなり。其の母が長者ならざるが為なるのみ、と。
+  [src] 長者の意味・解説
+  def: デジタル大辞泉
+  def: ちょう‐じゃ〔チヤウ‐〕【長者】
+  [read] 読み方：ちょうじゃ
+  [read] 読み方：チョウジャ（ｃｈｏｕｊａ）
+  [read] 読み方：ちょうじゃ
+  [read] 読み方：チョウジャ（ｃｈｏｕｊａ）
+  [read] 読み方：チョウジャ（ｃｈｏｕｊａ）
+  [read] 読み方：チョウジャ（ｃｈｏｕｊａ）
+  [wikibody-cut] ウィキペディア
+
+[[1375] 長門  freq=2 h=0 k=2 len=2 status=OK bytes=299257
+  corpus: 枝枝影を交えて長門を鎖す; 長門蝶舞多し
+  [src] 長門の意味・解説
+  def: デジタル大辞泉
+  def: ながと【長門】
+  [read] 読み方：ながと
+  [read] 読み方：ナガト（ｎａｇａｔｏ）
+
+[[1376] 長風  freq=2 h=0 k=2 len=2 status=OK bytes=735227
+  corpus: 我来って万里長風に駕す; 荒荒たる油雲、寥寥たる長風。
+  [src] 長風の意味・解説
+  def: デジタル大辞泉
+  def: ちょう‐ふう〔チヤウ‐〕【長風】
+  [read] 読み方：ちょうふう
+  [wikibody-cut] ウィキペディア
+
+[[1377] 門下  freq=2 h=0 k=2 len=2 status=OK bytes=221871
+  corpus: 、其の末立ちどころに見る。今、先生、勝の門下に処ること、此に三年なり。左右、未だ称誦する所有; 門下に康成有りと
+  [src] 門下の意味・解説
+  def: デジタル大辞泉
+  def: もん‐か【門下】
+  [read] 読み方：もんか
+  [wikibody-cut] ウィキペディア小見出し辞書
+
+[[1378] 門人  freq=2 h=0 k=2 len=2 status=OK bytes=264663
+  corpus: 子、疾病なり。子路、門人をして臣たらしむ。病間なるとき曰く、久しいかな、由の詐りを行うや。臣; 子夏の門人、交わりを子張に問う。子張曰く、子夏は何とか云える。対えて曰く、子夏曰く、可なる者
+  [src] 門人の意味・解説
+  def: デジタル大辞泉
+  def: もん‐じん【門人】
+  [read] 読み方：もんじん
+  [wikibody-cut] ウィキペディア
+
+[[1379] 間居  freq=2 h=0 k=2 len=2 status=OK bytes=189519
+  corpus: 小人間居して不善を為し、至らざる所無し。君子を見て、而して后に厭然として、其の不善を揜いて、; 小人間居して不善を為し、至らざる所無し。
+  [src] 間居の意味・解説
+  def: デジタル大辞泉
+  def: かん‐きょ【閑居／間居】
+  [read] 読み方：かんきょ
+
+[[1380] 関中  freq=2 h=0 k=2 len=2 status=OK bytes=220854
+  corpus: を収めて東す。人或いは項王に説きて曰く、関中は山河を阻てて四塞し、地は肥饒なり。都して以て霸; 蒼然として関中に満つ
+  [src] 関中の意味・解説
+  def: デジタル大辞泉
+  def: かん‐ちゅう〔クワン‐〕【関中】
+  [read] 読み方：かんちゅう
+  [wikibody-cut] ウィキペディア
+
+[[1381] 関塞  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 離夢は杳として関塞の如く長からん; 夢裏分明に関塞を見たり
+  [no-real-dict-region]
+
+[[1382] 関西  freq=2 h=0 k=2 len=2 status=OK bytes=356103
+  corpus: 急雨関西を過ぐ; 未だ関西の卒を休めず
+  [src] 関西の意味・解説
+  def: デジタル大辞泉
+  def: かん‐さい〔クワン‐〕【関西】
+  [read] 読み方：かんさい
+  [read] 読み方：かんせい
+
+[[1383] 関門  freq=2 h=0 k=2 len=2 status=OK bytes=244572
+  corpus: 関門落照深し; 関門の令尹誰か能く識らん
+  [src] 関門の意味・解説
+  def: デジタル大辞泉
+  def: かん‐もん〔クワン‐〕【関門】
+  [read] 読み方：かんもん
+  [read] 読み方：かんもん
+  [read] 読み方：かんもん
+  [wikibody-cut] ウィキペディア
+
+[[1384] 閭巷  freq=2 h=0 k=2 len=2 status=OK bytes=185740
+  corpus: 然る後王宮・国都より以て閭巷に及ぶまで、学有らざるは莫し。; 返照閭巷に入る
+  [src] 閭巷の意味・解説
+  def: デジタル大辞泉
+  def: りょ‐こう〔‐カウ〕【×閭×巷】
+  [read] 読み方：りょこう
+  [wikibody-cut] Wiktionary日本語版（日本語カテ
+
+[[1385] 闕如  freq=2 h=0 k=2 len=2 status=OK bytes=183848
+  corpus: 由や。君子は其の知らざる所に於いて、蓋し闕如たり。名正しからざれば、則ち言順わず。言順わざれ; 君子は其の知らざる所に於いて、蓋し闕如たり。
+  [src] 闕如の意味・解説
+  def: 実用日本語表現辞典
+  def: 欠如
+  [read] 読み方：けつじょ
+  [read] 読み方：けつじょ
+
+[[1386] 陌頭  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 陌頭楊柳の枝; 忽ち見る陌頭楊柳の色
+  [no-real-dict-region]
+
+[[1387] 陰雲  freq=2 h=1 k=1 len=2 status=OK bytes=178084
+  corpus: 陰雲残日を帯ぶ
+  hbcorpus: [hb]其法以天清淨無陰雲風雨、夜半遣輕騎、徃至敵人之壘、去九百歩外、徧持律管、當耳大呼
+  [src] 陰雲の意味・解説
+  def: デジタル大辞泉
+  def: いん‐うん【陰雲】
+  [read] 読み方：いんうん
+
+[[1388] 険阨  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: く、兵を引いて深く諸侯の地に入り、敵人と険阨の中に相遇い、吾は山を左にして水を右にし、敵は山; 敵を料りて勝を制し、険阨
+  [no-real-dict-region]
+
+[[1389] 陽春  freq=2 h=0 k=2 len=2 status=OK bytes=202124
+  corpus: 天津橋下陽春の水; 水影を覓むるが如く、陽春を写すが如し。
+  [src] 陽春の意味・解説
+  def: デジタル大辞泉
+  def: よう‐しゅん〔ヤウ‐〕【陽春】
+  [read] 読み方：ようしゅん
+  [read] 読み方：ヨウシュン（ｙｏｕｓｈｕｎ）
+  [wikibody-cut] ウィキペディア
+
+[[1390] 隅無  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 大方は隅無く、大器は晩成し、大音は希声にして、大象は無形なり。; 徳は偸きが若く、質真は渝るが若し。大方は隅無く、大器は
+  [no-real-dict-region]
+
+[[1391] 階前  freq=2 h=0 k=2 len=2 status=OK bytes=191215
+  corpus: 階前の梧葉已に秋声; 階前衆壑深し
+  [src] 階前の意味・解説
+  def: デジタル大辞泉
+  def: かい‐ぜん【階前】
+  [read] 読み方：かいぜん
+
+[[1392] 随意  freq=2 h=0 k=2 len=2 status=OK bytes=214507
+  corpus: 随意なり春芳の歇むこと; 随意なり青楓に白露の寒きを
+  [src] 随意の意味・解説
+  def: デジタル大辞泉
+  def: まに‐ま【▽随／随＝意】
+  [read] 読み方：まにま
+  [read] 読み方：ずいい
+  [read] 読み方：ズイイ（ｚｕｉｉ）
+  [wikibody-cut] ウィキペディア
+
+[[1393] 隗曰  freq=2 h=1 k=1 len=2 status=HTTP404 bytes=0
+  corpus: 隗曰く、古の君、千金を以て涓人をして千里の馬を求めしむる者有り。
+  hbcorpus: [hb]隗曰、古之君、有以千金使涓人求千里馬者。
+  [no-real-dict-region]
+
+[[1394] 隘路  freq=2 h=0 k=2 len=2 status=OK bytes=222088
+  corpus: ち我が事を得、其の鋭士、深草に伏し、我が隘路を要し、我が便処を撃つ。之を為すこと奈何。; 撃つは、必ず日の暮を以て深草に伏し、之を隘路に要せよ。弱きを以て強きを撃つは、必ず大国の与と
+  [src] 隘路の意味・解説
+  def: デジタル大辞泉
+  def: あい‐ろ【×隘路】
+  [read] 読み方：あいろ
+  [read] 読み方：アイロ（ａｉｒｏ）
+  [wikibody-cut] ウィキペディア
+
+[[1395] 際無  freq=2 h=0 k=2 len=2 status=OK bytes=187211
+  corpus: 故郷杳として際無し; 我が心渺として際無し
+  [src] 際無の意味・解説
+
+[[1396] 隴右  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 魏武曰く、人は足る無きに苦しむ。既に隴右を得て、復た蜀を得んと欲す、と。; 上、既に隴右を平げて曰く、人自ら足れりとせざ
+  [no-real-dict-region]
+
+[[1397] 隴畝  freq=2 h=0 k=2 len=2 status=OK bytes=176911
+  corpus: 禾は隴畝に生じて東西無し; 呉起、秦と戦うに、舎は隴畝を平げず、樸樕もて之を蓋い、以て霜露を蔽えり。此の如くするは何ぞや
+  [src] 壟畝の意味・解説
+  def: デジタル大辞泉
+  def: ろう‐ほ【×壟▽畝／×隴▽畝】
+  [read] 読み方：ろうほ
+
+[[1398] 隴頭  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 隴頭那ぞ閉ざすを用いん; 隴頭の流水関山の月
+  [no-real-dict-region]
+
+[[1399] 雁門  freq=2 h=0 k=2 len=2 status=OK bytes=189050
+  corpus: 朔風葉を吹く雁門の秋; 朔雪飄飄として雁門を開き
+  [src] 雁門の意味・解説
+  def: デジタル大辞泉
+  def: がん‐もん【雁門】
+  [read] 読み方：がんもん
