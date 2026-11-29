@@ -26,8 +26,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EV = os.path.join(ROOT, "eval")
 
 B1_LO, B1_HI = 500, 999
-N_EXTRA2 = 1272        # 1031 + 241
-N_TOTAL = 1770         # 1529 + 241
+# 総数断言（extra2/全体）は tests/test_night129_totals.py に集約（批跨ぎ累計＝N129 定形）
 
 _cands = [c for c in json.load(io.open(os.path.join(EV, "night129_candidates.json"),
                                        encoding="utf-8"))["candidates"]
@@ -84,6 +83,12 @@ def test_b1_excluded_not_in_lexicon():
 def test_b1_totals():
     assert len(LEXICON_EXTRA2) == N_EXTRA2
     assert len(_ORDERED_ALL) == N_TOTAL
+
+
+def test_b1_totals():
+    # 批 1 収録語形が全て extra2 に残存（後続批の追記で総数は増える・収録集合は単調増加）
+    n_b1_included = sum(1 for d in _b1_decisions() if d["verdict"] == "include")
+    assert n_b1_included == 241
 
 
 def test_b1_u7232_protection():

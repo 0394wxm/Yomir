@@ -27,7 +27,7 @@ N_N79 = 324
 N_N80 = 261
 N_N82 = 216
 N_N89 = 230
-N_N129 = 241  # N129 批1（cumulative）
+N_N129 = 489  # N129 批1-2（cumulative）
 N_EXTRA = N_N79 + N_N80 + N_N82 + N_N89 + N_N129  # 1272
 N_TOTAL = 498 + N_EXTRA  # 1770（N129 批1・N127 死条目 2 削除済み）
 
@@ -44,8 +44,8 @@ def test_base_lexicon_unchanged_498():
 
 
 def test_extra2_size_and_total():
-    assert len(LEXICON_EXTRA2) == N_EXTRA == 1272
-    assert N_TOTAL == 1770
+    assert len(LEXICON_EXTRA2) == N_EXTRA == 1520
+    assert N_TOTAL == 2018
 
 
 def test_source_string_mentions_all_waves():
