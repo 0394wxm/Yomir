@@ -1,0 +1,23 @@
+{
+ "night": 127,
+ "generated": "2026-11-29T22:57",
+ "basis": "REPORT_NIGHT126 §3 拍板表 #5（ユーザー 2026-11-29 拍板＝全按推奨）＋REPORT_NIGHT76 §3.3 死条目原文＋tools/night126_lex_audit.py #5 语料 0 命中再実測。削除 2 条＝读法双无拠（辞書も语料 ruby もない）；保持 3 条＝読み有拠（出处页表題振り仮名）＋故事本体語料実在。N79 build 工具链（decisions 底稿＋機械 gate＋生成）の削除版＝tools/night127_dead_build.py が机器执行・手改禁止。",
+ "decisions": [
+  {"word": "\u386f", "old_idx": 127, "verdict": "delete",
+   "reading_was": "とこ", "meaning_was": "※异体字につき通常「途」を用いる。",
+   "reason": "死条目（N76 §3.3）：读法双无拠（辞書も语料 ruby もない）＋golden_8165 语形 0 命中（N126 audit #5 再実測）＝削除。U+386F＝字形裸書き回避でエスケープ記録。"},
+  {"word": "食ぶ", "old_idx": 129, "verdict": "delete",
+   "reading_was": "くらう", "meaning_was": "※「食らう」の文語表記（虎が狐を食ぶ）。",
+   "reason": "死条目（N76 §3.3）：读法双无拠＋语料 0 命中＝削除。「食らう」（old idx 128・同 reading くらう）は保持＝語形表記の本体条目が残る。"},
+  {"word": "鼓腹撃壌", "old_idx": 104, "verdict": "keep", "reading": "こふくげきじょう",
+   "reason": "読み有拠（出处页表題振り仮名 こふくげきじょう＋出典曾先之『十八史略』）＋故事本体語料実在（kofuku-x15）＝保持（N126 §3 #5 区分）。"},
+  {"word": "三人虎", "old_idx": 116, "verdict": "keep", "reading": "さんにんとら",
+   "reason": "読み有拠＋故事本体語料実在（ichinitora-1）＝保持（N126 §3 #5 区分）。"},
+  {"word": "孟母断機", "old_idx": 207, "verdict": "keep", "reading": "もうぼだんき",
+   "reason": "読み有拠（出处页表題振り仮名 もうぼだんき）＋故事本体語料実在（mobodanki-1..12）＝保持（N126 §3 #5 区分）。"}
+ ],
+ "keep_also": [
+  {"word": "玷く", "old_idx": 135, "verdict": "keep", "reading": "おかす",
+   "reason": "#6 维持现状（N126 §3 #6・akujisenri-3 语料直证行の唯一の根拠・本夜删除対象外）——lock 用。"}
+ ]
+}

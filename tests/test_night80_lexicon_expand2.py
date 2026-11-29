@@ -23,13 +23,13 @@ from backend.glossary_lexicon import GLOSSARY_LEXICON  # noqa: E402
 from backend.glossary_lexicon_extra2 import (  # noqa: E402
     LEXICON_EXTRA2, LEXICON_EXTRA2_SOURCE, find_in_lexicon2)
 
-N_BASE = 500
+N_BASE = 498  # N127 死条目 2 削除（old 209→207・core 500→498）
 N_N79 = 324
 N_N80 = 261
 N_N82 = 216  # 必要伴随: 词库 1085->1301（N82 追加 216）
 N_N89 = 230  # 必要伴随: 词库 1301->1531（N89 追加 230）
 N_EXTRA = N_N79 + N_N80 + N_N82 + N_N89  # 1031
-N_TOTAL = N_BASE + N_EXTRA  # 1531
+N_TOTAL = N_BASE + N_EXTRA  # 1529（N127 死条目 2 削除）
 
 _EXTRA2_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                             "backend", "glossary_lexicon_extra2.py")
@@ -39,13 +39,13 @@ def _by_word_extra(word):
     return [e for e in LEXICON_EXTRA2 if e.get("word") == word]
 
 
-def test_base_lexicon_unchanged_500():
+def test_base_lexicon_unchanged_498():
     assert len(GLOSSARY_LEXICON) == N_BASE
 
 
 def test_extra2_size_and_total():
     assert len(LEXICON_EXTRA2) == N_EXTRA == 1031
-    assert N_TOTAL == 1531
+    assert N_TOTAL == 1529
 
 
 def test_source_string_mentions_both_waves():

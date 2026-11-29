@@ -169,4 +169,4 @@ def test_spot_check_untouched():
 # ---- 词库总数 ----
 
 def test_lexicon_size_unchanged():
-    assert len(GLOSSARY_LEXICON) == 500
+    assert len(GLOSSARY_LEXICON) == 498  # N127 死条目 2 削除（500→498）
