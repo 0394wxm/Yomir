@@ -1,0 +1,1 @@
+window=950..999 candidates=50 decided=50 (include=28 exclude=22) dup=0 missing=0
