@@ -1,23 +1,22 @@
 {
   "night": 125,
-  "verdict": "FAIL",
-  "checked_at": "2026-11-29T18:54:06",
-  "elapsed_sec": 40.2,
+  "verdict": "PASS",
+  "checked_at": "2026-11-29T18:55:50",
+  "elapsed_sec": 39.7,
   "n_checks": 7,
-  "n_fail": 1,
+  "n_fail": 0,
   "n_skip": 0,
   "checks": [
     {
       "name": "repo_clean",
       "title": "git 工作区干净",
-      "status": "fail",
+      "status": "pass",
       "notes": [
-        "已跟踪文件有未提交改动：1 个",
+        "已跟踪文件无改动",
         "未跟踪：eval/merge61_pytest_start.txt, eval/merge62_facts.txt, eval/merge62_pytest_master.txt, eval/merge64_pytest_master.txt, eval/night113_pytest_start.txt, eval/night114_accept_final.txt, eval/night114_accept_trial.txt, eval/night114_eval_4000.txt, eval/night114_eval_8165.txt, eval/night114_merge_run.txt"
       ],
       "detail": {
         "changed": [
-          " M tools/accept_night.py",
           "?? eval/merge61_pytest_start.txt",
           "?? eval/merge62_facts.txt",
           "?? eval/merge62_pytest_master.txt",
@@ -237,8 +236,10 @@
           "?? eval/night124_tailprobe.txt",
           "?? eval/night124_verify.txt",
           "?? eval/night124_verify121_read.txt",
+          "?? eval/night125_accept_final_run.txt",
           "?? eval/night125_accept_trial_run.txt",
           "?? eval/night125_commit_hb_msg.txt",
+          "?? eval/night125_commit_reg_msg.txt",
           "?? eval/night125_dump113.py",
           "?? eval/night125_dump113.txt",
           "?? eval/night125_dump113_run.txt",
@@ -814,14 +815,9 @@
           "?? eval/ocr_samples/gt36_hr/",
           "?? eval/ocr_samples/gt36_probe.png",
           "?? eval/ocr_samples/gt36_view/",
-          "?? eval/ocr_samples/hr_test.jpg",
-          "?? tools/night125_eval_4000.py",
-          "?? tools/night125_eval_8165.py",
-          "?? tools/night125_merge_log.py"
+          "?? eval/ocr_samples/hr_test.jpg"
         ],
-        "tracked_changes": [
-          " M tools/accept_night.py"
-        ],
+        "tracked_changes": [],
         "untracked": [
           "?? eval/merge61_pytest_start.txt",
           "?? eval/merge62_facts.txt",
@@ -1042,8 +1038,10 @@
           "?? eval/night124_tailprobe.txt",
           "?? eval/night124_verify.txt",
           "?? eval/night124_verify121_read.txt",
+          "?? eval/night125_accept_final_run.txt",
           "?? eval/night125_accept_trial_run.txt",
           "?? eval/night125_commit_hb_msg.txt",
+          "?? eval/night125_commit_reg_msg.txt",
           "?? eval/night125_dump113.py",
           "?? eval/night125_dump113.txt",
           "?? eval/night125_dump113_run.txt",
@@ -1619,13 +1617,7 @@
           "?? eval/ocr_samples/gt36_hr/",
           "?? eval/ocr_samples/gt36_probe.png",
           "?? eval/ocr_samples/gt36_view/",
-          "?? eval/ocr_samples/hr_test.jpg",
-          "?? tools/night125_eval_4000.py",
-          "?? tools/night125_eval_8165.py",
-          "?? tools/night125_merge_log.py"
-        ],
-        "files": [
-          " M tools/accept_night.py"
+          "?? eval/ocr_samples/hr_test.jpg"
         ]
       }
     },
@@ -1634,16 +1626,16 @@
       "title": "tests 全量通过",
       "status": "pass",
       "notes": [
-        "526 passed = 526 collected（21.4s，收集 6.5s）"
+        "526 passed = 526 collected（21.6s，收集 6.3s）"
       ],
       "detail": {
         "collected": 526,
-        "collect_sec": 6.5,
-        "elapsed_sec": 21.4,
+        "collect_sec": 6.3,
+        "elapsed_sec": 21.6,
         "tail": [
           "........................................................................ [ 95%]",
           "......................                                                   [100%]",
-          "526 passed in 18.56s"
+          "526 passed in 18.87s"
         ],
         "passed": 526
       }
@@ -5228,15 +5220,15 @@
       "title": "单句训读耗时在包络内",
       "status": "pass",
       "notes": [
-        "短句中位 9ms（包络 3000ms）"
+        "短句中位 11ms（包络 3000ms）"
       ],
       "detail": {
         "ms": [
-          10.0,
-          7.0,
-          9.0
+          11.0,
+          6.0,
+          12.0
         ],
-        "median_ms": 9.0,
+        "median_ms": 11.0,
         "limit_ms": 3000.0
       }
     },
