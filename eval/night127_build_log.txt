@@ -1,0 +1,7 @@
+== night127_dead_build（N127 死条目 2 条削除・N79 build 方法論の削除版） ==
+事前: old 209 + extra 291 + extra2 1031 = core 500 / ordered 1531
+底稿: eval/night127_decisions_dead.json（delete 2 = U+386F・食ぶ / keep 3 + 玷く lock）
+生成: backend/glossary_lexicon.py（バイト精密・CRLF 保持・対象行 2 件削除＋N127 注记 1 行）
+削除行: 食ぶ@156, 㡯@153
+事後: old 207 + extra 291 + extra2 1031 = core 498 / ordered 1529
+verdict: PASS (fails=0)

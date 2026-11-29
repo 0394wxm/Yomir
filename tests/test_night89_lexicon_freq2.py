@@ -28,7 +28,7 @@ N_N80 = 261
 N_N82 = 216
 N_N89 = 230
 N_EXTRA = N_N79 + N_N80 + N_N82 + N_N89  # 1031
-N_TOTAL = 500 + N_EXTRA  # 1531
+N_TOTAL = 498 + N_EXTRA  # 1529（N127 死条目 2 削除）
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _EXTRA2_PATH = os.path.join(ROOT, "backend", "glossary_lexicon_extra2.py")
@@ -38,13 +38,13 @@ def _by_word_extra(word):
     return [e for e in LEXICON_EXTRA2 if e.get("word") == word]
 
 
-def test_base_lexicon_unchanged_500():
-    assert len(GLOSSARY_LEXICON) == 500
+def test_base_lexicon_unchanged_498():
+    assert len(GLOSSARY_LEXICON) == 498  # N127 死条目 2 削除（500→498）
 
 
 def test_extra2_size_and_total():
     assert len(LEXICON_EXTRA2) == N_EXTRA == 1031
-    assert N_TOTAL == 1531
+    assert N_TOTAL == 1529
 
 
 def test_source_string_mentions_all_waves():
