@@ -1,0 +1,228 @@
+[[1700] 終日食  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 子曰く、吾嘗て終日食わず、終夜寝ねず、以て思えども益無し、学ぶに如かざるなり。; 子曰く、吾嘗て終日食わず、終夜寝ねず、
+  [no-real-dict-region]
+
+[[1701] 美少年  freq=2 h=0 k=2 len=3 status=OK bytes=859066
+  corpus: 伊れ昔紅顔の美少年; 宗之は瀟灑たる美少年
+  [src] 美少年の意味・解説
+  def: デジタル大辞泉
+  def: び‐しょうねん〔‐セウネン〕【美少年】
+  [read] 読み方：びしょうねん
+  [wikibody-cut] ウィキペディア
+
+[[1702] 美玉有  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 子貢曰く、斯に美玉有り。匵に韞めて諸を蔵せんか。善賈を求めて諸を沽らんか。子曰く、之を沽らん; 子貢曰く、斯に美玉有り。
+  [no-real-dict-region]
+
+[[1703] 羽書飛  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 鞍に拠れば雄剣動き筆を揺がせば羽書飛ぶ; 筆を揺がせば羽書飛ぶ
+  [no-real-dict-region]
+
+[[1704] 老母有  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: たび走る。鮑叔、我を以て怯と為さず。我に老母有るを知れればなり。公子糾敗れ、召忽之に死す。吾; いて三たび走る。鮑叔以て
+  [no-real-dict-region]
+
+[[1705] 聖人云  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 故に聖人云う、我無為にして民自ずから化し、我静を好みて民自ずから正しく、我無事にして民自ずか; 故に聖人云う、国の垢を受
+  [no-real-dict-region]
+
+[[1706] 胡人吹  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 紫髯緑眼の胡人吹く; 胡人吹いて笛声に入れ来る
+  [no-real-dict-region]
+
+[[1707] 臣亮言  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 臣亮言す。先帝創業未だ半ばならずして、中道にして崩殂す。今天下三分して、益州疲弊せり。此れ誠
+  hbcorpus: [hb]臣亮言。先帝創業未半、而中道崩殂。今天下三分、益州疲弊。此誠危急存亡之秋也。
+  [no-real-dict-region]
+
+[[1708] 臣以為  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 臣以為えらく、布衣の交わりすら、尚お相欺かず。況んや大国をや。且つ一璧の故を以て、彊秦の驩に; して、囹圄に聯り、上、省
+  [no-real-dict-region]
+
+[[1709] 臧武仲  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 子路、成人を問う。子曰く、臧武仲の知、公綽の不欲、卞荘子の勇、冉求の芸の若き、之を文るに礼楽; 子曰く、臧武仲は防を以て
+  [no-real-dict-region]
+
+[[1710] 舅犯曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 舅犯曰く、亡人は以て宝と為す無し、親を仁するを以て宝と為す、と。
+  hbcorpus: [hb]舅犯曰、亡人無以爲寶。仁親以爲寶。
+  [no-real-dict-region]
+
+[[1711] 舟楫無  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 済らんと欲するに舟楫無く; ば、急に山の左に備えよ。険の大水有りて、舟楫無きは、天潢を以て吾が三軍を済せ。已に済れる者は
+  [no-real-dict-region]
+
+[[1712] 良狗亨  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 曰く、果たして人の言の若し。狡兎死して、良狗亨られ、高鳥尽きて、良弓蔵され、敵国破れて、謀臣
+  hbcorpus: [hb]信曰、果若人言。狡兔死、良狗亨、高鳥盡、良弓藏、敵國破、謀臣亡。天下已定、我固當
+  [no-real-dict-region]
+
+[[1713] 色勃如  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 君、召して擯せしむれば、色勃如たり。足躩如たり。与に立つ所に揖すれば、手を左右にす。衣の前後; 中せず。行くに閾を履まず
+  [no-real-dict-region]
+
+[[1714] 葉蓁蓁  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 詩に云く、桃の夭夭たる、其の葉蓁蓁たり。之の子于に帰ぐ、其の家人に宜しからん、と。; 桃の夭夭たる其の葉蓁蓁たり
+  [no-real-dict-region]
+
+[[1715] 蕩蕩乎  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: だ天を大なりと為し、唯だ堯のみ之に則る。蕩蕩乎として、民能く名づくること無し。巍巍乎として、
+  hbcorpus: [hb]子曰、大哉、堯之爲君也。巍巍乎、唯天爲大。唯堯則之。蕩蕩乎、民無能名焉。巍巍乎、
+  [no-real-dict-region]
+
+[[1716] 薪食給  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: くして広く、城堅くして厚く、士民備わり、薪食給し、弩堅く矢強く、矛戟之に称うは、此れ守りの法
+  hbcorpus: [hb]萬人之守也。池深而廣、城堅而厚、士民備、薪食給、弩堅矢強、矛戟稱之、此守法也。
+  [no-real-dict-region]
+
+[[1717] 蘇秦曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 蘇秦曰く、臣聞く、古の善く事を制する者は、禍を転じて福と為し、敗に因りて功と為す、と。
+  hbcorpus: [hb]蘇秦曰、臣聞古之善制事者、轉禍爲福、因敗爲功。
+  [no-real-dict-region]
+
+[[1718] 虎兕柙  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: くんぞ彼の相を用いん。且つ爾の言過てり。虎兕柙より出で、亀玉櫝中に毀れなば、是れ誰の過ちぞ。; くんぞ彼の相を用いん。且
+  [no-real-dict-region]
+
+[[1719] 行人少  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 万里行人少なし; 火山五月行人少なり
+  [no-real-dict-region]
+
+[[1720] 行路難  freq=2 h=0 k=2 len=3 status=OK bytes=186039
+  corpus: 誰か道う君王行路難しと; 横笛偏えに吹く行路難
+  [src] 行路難の意味・解説
+  def: デジタル大辞泉
+  def: こうろ‐なん〔カウロ‐〕【行路難】
+  [read] 読み方：こうろなん
+
+[[1721] 行陣未  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 太公曰く、敵の前後、行陣未だ定まらざるは、即ち之を陥れよ。旌旗擾乱し、人馬数〻動くは、即ち之; 太公曰く、敵人始めて至り
+  [no-real-dict-region]
+
+[[1722] 言忠信  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 子張行われんことを問う。子曰く、言忠信にして、行い篤敬ならば、蛮貊の邦と雖も行われん。言は忠
+  hbcorpus: [hb]子張問行。子曰、言忠信、行篤敬、雖蠻貊之邦行矣。言不忠信、行不篤敬、雖州里行乎哉
+  [no-real-dict-region]
+
+[[1723] 許伯曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 許伯曰く、吾聞く、師を致す者は、御は旌を靡かせ、塁を摩して還る、と。
+  hbcorpus: [hb]許伯曰、吾聞、致師者、御靡旌摩壘而還。
+  [no-real-dict-region]
+
+[[1724] 許由曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 許由曰く、子天下を治め、天下既已に治まる。而るに我猶お子に代らば、吾将に名を為さんとするか。
+  hbcorpus: [hb]許由曰、子治天下、天下既已治也。而我猶代子、吾將爲名乎。名者實之賓也。吾將爲賓乎
+  [no-real-dict-region]
+
+[[1725] 詹尹乃  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 詹尹乃ち策を端し亀を払いて曰く、君将に何を以て之に教えんとするや、と。; 詹尹乃ち策を釈てて謝して曰く、
+  [no-real-dict-region]
+
+[[1726] 説者曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 説者曰く、人は言う、楚人は沐猴して冠するのみ、と。果たして然り、と。項王、之を聞き、説者を烹
+  hbcorpus: [hb]説者曰、人言、楚人沐猴而冠耳。果然。項王聞之、烹説者。
+  [no-real-dict-region]
+
+[[1727] 誾誾如  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 朝にて下大夫と言うときは、侃侃如たり。上大夫と言うときは、誾誾如たり。君在せば、踧踖如たり、; 閔子、側に侍す、誾誾如た
+  [no-real-dict-region]
+
+[[1728] 讙兜曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 堯曰く、吁、頑凶なり、用いられず、と。堯又曰く、誰か可なる者ぞ、と。讙兜曰く、共工は旁く聚め
+  hbcorpus: [hb]。堯曰、吁、頑凶、不用。堯又曰、誰可者。讙兜曰、共工旁聚布功、可用。
+  [no-real-dict-region]
+
+[[1729] 貨賂至  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 、前に臣の東阿を治むるや、属託行われず、貨賂至らず、陂池の魚は、以て貧民を利す。此の時に当た
+  hbcorpus: [hb]飢、君反以罪臣。今臣後之東阿也、屬託行、貨賂至、并重賦斂、倉庫少内、便事左右、陂
+  [no-real-dict-region]
+
+[[1730] 走狗烹  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: く、蜚鳥尽きて、良弓蔵され、狡兎死して、走狗烹らる。越王の人と為り、長頸烏喙なり、与に患難を
+  hbcorpus: [hb]齊遺大夫種書曰、蜚鳥盡、良弓藏、狡兔死、走狗烹。越王爲人、長頸烏喙、可與共患難、
+  [no-real-dict-region]
+
+[[1731] 趙王歇  freq=2 h=1 k=1 len=3 status=OK bytes=227152
+  corpus: 趙王歇、及び成安君陳余之を禦ぐ。
+  hbcorpus: [hb]趙王歇、及成安君陳餘禦之。
+  [src] 趙王歇の意味・解説
+  [wikibody-cut] ウィキペディア
+
+[[1732] 趙襄子  freq=2 h=0 k=2 len=3 status=OK bytes=202579
+  corpus: 智伯に事う。智伯、甚だ之を尊寵す。智伯の趙襄子を伐つに及び、趙襄子、韓・魏と合謀して智伯を滅; 趙襄子、最も智伯を怨み、其の頭に漆して以て飲器と為す。予譲、山中に遁逃して曰く、嗟乎、士は己
+  [src] 趙無恤の意味・解説
+  [wikibody-cut] ウィキペディア
+
+[[1733] 足躩如  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 君、召して擯せしむれば、色勃如たり。足躩如たり。与に立つ所に揖すれば、手を左右にす。衣の前後; に閾を履まず。位を過ぐる
+  [no-real-dict-region]
+
+[[1734] 路漫漫  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 明朝相憶うも路漫漫; 故園東に望めば路漫漫
+  [no-real-dict-region]
+
+[[1735] 踧踖如  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 朝にて下大夫と言うときは、侃侃如たり。上大夫と言うときは、誾誾如たり。君在せば、踧踖如たり、; 、趨り進むこと翼如たり。
+  [no-real-dict-region]
+
+[[1736] 車千乗  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 攻守二乗、凡そ百人。兵を興すこと十万なれば、車千乗、軽重二千を用う、と。此れ大率荀呉の旧法な; 僕射一人。十車を師と為し
+  [no-real-dict-region]
+
+[[1737] 連弩自  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 戟を翼と為す。五尺の車輪を以てし、絞車の連弩自ら副たり。堅陣を陥れ、強敵を敗る。提翼の小櫓扶; 塁門の拒守には、矛戟の小
+  [no-real-dict-region]
+
+[[1738] 過客止  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 楽と餌には、過客止まる。
+  hbcorpus: [hb]樂與餌、過客止。
+  [no-real-dict-region]
+
+[[1739] 道路難  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 楚水呉山道路難し; 銅柱朱崖道路難し
+  [no-real-dict-region]
+
+[[1740] 遠人服  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: ければ傾くこと無し。夫れ是くの如し。故に遠人服せざれば、則ち文徳を修めて以て之を来す。既に之; 故に遠人服せざれば、則ち
+  [no-real-dict-region]
+
+[[1741] 金屈卮  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 君に勧む金屈卮、満酌辞するを須いず。; 君に勧む金屈卮
+  [no-real-dict-region]
+
+[[1742] 長幼順  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 長幼順なり、故に上下治まる。
+  hbcorpus: [hb]長幼順、故上下治。
+  [no-real-dict-region]
+
+[[1743] 門人惑  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 互郷与に言い難し。童子見ゆ。門人惑う。子曰く、其の進むに与するなり。其の退くに与せざるなり。
+  hbcorpus: [hb]互郷難與言。童子見。門人惑。子曰、與其進也。不與其退也。唯何甚。人絜己以進、與其
+  [no-real-dict-region]
+
+[[1744] 門弟子  freq=2 h=0 k=2 len=3 status=OK bytes=185108
+  corpus: 曾子、疾有り。門弟子を召して曰く、予が足を啓け、予が手を啓け。詩に云う、戦戦兢兢として、深淵; 博く学びて名を成す所無し。子、之を聞き、門弟子に謂いて曰く、吾何をか執らん。御を執らんか、射
+  [src] 門弟子の意味・解説
+  def: デジタル大辞泉
+  def: もん‐ていし【門弟子】
+  [read] 読み方：もんていし
+
+[[1745] 陳亢退  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: と。鯉退きて礼を学ぶ。斯の二者を聞けり。陳亢退きて喜んで曰く、一を問いて三を得たり。詩を聞き; 陳亢退きて喜んで曰く、一
+  [no-real-dict-region]
+
+[[1746] 陳子禽  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 陳子禽、子貢に謂いて曰く、子は恭を為すなり。仲尼豈に子よりも賢らんや。子貢曰く、君子は一言以; 陳子禽、子貢に謂いて曰く
+  [no-real-dict-region]
+
+[[1747] 雄剣動  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 鞍に拠れば雄剣動き筆を揺がせば羽書飛ぶ; 鞍に拠れば雄剣動き
+  [no-real-dict-region]
+
+[[1748] 雪紛紛  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 北風雁を吹いて雪紛紛; 江花乱点して雪紛紛たらん
+  [no-real-dict-region]
+
+[[1749] 非礼動  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 非礼聴くこと勿かれ、非礼言うこと勿かれ、非礼動くこと勿かれ。顔淵曰く、回不敏なりと雖も、請う; 非礼聴くこと勿かれ、非礼
+  [no-real-dict-region]

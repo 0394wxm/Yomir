@@ -1,0 +1,243 @@
+[[1500] 三人行  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 子曰く、三人行えば、必ず我が師有り。其の善き者を択びて之に従い、其の善からざる者にして之を改
+  hbcorpus: [hb]子曰、三人行、必有我師焉。擇其善者而從之、其不善者而改之。
+  [no-real-dict-region]
+
+[[1501] 三宝有  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 与にする所を謹まざればなり。人君に六守、三宝有り。; 我に三宝有り、持して之を保つ。一に曰く慈、二に曰く倹、三に曰く敢え
+  [no-real-dict-region]
+
+[[1502] 三疾有  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 子曰く、古は民に三疾有り。今や或いは是れ之亡きなり。古の狂や肆、今の狂や蕩なり。古の矜や廉、; 子曰く、古は民に三疾有り
+  [no-real-dict-region]
+
+[[1503] 三軍卒  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: うて曰く、兵を引きて深く諸侯の地に入り、三軍卒かに緩急有りて、或いは利あり、或いは害あるに、; 、後ろに往きて怯るるは、
+  [no-real-dict-region]
+
+[[1504] 上将軍  freq=2 h=0 k=2 len=3 status=OK bytes=233190
+  corpus: び、凶事には右を尚ぶ。偏将軍は左に居り、上将軍は右に居る。喪礼を以て之に処るを言う。人を殺す; 五十里にして利を争えば、則ち上将軍を蹶す。其の法、半ば至る。
+  [src] 上将軍の意味・解説
+  def: デジタル大辞泉
+  def: じょう‐しょうぐん〔ジヤウシヤウグン〕【上将軍】
+  [read] 読み方：じょうしょうぐん
+  [wikibody-cut] ウィキペディア
+
+[[1505] 不善人  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 故に善人は不善人の師とし、不善人は善人の資なり。其の師を貴ばず、其の資を愛せず。智と雖も大い; 道は万物の奥なり。善人の
+  [no-real-dict-region]
+
+[[1506] 予一人  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: りと雖も、仁人に如かず。百姓過ち有らば、予一人に在り。権量を謹み、法度を審らかにし、廃官を修; 周に大いなる賚有り。善人
+  [no-real-dict-region]
+
+[[1507] 二十歩  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 戦の法は、五騎、列を為し、前後相去ること二十歩、左右四歩、隊の間は五十歩。険戦には、前後相去; と為し、二十車を屯と為し
+  [no-real-dict-region]
+
+[[1508] 二千里  freq=2 h=1 k=1 len=3 status=OK bytes=184713
+  corpus: れ糧を運ぶこと千里なれば、一年の食無し。二千里なれば、二年の食無し。三千里なれば、三年の食無
+  hbcorpus: [hb]後爨、師不宿飽。夫運糧千里、無一年之食。二千里、無二年之食。三千里、無三年之食。
+  [src] 二千里の意味・解説
+  def: デジタル大辞泉
+  def: にせん‐り【二千里】
+  [read] 読み方：にせんり
+
+[[1509] 五十里  freq=2 h=0 k=2 len=3 status=OK bytes=390681
+  corpus: 五十里にして利を争えば、則ち上将軍を蹶す。其の法、半ば至る。; 踵軍を後ろに置き、遠き者は百里、近き者は五十里にせよ。即し警急有らば、前後相知り、吾が三軍常
+  [src] 五十里の意味・解説
+  def: 地名辞典
+  def: 五十里
+  [read] 読み方：イカリ（ｉｋａｒｉ）
+  [read] 読み方：イカリ（ｉｋａｒｉ）
+  [read] 読み方：イカリ（ｉｋａｒｉ）
+  [read] 読み方：イカリ（ｉｋａｒｉ）
+  [wikibody-cut] ウィキペディア
+
+[[1510] 五穀分  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 、夫子を見たるか。丈人曰く、四体勤めず、五穀分たず、孰をか夫子と為すと。其の杖を植てて芸る。; 、夫子を見たるか。丈人曰
+  [no-real-dict-region]
+
+[[1511] 今女安  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: からず、居処安からず。故に為さざるなり。今女安くば則ち之を為せ。宰我出づ。子曰く、予の不仁な
+  hbcorpus: [hb]食旨不甘、聞樂不樂、居處不安。故不爲也。今女安、則爲之。宰我出。子曰、予之不仁也
+  [no-real-dict-region]
+
+[[1512] 今日君  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 今日君を送る須らく酔いを尽すべし; 却って今日君が家に死せしむ
+  [no-real-dict-region]
+
+[[1513] 仲尼曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 仲尼曰く、人は流水に鑑みること莫くして止水に鑑みる。唯だ止のみ能く衆止を止む、と。
+  hbcorpus: [hb]仲尼曰、人莫鑒於流水而鑒於止水。唯止能止衆止。
+  [no-real-dict-region]
+
+[[1514] 仲尼豈  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 禽、子貢に謂いて曰く、子は恭を為すなり。仲尼豈に子よりも賢らんや。子貢曰く、君子は一言以て知; 禽、子貢に謂いて曰く、子
+  [no-real-dict-region]
+
+[[1515] 伊尹曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 王未だ克く変ぜず。伊尹曰く、茲れ乃の不義、習い性と成る。予弗順に狎れしめず。
+  hbcorpus: [hb]王未克變。伊尹曰、茲乃不義、習與性成。予弗狎于弗順。
+  [no-real-dict-region]
+
+[[1516] 伊祁姓  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 帝堯陶唐氏は、伊祁姓なり。或いは曰く、名は放勛と。帝嚳の子なり。
+  hbcorpus: [hb]帝堯陶唐氏、伊祁姓。或曰、名放勛。帝嚳子也。
+  [no-real-dict-region]
+
+[[1517] 伝十章  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 其の伝十章は、則ち曾子の意にして、門人之を記するなり。; 凡そ伝十章、前の四章は綱領の指趣を統論す。後の六章は条目の工夫
+  [no-real-dict-region]
+
+[[1518] 伯牙琴  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 伯牙琴を鼓し、鍾子期之を聴く。; 呂氏春秋に曰く、鍾子期死す。伯牙琴を破り絃を絶ちて、終身復た琴を鼓せず。以為えらく、為
+  [no-real-dict-region]
+
+[[1519] 余力有  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 子曰く、弟子入りては則ち孝、出でては則ち弟、謹みて信あり、汎く衆を愛して仁に親しみ、行いて余; 子曰く、弟子入りては則ち
+  [no-real-dict-region]
+
+[[1520] 使者出  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 寡なくせんと欲するも、未だ能わざるなり。使者出づ。子曰く、使いなるかな、使いなるかな。
+  hbcorpus: [hb]蘧伯玉使人於孔子。孔子與之坐而問焉。曰、夫子何爲。對曰、夫子欲寡其過、而未能也。
+  [no-real-dict-region]
+
+[[1521] 使者曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 使者曰く、諸葛公、夙に興き、夜に寐ね、罰二十以上は、皆親ら覧る。
+  hbcorpus: [hb]使者曰、諸葛公夙興夜寐、罰二十以上皆親覽。
+  [no-real-dict-region]
+
+[[1522] 侯王若  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 侯王若し能く之を守れば、万物将に自ずから賓せんとす。天地は相合して、以て甘露を降し、民は之に; 侯王若し能く之を守れば、
+  [no-real-dict-region]
+
+[[1523] 倉廩実  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 来たり、地、辟挙すれば、則ち民、留処す。倉廩実ちて則ち礼節を知り、衣食足りて則ち栄辱を知る。; 夫れ食は人の天為り、農は
+  [no-real-dict-region]
+
+[[1524] 先生曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 格物を問う。先生曰く、格とは正すなり。其の正しからざるを正して、以て正に帰するなり、と。
+  hbcorpus: [hb]問格物。先生曰、格者正也。正其不正、以歸於正也。
+  [no-real-dict-region]
+
+[[1525] 先生留  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 是れ先生、有する所無きなり。先生能わず、先生留まれ、と。
+  hbcorpus: [hb]、勝未有所聞、是先生無所有也。先生不能、先生留。
+  [no-real-dict-region]
+
+[[1526] 公冶長  freq=2 h=0 k=2 len=3 status=OK bytes=207543
+  corpus: 子、公冶長を謂う、妻す可きなり。縲絏の中に在りと雖も、其の罪に非ざるなりと。其の子を以て之に; 子、公冶長を謂う、妻す可きなり。縲絏の中に在りと雖も、其の罪に非ざるなりと。其の子を以て之に
+  [src] 公冶長の意味・解説
+  def: デジタル大辞泉
+  def: こう‐やちょう〔‐ヤチヤウ〕【公冶長】
+  [read] 読み方：こうやちょう
+  [wikibody-cut] ウィキペディア
+
+[[1527] 公孫子  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: た徴され、目を側だてて固を視る。固曰く、公孫子、正学を務めて以て言え。学を曲げて以て世に阿る
+  hbcorpus: [hb]徴也、薛人公孫弘亦徴、側目而視固。固曰、公孫子、務正學以言。無曲學以阿世。
+  [no-real-dict-region]
+
+[[1528] 公疾病  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 公疾病なり。
+  hbcorpus: [hb]公疾病。
+  [no-real-dict-region]
+
+[[1529] 公輸盤  freq=2 h=0 k=2 len=3 status=OK bytes=218471
+  corpus: 公輸盤、楚の為に雲梯の械を造りて成り、将に以て宋を攻めんとす。子墨子之を聞き、斉を起ち、行く; 、帯を解きて城と為し、牒を以て械と為す。公輸盤九たび城を攻むるの機変を設けしも、子墨子九たび
+  [src] 公輸盤の意味・解説
+  [wikibody-cut] ウィキペディア
+
+[[1530] 冉子之  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 益さんことを請う。曰く、之に庾を与えよ。冉子之に粟五秉を与う。子曰く、赤の斉に適くや、肥馬に; 益さんことを請う。曰く、
+  [no-real-dict-region]
+
+[[1531] 冉子其  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 子華、斉に使いす。冉子其の母の為に粟を請う。子曰く、之に釜を与えよ。益さんことを請う。曰く、; 子華、斉に使いす。冉子其
+  [no-real-dict-region]
+
+[[1532] 冉有僕  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 子、衛に適く。冉有僕たり。子曰く、庶きかな。冉有曰く、既に庶し。又何をか加えん。曰く、之を富
+  hbcorpus: [hb]子適衞。冉有僕。子曰、庶矣哉。冉有曰、既庶矣。又何加焉。曰、富之。曰、既富矣。又
+  [no-real-dict-region]
+
+[[1533] 函谷関  freq=2 h=0 k=2 len=3 status=OK bytes=273285
+  corpus: 更め、名姓を変じて、以て関を出づ。夜半に函谷関に至る。秦の昭王後に孟嘗君を出だししを悔い、之; 孟嘗君帰りて秦を怨み、韓・魏と之を伐ちて、函谷関に入る。
+  [src] 函谷関の意味・解説
+  def: デジタル大辞泉
+  def: かんこく‐かん〔‐クワン〕【函谷関】
+  [read] 読み方：かんこくかん
+  [wikibody-cut] ウィキペディア
+
+[[1534] 刑罰中  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: ば、則ち礼楽興らず。礼楽興らざれば、則ち刑罰中らず。刑罰中らざれば、則ち民手足を錯く所無し。; 礼楽興らざれば、則ち刑罰
+  [no-real-dict-region]
+
+[[1535] 劉季曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 劉季曰く、天下方に擾れ、諸侯並び起る。今、将を置くこと善からずんば、壱敗、地に塗れん。吾、敢
+  hbcorpus: [hb]劉季曰、天下方擾、諸侯竝起。今置將不善、壹敗塗地。吾非敢自愛、恐能薄不能完父兄子
+  [no-real-dict-region]
+
+[[1536] 匡人其  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: ざるなり。天の未だ斯の文を喪ぼさざるや、匡人其れ予を如何せん。; ざるなり。天の未だ斯の文を喪ぼさざるや、匡人其れ予を如
+  [no-real-dict-region]
+
+[[1537] 十二紀  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: く所を著さしめ、集論して以て八覧・六論・十二紀、二十余万言を為る。
+  hbcorpus: [hb]是時諸侯多辯士。如荀卿之徒、著書布天下。呂不韋乃使其客人人著所聞、集論以爲八覽、
+  [no-real-dict-region]
+
+[[1538] 十五城  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 、王、召見し、藺相如に問いて曰く、秦王、十五城を以て寡人の璧に易えんことを請う。予う可きや不; 秦の昭王、十五城を以て之
+  [no-real-dict-region]
+
+[[1539] 十人之  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 険を失わざる者なり。守りの法は、城一丈を十人之を守り、工食は与らず。出づる者は守らず、守る者; 勝たば、則ち十人にも亦た
+  [no-real-dict-region]
+
+[[1540] 千万里  freq=2 h=0 k=2 len=3 status=OK bytes=186664
+  corpus: 灩灩として波に随う千万里; 行くこと天涯に遍く千万里
+  [src] 千万里の意味・解説
+  [wikibody-cut] ウィキペディア
+
+[[1541] 南宮适  freq=2 h=1 k=1 len=3 status=OK bytes=184714
+  corpus: 南宮适、孔子に問いて曰く、羿は射を善くし、奡は舟を盪かす。倶に其の死の然るを得ず。禹・稷は躬
+  hbcorpus: [hb]南宮适、問於孔子曰、羿善射、奡盪舟。倶不得其死然。禹稷躬稼而有天下。夫子不答。南
+  [src] 南宮适の意味・解説
+  [wikibody-cut] ウィキペディア小見出し辞書
+
+[[1542] 又一年  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 今日花開いて又一年; 霜鬢明朝又一年
+  [no-real-dict-region]
+
+[[1543] 又君子  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: を問いて三を得たり。詩を聞き、礼を聞き、又君子の其の子を遠ざくるを聞けり。; 陳亢退きて喜んで曰く、一を問いて三を得たり
+  [no-real-dict-region]
+
+[[1544] 古人云  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 太宗笑って曰く、蕃人皆卿の役使と為る。古人云う、蛮夷を以て蛮夷を攻むるは、中国の勢なり、と。
+  hbcorpus: [hb]太宗笑曰、蕃人皆爲卿役使。古人云、以蠻夷攻蠻夷、中國之勢也。卿得之矣。
+  [no-real-dict-region]
+
+[[1545] 古人曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 古人曰く、蒙衝無くして攻め、渠答無くして守るは、是れ無善の軍と謂う、と。視れども見ること無く
+  hbcorpus: [hb]古人曰、無蒙衝而攻、無渠答而守、是謂無善之軍。視無見、聽無聞、由國無市也。
+  [no-real-dict-region]
+
+[[1546] 古人言  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 王曰く、古人言える有り。牝鶏は晨する無し。牝鶏の晨するは、惟れ家の索くるなり、と。今、殷王紂; 王曰く、古人言える有り、
+  [no-real-dict-region]
+
+[[1547] 史編曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 王に及ばん。文王曰く、兆、是を致せるか。史編曰く、編の太祖史疇、舜の為に占いて皐陶を得たり。
+  hbcorpus: [hb]、以之佐昌、施及三王。文王曰、兆致是乎。史編曰、編之太祖史疇爲舜占得皐陶。兆比於
+  [no-real-dict-region]
+
+[[1548] 右軍少  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 且つ霍邑の戦いは、師、義を以て挙げしは正なり。建成馬より墜ちて、右軍少しく却きしは奇なり。; 太宗曰く、霍邑の戦いに、右
+  [no-real-dict-region]
+
+[[1549] 各〻爾  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 顔淵・季路侍す。子曰く、盍ぞ各〻爾の志を言わざる。子路曰く、願わくは車馬衣軽裘、朋友と共にし; 顔淵・季路侍す。子曰く、
+  [no-real-dict-region]

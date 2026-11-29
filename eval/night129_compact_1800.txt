@@ -1,0 +1,260 @@
+[[1800] 今高后崩  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 今高后崩じ、皇帝春秋に富み、未だ天下を治むること能わず。固に大臣諸将を恃む。
+  hbcorpus: [hb]今高后崩、皇帝春秋富、未能治天下。固恃大臣諸將。
+  [no-real-dict-region]
+
+[[1801] 令色絪縕  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 高人恵き中、令色絪縕たり。
+  hbcorpus: [hb]高人惠中、令色絪縕。
+  [no-real-dict-region]
+
+[[1802] 伍子胥曰  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 此れ豈に其れ天道を無みするの極みか、と。伍子胥曰く、我が為に申包胥に謝して曰え、吾、日莫れて
+  hbcorpus: [hb]事之。今至於僇死人。此豈其無天道之極乎。伍子胥曰、爲我謝申包胥曰、吾日莫途遠、吾
+  [no-real-dict-region]
+
+[[1803] 傍若無人  freq=2 h=1 k=1 len=4 status=OK bytes=252210
+  corpus: 無門曰く、黄面の瞿曇、傍若無人。良を圧して賤と為し、羊頭を懸けて狗肉を売る。将に謂えり、多少
+  hbcorpus: [hb]無門曰、黄面瞿曇、傍若無人。壓良爲賤、懸羊頭賣狗肉。將謂、多少奇特。只如當時大衆
+  [src] 傍若無人の意味・解説
+  def: 新語時事用語辞典
+  def: 傍若無人
+  [read] 読み方：ぼうじゃくぶじん
+  [read] 読み方：ぼうじゃくぶじん
+  [read] 読み方：ぼうじゃくぶじん
+  [wikibody-cut] ウィキペディア
+
+[[1804] 僕射一人  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 漢魏の間の軍制を観るに、五車を隊と為し、僕射一人。十車を師と為し、率長一人。凡そ車千乗にして
+  hbcorpus: [hb]又觀漢魏之閒軍制、五車爲隊、僕射一人。十車爲師、率長一人。凡車千乘、將吏二人。多
+  [no-real-dict-region]
+
+[[1805] 兄弟五人  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 馬良、字は季常、襄陽宜城の人なり。兄弟五人、並びに才名有り。郷里之が諺を為りて曰く、馬氏の五
+  hbcorpus: [hb]馬良字季常、襄陽宜城人也。兄弟五人、竝有才名。郷里爲之諺曰、馬氏五常、白眉最良。
+  [no-real-dict-region]
+
+[[1806] 先聖後聖  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 地の相去るや、千有余里。世の相後るるや、千有余歳。志を得て中国に行うは、符節を合するが若し。
+  hbcorpus: [hb]地之相去也、千有餘里。世之相後也、千有餘歳。得志行乎中國、若合符節。先聖後聖、其
+  [no-real-dict-region]
+
+[[1807] 公叔文子  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+  corpus: 子、公叔文子を公明賈に問いて曰く、信なるか、夫子は言わず、笑わず、取らずとは。公明賈対えて曰; 公叔文子の臣の大夫僎、文
+  [no-real-dict-region]
+
+[[1808] 公子心曰  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: に在り。柄の在る所は勝つ。撃つ可からず。公子心曰く、彗星何をか知らん。彗を以て闘う者は、固よ
+  hbcorpus: [hb]。時有彗星出。柄在齊。柄所在勝。不可撃。公子心曰、彗星何知。以彗闘者、固倒而勝焉
+  [no-real-dict-region]
+
+[[1809] 公子目夷  freq=2 h=1 k=1 len=4 status=OK bytes=396346
+  corpus: 者有り、諸侯に覇たらんと欲し、楚と戦う。公子目夷、其の未だ陣せざるに及んで之を撃たんと請う。
+  hbcorpus: [hb]至春秋、有襄公玆父者、欲霸諸侯、與楚戰。公子目夷、請及其未陣撃之。公曰、君子不困
+  [src] 公子目夷の意味・解説
+  [wikibody-cut] ウィキペディア
+
+[[1810] 公子糾敗  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 怯と為さず。我に老母有るを知れればなり。公子糾敗れ、召忽之に死す。吾幽囚せられ辱めを受く。鮑
+  hbcorpus: [hb]三戰三走。鮑叔不以我爲怯。知我有老母也。公子糾敗、召忽死之。吾幽囚受辱。鮑叔不以
+  [no-real-dict-region]
+
+[[1811] 公子糾死  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 仲は公子糾に事う。小白立ちて桓公と為り、公子糾死するに及び、管仲囚えらる。鮑叔遂に管仲を進む
+  hbcorpus: [hb]公子小白、管仲事公子糾。及小白立爲桓公、公子糾死、管仲囚焉。鮑叔遂進管仲。管仲既
+  [no-real-dict-region]
+
+[[1812] 公孫丑曰  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 公孫丑曰く、君子の子を教えざるは、何ぞや、と。
+  hbcorpus: [hb]公孫丑曰、君子之不教子、何也。
+  [no-real-dict-region]
+
+[[1813] 公山弗擾  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 公山弗擾、費を以て畔く。召す。子往かんと欲す。子路説ばずして曰く、之く末からんのみ。何ぞ必ず
+  hbcorpus: [hb]公山弗擾、以費畔。召。子欲往。子路不説曰、末之也已。何必公山氏之之也。子曰、夫召
+  [no-real-dict-region]
+
+[[1814] 六伐七伐  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 六歩七歩、六伐七伐、以て戦法を教え、師を牧野に陣す。太公、百夫を以て師を制し、以て武功を成し
+  hbcorpus: [hb]六步七步、六伐七伐、以教戰法、陳師牧野。太公以百夫制師、以成武功、以四萬五千人、
+  [no-real-dict-region]
+
+[[1815] 前後相去  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+  corpus: に一将なり。易戦の法は、五騎、列を為し、前後相去ること二十歩、左右四歩、隊の間は五十歩。険戦; 循い、十車を聚と為し、二
+  [no-real-dict-region]
+
+[[1816] 前後相待  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: を謂うなり。五に曰く、分限。左右相禁じ、前後相待ち、車を垣にして固めと為し、以て逆え、以て止
+  hbcorpus: [hb]死其職而堅守也。五曰、分限。謂左右相禁、前後相待、垣車爲固、以逆以止也。六曰、號
+  [no-real-dict-region]
+
+[[1817] 前後相知  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 、近き者は五十里にせよ。即し警急有らば、前後相知り、吾が三軍常に完堅にして、必ず毀傷すること
+  hbcorpus: [hb]軍於後、遠者百里、近者五十里。即有警急、前後相知、吾三軍常完堅、必無毀傷。
+  [no-real-dict-region]
+
+[[1818] 前拒一隊  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: ずるに、曹公の新書に云く、攻車七十五人、前拒一隊、左右角二隊。守車一隊、炊子十人、守装五人、
+  hbcorpus: [hb]臣案、曹公新書云、攻車七十五人、前拒一隊、左右角二隊。守車一隊、炊子十人、守裝五
+  [no-real-dict-region]
+
+[[1819] 剛柔皆得  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 剛柔皆得るは、地の理なり。
+  hbcorpus: [hb]剛柔皆得、地之理也。
+  [no-real-dict-region]
+
+[[1820] 剛毅木訥  freq=2 h=1 k=1 len=4 status=OK bytes=186177
+  corpus: 子曰く、剛毅木訥は、仁に近し。
+  hbcorpus: [hb]子曰、剛毅木訥、近仁。
+  [src] 剛毅木訥の意味・解説
+  def: 実用日本語表現辞典
+  def: 剛毅木訥
+  [read] 読み方：ごうきぼくとつ
+
+[[1821] 劉蛻舎人  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+  corpus: 多く名を成さず。号して曰く、天荒解、と。劉蛻舎人、荊の解を以て及第す。号して破天荒と為す。; 荊南の解、比天荒と号す。大
+  [no-real-dict-region]
+
+[[1822] 勇力材士  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: と転関と天潢とを以て、以て吾が軍を済し、勇力材士、我が指す所に従って、敵を衝き陣を絶ち、皆其
+  hbcorpus: [hb]必寡。若此者以飛江轉關與天潢、以濟吾軍、勇力材士、從我所指、衝敵絶陳、皆致其死。
+  [no-real-dict-region]
+
+[[1823] 勇猛果敢  freq=2 h=1 k=1 len=4 status=OK bytes=206611
+  corpus: 人に過絶し、勇猛果敢、事を処するに疑わず、居る所皆残賊酷虐を尚ぶ。
+  hbcorpus: [hb]過絶於人、勇猛果敢、處事不疑、所居皆尚殘賊酷虐。
+  [src] 勇猛果敢の意味・解説
+  def: 実用日本語表現辞典
+  def: 勇猛果敢
+  [read] 読み方：ゆうもうかかん
+  [wikibody-cut] ウィキペディア
+
+[[1824] 北海若曰  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 北海若曰く、井蛙には以て海を語る可からざるは、虚に拘ればなり。
+  hbcorpus: [hb]北海若曰、井鼃不可以語於海者、拘於虚也。
+  [no-real-dict-region]
+
+[[1825] 十年教訓  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 越十年生聚し、十年教訓す。
+  hbcorpus: [hb]越十年生聚、十年教訓。
+  [no-real-dict-region]
+
+[[1826] 千村万落  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+  corpus: 千村万落寒食の如し; 千村万落荊杞を生ずるを
+  [no-real-dict-region]
+
+[[1827] 南宮适出  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 稷は躬ら稼して天下を有つと。夫子答えず。南宮适出づ。子曰く、君子なるかな若き人、徳を尚ぶかな
+  hbcorpus: [hb]南宮适、問於孔子曰、羿善射、奡盪舟。倶不得其死然。禹稷躬稼而有天下。夫子不答。南
+  [no-real-dict-region]
+
+[[1828] 反覆沈痼  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 晦盲否塞、反覆沈痼、以て五季の衰に及んで壊乱極まる。
+  hbcorpus: [hb]晦盲否塞、反覆沈痼、以及五季之衰、而壞亂極矣。
+  [no-real-dict-region]
+
+[[1829] 同位相訕  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 挙げ、仁賢を抑え挫き、公に背き私を立て、同位相訕る。是れを乱の源と謂う、と。軍讖に曰く、強宗
+  hbcorpus: [hb]各進所親、招舉姦枉、抑挫仁賢、背公立私、同位相訕。是謂亂源。軍讖曰、強宗聚姦、無
+  [no-real-dict-region]
+
+[[1830] 同好相趨  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 人と同病相救い、同情相成し、同悪相助け、同好相趨く。故に甲兵無くして勝ち、衝機無くして攻め、
+  hbcorpus: [hb]かな。與人同病相救、同情相成、同惡相助、同好相趨、故無甲兵而勝、無衝機而攻、無溝
+  [no-real-dict-region]
+
+[[1831] 同情相成  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 人と同病相救い、同情相成し、同悪相助け、同好相趨く。故に甲兵無くして勝ち、衝機無くして攻め、
+  hbcorpus: [hb]なるかな微（び）なるかな。與人同病相救、同情相成、同惡相助、同好相趨、故無甲兵而
+  [no-real-dict-region]
+
+[[1832] 同憂相救  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 同病相憐れみ、同憂相救う。驚翔する鳥は、相随いて集い、瀬の下の水は、因りて復た倶に流る。
+  hbcorpus: [hb]同病相憐、同憂相救。驚翔之鳥、相隨而集、瀬下之水、因復倶流。
+  [no-real-dict-region]
+
+[[1833] 同病相憐  freq=2 h=1 k=1 len=4 status=OK bytes=190419
+  corpus: 同病相憐れみ、同憂相救う。驚翔する鳥は、相随いて集い、瀬の下の水は、因りて復た倶に流る。
+  hbcorpus: [hb]同病相憐、同憂相救。驚翔之鳥、相隨而集、瀬下之水、因復倶流。
+  [src] 同病相憐の意味・解説
+  def: 短編小説作品名辞典
+  def: 同病相憐
+  [read] 読み方：ドウビョウソウレン（ｄｏｕｂｙｏｕｓｏｕｒｅｎ）
+
+[[1834] 后天下平  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+  corpus: 后家斉う。家斉いて后国治まる。国治まりて后天下平らかなり。; 国治まりて后天下平らかなり。
+  [no-real-dict-region]
+
+[[1835] 吾一日爾  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+  corpus: 吾一日爾より長ずるを以て、吾を以てすること毋かれ。; 子路・曾晳・冉有・公西華侍坐す。子曰く、吾一日爾より長ぜるを以て、
+  [no-real-dict-region]
+
+[[1836] 呂氏春秋  freq=2 h=0 k=2 len=4 status=OK bytes=253417
+  corpus: えらく、天地万物古今の事を備うと。号して呂氏春秋と曰う。咸陽の市門に布き、千金を其の上に懸け; 呂氏春秋に曰く、鍾子期死す。伯牙琴を破り絃を絶ちて、終身復た琴を鼓せず。以為えらく、為に鼓す
+  [src] 呂氏春秋の意味・解説
+  def: デジタル大辞泉
+  def: りょししゅんじゅう〔リヨシシユンジウ〕【呂氏春秋】
+  [read] 読み方：りょししゅんじゅう
+  [wikibody-cut] ウィキペディア
+
+[[1837] 呉王宮裏  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+  corpus: 曾て照らす呉王宮裏の人; 曾て照らす呉王宮裏の人
+  [no-real-dict-region]
+
+[[1838] 周旋進退  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 倫等を超絶し、能く馳騎彀射し、前後左右、周旋進退し、溝塹を越え、丘陵に登り、険阻を冒し、大沢
+  hbcorpus: [hb]健捷疾、超絶倫等、能馳騎彀射、前後左右、周旋進退、越溝塹、登丘陵、冒險阻、絶大澤
+  [no-real-dict-region]
+
+[[1839] 商紂暴虐  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 桀に昏徳有りて、鼎は商に遷る。載祀六百。商紂暴虐にして、鼎は周に遷る。徳の休明ならば、小なり
+  hbcorpus: [hb]桀有昏德、鼎遷于商。載祀六百。商紂暴虐、鼎遷于周。德之休明、雖小重也。其姦回昏亂
+  [no-real-dict-region]
+
+[[1840] 喔咿儒兒  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 将た哫訾栗斯、喔咿儒兒として、以て婦人に事えんか。
+  hbcorpus: [hb]將哫訾栗斯、喔咿儒兒、以事婦人乎。
+  [no-real-dict-region]
+
+[[1841] 嘿嘿昧昧  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 嗚呼、曼曼綿綿たるも、其の聚必ず散ず。嘿嘿昧昧たるも、其の光必ず遠し。微なるかな聖人の徳、誘
+  hbcorpus: [hb]す可（べ）し。嗚呼、曼曼綿綿、其聚必散。嘿嘿昧昧、其光必遠。微哉、聖人之德、誘乎
+  [no-real-dict-region]
+
+[[1842] 四十九年  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+  corpus: 故に蘧伯玉は年五十にして、四十九年の非有り。; 寧くんぞ知らん四十九年の非
+  [no-real-dict-region]
+
+[[1843] 四面八向  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 陣数に九有り。中心の零は、大将之を握る。四面八向、皆準を取る。陣間に陣を容れ、隊間に隊を容れ
+  hbcorpus: [hb]太宗曰、陳數有九。中心零者、大將握之。四面八向、皆取準焉。陳間容陳、隊間容隊、以
+  [no-real-dict-region]
+
+[[1844] 四頭八尾  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 進むに速やかに奔る無く、退くに遽に走る無し。四頭八尾、触るる処を首と為し、敵其の中を衝けば、
+  hbcorpus: [hb]進無速奔、退無遽走。四頭八尾、觸處爲首、敵衝其中、兩頭皆救。
+  [no-real-dict-region]
+
+[[1845] 国家事無  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+  corpus: 今上位に即くに至りて数歳、漢興りて七十余年の間、国家事無し。; 武王、太公に問うて曰く、天下安定し、国家事無ければ、戦攻
+  [no-real-dict-region]
+
+[[1846] 土階三等  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 茆茨は翦らず、土階三等のみ。
+  hbcorpus: [hb]茆茨不翦、土階三等。
+  [no-real-dict-region]
+
+[[1847] 地利三人  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 地利三人、軍の行止の形勢、利害の消息、遠近険易、水涸山阻、地の利を失わざるを主る。
+  hbcorpus: [hb]地利三人、主軍行止形勢、利害消息、遠近險易、水涸山阻、不失地利。
+  [no-real-dict-region]
+
+[[1848] 地勢形便  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 乗、奮撃百万、沃野千里、蓄積饒多にして、地勢形便なり。此れ所謂天府にして、天下の雄国なり。大
+  hbcorpus: [hb]戰車萬乘、奮撃百萬、沃野千里、蓄積饒多、地勢形便。此所謂天府、天下之雄國也。以大
+  [no-real-dict-region]
+
+[[1849] 士力疲敝  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: を図れば則ち廃せず。二者功無くんば、則ち士力疲敝す。士力疲敝すれば、則ち将孤にして衆悖る。以
+  hbcorpus: [hb]人。攻城不可抜、圖邑則不廢。二者無功、則士力疲敝。士力疲敝、則將孤衆悖。以守則不
+  [no-real-dict-region]
