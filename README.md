@@ -11,7 +11,7 @@
 
 ---
 
-## 数字（2026-11-29 時点、night122-mukei-impl 分支（Night 122 毋系 follow entry 実施夜＝N121 §3.4 選肢①破線実施拍板・分支自 master 596b8c1＝N120 合并夜（night118-item7-decision＋night119-item7-impl を --no-ff 順次合流・合并提交 b8bca34＋ca112f3・起点 e6f01d0）・未合 master・N111/N119 実施夜先例）のコード／アーカイブから実測）
+## 数字（2026-11-29 時点、master（Night 123 合并夜：night121-mukei-decision（77a921c 毋系 per-guard 扩展决策夜（報告-only）＋33bc63b・wrap-up）＋night122-mukei-impl（5a6c654 毋系 follow entry 実施夜＋6106a1e・wrap-up）を --no-ff 順次合流＝N108/N120 先例・合并提交 c2369ef＋36d0260・分支起点 596b8c1）のコード／アーカイブから実測）
 
 | 項目 | 数値 |
 | --- | --- |
