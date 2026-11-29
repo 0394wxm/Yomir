@@ -7,8 +7,9 @@
 変体文本・対位）＋合成行で機構の全分岐（10 字 follow_map・表外後继字 default・対位
 失敗 fail-safe・衝突字 能/己/之 多数決・冪等・chain 併用）＋sim JSON lock（eval/
 night111_sim.json：15/18 site 判定表・per_row 15 行 N106 記録逐位）＋構造ロック
-（1 条・4 元組・対位 token 正規表・莫 新旧同形）＋禁区不復活（Q ことなく・O なきか・
-N ことなかれ・S なきなり・U なかれ は機構非対象＝guard 莫 行にしか届かない）。
+（N111 莫 1 条＋N122 毋系 2 条・4 元組・対位 token 正規表・莫/毋 新旧同形）＋
+禁区不復活（Q ことなく・O なきか・N ことなかれ・S なきなり・U なかれ は機構非対象＝
+guard 莫/毋 行にしか届かない）。
 """
 import inspect
 import json
@@ -126,23 +127,32 @@ def _d(rid, text):
 
 # ---------- 構造ロック ----------
 def test_followmap_structure():
-    assert len(GUARD_FOLLOWUP_RULES) == 1
+    assert len(GUARD_FOLLOWUP_RULES) == 2    # N122 で毋系第 2 entry 追加（莫 entry の後）
     kana, guard, follow_map, default_repl = GUARD_FOLLOWUP_RULES[0]
     assert kana == "ことなき" and guard == ("莫",) and default_repl == "こと莫き"
     assert follow_map == TASK_FOLLOW_MAP
+    # N122 毋系第 2 entry（N121 §3.3 allowlist・4 元組同型・判別字 吾/自 完全分離）
+    mkana, mguard, mfollow_map, mdefault_repl = GUARD_FOLLOWUP_RULES[1]
+    assert mkana == "ことなき" and mguard == ("毋",) and mdefault_repl == "こと毋き"
+    assert mfollow_map == {"吾": "こと毋かれ"}
     assert set(GUARD_FOLLOWUP_LONGER_WORDS) == {"ことなき"}
     assert GUARD_FOLLOWUP_LONGER_WORDS["ことなき"] == ()
-    # 対位 token 正規表＝こと系 莫-token 全体（N106 原型実測同款）
+    # 対位 token 正規表＝こと系 莫-token 全体（N106 原型実測同款・N122 で不改＝共用）
     assert sorted(set(GUARD_FOLLOWUP_TOKEN_RE.findall(
         "こと莫かれこと莫くこと莫きこと莫しことなき"))) == \
         ["ことなき", "こと莫かれ", "こと莫き", "こと莫く", "こと莫し"]
-    # 莫 は新旧変異なし（guard_forms 展開不要＝単一 莫）
+    # 莫・毋 は新旧変異なし（guard_forms 展開不要＝単一 字 guard）
     assert normalize_shinjitai("莫") == "莫"
+    assert normalize_shinjitai("毋") == "毋"
     for fm in (follow_map.values()):
         assert normalize_shinjitai(fm) == fm
+    for fm in (mfollow_map.values()):
+        assert normalize_shinjitai(fm) == fm
     assert normalize_shinjitai(default_repl) == default_repl
-    # 冪等構造：repl に ことなき 非含有（再発火なし）
+    assert normalize_shinjitai(mdefault_repl) == mdefault_repl
+    # 冪等構造：repl に ことなき 非含有（再発火なし＝全 entry）
     assert all("ことなき" not in fm for fm in follow_map.values())
+    assert all("ことなき" not in fm for fm in mfollow_map.values())
 
 
 # ---------- 10 字 follow_map site 判定表（合成行・表内全字） ----------
@@ -188,8 +198,9 @@ def test_followmap_failsafe_fallback():
     # 白文 莫 3 vs got token 1 → fail-safe 全置換（=(a) 単一 repl 同値・ことなかれ は
     # U の領域で機構単体では触らない＝chain では U が先に こと莫かれ にする）
     assert style_guard_followup("欺すことなきなり。", "莫莫。莫之。") == "欺すこと莫きなり。"
-    # 白文 莫 0（guard 外）→ 不発火
-    assert style_guard_followup("欺すことなきなり。", "毋勿之") == "欺すことなきなり。"
+    # 白文 莫 0（guard 外）→ 莫 entry 不発火（hb に 毋 を使わない＝N122 で毋が第 2
+    # entry の guard になる・毋 入りの対位/fail_safe は test_night122_mukei で lock）
+    assert style_guard_followup("欺すことなきなり。", "勿之") == "欺すことなきなり。"
     # kana 残量なし → 不発火
     assert style_guard_followup("欺すこと莫きなり。", "莫之") == "欺すこと莫きなり。"
     # 対位失敗時の site 判定は fail_safe
@@ -238,19 +249,17 @@ def test_followmap_rikutou26_5_lock():
     assert _d("rikutou26-5", norm(f["got"]).replace("ことなき", DEFAULT_REPL)) == 54
 
 
-# ---------- 毋系 4 行不受影响（N103 在庫・guard 毋＝機構非対象） ----------
-def test_followmap_bokei_rows_untouched():
-    # ichijicho-1 行型：白文 毋 のみ（莫 無し）＝containment gate で不発火・got 一字不動
+# ---------- 毋系発火（N122 第 2 entry・N103 在庫→実施＝N121 §3.4 選肢①拍板） ----------
+def test_followmap_bokei_rows_fire_n122():
+    # ichijicho-1 行型：吾→こと毋かれ（follow 変体・d 15→13 は test_night122_mukei で lock）
     f = FIXTURES["ichijicho-1"]
-    assert style_guard_followup(f["got"], f["hb"]) == f["got"]
-    # N103 毋系 4 行の行型（rongo1125-1・shindoku-1・daigaku06-1）も同款・合成行で再確認
-    assert style_guard_followup("吾を以てすることなきなり。", "毋吾以也") == \
-        "吾を以てすることなきなり。"
+    assert style_guard_followup(f["got"], f["hb"]) == \
+        f["got"].replace("ことなき", "こと毋かれ")
+    # ことなかれ 行（U 領域・token RE 外）は N122 後も不発火
     assert style_guard_followup("惑することなかれ。", "毋惑") == "惑することなかれ。"
-    assert style_guard_followup("欺すことなきなり。", "毋欺") == "欺すことなきなり。"
     assert style_guard_followup("学ぶことなかれ。", "毋学") == "学ぶことなかれ。"
-    # 毋 系は機構の対象外（ことなき→こと毋き は N103 在庫のまま＝別拍板）
-    assert "こと毋" not in style_guard_followup("吾を以てすることなきなり。", "毋吾以也")
+    # ことなき 行は default こと毋き（表外後继字 欺）
+    assert style_guard_followup("欺すことなきなり。", "毋欺") == "欺すこと毋きなり。"
 
 
 # ---------- 冪等 ----------
