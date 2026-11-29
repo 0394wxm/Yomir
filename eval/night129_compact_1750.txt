@@ -1,0 +1,247 @@
+[[1750] 非礼聴  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: を請い問う。子曰く、非礼視ること勿かれ、非礼聴くこと勿かれ、非礼言うこと勿かれ、非礼動くこと; を請い問う。子曰く、非礼
+  [no-real-dict-region]
+
+[[1751] 非礼視  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: や。顔淵曰く、其の目を請い問う。子曰く、非礼視ること勿かれ、非礼聴くこと勿かれ、非礼言うこと; 顔淵曰く、其の目を請い問
+  [no-real-dict-region]
+
+[[1752] 非礼言  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 非礼視ること勿かれ、非礼聴くこと勿かれ、非礼言うこと勿かれ、非礼動くこと勿かれ。顔淵曰く、回; 非礼視ること勿かれ、非礼
+  [no-real-dict-region]
+
+[[1753] 鞠躬如  freq=2 h=0 k=2 len=3 status=OK bytes=193193
+  corpus: 公門に入るに、鞠躬如たり。容れられざるが如し。立つに門に中せず。行くに閾を履まず。位を過ぐる; 圭を執れば、鞠躬如たり。勝えざるが如し。上ぐることは揖するが如く、下ぐることは授くるが如し。
+  [src] 鞠躬如の意味・解説
+  def: デジタル大辞泉
+  def: きっきゅう‐じょ〔キクキユウ‐〕【×鞠×躬如】
+  [read] 読み方：きっきゅうじょ
+  [read] 読み方：キッキュウジョ（ｋｉｋｋｙｕｕｊｏ）
+  [wikibody-cut] Wiktionary日本語版（日本語カテ
+
+[[1754] 項王乃  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 夜、漢軍の四面に皆楚歌するを聞き、項王乃ち大いに驚きて曰く、; 是に於いて、項王乃ち悲歌慷慨し、自ら詩を為りて曰く、
+  [no-real-dict-region]
+
+[[1755] 顓頊崩  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 顓頊崩ず。而して玄囂の孫高辛立つ。是を帝嚳と為す。
+  hbcorpus: [hb]む、窮（きゅう）蝉（せん）と曰（い）う。顓頊崩。而玄囂之孫高辛立。是爲帝嚳。
+  [no-real-dict-region]
+
+[[1756] 顔淵仁  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 顔淵仁を問う。子曰く、己に克ちて礼に復るを仁と為す。一日己に克ちて礼に復れば、天下仁に帰せん; 顔淵仁を問う。子曰く、己
+  [no-real-dict-region]
+
+[[1757] 風雨多  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 花発きて風雨多し、人生別離足る。; 花発いて風雨多し
+  [no-real-dict-region]
+
+[[1758] 飢色有  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 人、粟一斗を食し、馬、菽三斗を食し、人に飢色有り、馬に瘠形有るは、何ぞや。市、出づる所有りて; る者は窮するなり。千里に
+  [no-real-dict-region]
+
+[[1759] 高帝曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: ざるのみ。又た尽く之を亨る可けんや、と。高帝曰く、之を置け、と。乃ち通の罪を釈す。
+  hbcorpus: [hb]下所爲者甚衆、顧力不能耳。又可盡亨之邪。高帝曰、置之。乃釋通之罪。
+  [no-real-dict-region]
+
+[[1760] 高祖曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 高祖曰く、某、之を封ずることを忘れたるに非ざるなり。其の母が長者ならざるが為なるのみ、と。
+  hbcorpus: [hb]高祖曰、某非忘封之也。爲其母不長者耳。
+  [no-real-dict-region]
+
+[[1761] 魏武曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 魏武曰く、人は足る無きに苦しむ。既に隴右を得て、復た蜀を得んと欲す、と。
+  hbcorpus: [hb]魏武曰、人苦無足。既得隴右、復欲得蜀。
+  [no-real-dict-region]
+
+[[1762] 鮑叔以  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 管仲、字は夷吾。嘗て鮑叔と賈す。利を分かつに多く自ら与う。鮑叔以て貪と為さず。仲の貧なるを知; 嘗て事を謀りて窮困す。鮑
+  [no-real-dict-region]
+
+[[1763] 鮑叔牙  freq=2 h=0 k=2 len=3 status=OK bytes=198636
+  corpus: 仲夷吾は、潁の上の人なり。少かりし時常に鮑叔牙と游ぶ。鮑叔其の賢なるを知る。管仲貧困、常に鮑; 射て帯鉤に中つ。小白先ず斉に至りて立つ。鮑叔牙、管仲を薦めて政を為さしむ。公は怨みを置きて之
+  [src] 鮑叔牙の意味・解説
+  def: デジタル大辞泉
+  def: ほう‐しゅくが〔ハウ‐〕【鮑叔牙】
+  [read] 読み方：ほうしゅくが
+  [wikibody-cut] ウィキペディア
+
+[[1764] 黄帝曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 黄帝曰く、神に先だち鬼に先だちて、先ず我が智を稽えよ、と。之を天官と謂うも人事のみ。
+  hbcorpus: [hb]黄帝曰、先神先鬼、先稽我智。謂之天官、人事而已。
+  [no-real-dict-region]
+
+[[1765] 黄鶴楼  freq=2 h=0 k=2 len=3 status=OK bytes=239808
+  corpus: 此の地空しく余す黄鶴楼; 故人西のかた黄鶴楼を辞し
+  [src] 黄鶴楼の意味・解説
+  def: デジタル大辞泉
+  def: こうかく‐ろう〔クワウカク‐〕【黄鶴楼】
+  [read] 読み方：こうかくろう
+  [wikibody-cut] ウィキペディア
+
+[[1766] 一丈五尺  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+  corpus: 溝塹を渡るには、飛橋一間、広さ一丈五尺、長さ二丈以上にして、転関、轆轤を著けたるもの八具、環; の拒守には、天羅、虎落、
+  [no-real-dict-region]
+
+[[1767] 一予一奪  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: んずるは、罷怠を進む所以なり。一喜一怒、一予一奪、一文一武、一徐一疾なるは、三軍を調和し、臣
+  hbcorpus: [hb]也。嚴刑重罰者、所以進罷怠也。一喜一怒、一予一奪、一文一武、一徐一疾者、所以調和
+  [no-real-dict-region]
+
+[[1768] 一人貪戻  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 一家仁なれば、一国仁に興り、一家譲なれば、一国譲に興り、一人貪戻なれば、一国乱を作す。其の機
+  hbcorpus: [hb]一家仁、一國興仁、一家讓、一國興讓、一人貪戻、一國作亂。其機如此。
+  [no-real-dict-region]
+
+[[1769] 一勝一負  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 彼を知らずして己を知れば、一勝一負す。
+  hbcorpus: [hb]不知彼而知己、一勝一負。
+  [no-real-dict-region]
+
+[[1770] 一合一離  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 飢えを示して実は飽き、内精にして外鈍く、一合一離、一聚一散、其の謀を陰し、其の機を密にし、其
+  hbcorpus: [hb]曰、外亂而内整、示飢而實飽、内精而外鈍、一合一離、一聚一散、陰其謀、密其機、高其
+  [no-real-dict-region]
+
+[[1771] 一喜一怒  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: にし罰を重んずるは、罷怠を進む所以なり。一喜一怒、一予一奪、一文一武、一徐一疾なるは、三軍を
+  hbcorpus: [hb]所以勸用命也。嚴刑重罰者、所以進罷怠也。一喜一怒、一予一奪、一文一武、一徐一疾者
+  [no-real-dict-region]
+
+[[1772] 一坐一起  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: も罰すること勿かれ。敵の進取を観るべし。一坐一起、奔り北ぐるをも追わざるは、則ち敵に謀有り。
+  hbcorpus: [hb]者前撃。鋒始交而北。北而勿罰。觀敵進取。一坐一起、奔北不追、則敵有謀矣。若悉衆追
+  [no-real-dict-region]
+
+[[1773] 一文一武  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 罷怠を進む所以なり。一喜一怒、一予一奪、一文一武、一徐一疾なるは、三軍を調和し、臣下を制一す
+  hbcorpus: [hb]罰者、所以進罷怠也。一喜一怒、一予一奪、一文一武、一徐一疾者、所以調和三軍、制一
+  [no-real-dict-region]
+
+[[1774] 一死一生  freq=2 h=1 k=1 len=4 status=OK bytes=183951
+  corpus: 翟公乃ち其の門に大署して曰く、一死一生、乃ち交情を知る。一貧一富、乃ち交態を知る。一貴一賤、
+  hbcorpus: [hb]翟公乃大署其門曰、一死一生、乃知交情。一貧一富、乃知交態。一貴一賤、交情乃見。汲
+  [src] 一死一生の意味・解説
+  def: 短編小説作品名辞典
+  def: 一死一生
+
+[[1775] 一盈一虚  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 文王、太公に問うて曰く、天下熙熙として一盈一虚、一治一乱す。然る所以の者は何ぞや。其れ君の賢
+  hbcorpus: [hb]文王問太公曰、天下熙熙、一盈一虚、一治一亂。所以然者何也。其君賢不肖不等乎。其天
+  [no-real-dict-region]
+
+[[1776] 一聚一散  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: て実は飽き、内精にして外鈍く、一合一離、一聚一散、其の謀を陰し、其の機を密にし、其の塁を高く
+  hbcorpus: [hb]内整、示飢而實飽、内精而外鈍、一合一離、一聚一散、陰其謀、密其機、高其壘、伏其鋭
+  [no-real-dict-region]
+
+[[1777] 一貧一富  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 大署して曰く、一死一生、乃ち交情を知る。一貧一富、乃ち交態を知る。一貴一賤、交情乃ち見る、と
+  hbcorpus: [hb]翟公乃大署其門曰、一死一生、乃知交情。一貧一富、乃知交態。一貴一賤、交情乃見。汲
+  [no-real-dict-region]
+
+[[1778] 七尺以上  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+  corpus: 草木を芟る大鎌、柄の長さ七尺以上なるもの三百枚。大櫓刀、重さ八斤、柄の長さ六尺なるもの三百枚; なるもの三百枚。鷹爪方胸
+  [no-real-dict-region]
+
+[[1779] 万方罪有  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+  corpus: 躬に罪有らば、万方を以てすること無かれ。万方罪有らば、罪朕が躬に在らん、と。周に大いなる賚有; 朕が躬に罪有らば、万方を
+  [no-real-dict-region]
+
+[[1780] 三五相同  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: を謂うなり。三に曰く、全車。甲首相附き、三五相同じくし、以て其の聯を結ぶを謂うなり。四に曰く
+  hbcorpus: [hb]行道以網外姦也。三曰、全車。謂甲首相附、三五相同、以結其聮也。四曰、開塞。謂分地
+  [no-real-dict-region]
+
+[[1781] 三十二具  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: し、径四尺以上にして、環絡自ら副くるもの三十二具。天浮を以て飛江を張り、大海を済る。之を天潢
+  hbcorpus: [hb]鐵螳螂、矩内圓外、徑四尺以上、環絡自副、三十二具。以天浮張飛江、濟大海。謂之天潢
+  [no-real-dict-region]
+
+[[1782] 三子者出  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 三子者出づ。曾晳後る。曾晳曰く、夫の三子者の言は何如。子曰く、亦た各〻其の志を言うのみ。曰く
+  hbcorpus: [hb]6）三子者出。曾晳後。曾晳曰、夫三子者之言何如。子曰、亦各言其志也已矣。曰、夫子
+  [no-real-dict-region]
+
+[[1783] 三尺以上  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+  corpus: 長さ六尺なるもの三百枚。委環の鉄杙、長さ三尺以上なるもの三百枚。杙を椓つ大鎚、重さ五斤、柄の; 木を伐る天斧、重さ八斤、
+  [no-real-dict-region]
+
+[[1784] 三軍恐怖  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: を燔き、車騎鋭士、堅く吾が後ろに伏せば、三軍恐怖し、散乱して走らん。之を為すこと奈何。
+  hbcorpus: [hb]疾風之利、燔吾上風、車騎鋭士、堅伏吾後、三軍恐怖、散亂而走。爲之奈何。
+  [no-real-dict-region]
+
+[[1785] 三軍震動  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 或いは吾が左を攻め、或いは吾が右を攻め、三軍震動するとき、吾以て戦えば則ち勝ち、以て守れば則
+  hbcorpus: [hb]敵強我弱、敵人夜來、或攻吾左、或攻吾右、三軍震動、吾欲以戰則勝、以守則固。爲之奈
+  [no-real-dict-region]
+
+[[1786] 三軍驚駭  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 武侯問いて曰く、天久しく連雨し、馬陥り車止まり、四面に敵を受け、三軍驚駭せば、之を為すこと奈
+  hbcorpus: [hb]武侯問曰、天久連雨、馬陷車止、四面受敵、三軍驚駭、爲之奈何。
+  [no-real-dict-region]
+
+[[1787] 上下周旋  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 馬を逐い、及び馳せて之に乗り、前後左右、上下周旋し、能く旌旗を束縛し、力能く八石の弩を彀き、
+  hbcorpus: [hb]以上、走能逐奔馬、及馳而乗之、前後左右、上下周旋、能束縛旌旗、力能彀八石弩、射前
+  [no-real-dict-region]
+
+[[1788] 上下恐駭  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 合して、我が表裏を撃ち、三軍大いに乱れ、上下恐駭せんことを恐る。之を為すこと奈何。
+  hbcorpus: [hb]至而薄我、中外相合、撃我表裏、三軍大亂、上下恐駭。爲之奈何。
+  [no-real-dict-region]
+
+[[1789] 世人皆濁  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 世人皆濁らば、何ぞ其の泥を淈して其の波を揚げざる。
+  hbcorpus: [hb]世人皆濁、何不淈其泥而揚其波。
+  [no-real-dict-region]
+
+[[1790] 丘牛大車  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 公家の費、破車罷馬、甲冑矢弩、戟楯蔽櫓、丘牛大車、十に其の六を去る。
+  hbcorpus: [hb]公家之費、破車罷馬、甲冑矢弩、戟楯蔽櫓、丘牛大車、十去其六。
+  [no-real-dict-region]
+
+[[1791] 丘陵水泉  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 一は向かい一は背にす。此れを天陣と謂う。丘陵水泉、亦た、前後左右の利有り。此れを地陣と謂う。
+  hbcorpus: [hb]太公曰、日月星辰斗柄、一左一右、一向一背。此謂天陳。丘陵水泉、亦有前後左右之利。
+  [no-real-dict-region]
+
+[[1792] 中人以上  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 子曰く、中人以上は、以て上を語る可きなり。中人以下は、以て上を語る可からざるなり。
+  hbcorpus: [hb]子曰、中人以上、可以語上也。中人以下、不可以語上也。
+  [no-real-dict-region]
+
+[[1793] 中人以下  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 子曰く、中人以上は、以て上を語る可きなり。中人以下は、以て上を語る可からざるなり。
+  hbcorpus: [hb]子曰、中人以上、可以語上也。中人以下、不可以語上也。
+  [no-real-dict-region]
+
+[[1794] 中外相合  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: するも、其の別軍、卒かに至りて我に薄り、中外相合して、我が表裏を撃ち、三軍大いに乱れ、上下恐
+  hbcorpus: [hb]相拒、我欲攻城圍邑、恐其別軍卒至而薄我、中外相合、撃我表裏、三軍大亂、上下恐駭。
+  [no-real-dict-region]
+
+[[1795] 亀玉櫝中  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+  corpus: いん。且つ爾の言過てり。虎兕柙より出で、亀玉櫝中に毀れなば、是れ誰の過ちぞ。; いん。且つ爾の言過てり。虎兕柙より出で、
+  [no-real-dict-region]
+
+[[1796] 予小子履  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: わらん、と。舜も亦た以て禹に命ず。曰く、予小子履、敢えて玄牡を用いて、敢えて昭らかに皇皇たる
+  hbcorpus: [hb]中。四海困窮、天祿永終。舜亦以命禹。曰、予小子履、敢用玄牡、敢昭告于皇皇后帝。有
+  [no-real-dict-region]
+
+[[1797] 二十五人  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+  corpus: 周の一乗は歩卒七十二人、甲士三人、二十五人を以て一甲と為す。凡そ三甲、共に七十五人なり。; 十人、守装五人、厩養五人、樵
+  [no-real-dict-region]
+
+[[1798] 人民係累  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: り、我が城下に薄り、吾が士卒大いに恐れ、人民係累せられて、敵の虜とする所と為らんに、吾、以て
+  hbcorpus: [hb]牛馬、其三軍大至、薄我城下、吾士卒大恐、人民係累、爲敵所虜、吾欲以守則固、以戰則
+  [no-real-dict-region]
+
+[[1799] 什伍相連  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 軍を亡ぐるを禁ずるは、是れ兵の一勝なり。什伍相連なり、戦闘に及べば、則ち卒吏相救う。是れ兵の
+  hbcorpus: [hb]や。今以法止逃歸、禁亡軍、是兵之一勝也。什伍相連、及戰闘、則卒吏相救。是兵之二勝
+  [no-real-dict-region]

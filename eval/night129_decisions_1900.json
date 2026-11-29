@@ -1,0 +1,372 @@
+{
+ "start": 1900,
+ "note": "N129 batch rank 1900-1949: 4 in (noun 2/proper 1/verb 0/modifier 1/function 0) / 46 out",
+ "decisions": [
+  {
+   "word": "志士仁人",
+   "rank": 1900,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（論語「志士仁人は」構文断片）"
+  },
+  {
+   "word": "志趣驕逸",
+   "rank": 1901,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「志趣驕逸す」構文断片）"
+  },
+  {
+   "word": "怠傲失惑",
+   "rank": 1902,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「怠傲失惑す」構文断片）"
+  },
+  {
+   "word": "愚夫蠢婦",
+   "rank": 1903,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「愚夫蠢婦も」構文断片）"
+  },
+  {
+   "word": "戟楯蔽櫓",
+   "rank": 1904,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（孫子「戟楯蔽櫓」構文断片）"
+  },
+  {
+   "word": "戟櫓二千",
+   "rank": 1905,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「戟櫓二千」）"
+  },
+  {
+   "word": "戦戦兢兢",
+   "rank": 1906,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "modifier",
+   "reading": "せんせんきょうきょう",
+   "meaning": "びくびくと恐れおののくさま。（詩経：戦戦兢兢として深淵に臨むが如し）",
+   "dict_evidence": "weblio weblio 実用日本語表現辞典 戦々恐々＝びくびくして恐れるさま・読み せんせんきょうきょう（语料形 戦戦兢兢＝同読みの古典形・cand_1906_戦戦兢兢.txt）（cand_1906_戦戦兢兢.txt）",
+   "corpus_evidence": "golden_8165 2行。例 rongo0803-1「、予が足を啓け、予が手を啓け。詩に云う、戦戦兢兢として、深淵に臨むが如く、薄冰を履むが如しと。而今よりして後、吾免るるを」"
+  },
+  {
+   "word": "所謂大臣",
+   "rank": 1907,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「所謂大臣とは」構文断片）"
+  },
+  {
+   "word": "所謂陰謀",
+   "rank": 1908,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「所謂陰謀なり」構文断片）"
+  },
+  {
+   "word": "技巧華飾",
+   "rank": 1909,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「技巧華飾を為し」構文断片）"
+  },
+  {
+   "word": "損者三友",
+   "rank": 1910,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "proper",
+   "reading": "そんしゃさんゆう",
+   "meaning": "害になる三種の友。便辟・友善柔・友便佞（論語季氏）。",
+   "dict_evidence": "weblio デジタル大辞泉；そんしゃ‐さんゆう〔‐サンイウ〕【損者三友】；読み方：そんしゃさんゆう（cand_1910_損者三友.txt）",
+   "corpus_evidence": "golden_8165 2行。例 ekisanyu-1「孔子曰く、益者三友、損者三友あり。直を友とし、諒を友とし、多聞を友とするは、益なり。便辟を友とし、善柔を友とし、便佞を友」"
+  },
+  {
+   "word": "擗踊哭泣",
+   "rank": 1911,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（孝経「擗踊哭泣して」構文断片）"
+  },
+  {
+   "word": "攻守皆得",
+   "rank": 1912,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「攻守皆得るは」構文断片）"
+  },
+  {
+   "word": "教化陵夷",
+   "rank": 1913,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「教化陵夷し」構文断片）"
+  },
+  {
+   "word": "敵人夜来",
+   "rank": 1914,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「敵人夜来り」構文断片）"
+  },
+  {
+   "word": "敵人恐懼",
+   "rank": 1915,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「敵人恐懼し」構文断片）"
+  },
+  {
+   "word": "敵人開闔",
+   "rank": 1916,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（孫子「敵人開闔すれば」構文断片）"
+  },
+  {
+   "word": "敵人驚動",
+   "rank": 1917,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「敵人驚動すれば」構文断片）"
+  },
+  {
+   "word": "文史星暦",
+   "rank": 1918,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「文史星暦、卜祝の間に近し」構文断片）"
+  },
+  {
+   "word": "斥候懈怠",
+   "rank": 1919,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「斥候懈怠し」構文断片）"
+  },
+  {
+   "word": "方七百里",
+   "rank": 1920,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「方七百里」）"
+  },
+  {
+   "word": "日月星宿",
+   "rank": 1921,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（列子「日月星宿も」構文断片）"
+  },
+  {
+   "word": "明白四達",
+   "rank": 1922,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（老子「明白四達して」構文断片）"
+  },
+  {
+   "word": "晦盲否塞",
+   "rank": 1923,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「晦盲否塞」構文断片）"
+  },
+  {
+   "word": "曼曼綿綿",
+   "rank": 1924,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（六韜「曼曼綿綿たるも」構文断片）"
+  },
+  {
+   "word": "月氏遁逃",
+   "rank": 1925,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「月氏遁逃して」構文断片）"
+  },
+  {
+   "word": "村南村北",
+   "rank": 1926,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（詩語「村南村北」）"
+  },
+  {
+   "word": "来往千載",
+   "rank": 1927,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「来往千載とは」構文断片）"
+  },
+  {
+   "word": "某甲某士",
+   "rank": 1928,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「某甲某士、と」構文断片）"
+  },
+  {
+   "word": "樵汲五人",
+   "rank": 1929,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「樵汲五人」）"
+  },
+  {
+   "word": "死喪相救",
+   "rank": 1930,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「死喪相救い」構文断片）"
+  },
+  {
+   "word": "死士三百",
+   "rank": 1931,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「死士三百」）"
+  },
+  {
+   "word": "死生契闊",
+   "rank": 1932,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（詩経「死生契闊」構文断片）"
+  },
+  {
+   "word": "民利百倍",
+   "rank": 1933,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（老子「民利百倍す」構文断片）"
+  },
+  {
+   "word": "水涸山阻",
+   "rank": 1934,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「水涸山阻」構文断片）"
+  },
+  {
+   "word": "水理漩洑",
+   "rank": 1935,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「水理漩洑して」構文断片）"
+  },
+  {
+   "word": "沃野千里",
+   "rank": 1936,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「沃野千里」構文断片）"
+  },
+  {
+   "word": "沽酒市脯",
+   "rank": 1937,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（論語「沽酒市脯は食らわず」構文断片）"
+  },
+  {
+   "word": "法算二人",
+   "rank": 1938,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「法算二人」）"
+  },
+  {
+   "word": "泣数行下",
+   "rank": 1939,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「泣数行下る」構文断片）"
+  },
+  {
+   "word": "流鶯比隣",
+   "rank": 1940,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「流鶯比隣す」構文断片）"
+  },
+  {
+   "word": "淑人君子",
+   "rank": 1941,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（詩経「淑人君子」構文断片）"
+  },
+  {
+   "word": "深謀遠慮",
+   "rank": 1942,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "しんぼうえんりょ",
+   "meaning": "深くはかり、遠くまで思いをめぐらすこと。",
+   "dict_evidence": "weblio デジタル大辞泉；しんぼう‐えんりょ〔‐ヱンリヨ〕【深謀遠慮】；読み方：しんぼうえんりょ（cand_1942_深謀遠慮.txt）",
+   "corpus_evidence": "golden_8165 2行。例 shinboenryo-3「深謀遠慮、行軍用兵の道は、曩時の士に及ぶに非ざるなり。然れども成敗は変を異にし、功業は相反せり。」"
+  },
+  {
+   "word": "澹台滅明",
+   "rank": 1943,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "Wikipedia のみ（孔子の弟子义・国語辞書条目なし）"
+  },
+  {
+   "word": "炊子十人",
+   "rank": 1944,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「炊子十人」）"
+  },
+  {
+   "word": "父子相保",
+   "rank": 1945,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「父子相保てり」構文断片）"
+  },
+  {
+   "word": "父子相夷",
+   "rank": 1946,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（孟子「父子相夷うなり」構文断片）"
+  },
+  {
+   "word": "率長一人",
+   "rank": 1947,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「率長一人」）"
+  },
+  {
+   "word": "玉石混淆",
+   "rank": 1948,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "ぎょくせきこんこう",
+   "meaning": "玉と石が混じり合うこと。良いものと悪いものが入り混じるたとえ。",
+   "dict_evidence": "weblio デジタル大辞泉；ぎょくせき‐こんこう〔‐コンカウ〕【玉石混×淆】；読み方：ぎょくせきこんこう（cand_1948_玉石混淆.txt）",
+   "corpus_evidence": "golden_8165 2行。例 gyokuseki-1「虚華の小弁を以て妍巧と為し、真偽顛倒し、玉石混淆す。」"
+  },
+  {
+   "word": "王子敬云",
+   "rank": 1949,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「王子敬云う」）"
+  }
+ ]
+}

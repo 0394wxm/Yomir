@@ -1,0 +1,5898 @@
+{
+ "generated": "2026-11-30T02:23",
+ "rule": "dual evidence gate: weblio dictionary + corpus (golden_8165 lines); Wikipedia/Wiktionary-only & unlicensed-specialty-dictionary-only & 404/fragment & sense-mismatch exclude (N126 拍板 #2-#4 維持排除 継承)",
+ "excluded": [
+  {
+   "word": "山光",
+   "rank": 500,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（名字辞典＝人名読み义）＋语料义＝「山の光」詩語で対位せず"
+  },
+  {
+   "word": "山更",
+   "rank": 501,
+   "freq": 2,
+   "exclude_reason": "404（「山更に幽なり」副詞連用の詩語構文・断片系）"
+  },
+  {
+   "word": "山空",
+   "rank": 503,
+   "freq": 2,
+   "exclude_reason": "404（「山空しくして」詩語構文・断片系）"
+  },
+  {
+   "word": "山郭",
+   "rank": 504,
+   "freq": 2,
+   "exclude_reason": "404（詩語「山郭」・読み さんかく は语料 ruby 直証あるも国語辞書条目なし＝双证据門不成立）"
+  },
+  {
+   "word": "岐陽",
+   "rank": 505,
+   "freq": 2,
+   "exclude_reason": "404（地名「岐山の南」・辞書不載）"
+  },
+  {
+   "word": "岧嶤",
+   "rank": 506,
+   "freq": 2,
+   "exclude_reason": "404（詩語・山険しきさま）"
+  },
+  {
+   "word": "岱宗",
+   "rank": 507,
+   "freq": 2,
+   "exclude_reason": "404（泰山の別称・地名辞書不載）"
+  },
+  {
+   "word": "岷山",
+   "rank": 508,
+   "freq": 2,
+   "exclude_reason": "404（山名・辞書不載）"
+  },
+  {
+   "word": "崇山",
+   "rank": 510,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（N126 拍板 #2〜#4 維持排除継承・语料は流刑地名）"
+  },
+  {
+   "word": "崇飾",
+   "rank": 511,
+   "freq": 2,
+   "exclude_reason": "404（「崇飾す」サ変・国語辞書条目なし）"
+  },
+  {
+   "word": "左角",
+   "rank": 514,
+   "freq": 2,
+   "exclude_reason": "404（荘子蛮触の争い「蝸の左角」構文断片）"
+  },
+  {
+   "word": "左軍",
+   "rank": 515,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（[src] 左将＝同頁別語で国語辞書条目なし）"
+  },
+  {
+   "word": "巫峡",
+   "rank": 517,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（長江の峡谷地名・N126 拍板継承）"
+  },
+  {
+   "word": "己之",
+   "rank": 518,
+   "freq": 2,
+   "exclude_reason": "404（「己之を百たびす」主語＋代名詞構文断片）"
+  },
+  {
+   "word": "己立",
+   "rank": 519,
+   "freq": 2,
+   "exclude_reason": "404（「己立たんと欲して人を立て」構文断片）"
+  },
+  {
+   "word": "己達",
+   "rank": 520,
+   "freq": 2,
+   "exclude_reason": "sense-mismatch（dict＝代名詞「俺達／己達」おれたち・语料＝「己を達す」構文で対位せず）"
+  },
+  {
+   "word": "巽与",
+   "rank": 521,
+   "freq": 2,
+   "exclude_reason": "404（論語「巽与の言」構文断片）"
+  },
+  {
+   "word": "希声",
+   "rank": 522,
+   "freq": 2,
+   "exclude_reason": "404（老子「大音希声」詩語）"
+  },
+  {
+   "word": "希言",
+   "rank": 523,
+   "freq": 2,
+   "exclude_reason": "404（老子「希言自然」詩語）"
+  },
+  {
+   "word": "帝嚳",
+   "rank": 524,
+   "freq": 2,
+   "exclude_reason": "404（五帝の一・固有名詞辞書不載）"
+  },
+  {
+   "word": "帝畿",
+   "rank": 526,
+   "freq": 2,
+   "exclude_reason": "404（詩語「帝畿に満つ」）"
+  },
+  {
+   "word": "師尹",
+   "rank": 527,
+   "freq": 2,
+   "exclude_reason": "404（詩経「赫赫師尹」＝太師尹氏の称）"
+  },
+  {
+   "word": "師有",
+   "rank": 528,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X+有 構文断片「我が師有り」）"
+  },
+  {
+   "word": "師為",
+   "rank": 529,
+   "freq": 2,
+   "exclude_reason": "404（「以て師為る可し」構文断片）"
+  },
+  {
+   "word": "帰思",
+   "rank": 532,
+   "freq": 2,
+   "exclude_reason": "404（詩語「帰思」・辞書不載）"
+  },
+  {
+   "word": "帰道",
+   "rank": 533,
+   "freq": 2,
+   "exclude_reason": "404（孫子軍争語「帰道を断つ」）"
+  },
+  {
+   "word": "平陸",
+   "rank": 537,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（三国志小事典の地名 Ping lu）＋语料＝地形義で対位せず"
+  },
+  {
+   "word": "平陽",
+   "rank": 538,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（三国志小事典の地名 Ping yang）＋Wikipedia のみ"
+  },
+  {
+   "word": "年老",
+   "rank": 540,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（例文区のみ・语料は「年老いる」の活用形で語形不一致）"
+  },
+  {
+   "word": "年饑",
+   "rank": 541,
+   "freq": 2,
+   "exclude_reason": "404（「年饑えて」構文・辞書不載）"
+  },
+  {
+   "word": "并州",
+   "rank": 542,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（三国志小事典 幷州）＋Wikipedia のみ（地名）"
+  },
+  {
+   "word": "幸姫",
+   "rank": 543,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（史記語「幸姫」・国語辞書条目なし）"
+  },
+  {
+   "word": "幽処",
+   "rank": 544,
+   "freq": 2,
+   "exclude_reason": "404（詩語「幽処に居る」）"
+  },
+  {
+   "word": "幽篁",
+   "rank": 547,
+   "freq": 2,
+   "exclude_reason": "404（詩語「幽篁」・読み ゆうこう は语料 ruby 直証あるも国語辞書条目なし＝双证据門不成立）"
+  },
+  {
+   "word": "幽草",
+   "rank": 548,
+   "freq": 2,
+   "exclude_reason": "404（詩語「幽草」）"
+  },
+  {
+   "word": "広乃",
+   "rank": 551,
+   "freq": 2,
+   "exclude_reason": "404（「広乃ち其の所以を告ぐ」主語＋副詞構文断片）"
+  },
+  {
+   "word": "広塹",
+   "rank": 552,
+   "freq": 2,
+   "exclude_reason": "404（兵書語「広塹」・大水深坑の対で辞書不載）"
+  },
+  {
+   "word": "広徳",
+   "rank": 553,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（老子「広徳は足らざるが若し」・N126 拍板継承）"
+  },
+  {
+   "word": "弘曰",
+   "rank": 560,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「弘曰く」）"
+  },
+  {
+   "word": "弥子",
+   "rank": 561,
+   "freq": 2,
+   "exclude_reason": "404（人名断片「弥子瑕」「弥子の行い」）"
+  },
+  {
+   "word": "彊秦",
+   "rank": 565,
+   "freq": 2,
+   "exclude_reason": "404（旧字体 彊＋秦の固有名詞句・辞書不載）"
+  },
+  {
+   "word": "形円",
+   "rank": 567,
+   "freq": 2,
+   "exclude_reason": "404（孫子「形円くして勢い散ぜず」構文断片）"
+  },
+  {
+   "word": "形無",
+   "rank": 569,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし＋N79 型 X+無 構文断片「我に形無し」"
+  },
+  {
+   "word": "彦聖",
+   "rank": 570,
+   "freq": 2,
+   "exclude_reason": "404（大学「人の彦聖なる」構文断片）"
+  },
+  {
+   "word": "彼以",
+   "rank": 571,
+   "freq": 2,
+   "exclude_reason": "404（「彼以て来る可き」構文断片）"
+  },
+  {
+   "word": "征帆",
+   "rank": 572,
+   "freq": 2,
+   "exclude_reason": "404（詩語「征帆」・辞書不載）"
+  },
+  {
+   "word": "後已",
+   "rank": 575,
+   "freq": 2,
+   "exclude_reason": "404（「死して後已む」構文断片）"
+  },
+  {
+   "word": "後死",
+   "rank": 576,
+   "freq": 2,
+   "exclude_reason": "404（「後死の者」構文断片）"
+  },
+  {
+   "word": "後行",
+   "rank": 577,
+   "freq": 2,
+   "exclude_reason": "sense-mismatch（実用日本語表現辞典＝「後から行くこと」・语料＝儀礼軍陣の「後の行（列）」で対位せず）"
+  },
+  {
+   "word": "微謀",
+   "rank": 585,
+   "freq": 2,
+   "exclude_reason": "404（韓非子「微謀の外に泄るる」構文断片）"
+  },
+  {
+   "word": "心傷",
+   "rank": 591,
+   "freq": 2,
+   "exclude_reason": "404（「士卒は心傷み」構文断片）"
+  },
+  {
+   "word": "心広",
+   "rank": 592,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（大学「心広く体胖かなり」構文断片）"
+  },
+  {
+   "word": "心疑",
+   "rank": 593,
+   "freq": 2,
+   "exclude_reason": "404（「心疑う所有れば」構文断片）"
+  },
+  {
+   "word": "心誠",
+   "rank": 594,
+   "freq": 2,
+   "exclude_reason": "404（「心誠に之を求むれば」構文断片）"
+  },
+  {
+   "word": "必毋",
+   "rank": 595,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X+毋 構文断片「意毋く、必毋く」）"
+  },
+  {
+   "word": "必生",
+   "rank": 596,
+   "freq": 2,
+   "exclude_reason": "404（孫子「必生は虜とす可く」構文断片）"
+  },
+  {
+   "word": "恒有",
+   "rank": 601,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X+有 構文断片「恒有る者」）"
+  },
+  {
+   "word": "恥無",
+   "rank": 602,
+   "freq": 2,
+   "exclude_reason": "404（X+無 構文断片「民免れて恥無し」）"
+  },
+  {
+   "word": "恩波",
+   "rank": 603,
+   "freq": 2,
+   "exclude_reason": "404（詩語「恩波」・恩恵の波で辞書不載）"
+  },
+  {
+   "word": "恵人",
+   "rank": 604,
+   "freq": 2,
+   "exclude_reason": "404（「恵人なり」構文断片）"
+  },
+  {
+   "word": "悲秋",
+   "rank": 606,
+   "freq": 2,
+   "exclude_reason": "404（詩語「悲秋」・宋玉の故事で辞書不載）"
+  },
+  {
+   "word": "悾悾",
+   "rank": 608,
+   "freq": 2,
+   "exclude_reason": "404（論語「悾悾として信ならざるは」・辞書不載）"
+  },
+  {
+   "word": "情有",
+   "rank": 609,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「情有りて」）"
+  },
+  {
+   "word": "情無",
+   "rank": 610,
+   "freq": 2,
+   "exclude_reason": "404（X+無 構文断片「情無き者」）"
+  },
+  {
+   "word": "愁中",
+   "rank": 612,
+   "freq": 2,
+   "exclude_reason": "404（詩語構文「愁中の月」）"
+  },
+  {
+   "word": "愁心",
+   "rank": 613,
+   "freq": 2,
+   "exclude_reason": "404（詩語「愁心」）"
+  },
+  {
+   "word": "愈曰",
+   "rank": 615,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「愈曰く」）"
+  },
+  {
+   "word": "意有",
+   "rank": 616,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「意有るべし」）"
+  },
+  {
+   "word": "意毋",
+   "rank": 617,
+   "freq": 2,
+   "exclude_reason": "404（X+毋 構文断片「意毋く」）"
+  },
+  {
+   "word": "意甚",
+   "rank": 619,
+   "freq": 2,
+   "exclude_reason": "404（「意甚だ之を悪む」構文断片）"
+  },
+  {
+   "word": "愛有",
+   "rank": 621,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「三年の愛有るか」）"
+  },
+  {
+   "word": "戍楼",
+   "rank": 626,
+   "freq": 2,
+   "exclude_reason": "404（詩語「戍楼」・国境の物見櫓で辞書不載）"
+  },
+  {
+   "word": "我以",
+   "rank": 630,
+   "freq": 2,
+   "exclude_reason": "404（「我以て往く可く」構文断片）"
+  },
+  {
+   "word": "我先",
+   "rank": 631,
+   "freq": 2,
+   "exclude_reason": "解析 artifact（语料は「我＋先ず」の誤分割で辞書語「我先」に非ず）"
+  },
+  {
+   "word": "我出",
+   "rank": 632,
+   "freq": 2,
+   "exclude_reason": "404（「我出でて不利」構文断片）"
+  },
+  {
+   "word": "我姑",
+   "rank": 633,
+   "freq": 2,
+   "exclude_reason": "404（「我＋姑く」の誤分割構文断片）"
+  },
+  {
+   "word": "我戦",
+   "rank": 634,
+   "freq": 2,
+   "exclude_reason": "404（「我戦わんと欲すれば」構文断片）"
+  },
+  {
+   "word": "我毋",
+   "rank": 635,
+   "freq": 2,
+   "exclude_reason": "404（X+毋 構文断片「我毋し」）"
+  },
+  {
+   "word": "我知",
+   "rank": 636,
+   "freq": 2,
+   "exclude_reason": "404（楊震「天知、神知、我知、子知」構文断片）"
+  },
+  {
+   "word": "我能",
+   "rank": 637,
+   "freq": 2,
+   "exclude_reason": "404（「我能くすること無し」構文断片）"
+  },
+  {
+   "word": "戦勢",
+   "rank": 638,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（孫子「戦勢は奇正に過ぎざる」構文）"
+  },
+  {
+   "word": "戦権",
+   "rank": 641,
+   "freq": 2,
+   "exclude_reason": "404（尉繚子兵書語「戦権」・読み せんけん は语料 ruby 直証あるも国語辞書条目なし＝双证据門不成立）"
+  },
+  {
+   "word": "戯弄",
+   "rank": 643,
+   "freq": 2,
+   "exclude_reason": "404（報任安書「主上の戯弄する所」構文）"
+  },
+  {
+   "word": "戸牖",
+   "rank": 645,
+   "freq": 2,
+   "exclude_reason": "404（老子「戸牖を鑿ちて」・辞書不載）"
+  },
+  {
+   "word": "所異",
+   "rank": 646,
+   "freq": 2,
+   "exclude_reason": "404（「用の趨く所異なれば」構文断片）"
+  },
+  {
+   "word": "才難",
+   "rank": 649,
+   "freq": 2,
+   "exclude_reason": "404（論語「才難し」構文断片）"
+  },
+  {
+   "word": "技有",
+   "rank": 651,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「人の技有る」）"
+  },
+  {
+   "word": "拒守",
+   "rank": 652,
+   "freq": 2,
+   "exclude_reason": "404（六韜兵書語「拒守」）"
+  },
+  {
+   "word": "指使",
+   "rank": 653,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（礼記「六十曰耆。指使」構文）"
+  },
+  {
+   "word": "支遁",
+   "rank": 657,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（世界宗教用語大事典）＋Wikipedia のみ"
+  },
+  {
+   "word": "放勛",
+   "rank": 659,
+   "freq": 2,
+   "exclude_reason": "404（堯の名「放勛」・辞書不載）"
+  },
+  {
+   "word": "政乃",
+   "rank": 660,
+   "freq": 2,
+   "exclude_reason": "404（「政乃ち乂まり」構文断片）"
+  },
+  {
+   "word": "政行",
+   "rank": 661,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（「政行われん」構文断片）"
+  },
+  {
+   "word": "故無",
+   "rank": 662,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（X+無 断片「故無くして」）"
+  },
+  {
+   "word": "数家",
+   "rank": 666,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（名字辞典）＝语料「数軒の家」义と別义"
+  },
+  {
+   "word": "数歳",
+   "rank": 667,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「数歳」）"
+  },
+  {
+   "word": "数里",
+   "rank": 668,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「数里」）"
+  },
+  {
+   "word": "敵先",
+   "rank": 669,
+   "freq": 2,
+   "exclude_reason": "404（「敵＋先ず」の誤分割構文断片）"
+  },
+  {
+   "word": "文侯",
+   "rank": 670,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（魏文侯义・国語辞書条目なし）"
+  },
+  {
+   "word": "文茲",
+   "rank": 672,
+   "freq": 2,
+   "exclude_reason": "404（論語「文茲に在らずや」構文断片）"
+  },
+  {
+   "word": "文言",
+   "rank": 673,
+   "freq": 2,
+   "exclude_reason": "sense-mismatch（dict＝文語文义・语料＝周易十翼の篇名で対位せず）"
+  },
+  {
+   "word": "斉国",
+   "rank": 674,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（三国志小事典 Qi）"
+  },
+  {
+   "word": "日入",
+   "rank": 680,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（「日入りて」構文断片＝日＋入）"
+  },
+  {
+   "word": "日高",
+   "rank": 685,
+   "freq": 2,
+   "exclude_reason": "解析 artifact（语料は「日＋高く」の連用・dict＝地名・姓氏义と別义）"
+  },
+  {
+   "word": "旧府",
+   "rank": 686,
+   "freq": 2,
+   "exclude_reason": "404（詩語「旧府」）"
+  },
+  {
+   "word": "明光",
+   "rank": 688,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（地名辞典）＝语料汉宫「明光宫」义と別义"
+  },
+  {
+   "word": "明蔽",
+   "rank": 691,
+   "freq": 2,
+   "exclude_reason": "404（「明蔽わるる所あり」構文断片）"
+  },
+  {
+   "word": "明道",
+   "rank": 692,
+   "freq": 2,
+   "exclude_reason": "sense-mismatch（dict＝程顥の号・地名・名字义・语料＝明らかな道で対位せず）"
+  },
+  {
+   "word": "易戦",
+   "rank": 693,
+   "freq": 2,
+   "exclude_reason": "404（六韜兵書語「易戦の法」）"
+  },
+  {
+   "word": "星稀",
+   "rank": 695,
+   "freq": 2,
+   "exclude_reason": "404（「星稀にして」構文断片）"
+  },
+  {
+   "word": "春来",
+   "rank": 697,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（地名辞典ハルキ）＝语料「春来る」構文义と別义"
+  },
+  {
+   "word": "春殿",
+   "rank": 698,
+   "freq": 2,
+   "exclude_reason": "404（詩語「春殿」）"
+  },
+  {
+   "word": "春江",
+   "rank": 699,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（品種登録データベース＝野菜名义）＝语料「春の江」义と別义"
+  },
+  {
+   "word": "春潮",
+   "rank": 700,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（季語・季題辞典）＝双证据門不成立"
+  },
+  {
+   "word": "昭陽",
+   "rank": 703,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（三国志小事典）＋Wikipedia のみ（汉宫昭陽殿义と別义）"
+  },
+  {
+   "word": "時有",
+   "rank": 705,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「時有りて」）"
+  },
+  {
+   "word": "晩来",
+   "rank": 707,
+   "freq": 2,
+   "exclude_reason": "Wiktionary のみ（機械区・「晩来」構文断片）"
+  },
+  {
+   "word": "晴光",
+   "rank": 708,
+   "freq": 2,
+   "exclude_reason": "404（詩語「晴光」）"
+  },
+  {
+   "word": "晴日",
+   "rank": 709,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（国語辞書条目なし）"
+  },
+  {
+   "word": "晴雲",
+   "rank": 710,
+   "freq": 2,
+   "exclude_reason": "404（詩語「晴雲」）"
+  },
+  {
+   "word": "智伯",
+   "rank": 711,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（[src] 同頁別語 智瑶で国語辞書条目なし）"
+  },
+  {
+   "word": "智叟",
+   "rank": 712,
+   "freq": 2,
+   "exclude_reason": "404（愚公移山の人名「智叟」）"
+  },
+  {
+   "word": "曙暉",
+   "rank": 714,
+   "freq": 2,
+   "exclude_reason": "404（詩語「曙暉」）"
+  },
+  {
+   "word": "月中",
+   "rank": 719,
+   "freq": 2,
+   "exclude_reason": "sense-mismatch（dict つきなか＝月の半ばまでの間・语料＝「月の中」物理义で対位せず）"
+  },
+  {
+   "word": "月落",
+   "rank": 724,
+   "freq": 2,
+   "exclude_reason": "404（「月落ちて」構文断片）"
+  },
+  {
+   "word": "有制",
+   "rank": 726,
+   "freq": 2,
+   "exclude_reason": "404（X+制 構文断片「有制の兵」）"
+  },
+  {
+   "word": "有政",
+   "rank": 728,
+   "freq": 2,
+   "exclude_reason": "404（X+政 構文断片「有政」＝有＋政の誤分割）"
+  },
+  {
+   "word": "朋有",
+   "rank": 729,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「朋有り」）"
+  },
+  {
+   "word": "朔気",
+   "rank": 730,
+   "freq": 2,
+   "exclude_reason": "404（詩語「朔気」・北の寒気で辞書不載）"
+  },
+  {
+   "word": "朝罷",
+   "rank": 731,
+   "freq": 2,
+   "exclude_reason": "404（「朝罷んで」構文断片）"
+  },
+  {
+   "word": "期已",
+   "rank": 732,
+   "freq": 2,
+   "exclude_reason": "404（「期已だ久し」構文断片）"
+  },
+  {
+   "word": "未央",
+   "rank": 736,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（タレントデータベース）＋Wikipedia のみ（汉宫未央义と別义）"
+  },
+  {
+   "word": "本立",
+   "rank": 738,
+   "freq": 2,
+   "exclude_reason": "解析 artifact（语料は「本＋立つ」の連用で辞書語「本立て」に非ず）＋未許可専門辞典のみ"
+  },
+  {
+   "word": "朱張",
+   "rank": 739,
+   "freq": 2,
+   "exclude_reason": "404（逸民の人名「朱張」）"
+  },
+  {
+   "word": "朱簾",
+   "rank": 740,
+   "freq": 2,
+   "exclude_reason": "404（詩語「朱簾」）"
+  },
+  {
+   "word": "杏花",
+   "rank": 743,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（詩語「杏花」・国語辞書条目なし）"
+  },
+  {
+   "word": "杜陵",
+   "rank": 744,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（三国志小事典の地名 Du ling）"
+  },
+  {
+   "word": "東籬",
+   "rank": 749,
+   "freq": 2,
+   "exclude_reason": "404（詩語「東籬」・陶淵明採菊東籬下）"
+  },
+  {
+   "word": "東郷",
+   "rank": 751,
+   "freq": 2,
+   "exclude_reason": "解析 artifact（语料は「東に向かって座す」の東郷坐义・dict＝地名姓氏义と別义）"
+  },
+  {
+   "word": "東門",
+   "rank": 752,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（名字辞典）＝语料「城の東門」义と別义"
+  },
+  {
+   "word": "松漠",
+   "rank": 755,
+   "freq": 2,
+   "exclude_reason": "404（唐代羁縻都督府名「松漠」・辞書不載）"
+  },
+  {
+   "word": "松間",
+   "rank": 756,
+   "freq": 2,
+   "exclude_reason": "404（詩語「松間」）"
+  },
+  {
+   "word": "林下",
+   "rank": 757,
+   "freq": 2,
+   "exclude_reason": "sense-mismatch（dict＝禅宗の地方の寺义・语料＝林の中义で対位せず）"
+  },
+  {
+   "word": "林放",
+   "rank": 758,
+   "freq": 2,
+   "exclude_reason": "404（論語の人名「林放」）"
+  },
+  {
+   "word": "枝上",
+   "rank": 759,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（「枝上に啼く」構文断片）"
+  },
+  {
+   "word": "枹鼓",
+   "rank": 760,
+   "freq": 2,
+   "exclude_reason": "404（兵書語「枹鼓」・読み ruby あるも国語辞書条目なし）"
+  },
+  {
+   "word": "柏台",
+   "rank": 761,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（地名辞典）＝语料「御史台」义と別义"
+  },
+  {
+   "word": "柳暗",
+   "rank": 762,
+   "freq": 2,
+   "exclude_reason": "404（詩語「柳暗」・柳暗花明）"
+  },
+  {
+   "word": "梁下",
+   "rank": 769,
+   "freq": 2,
+   "exclude_reason": "404（尾生の故事「梁下に期す」構文断片）"
+  },
+  {
+   "word": "梵声",
+   "rank": 772,
+   "freq": 2,
+   "exclude_reason": "404（詩語「梵声」）"
+  },
+  {
+   "word": "棘心",
+   "rank": 774,
+   "freq": 2,
+   "exclude_reason": "404（詩経「棘心夭夭」・辞書不載）"
+  },
+  {
+   "word": "楚国",
+   "rank": 776,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（国語辞書条目なし）"
+  },
+  {
+   "word": "楚山",
+   "rank": 777,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（名字辞典）＝语料「楚の山」义と別义"
+  },
+  {
+   "word": "楚王",
+   "rank": 778,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（国語辞書条目なし）"
+  },
+  {
+   "word": "楷式",
+   "rank": 780,
+   "freq": 2,
+   "exclude_reason": "404（老子「常に楷式を知る」・辞書不載）"
+  },
+  {
+   "word": "楼前",
+   "rank": 781,
+   "freq": 2,
+   "exclude_reason": "404（「楼前に」構文断片）"
+  },
+  {
+   "word": "楼頭",
+   "rank": 782,
+   "freq": 2,
+   "exclude_reason": "404（詩語「楼頭」）"
+  },
+  {
+   "word": "楽思",
+   "rank": 783,
+   "freq": 2,
+   "exclude_reason": "404（「沛を楽思せん」構文断片）"
+  },
+  {
+   "word": "樊遅",
+   "rank": 784,
+   "freq": 2,
+   "exclude_reason": "404（論語の人名「樊遅」）"
+  },
+  {
+   "word": "樵蘇",
+   "rank": 787,
+   "freq": 2,
+   "exclude_reason": "404（兵書語「樵蘇」＝薪や草を取ること・辞書不載）"
+  },
+  {
+   "word": "樹裏",
+   "rank": 788,
+   "freq": 2,
+   "exclude_reason": "404（詩語「樹裏」）"
+  },
+  {
+   "word": "檻外",
+   "rank": 790,
+   "freq": 2,
+   "exclude_reason": "404（詩語構文「檻外の長江」）"
+  },
+  {
+   "word": "檻折",
+   "rank": 791,
+   "freq": 2,
+   "exclude_reason": "404（「檻折る」構文断片＝檻＋折）"
+  },
+  {
+   "word": "正無",
+   "rank": 794,
+   "freq": 2,
+   "exclude_reason": "404（X+無 構文断片「正無きは」）"
+  },
+  {
+   "word": "武皇",
+   "rank": 797,
+   "freq": 2,
+   "exclude_reason": "404（漢武帝の称「武皇」・辞書不載）"
+  },
+  {
+   "word": "武翼",
+   "rank": 798,
+   "freq": 2,
+   "exclude_reason": "404（六韜兵車名「武翼の大櫓」）"
+  },
+  {
+   "word": "武議",
+   "rank": 800,
+   "freq": 2,
+   "exclude_reason": "404（尉繚子兵書語「武議」）"
+  },
+  {
+   "word": "武車",
+   "rank": 801,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（名字辞典）＝语料六韜兵車义と別义"
+  },
+  {
+   "word": "歳我",
+   "rank": 803,
+   "freq": 2,
+   "exclude_reason": "404（論語「歳我と与ならず」構文断片）"
+  },
+  {
+   "word": "殊絶",
+   "rank": 809,
+   "freq": 2,
+   "exclude_reason": "404（「殊絶の功」構文・辞書不載）"
+  },
+  {
+   "word": "殷人",
+   "rank": 813,
+   "freq": 2,
+   "exclude_reason": "404（構文断片「殷人は柏を以てし」＝殷＋人）"
+  },
+  {
+   "word": "母氏",
+   "rank": 816,
+   "freq": 2,
+   "exclude_reason": "404（詩経「母氏劬労す」構文断片）"
+  },
+  {
+   "word": "民今",
+   "rank": 818,
+   "freq": 2,
+   "exclude_reason": "404（「民今に到るまで」構文断片）"
+  },
+  {
+   "word": "民任",
+   "rank": 819,
+   "freq": 2,
+   "exclude_reason": "404（「信なれば則ち民任ず」構文断片）"
+  },
+  {
+   "word": "民具",
+   "rank": 820,
+   "freq": 2,
+   "exclude_reason": "解析 artifact（语料は「民＋具に」の誤分割・dict＝民俗資料义と別义）"
+  },
+  {
+   "word": "民善",
+   "rank": 821,
+   "freq": 2,
+   "exclude_reason": "404（「子善を欲すれば民善なり」構文断片）"
+  },
+  {
+   "word": "民得",
+   "rank": 822,
+   "freq": 2,
+   "exclude_reason": "404（「民得て称する無し」構文断片）"
+  },
+  {
+   "word": "民散",
+   "rank": 824,
+   "freq": 2,
+   "exclude_reason": "404（「民散ずること久し」構文断片）"
+  },
+  {
+   "word": "民飢",
+   "rank": 825,
+   "freq": 2,
+   "exclude_reason": "404（「民飢うる無きに」構文断片）"
+  },
+  {
+   "word": "気出",
+   "rank": 826,
+   "freq": 2,
+   "exclude_reason": "404（「城の気出でて」構文断片）"
+  },
+  {
+   "word": "汝弼",
+   "rank": 833,
+   "freq": 2,
+   "exclude_reason": "404（「汝弼けよ」構文断片）"
+  },
+  {
+   "word": "江春",
+   "rank": 835,
+   "freq": 2,
+   "exclude_reason": "404（詩語「江春」）"
+  },
+  {
+   "word": "江潭",
+   "rank": 836,
+   "freq": 2,
+   "exclude_reason": "404（詩語「江潭」・楚辞）"
+  },
+  {
+   "word": "江皐",
+   "rank": 837,
+   "freq": 2,
+   "exclude_reason": "404（楚辞「江皐に騁騖して」・辞書不載）"
+  },
+  {
+   "word": "江辺",
+   "rank": 838,
+   "freq": 2,
+   "exclude_reason": "404（詩語「江辺」）"
+  },
+  {
+   "word": "江頭",
+   "rank": 840,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（名字辞典）＝语料「川辺」义と別义"
+  },
+  {
+   "word": "池台",
+   "rank": 841,
+   "freq": 2,
+   "exclude_reason": "404（詩語「池台」）"
+  },
+  {
+   "word": "沅湘",
+   "rank": 842,
+   "freq": 2,
+   "exclude_reason": "404（楚辞地名「沅湘」）"
+  },
+  {
+   "word": "沈園",
+   "rank": 843,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（短編小説作品名辞典）＝语料陆游の庭园义と別义"
+  },
+  {
+   "word": "沢国",
+   "rank": 844,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（短編小説作品名辞典）＝语料「水郷の国」义と別义"
+  },
+  {
+   "word": "沮沢",
+   "rank": 845,
+   "freq": 2,
+   "exclude_reason": "404（孫子兵書語「沮沢」）"
+  },
+  {
+   "word": "河曲",
+   "rank": 847,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（駅名辞典）＝语料黄河の湾曲部义と別义"
+  },
+  {
+   "word": "法有",
+   "rank": 853,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「豈に法有りや」）"
+  },
+  {
+   "word": "法語",
+   "rank": 854,
+   "freq": 2,
+   "exclude_reason": "sense-mismatch（dict＝仏の教えの語句义・语料＝論語の礼法の言义で対位せず）"
+  },
+  {
+   "word": "浩劫",
+   "rank": 861,
+   "freq": 2,
+   "exclude_reason": "404（仏教語「浩劫」＝大いなる劫波・辞書不載）"
+  },
+  {
+   "word": "浩歌",
+   "rank": 862,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（詩語「浩歌」・国語辞書条目なし）"
+  },
+  {
+   "word": "涙衣",
+   "rank": 867,
+   "freq": 2,
+   "exclude_reason": "404（詩語「涙衣」）"
+  },
+  {
+   "word": "涿鹿",
+   "rank": 868,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（三国志小事典 Zhuo lu）"
+  },
+  {
+   "word": "深水",
+   "rank": 871,
+   "freq": 2,
+   "exclude_reason": "sense-mismatch（dict＝切り花の水揚げ法义・地名义・语料＝深い水义で対位せず）"
+  },
+  {
+   "word": "清渭",
+   "rank": 873,
+   "freq": 2,
+   "exclude_reason": "404（詩語「清渭」＝渭水）"
+  },
+  {
+   "word": "渚宮",
+   "rank": 875,
+   "freq": 2,
+   "exclude_reason": "404（楚の宮名「渚宮」）"
+  },
+  {
+   "word": "渭北",
+   "rank": 877,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（[src] 渭北地区＝現代中国地理义・国語辞書条目なし）"
+  },
+  {
+   "word": "渭陽",
+   "rank": 878,
+   "freq": 2,
+   "exclude_reason": "404（詩経「渭陽」＝舅の义）"
+  },
+  {
+   "word": "湖雲",
+   "rank": 882,
+   "freq": 2,
+   "exclude_reason": "404（詩語「湖雲」）"
+  },
+  {
+   "word": "満城",
+   "rank": 883,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（[src] 中国満城区义・国語辞書条目なし）"
+  },
+  {
+   "word": "溝洫",
+   "rank": 884,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（歴史民俗用語辞典＝N82 許可線外・语料「田の水路」义は一致するも双证据門不成立）"
+  },
+  {
+   "word": "滄江",
+   "rank": 886,
+   "freq": 2,
+   "exclude_reason": "404（詩語「滄江」・読み そうこう は ruby 直証あるも国語辞書条目なし）"
+  },
+  {
+   "word": "滅国",
+   "rank": 887,
+   "freq": 2,
+   "exclude_reason": "404（「滅国を興し」構文断片）"
+  },
+  {
+   "word": "漁陽",
+   "rank": 889,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（三国志小事典 Yu yang）"
+  },
+  {
+   "word": "漢主",
+   "rank": 891,
+   "freq": 2,
+   "exclude_reason": "404（構文断片「漢主の憂い」）"
+  },
+  {
+   "word": "漢兵",
+   "rank": 892,
+   "freq": 2,
+   "exclude_reason": "404（構文断片「漢兵、境に臨み」）"
+  },
+  {
+   "word": "漢時",
+   "rank": 893,
+   "freq": 2,
+   "exclude_reason": "404（構文断片「漢時の関」）"
+  },
+  {
+   "word": "漢王",
+   "rank": 894,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（Wikipedia のみ）"
+  },
+  {
+   "word": "潢井",
+   "rank": 896,
+   "freq": 2,
+   "exclude_reason": "404（孫子兵書語「潢井」）"
+  },
+  {
+   "word": "灞水",
+   "rank": 900,
+   "freq": 2,
+   "exclude_reason": "404（詩語地名「灞水」）"
+  },
+  {
+   "word": "火攻",
+   "rank": 901,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（孫子火攻篇义・国語辞書条目なし）"
+  },
+  {
+   "word": "無善",
+   "rank": 906,
+   "freq": 2,
+   "exclude_reason": "404（「片善を以て無善に勝つ」構文断片）"
+  },
+  {
+   "word": "無術",
+   "rank": 911,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（歴史民俗用語辞典＝N82 許可線外）"
+  },
+  {
+   "word": "煙花",
+   "rank": 915,
+   "freq": 2,
+   "exclude_reason": "404（詩語「煙花」）"
+  },
+  {
+   "word": "煙銷",
+   "rank": 916,
+   "freq": 2,
+   "exclude_reason": "404（「煙銷えて」構文断片）"
+  },
+  {
+   "word": "煥乎",
+   "rank": 917,
+   "freq": 2,
+   "exclude_reason": "404（論語「煥乎として其れ文章有り」構文断片）"
+  },
+  {
+   "word": "熟食",
+   "rank": 919,
+   "freq": 2,
+   "exclude_reason": "404（「三日の熟食を為りて」構文断片）"
+  },
+  {
+   "word": "燕趙",
+   "rank": 920,
+   "freq": 2,
+   "exclude_reason": "404（地名「燕趙」・辞書不載）"
+  },
+  {
+   "word": "父曰",
+   "rank": 923,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「父曰く」）"
+  },
+  {
+   "word": "父老",
+   "rank": 924,
+   "freq": 2,
+   "exclude_reason": "404（「父老と約せん」構文断片）"
+  },
+  {
+   "word": "爾云",
+   "rank": 925,
+   "freq": 2,
+   "exclude_reason": "404（「爾云う」構文断片）"
+  },
+  {
+   "word": "爾舜",
+   "rank": 926,
+   "freq": 2,
+   "exclude_reason": "404（「爾舜」構文断片＝呼称部）"
+  },
+  {
+   "word": "物有",
+   "rank": 930,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「其の中に物有り」）"
+  },
+  {
+   "word": "物格",
+   "rank": 931,
+   "freq": 2,
+   "exclude_reason": "404（大学「物格りて后知至る」構文断片）"
+  },
+  {
+   "word": "物自",
+   "rank": 932,
+   "freq": 2,
+   "exclude_reason": "404（「物自ずから軽く」構文断片）"
+  },
+  {
+   "word": "犬羊",
+   "rank": 934,
+   "freq": 2,
+   "exclude_reason": "404（論語「猶お犬羊の鞟のごとし」構文断片）"
+  },
+  {
+   "word": "犯歴",
+   "rank": 935,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（「法禁を犯歴し」構文・Wikipedia のみ）"
+  },
+  {
+   "word": "狐曰",
+   "rank": 936,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「狐曰く」）"
+  },
+  {
+   "word": "独夜",
+   "rank": 938,
+   "freq": 2,
+   "exclude_reason": "404（詩語「独夜」）"
+  },
+  {
+   "word": "独宿",
+   "rank": 939,
+   "freq": 2,
+   "exclude_reason": "404（詩語「独宿」）"
+  },
+  {
+   "word": "玄宗",
+   "rank": 944,
+   "freq": 2,
+   "exclude_reason": "sense-mismatch（dict＝唐の玄宗皇帝义・语料＝道の玄宗义で対位せず）"
+  },
+  {
+   "word": "玄牝",
+   "rank": 945,
+   "freq": 2,
+   "exclude_reason": "404（老子「是を玄牝と謂う」・辞書不載）"
+  },
+  {
+   "word": "玉笛",
+   "rank": 950,
+   "freq": 2,
+   "exclude_reason": "404（詩語「玉笛」）"
+  },
+  {
+   "word": "王屋",
+   "rank": 953,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（太行王屋二山义・国語辞書条目なし）"
+  },
+  {
+   "word": "用足",
+   "rank": 959,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（「用足らず」構文断片）"
+  },
+  {
+   "word": "由無",
+   "rank": 961,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（X+無 断片「見るに由無し」）"
+  },
+  {
+   "word": "申棖",
+   "rank": 963,
+   "freq": 2,
+   "exclude_reason": "404（論語の人名「申棖」）"
+  },
+  {
+   "word": "画邑",
+   "rank": 966,
+   "freq": 2,
+   "exclude_reason": "404（斉の邑名「画邑」・読み かくゆう は ruby 直証あるも国語辞書条目なし）"
+  },
+  {
+   "word": "百丈",
+   "rank": 978,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「百丈」）"
+  },
+  {
+   "word": "百夫",
+   "rank": 980,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「百夫」）"
+  },
+  {
+   "word": "百騎",
+   "rank": 984,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「百騎」）"
+  },
+  {
+   "word": "的的",
+   "rank": 985,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（「的的として華露を停め」構文）"
+  },
+  {
+   "word": "皆云",
+   "rank": 986,
+   "freq": 2,
+   "exclude_reason": "404（「皆云く」構文断片）"
+  },
+  {
+   "word": "皆坐",
+   "rank": 987,
+   "freq": 2,
+   "exclude_reason": "404（「皆坐す」構文断片）"
+  },
+  {
+   "word": "皆此",
+   "rank": 988,
+   "freq": 2,
+   "exclude_reason": "404（「皆此の路」構文断片）"
+  },
+  {
+   "word": "皆然",
+   "rank": 989,
+   "freq": 2,
+   "exclude_reason": "404（「古の人は皆然り」構文断片）"
+  },
+  {
+   "word": "皆門",
+   "rank": 990,
+   "freq": 2,
+   "exclude_reason": "404（「皆門に及ばざる」構文断片）"
+  },
+  {
+   "word": "皐陶",
+   "rank": 991,
+   "freq": 2,
+   "exclude_reason": "404（舜の賢臣「皐陶」・辞書不載）"
+  },
+  {
+   "word": "盈盈",
+   "rank": 992,
+   "freq": 2,
+   "exclude_reason": "404（詩語「盈盈」）"
+  },
+  {
+   "word": "盟津",
+   "rank": 993,
+   "freq": 2,
+   "exclude_reason": "404（地名「盟津」＝孟津）"
+  },
+  {
+   "word": "相依",
+   "rank": 995,
+   "freq": 2,
+   "exclude_reason": "404（「相依る」構文断片）"
+  },
+  {
+   "word": "相傾",
+   "rank": 996,
+   "freq": 2,
+   "exclude_reason": "404（「相傾く」構文断片）"
+  },
+  {
+   "word": "相参",
+   "rank": 997,
+   "freq": 2,
+   "exclude_reason": "404（「相参えて進止す」構文断片）"
+  },
+  {
+   "word": "相変",
+   "rank": 998,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（「奇正の相変じ」構文断片）"
+  },
+  {
+   "word": "相悪",
+   "rank": 1002,
+   "freq": 2,
+   "exclude_reason": "404（「呉人と越人と相悪む」構文断片）"
+  },
+  {
+   "word": "相憶",
+   "rank": 1003,
+   "freq": 2,
+   "exclude_reason": "404（詩語構文「長く相憶う」）"
+  },
+  {
+   "word": "相救",
+   "rank": 1004,
+   "freq": 2,
+   "exclude_reason": "404（「其の相救うや」構文断片）"
+  },
+  {
+   "word": "相期",
+   "rank": 1005,
+   "freq": 2,
+   "exclude_reason": "404（詩語構文「相期す」）"
+  },
+  {
+   "word": "相許",
+   "rank": 1007,
+   "freq": 2,
+   "exclude_reason": "404（「雑然りとして相許す」構文断片）"
+  },
+  {
+   "word": "相迎",
+   "rank": 1008,
+   "freq": 2,
+   "exclude_reason": "404（「相迎えず」構文断片）"
+  },
+  {
+   "word": "相近",
+   "rank": 1009,
+   "freq": 2,
+   "exclude_reason": "404（論語「性、相近し」構文断片）"
+  },
+  {
+   "word": "相遇",
+   "rank": 1010,
+   "freq": 2,
+   "exclude_reason": "404（「険阨の中に相遇い」構文断片）"
+  },
+  {
+   "word": "相過",
+   "rank": 1011,
+   "freq": 2,
+   "exclude_reason": "404（「月引いて相過ぎ」構文断片）"
+  },
+  {
+   "word": "県官",
+   "rank": 1013,
+   "freq": 2,
+   "exclude_reason": "404（汉代官府称「県官」・辞書不載）"
+  },
+  {
+   "word": "矯矯",
+   "rank": 1017,
+   "freq": 2,
+   "exclude_reason": "404（詩語「矯矯たり」）"
+  },
+  {
+   "word": "石林",
+   "rank": 1019,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（地名辞典イシバヤシ）＝语料「石の林」义と別义"
+  },
+  {
+   "word": "碧苔",
+   "rank": 1022,
+   "freq": 2,
+   "exclude_reason": "404（詩語「碧苔」）"
+  },
+  {
+   "word": "礼信",
+   "rank": 1024,
+   "freq": 2,
+   "exclude_reason": "404（礼信＝礼と信・読み れいしん は ruby 直証あるも国語辞書条目なし）"
+  },
+  {
+   "word": "礼有",
+   "rank": 1025,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「礼有らば」）"
+  },
+  {
+   "word": "礼賞",
+   "rank": 1027,
+   "freq": 2,
+   "exclude_reason": "404（「礼賞を待たずして」構文断片）"
+  },
+  {
+   "word": "祝鮀",
+   "rank": 1028,
+   "freq": 2,
+   "exclude_reason": "404（論語の人名「祝鮀」）"
+  },
+  {
+   "word": "神知",
+   "rank": 1029,
+   "freq": 2,
+   "exclude_reason": "解析 artifact（语料は「神＋知る」の連用・dict＝神の知恵义と別义）"
+  },
+  {
+   "word": "祭肉",
+   "rank": 1032,
+   "freq": 2,
+   "exclude_reason": "404（「祭肉は三日を出でず」構文断片）"
+  },
+  {
+   "word": "禁闈",
+   "rank": 1034,
+   "freq": 2,
+   "exclude_reason": "404（詩語「禁闈」＝宮中の門）"
+  },
+  {
+   "word": "禄其",
+   "rank": 1035,
+   "freq": 2,
+   "exclude_reason": "404（「禄其の中に在り」構文断片）"
+  },
+  {
+   "word": "禅寂",
+   "rank": 1036,
+   "freq": 2,
+   "exclude_reason": "404（詩語「禅寂」）"
+  },
+  {
+   "word": "禾下",
+   "rank": 1037,
+   "freq": 2,
+   "exclude_reason": "404（「禾下の土」構文断片）"
+  },
+  {
+   "word": "秋来",
+   "rank": 1042,
+   "freq": 2,
+   "exclude_reason": "404（「秋来」構文断片）"
+  },
+  {
+   "word": "秦人",
+   "rank": 1046,
+   "freq": 2,
+   "exclude_reason": "404（構文断片「秦人、諸侯を恐喝し」）"
+  },
+  {
+   "word": "秦塞",
+   "rank": 1047,
+   "freq": 2,
+   "exclude_reason": "404（詩語「秦塞」）"
+  },
+  {
+   "word": "秦関",
+   "rank": 1048,
+   "freq": 2,
+   "exclude_reason": "404（詩語「秦関」）"
+  },
+  {
+   "word": "積気",
+   "rank": 1052,
+   "freq": 2,
+   "exclude_reason": "404（「天は積気のみ」構文断片）"
+  },
+  {
+   "word": "積素",
+   "rank": 1053,
+   "freq": 2,
+   "exclude_reason": "404（詩語「積素」＝積雪）"
+  },
+  {
+   "word": "穣苴",
+   "rank": 1054,
+   "freq": 2,
+   "exclude_reason": "404（司馬穣苴の人名）"
+  },
+  {
+   "word": "窓中",
+   "rank": 1060,
+   "freq": 2,
+   "exclude_reason": "404（「窓中三楚尽き」構文断片）"
+  },
+  {
+   "word": "窖廩",
+   "rank": 1062,
+   "freq": 2,
+   "exclude_reason": "404（尉繚子語「窖廩」）"
+  },
+  {
+   "word": "窮蝉",
+   "rank": 1063,
+   "freq": 2,
+   "exclude_reason": "404（顓頊の子の人名「窮蝉」）"
+  },
+  {
+   "word": "竜城",
+   "rank": 1065,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（匈奴の龍城地名义・植物図鑑页のみ）"
+  },
+  {
+   "word": "竜沙",
+   "rank": 1066,
+   "freq": 2,
+   "exclude_reason": "404（詩語地名「竜沙」＝白龍堆砂漠）"
+  },
+  {
+   "word": "竹外",
+   "rank": 1069,
+   "freq": 2,
+   "exclude_reason": "404（「竹外の桃花」構文断片）"
+  },
+  {
+   "word": "算多",
+   "rank": 1074,
+   "freq": 2,
+   "exclude_reason": "404（「算多きは」構文断片）"
+  },
+  {
+   "word": "算少",
+   "rank": 1075,
+   "freq": 2,
+   "exclude_reason": "404（「算少なきに勝つ」構文断片）"
+  },
+  {
+   "word": "算無",
+   "rank": 1076,
+   "freq": 2,
+   "exclude_reason": "404（X+無 構文断片「算無きに勝つ」）"
+  },
+  {
+   "word": "簡公",
+   "rank": 1079,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（斉簡公义・国語辞書条目なし）"
+  },
+  {
+   "word": "簡練",
+   "rank": 1080,
+   "freq": 2,
+   "exclude_reason": "404（「英雄を簡練し」構文・辞書不載）"
+  },
+  {
+   "word": "簪纓",
+   "rank": 1081,
+   "freq": 2,
+   "exclude_reason": "404（詩語「簪纓」＝官吏の冠帯）"
+  },
+  {
+   "word": "約誓",
+   "rank": 1087,
+   "freq": 2,
+   "exclude_reason": "404（「賞罰を約誓せんと欲す」構文・辞書不載）"
+  },
+  {
+   "word": "累土",
+   "rank": 1095,
+   "freq": 2,
+   "exclude_reason": "404（老子「累土より起る」構文断片）"
+  },
+  {
+   "word": "細草",
+   "rank": 1096,
+   "freq": 2,
+   "exclude_reason": "sense-mismatch（植物名辞典＝アシの別称义・语料＝細い草の描写义で対位せず）"
+  },
+  {
+   "word": "紺緅",
+   "rank": 1098,
+   "freq": 2,
+   "exclude_reason": "404（論語「紺緅を以て飾らず」・辞書不載）"
+  },
+  {
+   "word": "終食",
+   "rank": 1099,
+   "freq": 2,
+   "exclude_reason": "404（「終食の間も」構文断片）"
+  },
+  {
+   "word": "経卒",
+   "rank": 1102,
+   "freq": 2,
+   "exclude_reason": "404（六韜兵書語「経卒」）"
+  },
+  {
+   "word": "絜矩",
+   "rank": 1103,
+   "freq": 2,
+   "exclude_reason": "404（大学「絜矩の道」・辞書不載）"
+  },
+  {
+   "word": "絞車",
+   "rank": 1104,
+   "freq": 2,
+   "exclude_reason": "404（六韜兵書語「絞車の連弩」）"
+  },
+  {
+   "word": "絺綌",
+   "rank": 1106,
+   "freq": 2,
+   "exclude_reason": "404（論語「袗の絺綌」・葛布义で辞書不載）"
+  },
+  {
+   "word": "練士",
+   "rank": 1109,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（六韜「練士の道」・Wikipedia のみ）"
+  },
+  {
+   "word": "繁霜",
+   "rank": 1111,
+   "freq": 2,
+   "exclude_reason": "404（詩語「繁霜」）"
+  },
+  {
+   "word": "罪朕",
+   "rank": 1113,
+   "freq": 2,
+   "exclude_reason": "404（「罪朕が躬に在らん」構文断片）"
+  },
+  {
+   "word": "罪無",
+   "rank": 1114,
+   "freq": 2,
+   "exclude_reason": "404（X+無 構文断片「罪無きを罰せざる」）"
+  },
+  {
+   "word": "羅敷",
+   "rank": 1115,
+   "freq": 2,
+   "exclude_reason": "404（陌上桑の人名「秦羅敷」）"
+  },
+  {
+   "word": "美有",
+   "rank": 1119,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「才の美有る」）"
+  },
+  {
+   "word": "義以",
+   "rank": 1121,
+   "freq": 2,
+   "exclude_reason": "404（「義以て質と為し」構文断片）"
+  },
+  {
+   "word": "翠幌",
+   "rank": 1124,
+   "freq": 2,
+   "exclude_reason": "404（詩語「翠幌」）"
+  },
+  {
+   "word": "翼如",
+   "rank": 1125,
+   "freq": 2,
+   "exclude_reason": "404（論語「翼如たり」構文断片）"
+  },
+  {
+   "word": "老彭",
+   "rank": 1127,
+   "freq": 2,
+   "exclude_reason": "404（論語の人名「老彭」）"
+  },
+  {
+   "word": "老生",
+   "rank": 1128,
+   "freq": 2,
+   "exclude_reason": "sense-mismatch（dict＝歌舞伎役柄义・语料＝老いたる兵义で対位せず）"
+  },
+  {
+   "word": "者備",
+   "rank": 1132,
+   "freq": 2,
+   "exclude_reason": "404（「三つの者備わり」構文断片）"
+  },
+  {
+   "word": "者其",
+   "rank": 1133,
+   "freq": 2,
+   "exclude_reason": "404（「有力の者其の窮を哀れみ」構文断片）"
+  },
+  {
+   "word": "者寡",
+   "rank": 1134,
+   "freq": 2,
+   "exclude_reason": "404（「之を食らう者寡なく」構文断片）"
+  },
+  {
+   "word": "者来",
+   "rank": 1135,
+   "freq": 2,
+   "exclude_reason": "404（「遠き者来たり」構文断片）"
+  },
+  {
+   "word": "胡天",
+   "rank": 1144,
+   "freq": 2,
+   "exclude_reason": "404（詩語「胡天」）"
+  },
+  {
+   "word": "胡為",
+   "rank": 1146,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（歴史民俗用語辞典＝N82 許可線外・読み ナンスレゾ）"
+  },
+  {
+   "word": "胡騎",
+   "rank": 1147,
+   "freq": 2,
+   "exclude_reason": "404（詩語「胡騎」）"
+  },
+  {
+   "word": "腸断",
+   "rank": 1149,
+   "freq": 2,
+   "exclude_reason": "404（「腸断えんとす」構文断片）"
+  },
+  {
+   "word": "臘酒",
+   "rank": 1150,
+   "freq": 2,
+   "exclude_reason": "404（詩語「臘酒」）"
+  },
+  {
+   "word": "臣窃",
+   "rank": 1152,
+   "freq": 2,
+   "exclude_reason": "404（「臣窃かに」構文断片）"
+  },
+  {
+   "word": "舟止",
+   "rank": 1156,
+   "freq": 2,
+   "exclude_reason": "解析 artifact（语料は「舟＋止まる」の左伝句内構文・dict＝船留め义と別）"
+  },
+  {
+   "word": "色難",
+   "rank": 1160,
+   "freq": 2,
+   "exclude_reason": "404（論語「色難し」構文断片）"
+  },
+  {
+   "word": "花枝",
+   "rank": 1161,
+   "freq": 2,
+   "exclude_reason": "sense-mismatch（植物名辞典＝シキミの别称义・语料＝花のつった枝义で対位せず）"
+  },
+  {
+   "word": "花発",
+   "rank": 1162,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（隠語大辞典）＋语料は「花＋発く」の構文"
+  },
+  {
+   "word": "芳樹",
+   "rank": 1164,
+   "freq": 2,
+   "exclude_reason": "404（詩語「芳樹」）"
+  },
+  {
+   "word": "芳馨",
+   "rank": 1165,
+   "freq": 2,
+   "exclude_reason": "404（楚辞「芳馨」・読み ruby あるも国語辞書条目なし）"
+  },
+  {
+   "word": "茂陵",
+   "rank": 1166,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（三国志小事典 Mao ling）"
+  },
+  {
+   "word": "茅簷",
+   "rank": 1168,
+   "freq": 2,
+   "exclude_reason": "404（詩語「茅簷」）"
+  },
+  {
+   "word": "荀呉",
+   "rank": 1169,
+   "freq": 2,
+   "exclude_reason": "404（春秋の人名「荀呉」）"
+  },
+  {
+   "word": "草之",
+   "rank": 1170,
+   "freq": 2,
+   "exclude_reason": "404（「草之に風を上うれば」構文断片）"
+  },
+  {
+   "word": "莫春",
+   "rank": 1173,
+   "freq": 2,
+   "exclude_reason": "404（論語「莫春には」構文断片）"
+  },
+  {
+   "word": "葉公",
+   "rank": 1179,
+   "freq": 2,
+   "exclude_reason": "404（人名「葉公」・葉公好龍）"
+  },
+  {
+   "word": "葭葦",
+   "rank": 1181,
+   "freq": 2,
+   "exclude_reason": "404（孫子「葭葦」・読み ruby あるも国語辞書条目なし）"
+  },
+  {
+   "word": "蒐狩",
+   "rank": 1182,
+   "freq": 2,
+   "exclude_reason": "404（「蒐狩を序する」構文断片）"
+  },
+  {
+   "word": "蒙曰",
+   "rank": 1183,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「蒙曰く」）"
+  },
+  {
+   "word": "蒼苔",
+   "rank": 1187,
+   "freq": 2,
+   "exclude_reason": "404（詩語「蒼苔」）"
+  },
+  {
+   "word": "蔡潰",
+   "rank": 1190,
+   "freq": 2,
+   "exclude_reason": "404（「蔡潰ゆ」構文断片）"
+  },
+  {
+   "word": "蕭相",
+   "rank": 1194,
+   "freq": 2,
+   "exclude_reason": "404（「蕭相乃ち宮を営む」＝蕭何の称で構文断片）"
+  },
+  {
+   "word": "薜茘",
+   "rank": 1195,
+   "freq": 2,
+   "exclude_reason": "404（楚辞「薜茘」・辞書不載）"
+  },
+  {
+   "word": "薜蘿",
+   "rank": 1196,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（難読語辞典＝N82 許可線外）"
+  },
+  {
+   "word": "蟜極",
+   "rank": 1201,
+   "freq": 2,
+   "exclude_reason": "404（顓頊の子の人名「蟜極」）"
+  },
+  {
+   "word": "衆子",
+   "rank": 1202,
+   "freq": 2,
+   "exclude_reason": "404（「天子の元子・衆子」構文断片）"
+  },
+  {
+   "word": "衆樹",
+   "rank": 1203,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（名字辞典）＝语料「諸木」义と別义"
+  },
+  {
+   "word": "衆謂",
+   "rank": 1204,
+   "freq": 2,
+   "exclude_reason": "404（「衆謂う」構文断片）"
+  },
+  {
+   "word": "行舟",
+   "rank": 1208,
+   "freq": 2,
+   "exclude_reason": "404（詩語「行舟」）"
+  },
+  {
+   "word": "行馬",
+   "rank": 1209,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（地名辞典）＝语料六韜拒馬义と別义"
+  },
+  {
+   "word": "衝陣",
+   "rank": 1210,
+   "freq": 2,
+   "exclude_reason": "404（六韜兵書語「衝陣」）"
+  },
+  {
+   "word": "衡陽",
+   "rank": 1211,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（湖南地名义・国語辞書条目なし）"
+  },
+  {
+   "word": "裨将",
+   "rank": 1213,
+   "freq": 2,
+   "exclude_reason": "404（「裨将を射」構文・辞書不載）"
+  },
+  {
+   "word": "褻服",
+   "rank": 1214,
+   "freq": 2,
+   "exclude_reason": "404（論語「褻服と為さず」・辞書不載）"
+  },
+  {
+   "word": "西嶺",
+   "rank": 1218,
+   "freq": 2,
+   "exclude_reason": "404（詩語「西嶺」）"
+  },
+  {
+   "word": "西望",
+   "rank": 1220,
+   "freq": 2,
+   "exclude_reason": "404（「西望するも」構文断片）"
+  },
+  {
+   "word": "西楼",
+   "rank": 1221,
+   "freq": 2,
+   "exclude_reason": "404（詩語「西楼」）"
+  },
+  {
+   "word": "西江",
+   "rank": 1222,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（名字辞典）＝语料「西の川」义と別义"
+  },
+  {
+   "word": "言之",
+   "rank": 1230,
+   "freq": 2,
+   "exclude_reason": "404（「言之に及びて言わず」構文断片）"
+  },
+  {
+   "word": "言必",
+   "rank": 1231,
+   "freq": 2,
+   "exclude_reason": "404（「言必ず信あり」構文断片）"
+  },
+  {
+   "word": "言是",
+   "rank": 1232,
+   "freq": 2,
+   "exclude_reason": "404（「偃の言是なり」構文断片）"
+  },
+  {
+   "word": "言然",
+   "rank": 1233,
+   "freq": 2,
+   "exclude_reason": "404（「雍の言然り」構文断片）"
+  },
+  {
+   "word": "言過",
+   "rank": 1234,
+   "freq": 2,
+   "exclude_reason": "404（「爾の言過てり」構文断片）"
+  },
+  {
+   "word": "言順",
+   "rank": 1235,
+   "freq": 2,
+   "exclude_reason": "404（「則ち言順わず」構文断片）"
+  },
+  {
+   "word": "説卦",
+   "rank": 1240,
+   "freq": 2,
+   "exclude_reason": "404（易経十翼の篇名「説卦」）"
+  },
+  {
+   "word": "説懌",
+   "rank": 1241,
+   "freq": 2,
+   "exclude_reason": "404（「女の美を説懌す」構文・辞書不載）"
+  },
+  {
+   "word": "誰有",
+   "rank": 1242,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「誰有ってか憐れまん」）"
+  },
+  {
+   "word": "諸部",
+   "rank": 1244,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（「鉄勒の諸部」構文断片）"
+  },
+  {
+   "word": "諺言",
+   "rank": 1245,
+   "freq": 2,
+   "exclude_reason": "404（「諺言、貴易交」構文断片）"
+  },
+  {
+   "word": "谷神",
+   "rank": 1249,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（短編小説作品名辞典）＝语料老子「谷神不死」义と別义"
+  },
+  {
+   "word": "象外",
+   "rank": 1251,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（「煙花象外に幽なり」構文）"
+  },
+  {
+   "word": "負夏",
+   "rank": 1255,
+   "freq": 2,
+   "exclude_reason": "404（孟子の地名「負夏」）"
+  },
+  {
+   "word": "負版",
+   "rank": 1256,
+   "freq": 2,
+   "exclude_reason": "404（論語「負版の者に式す」構文断片）"
+  },
+  {
+   "word": "財有",
+   "rank": 1258,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「土有れば此に財有り」）"
+  },
+  {
+   "word": "財竭",
+   "rank": 1259,
+   "freq": 2,
+   "exclude_reason": "404（「財竭くれば」構文断片）"
+  },
+  {
+   "word": "賓退",
+   "rank": 1262,
+   "freq": 2,
+   "exclude_reason": "404（「賓退くや」構文断片）"
+  },
+  {
+   "word": "賚有",
+   "rank": 1263,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「賚有り」）"
+  },
+  {
+   "word": "賞有",
+   "rank": 1264,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「賞有り」）"
+  },
+  {
+   "word": "賢王",
+   "rank": 1265,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（「其の次の賢王は」構文）"
+  },
+  {
+   "word": "質真",
+   "rank": 1266,
+   "freq": 2,
+   "exclude_reason": "404（老子「質真は渝るが若し」構文断片）"
+  },
+  {
+   "word": "路遠",
+   "rank": 1272,
+   "freq": 2,
+   "exclude_reason": "404（「其の路遠し」構文断片）"
+  },
+  {
+   "word": "踟躕",
+   "rank": 1273,
+   "freq": 2,
+   "exclude_reason": "404（「踟躕す」構文・辞書不載）"
+  },
+  {
+   "word": "車士",
+   "rank": 1278,
+   "freq": 2,
+   "exclude_reason": "404（六韜「車士を選ぶ」構文）"
+  },
+  {
+   "word": "車少",
+   "rank": 1279,
+   "freq": 2,
+   "exclude_reason": "404（「車少なくして人多し」構文断片）"
+  },
+  {
+   "word": "軍正",
+   "rank": 1283,
+   "freq": 2,
+   "exclude_reason": "404（「軍正に問うて」構文断片＝軍法官）"
+  },
+  {
+   "word": "軍行",
+   "rank": 1284,
+   "freq": 2,
+   "exclude_reason": "404（「軍行に険阻」構文断片）"
+  },
+  {
+   "word": "轒轀",
+   "rank": 1292,
+   "freq": 2,
+   "exclude_reason": "404（孫子攻城具「轒轀」・辞書不載）"
+  },
+  {
+   "word": "辜負",
+   "rank": 1293,
+   "freq": 2,
+   "exclude_reason": "404（「辜負す故園の梅樹」構文・辞書不載）"
+  },
+  {
+   "word": "農戦",
+   "rank": 1295,
+   "freq": 2,
+   "exclude_reason": "404（韓非子「万乗は農戦し」構文）"
+  },
+  {
+   "word": "辺将",
+   "rank": 1297,
+   "freq": 2,
+   "exclude_reason": "404（「辺将皆主の恩沢を承く」構文断片）"
+  },
+  {
+   "word": "辺庭",
+   "rank": 1298,
+   "freq": 2,
+   "exclude_reason": "404（詩語「辺庭」）"
+  },
+  {
+   "word": "辺愁",
+   "rank": 1299,
+   "freq": 2,
+   "exclude_reason": "404（詩語「辺愁」）"
+  },
+  {
+   "word": "辺月",
+   "rank": 1300,
+   "freq": 2,
+   "exclude_reason": "404（詩語「辺月」）"
+  },
+  {
+   "word": "追論",
+   "rank": 1302,
+   "freq": 2,
+   "exclude_reason": "404（「司馬法を追論し」構文断片）"
+  },
+  {
+   "word": "逆徳",
+   "rank": 1303,
+   "freq": 2,
+   "exclude_reason": "404（「争いは逆徳なり」構文断片）"
+  },
+  {
+   "word": "逐臣",
+   "rank": 1305,
+   "freq": 2,
+   "exclude_reason": "404（詩語「逐臣」）"
+  },
+  {
+   "word": "通喪",
+   "rank": 1306,
+   "freq": 2,
+   "exclude_reason": "404（「天下の通喪なり」構文断片）"
+  },
+  {
+   "word": "通曰",
+   "rank": 1307,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「通曰く」）"
+  },
+  {
+   "word": "連刑",
+   "rank": 1309,
+   "freq": 2,
+   "exclude_reason": "404（尉繚子「連刑」構文）"
+  },
+  {
+   "word": "進道",
+   "rank": 1312,
+   "freq": 2,
+   "exclude_reason": "404（老子「進道は退くが若く」構文断片）"
+  },
+  {
+   "word": "遂事",
+   "rank": 1313,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（論語「遂事は諫めず」構文）"
+  },
+  {
+   "word": "遅暮",
+   "rank": 1315,
+   "freq": 2,
+   "exclude_reason": "404（詩語「遅暮」）"
+  },
+  {
+   "word": "道生",
+   "rank": 1319,
+   "freq": 2,
+   "exclude_reason": "解析 artifact（语料は「道＋生ず」の構文・dict＝僧道生の人名义と別义）"
+  },
+  {
+   "word": "道通",
+   "rank": 1320,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（「道通ぜざれば」構文断片）"
+  },
+  {
+   "word": "遠人",
+   "rank": 1321,
+   "freq": 2,
+   "exclude_reason": "404（詩語「遠人」）"
+  },
+  {
+   "word": "遠候",
+   "rank": 1322,
+   "freq": 2,
+   "exclude_reason": "404（六韜「遠候を発し」構文断片）"
+  },
+  {
+   "word": "邦内",
+   "rank": 1326,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（「干戈を邦内に動かす」構文断片）"
+  },
+  {
+   "word": "邦君",
+   "rank": 1327,
+   "freq": 2,
+   "exclude_reason": "404（論語「邦君は樹して門を塞ぐ」構文断片）"
+  },
+  {
+   "word": "邪無",
+   "rank": 1329,
+   "freq": 2,
+   "exclude_reason": "404（X+無 構文断片「思い邪無し」）"
+  },
+  {
+   "word": "邪臣",
+   "rank": 1330,
+   "freq": 2,
+   "exclude_reason": "404（「邪臣を飾し」構文断片）"
+  },
+  {
+   "word": "郎署",
+   "rank": 1331,
+   "freq": 2,
+   "exclude_reason": "404（詩語「郎署」＝郎官の官署）"
+  },
+  {
+   "word": "酒有",
+   "rank": 1336,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「酒有らば」）"
+  },
+  {
+   "word": "酔後",
+   "rank": 1339,
+   "freq": 2,
+   "exclude_reason": "404（「酔後語」構文断片）"
+  },
+  {
+   "word": "重関",
+   "rank": 1341,
+   "freq": 2,
+   "exclude_reason": "404（詩語「重関」）"
+  },
+  {
+   "word": "量無",
+   "rank": 1346,
+   "freq": 2,
+   "exclude_reason": "404（X+無 構文断片「唯だ酒は量無し」）"
+  },
+  {
+   "word": "金微",
+   "rank": 1348,
+   "freq": 2,
+   "exclude_reason": "404（地名「金微山」）"
+  },
+  {
+   "word": "金炉",
+   "rank": 1349,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（「金炉香動いて」構文断片）"
+  },
+  {
+   "word": "金罍",
+   "rank": 1351,
+   "freq": 2,
+   "exclude_reason": "404（詩経「金罍に酌み」・辞書不載）"
+  },
+  {
+   "word": "金輿",
+   "rank": 1352,
+   "freq": 2,
+   "exclude_reason": "404（詩語「金輿」＝天子の車）"
+  },
+  {
+   "word": "金鐸",
+   "rank": 1353,
+   "freq": 2,
+   "exclude_reason": "404（六韜「金鐸の声」構文断片）"
+  },
+  {
+   "word": "鉄杙",
+   "rank": 1356,
+   "freq": 2,
+   "exclude_reason": "404（六韜「鉄杙」構文断片）"
+  },
+  {
+   "word": "鉄篭",
+   "rank": 1357,
+   "freq": 2,
+   "exclude_reason": "404（史記「鉄篭を傅けしむ」構文断片）"
+  },
+  {
+   "word": "鋤耰",
+   "rank": 1360,
+   "freq": 2,
+   "exclude_reason": "404（過秦論「鋤耰・棘矜」構文断片）"
+  },
+  {
+   "word": "鐘磬",
+   "rank": 1363,
+   "freq": 2,
+   "exclude_reason": "404（「鐘磬の音」構文断片）"
+  },
+  {
+   "word": "鑾輿",
+   "rank": 1364,
+   "freq": 2,
+   "exclude_reason": "404（詩語「鑾輿」＝天子の車）"
+  },
+  {
+   "word": "長楊",
+   "rank": 1369,
+   "freq": 2,
+   "exclude_reason": "404（汉の長楊宮・辞書不載）"
+  },
+  {
+   "word": "長沮",
+   "rank": 1372,
+   "freq": 2,
+   "exclude_reason": "404（論語の人名「長沮」）"
+  },
+  {
+   "word": "長河",
+   "rank": 1373,
+   "freq": 2,
+   "exclude_reason": "404（詩語「長河」）"
+  },
+  {
+   "word": "長門",
+   "rank": 1375,
+   "freq": 2,
+   "exclude_reason": "sense-mismatch（dict＝山口県长门义・语料＝汉の長門宮义で対位せず）"
+  },
+  {
+   "word": "関塞",
+   "rank": 1381,
+   "freq": 2,
+   "exclude_reason": "404（詩語「関塞」）"
+  },
+  {
+   "word": "関西",
+   "rank": 1382,
+   "freq": 2,
+   "exclude_reason": "sense-mismatch（dict＝日本の三関以西・京阪神义・语料＝中国関所の西义で対位せず）"
+  },
+  {
+   "word": "陌頭",
+   "rank": 1386,
+   "freq": 2,
+   "exclude_reason": "404（詩語「陌頭」＝道端）"
+  },
+  {
+   "word": "険阨",
+   "rank": 1388,
+   "freq": 2,
+   "exclude_reason": "404（孫子「険阨の中に」構文断片）"
+  },
+  {
+   "word": "隅無",
+   "rank": 1390,
+   "freq": 2,
+   "exclude_reason": "404（X+無 構文断片「大方は隅無く」）"
+  },
+  {
+   "word": "隗曰",
+   "rank": 1393,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「隗曰く」）"
+  },
+  {
+   "word": "際無",
+   "rank": 1395,
+   "freq": 2,
+   "exclude_reason": "404（X+無 構文断片「故郷杳として際無し」）"
+  },
+  {
+   "word": "隴右",
+   "rank": 1396,
+   "freq": 2,
+   "exclude_reason": "404（地名「隴右」）"
+  },
+  {
+   "word": "隴頭",
+   "rank": 1398,
+   "freq": 2,
+   "exclude_reason": "404（詩語「隴頭」）"
+  },
+  {
+   "word": "雕梁",
+   "rank": 1400,
+   "freq": 2,
+   "exclude_reason": "404（詩語「雕梁」）"
+  },
+  {
+   "word": "難無",
+   "rank": 1401,
+   "freq": 2,
+   "exclude_reason": "404（X+無 構文断片「天下の難無く」）"
+  },
+  {
+   "word": "雲夢",
+   "rank": 1405,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（云梦泽地名义・国語辞書条目なし）"
+  },
+  {
+   "word": "雲峰",
+   "rank": 1406,
+   "freq": 2,
+   "exclude_reason": "404（詩語「雲峰」）"
+  },
+  {
+   "word": "雲浄",
+   "rank": 1408,
+   "freq": 2,
+   "exclude_reason": "404（「雲浄くして」構文断片）"
+  },
+  {
+   "word": "雲霄",
+   "rank": 1411,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（国語辞書条目なし）"
+  },
+  {
+   "word": "震曰",
+   "rank": 1412,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「震曰く」）"
+  },
+  {
+   "word": "霍邑",
+   "rank": 1413,
+   "freq": 2,
+   "exclude_reason": "404（唐太宗故事の地名「霍邑」）"
+  },
+  {
+   "word": "露井",
+   "rank": 1415,
+   "freq": 2,
+   "exclude_reason": "404（詩語「露井」）"
+  },
+  {
+   "word": "青楓",
+   "rank": 1417,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（季語・季題辞典）"
+  },
+  {
+   "word": "青煙",
+   "rank": 1418,
+   "freq": 2,
+   "exclude_reason": "404（詩語「青煙」）"
+  },
+  {
+   "word": "青門",
+   "rank": 1420,
+   "freq": 2,
+   "exclude_reason": "404（汉の青門・辞書不載）"
+  },
+  {
+   "word": "青靄",
+   "rank": 1421,
+   "freq": 2,
+   "exclude_reason": "404（詩語「青靄」）"
+  },
+  {
+   "word": "静女",
+   "rank": 1422,
+   "freq": 2,
+   "exclude_reason": "404（詩経「静女其れ姝し」構文断片）"
+  },
+  {
+   "word": "革面",
+   "rank": 1423,
+   "freq": 2,
+   "exclude_reason": "404（易経「小人は革面す」構文断片）"
+  },
+  {
+   "word": "韶舞",
+   "rank": 1425,
+   "freq": 2,
+   "exclude_reason": "404（論語「楽は則ち韶舞し」構文断片）"
+  },
+  {
+   "word": "頑凶",
+   "rank": 1426,
+   "freq": 2,
+   "exclude_reason": "404（史記「頑凶なり」構文断片）"
+  },
+  {
+   "word": "頭已",
+   "rank": 1427,
+   "freq": 2,
+   "exclude_reason": "404（「頭已に白く」構文断片）"
+  },
+  {
+   "word": "題柱",
+   "rank": 1428,
+   "freq": 2,
+   "exclude_reason": "404（司马相如故事「題柱」・辞書不載）"
+  },
+  {
+   "word": "顓臾",
+   "rank": 1429,
+   "freq": 2,
+   "exclude_reason": "404（論語の附庸国名「顓臾」）"
+  },
+  {
+   "word": "風来",
+   "rank": 1431,
+   "freq": 2,
+   "exclude_reason": "解析 artifact（语料は「風＋来る」の構文・dict＝通りすがり义と別义）"
+  },
+  {
+   "word": "風沙",
+   "rank": 1432,
+   "freq": 2,
+   "exclude_reason": "404（詩語「風沙」）"
+  },
+  {
+   "word": "風煙",
+   "rank": 1433,
+   "freq": 2,
+   "exclude_reason": "404（詩語「風煙」）"
+  },
+  {
+   "word": "風起",
+   "rank": 1434,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（タレントデータベース）＋「風＋起り」構文"
+  },
+  {
+   "word": "風雷",
+   "rank": 1436,
+   "freq": 2,
+   "exclude_reason": "機械区のみ（ウィキペディア小見出し辞書・国語辞書条目なし）"
+  },
+  {
+   "word": "食尽",
+   "rank": 1439,
+   "freq": 2,
+   "exclude_reason": "sense-mismatch（dict＝日月食义・语料は「食＋尽く」の構文で対位せず）"
+  },
+  {
+   "word": "食飽",
+   "rank": 1440,
+   "freq": 2,
+   "exclude_reason": "404（「食飽くを求むること無く」構文断片）"
+  },
+  {
+   "word": "飢飽",
+   "rank": 1442,
+   "freq": 2,
+   "exclude_reason": "404（「寒暑、労苦、飢飽を共にす」構文断片）"
+  },
+  {
+   "word": "飲器",
+   "rank": 1443,
+   "freq": 2,
+   "exclude_reason": "404（「以て飲器と為す」構文断片）"
+  },
+  {
+   "word": "饒楽",
+   "rank": 1444,
+   "freq": 2,
+   "exclude_reason": "404（唐代羁縻都督府名「饒楽」）"
+  },
+  {
+   "word": "馬乗",
+   "rank": 1445,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（「馬乗を畜う」構文断片）"
+  },
+  {
+   "word": "馬有",
+   "rank": 1446,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「馬有る者」）"
+  },
+  {
+   "word": "馬洗",
+   "rank": 1447,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（地名辞典）＝语料六韜厩务员义と別义"
+  },
+  {
+   "word": "馬良",
+   "rank": 1448,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（三国志小事典 Ma Liang）"
+  },
+  {
+   "word": "馬隆",
+   "rank": 1449,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（三国志小事典 Ma Long）"
+  },
+  {
+   "word": "騅逝",
+   "rank": 1452,
+   "freq": 2,
+   "exclude_reason": "404（項羽垓下歌「騅逝かず」構文断片）"
+  },
+  {
+   "word": "高掌",
+   "rank": 1458,
+   "freq": 2,
+   "exclude_reason": "404（詩経「高掌に懸かり」構文断片）"
+  },
+  {
+   "word": "高曰",
+   "rank": 1459,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「高曰く」）"
+  },
+  {
+   "word": "魚海",
+   "rank": 1461,
+   "freq": 2,
+   "exclude_reason": "404（詩語地名「魚海」）"
+  },
+  {
+   "word": "鮑子",
+   "rank": 1463,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（名字辞典）＝鲍叔の人名义"
+  },
+  {
+   "word": "鳥空",
+   "rank": 1464,
+   "freq": 2,
+   "exclude_reason": "404（「鳥空しく啼く」構文断片）"
+  },
+  {
+   "word": "鳥銜",
+   "rank": 1465,
+   "freq": 2,
+   "exclude_reason": "404（「鳥銜んで飛ぶ」構文断片）"
+  },
+  {
+   "word": "鳥雀",
+   "rank": 1466,
+   "freq": 2,
+   "exclude_reason": "404（「鳥雀舎を繞りて鳴く」構文断片）"
+  },
+  {
+   "word": "鳥飛",
+   "rank": 1467,
+   "freq": 2,
+   "exclude_reason": "404（「鳥飛ぶこと絶え」構文断片）"
+  },
+  {
+   "word": "鳧雁",
+   "rank": 1468,
+   "freq": 2,
+   "exclude_reason": "404（詩語「鳧雁」）"
+  },
+  {
+   "word": "鴻雁",
+   "rank": 1470,
+   "freq": 2,
+   "exclude_reason": "404（詩経「鴻雁」・辞書不載）"
+  },
+  {
+   "word": "鶏豚",
+   "rank": 1471,
+   "freq": 2,
+   "exclude_reason": "404（論語「鶏豚を察せず」構文断片）"
+  },
+  {
+   "word": "鶯啼",
+   "rank": 1472,
+   "freq": 2,
+   "exclude_reason": "404（「鶯啼いて」構文断片）"
+  },
+  {
+   "word": "鷸曰",
+   "rank": 1474,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「鷸曰く」）"
+  },
+  {
+   "word": "麏麚",
+   "rank": 1476,
+   "freq": 2,
+   "exclude_reason": "404（文选「白鹿と麏麚」構文断片）"
+  },
+  {
+   "word": "麟閣",
+   "rank": 1477,
+   "freq": 2,
+   "exclude_reason": "404（汉の麒麟閣・辞書不載）"
+  },
+  {
+   "word": "黄山",
+   "rank": 1479,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（安徽黄山义・世界遺産页のみ）"
+  },
+  {
+   "word": "黄扉",
+   "rank": 1480,
+   "freq": 2,
+   "exclude_reason": "404（詩語「黄扉」＝宰相府）"
+  },
+  {
+   "word": "黄鵠",
+   "rank": 1485,
+   "freq": 2,
+   "exclude_reason": "404（「黄鵠と翼を比べん」構文断片）"
+  },
+  {
+   "word": "黻冕",
+   "rank": 1487,
+   "freq": 2,
+   "exclude_reason": "404（論語「美を黻冕に致し」構文断片）"
+  },
+  {
+   "word": "鼓声",
+   "rank": 1488,
+   "freq": 2,
+   "exclude_reason": "404（「鼓声を聞きて喜び」構文断片）"
+  },
+  {
+   "word": "鼓行",
+   "rank": 1489,
+   "freq": 2,
+   "exclude_reason": "404（「鼓行して井陘口より出づ」構文断片）"
+  },
+  {
+   "word": "鼓鼙",
+   "rank": 1491,
+   "freq": 2,
+   "exclude_reason": "404（詩語「鼓鼙」）"
+  },
+  {
+   "word": "一家仁",
+   "rank": 1492,
+   "freq": 2,
+   "exclude_reason": "404（大学「一家仁なれば」構文断片）"
+  },
+  {
+   "word": "一日己",
+   "rank": 1493,
+   "freq": 2,
+   "exclude_reason": "404（「一日己に克ちて」構文断片）"
+  },
+  {
+   "word": "一死有",
+   "rank": 1494,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「一死有り」）"
+  },
+  {
+   "word": "一片明",
+   "rank": 1495,
+   "freq": 2,
+   "exclude_reason": "404（「秋水蘆花一片明らかなり」構文断片）"
+  },
+  {
+   "word": "万余里",
+   "rank": 1496,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「万余里」）"
+  },
+  {
+   "word": "万物之",
+   "rank": 1497,
+   "freq": 2,
+   "exclude_reason": "404（「万物之を恃みて生ず」構文断片）"
+  },
+  {
+   "word": "万物将",
+   "rank": 1498,
+   "freq": 2,
+   "exclude_reason": "404（「万物将に自ずから賓せん」構文断片）"
+  },
+  {
+   "word": "万里余",
+   "rank": 1499,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「万里余」）"
+  },
+  {
+   "word": "三人行",
+   "rank": 1500,
+   "freq": 2,
+   "exclude_reason": "404（論語「三人行えば」構文断片）"
+  },
+  {
+   "word": "三宝有",
+   "rank": 1501,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「六守、三宝有り」）"
+  },
+  {
+   "word": "三疾有",
+   "rank": 1502,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「民に三疾有り」）"
+  },
+  {
+   "word": "三軍卒",
+   "rank": 1503,
+   "freq": 2,
+   "exclude_reason": "404（「三軍卒かに」構文断片）"
+  },
+  {
+   "word": "不善人",
+   "rank": 1505,
+   "freq": 2,
+   "exclude_reason": "404（「不善人の師とし」構文断片）"
+  },
+  {
+   "word": "予一人",
+   "rank": 1506,
+   "freq": 2,
+   "exclude_reason": "404（「予一人に在り」構文断片）"
+  },
+  {
+   "word": "二十歩",
+   "rank": 1507,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「二十歩」）"
+  },
+  {
+   "word": "五十里",
+   "rank": 1509,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（地名辞典イカリ）＝语料数え構文义と別义"
+  },
+  {
+   "word": "五穀分",
+   "rank": 1510,
+   "freq": 2,
+   "exclude_reason": "404（「五穀分たず」構文断片）"
+  },
+  {
+   "word": "今女安",
+   "rank": 1511,
+   "freq": 2,
+   "exclude_reason": "404（「今女安くば」構文断片）"
+  },
+  {
+   "word": "今日君",
+   "rank": 1512,
+   "freq": 2,
+   "exclude_reason": "404（「今日君を送る」構文断片）"
+  },
+  {
+   "word": "仲尼曰",
+   "rank": 1513,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「仲尼曰く」）"
+  },
+  {
+   "word": "仲尼豈",
+   "rank": 1514,
+   "freq": 2,
+   "exclude_reason": "404（「仲尼豈に子よりも賢らんや」構文断片）"
+  },
+  {
+   "word": "伊尹曰",
+   "rank": 1515,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「伊尹曰く」）"
+  },
+  {
+   "word": "伊祁姓",
+   "rank": 1516,
+   "freq": 2,
+   "exclude_reason": "404（「伊祁姓なり」構文断片）"
+  },
+  {
+   "word": "伝十章",
+   "rank": 1517,
+   "freq": 2,
+   "exclude_reason": "404（「伝十章は」構文断片）"
+  },
+  {
+   "word": "伯牙琴",
+   "rank": 1518,
+   "freq": 2,
+   "exclude_reason": "404（「伯牙琴を鼓し」構文断片）"
+  },
+  {
+   "word": "余力有",
+   "rank": 1519,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「行いて余力有り」）"
+  },
+  {
+   "word": "使者出",
+   "rank": 1520,
+   "freq": 2,
+   "exclude_reason": "404（「使者出づ」構文断片）"
+  },
+  {
+   "word": "使者曰",
+   "rank": 1521,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「使者曰く」）"
+  },
+  {
+   "word": "侯王若",
+   "rank": 1522,
+   "freq": 2,
+   "exclude_reason": "404（「侯王若し」構文断片）"
+  },
+  {
+   "word": "倉廩実",
+   "rank": 1523,
+   "freq": 2,
+   "exclude_reason": "404（「倉廩実ちて」構文断片）"
+  },
+  {
+   "word": "先生曰",
+   "rank": 1524,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「先生曰く」）"
+  },
+  {
+   "word": "先生留",
+   "rank": 1525,
+   "freq": 2,
+   "exclude_reason": "404（「先生留まれ」構文断片）"
+  },
+  {
+   "word": "公孫子",
+   "rank": 1527,
+   "freq": 2,
+   "exclude_reason": "404（「公孫子、正学を務めて」構文断片）"
+  },
+  {
+   "word": "公疾病",
+   "rank": 1528,
+   "freq": 2,
+   "exclude_reason": "404（「公疾病なり」構文断片）"
+  },
+  {
+   "word": "公輸盤",
+   "rank": 1529,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（鲁の工匠公输盘义・国語辞書条目なし）"
+  },
+  {
+   "word": "冉子之",
+   "rank": 1530,
+   "freq": 2,
+   "exclude_reason": "404（「冉子之に粟五秉を与う」構文断片）"
+  },
+  {
+   "word": "冉子其",
+   "rank": 1531,
+   "freq": 2,
+   "exclude_reason": "404（「冉子其の母の為に」構文断片）"
+  },
+  {
+   "word": "冉有僕",
+   "rank": 1532,
+   "freq": 2,
+   "exclude_reason": "404（「冉有僕たり」構文断片）"
+  },
+  {
+   "word": "刑罰中",
+   "rank": 1534,
+   "freq": 2,
+   "exclude_reason": "404（「刑罰中らず」構文断片）"
+  },
+  {
+   "word": "劉季曰",
+   "rank": 1535,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「劉季曰く」）"
+  },
+  {
+   "word": "匡人其",
+   "rank": 1536,
+   "freq": 2,
+   "exclude_reason": "404（「匡人其れ予を如何せん」構文断片）"
+  },
+  {
+   "word": "十二紀",
+   "rank": 1537,
+   "freq": 2,
+   "exclude_reason": "404（呂氏春秋篇名「十二紀」・辞書不載）"
+  },
+  {
+   "word": "十五城",
+   "rank": 1538,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「十五城」）"
+  },
+  {
+   "word": "十人之",
+   "rank": 1539,
+   "freq": 2,
+   "exclude_reason": "404（「十人之を守り」構文断片）"
+  },
+  {
+   "word": "千万里",
+   "rank": 1540,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（数え構文义・国語辞書条目なし）"
+  },
+  {
+   "word": "南宮适",
+   "rank": 1541,
+   "freq": 2,
+   "exclude_reason": "機械区のみ（ウィキペディア小見出し辞書・国語辞書条目なし）"
+  },
+  {
+   "word": "又一年",
+   "rank": 1542,
+   "freq": 2,
+   "exclude_reason": "404（「又一年」構文断片）"
+  },
+  {
+   "word": "又君子",
+   "rank": 1543,
+   "freq": 2,
+   "exclude_reason": "404（「又君子の其の子を遠ざくるを聞けり」構文断片）"
+  },
+  {
+   "word": "古人云",
+   "rank": 1544,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「古人云う」）"
+  },
+  {
+   "word": "古人曰",
+   "rank": 1545,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「古人曰く」）"
+  },
+  {
+   "word": "古人言",
+   "rank": 1546,
+   "freq": 2,
+   "exclude_reason": "404（「古人言える有り」構文断片）"
+  },
+  {
+   "word": "史編曰",
+   "rank": 1547,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「史編曰く」）"
+  },
+  {
+   "word": "右軍少",
+   "rank": 1548,
+   "freq": 2,
+   "exclude_reason": "404（「右軍少しく却きし」構文断片）"
+  },
+  {
+   "word": "各〻爾",
+   "rank": 1549,
+   "freq": 2,
+   "exclude_reason": "404（「各〻爾の志を言わざる」構文断片）"
+  },
+  {
+   "word": "后国治",
+   "rank": 1550,
+   "freq": 2,
+   "exclude_reason": "404（「后国治まる」構文断片）"
+  },
+  {
+   "word": "后家斉",
+   "rank": 1551,
+   "freq": 2,
+   "exclude_reason": "404（「后家斉う」構文断片）"
+  },
+  {
+   "word": "君子之",
+   "rank": 1552,
+   "freq": 2,
+   "exclude_reason": "404（「君子之に居らば」構文断片）"
+  },
+  {
+   "word": "君子固",
+   "rank": 1553,
+   "freq": 2,
+   "exclude_reason": "404（「君子固より窮す」構文断片）"
+  },
+  {
+   "word": "君子者",
+   "rank": 1554,
+   "freq": 2,
+   "exclude_reason": "404（「君子者を見ることを得れば」構文断片）"
+  },
+  {
+   "word": "吾季孫",
+   "rank": 1555,
+   "freq": 2,
+   "exclude_reason": "404（「吾季孫の憂いは」構文断片）"
+  },
+  {
+   "word": "吾間然",
+   "rank": 1556,
+   "freq": 2,
+   "exclude_reason": "404（「禹は吾間然するこ」構文断片）"
+  },
+  {
+   "word": "周親有",
+   "rank": 1558,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「周親有りと雖も」）"
+  },
+  {
+   "word": "善人是",
+   "rank": 1559,
+   "freq": 2,
+   "exclude_reason": "404（「善人是れ富めり」構文断片）"
+  },
+  {
+   "word": "四体勤",
+   "rank": 1560,
+   "freq": 2,
+   "exclude_reason": "404（「四体勤めず」構文断片）"
+  },
+  {
+   "word": "回不敏",
+   "rank": 1561,
+   "freq": 2,
+   "exclude_reason": "404（「回不敏なり」構文断片）"
+  },
+  {
+   "word": "囹圄空",
+   "rank": 1562,
+   "freq": 2,
+   "exclude_reason": "404（「囹圄空なり」構文断片）"
+  },
+  {
+   "word": "城一丈",
+   "rank": 1563,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「城一丈」）"
+  },
+  {
+   "word": "塞馬肥",
+   "rank": 1564,
+   "freq": 2,
+   "exclude_reason": "404（「塞馬肥ゆ」構文断片）"
+  },
+  {
+   "word": "士民備",
+   "rank": 1566,
+   "freq": 2,
+   "exclude_reason": "404（「士民備わり」構文断片）"
+  },
+  {
+   "word": "士衆一",
+   "rank": 1567,
+   "freq": 2,
+   "exclude_reason": "404（「士衆一なれば」構文断片）"
+  },
+  {
+   "word": "大夫種",
+   "rank": 1568,
+   "freq": 2,
+   "exclude_reason": "404（「大夫種に書を遺り」構文断片＝文種）"
+  },
+  {
+   "word": "大将之",
+   "rank": 1569,
+   "freq": 2,
+   "exclude_reason": "404（「大将之を握る」構文断片）"
+  },
+  {
+   "word": "大櫓刀",
+   "rank": 1570,
+   "freq": 2,
+   "exclude_reason": "404（六韜兵書語「大櫓刀」）"
+  },
+  {
+   "word": "大過無",
+   "rank": 1571,
+   "freq": 2,
+   "exclude_reason": "404（X+無 構文断片「大過無かる可し」）"
+  },
+  {
+   "word": "大道有",
+   "rank": 1572,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「大道有り」）"
+  },
+  {
+   "word": "天下仁",
+   "rank": 1573,
+   "freq": 2,
+   "exclude_reason": "404（「天下仁に帰せん」構文断片）"
+  },
+  {
+   "word": "天子大",
+   "rank": 1574,
+   "freq": 2,
+   "exclude_reason": "404（「天子大いに説ぶ」構文断片）"
+  },
+  {
+   "word": "天禄永",
+   "rank": 1575,
+   "freq": 2,
+   "exclude_reason": "404（「天禄永く終わらん」構文断片）"
+  },
+  {
+   "word": "天荒解",
+   "rank": 1576,
+   "freq": 2,
+   "exclude_reason": "404（「天荒解」構文断片＝科挙故事）"
+  },
+  {
+   "word": "太子蘇",
+   "rank": 1577,
+   "freq": 2,
+   "exclude_reason": "404（「太子蘇る」構文断片）"
+  },
+  {
+   "word": "夫子之",
+   "rank": 1578,
+   "freq": 2,
+   "exclude_reason": "404（「夫子之に矢いて」構文断片）"
+  },
+  {
+   "word": "夫子何",
+   "rank": 1579,
+   "freq": 2,
+   "exclude_reason": "404（「夫子何をか為す」構文断片）"
+  },
+  {
+   "word": "夫差曰",
+   "rank": 1580,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「夫差曰く」）"
+  },
+  {
+   "word": "女子来",
+   "rank": 1581,
+   "freq": 2,
+   "exclude_reason": "404（「女子来らず」構文断片）"
+  },
+  {
+   "word": "妖星落",
+   "rank": 1582,
+   "freq": 2,
+   "exclude_reason": "404（「妖星落ち」構文断片）"
+  },
+  {
+   "word": "婦人有",
+   "rank": 1583,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「婦人有り」）"
+  },
+  {
+   "word": "子張仁",
+   "rank": 1584,
+   "freq": 2,
+   "exclude_reason": "404（「子張仁を孔子に問う」構文断片）"
+  },
+  {
+   "word": "子皮曰",
+   "rank": 1585,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「子皮曰く」）"
+  },
+  {
+   "word": "子胥言",
+   "rank": 1586,
+   "freq": 2,
+   "exclude_reason": "404（「子胥言う」構文断片）"
+  },
+  {
+   "word": "子路対",
+   "rank": 1587,
+   "freq": 2,
+   "exclude_reason": "404（「子路対えず」構文断片）"
+  },
+  {
+   "word": "子路従",
+   "rank": 1588,
+   "freq": 2,
+   "exclude_reason": "404（「子路従いて後る」構文断片）"
+  },
+  {
+   "word": "子路慍",
+   "rank": 1589,
+   "freq": 2,
+   "exclude_reason": "404（「子路慍りて見えて」構文断片）"
+  },
+  {
+   "word": "子路説",
+   "rank": 1590,
+   "freq": 2,
+   "exclude_reason": "404（「子路説ばず」構文断片）"
+  },
+  {
+   "word": "子駟曰",
+   "rank": 1591,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「子駟曰く」）"
+  },
+  {
+   "word": "孔子云",
+   "rank": 1592,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「孔子云く」）"
+  },
+  {
+   "word": "孔子見",
+   "rank": 1593,
+   "freq": 2,
+   "exclude_reason": "404（「孔子見えず」構文断片）"
+  },
+  {
+   "word": "孔子退",
+   "rank": 1594,
+   "freq": 2,
+   "exclude_reason": "404（「孔子退く」構文断片）"
+  },
+  {
+   "word": "孝慈有",
+   "rank": 1595,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「孝慈有り」）"
+  },
+  {
+   "word": "孟公綽",
+   "rank": 1596,
+   "freq": 2,
+   "exclude_reason": "404（論語の人名「孟公綽」）"
+  },
+  {
+   "word": "季路侍",
+   "rank": 1597,
+   "freq": 2,
+   "exclude_reason": "404（「顔淵・季路侍す」構文断片）"
+  },
+  {
+   "word": "孫子荊",
+   "rank": 1598,
+   "freq": 2,
+   "exclude_reason": "404（人名「孫子荊」）"
+  },
+  {
+   "word": "安平太",
+   "rank": 1599,
+   "freq": 2,
+   "exclude_reason": "404（「安平太なり」構文断片）"
+  },
+  {
+   "word": "定公曰",
+   "rank": 1600,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「定公曰く」）"
+  },
+  {
+   "word": "宰我出",
+   "rank": 1601,
+   "freq": 2,
+   "exclude_reason": "404（「宰我出づ」構文断片）"
+  },
+  {
+   "word": "寵辱驚",
+   "rank": 1602,
+   "freq": 2,
+   "exclude_reason": "404（「寵辱驚くが若く」構文断片）"
+  },
+  {
+   "word": "小人窮",
+   "rank": 1603,
+   "freq": 2,
+   "exclude_reason": "404（「小人窮すれば」構文断片）"
+  },
+  {
+   "word": "小子何",
+   "rank": 1604,
+   "freq": 2,
+   "exclude_reason": "404（「小子何ぞ」構文断片）"
+  },
+  {
+   "word": "少師陽",
+   "rank": 1605,
+   "freq": 2,
+   "exclude_reason": "404（論語の人名「少師陽」）"
+  },
+  {
+   "word": "屈原既",
+   "rank": 1606,
+   "freq": 2,
+   "exclude_reason": "404（「屈原既に放たれて」構文断片）"
+  },
+  {
+   "word": "山河在",
+   "rank": 1607,
+   "freq": 2,
+   "exclude_reason": "404（「山河在り」構文断片）"
+  },
+  {
+   "word": "山谷云",
+   "rank": 1608,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「山谷云う」）"
+  },
+  {
+   "word": "帝嚳崩",
+   "rank": 1609,
+   "freq": 2,
+   "exclude_reason": "404（「帝嚳崩じて」構文断片）"
+  },
+  {
+   "word": "帝摯立",
+   "rank": 1610,
+   "freq": 2,
+   "exclude_reason": "404（「帝摯立ちて」構文断片）"
+  },
+  {
+   "word": "帝顓頊",
+   "rank": 1611,
+   "freq": 2,
+   "exclude_reason": "404（人名「帝顓頊」）"
+  },
+  {
+   "word": "師冕出",
+   "rank": 1612,
+   "freq": 2,
+   "exclude_reason": "404（「師冕出づ」構文断片）"
+  },
+  {
+   "word": "師冕見",
+   "rank": 1613,
+   "freq": 2,
+   "exclude_reason": "404（「師冕見ゆ」構文断片）"
+  },
+  {
+   "word": "幸姫曰",
+   "rank": 1615,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「幸姫曰く」）"
+  },
+  {
+   "word": "庶人議",
+   "rank": 1616,
+   "freq": 2,
+   "exclude_reason": "404（「庶人議せず」構文断片）"
+  },
+  {
+   "word": "康子曰",
+   "rank": 1617,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「康子曰く」）"
+  },
+  {
+   "word": "廉将軍",
+   "rank": 1618,
+   "freq": 2,
+   "exclude_reason": "404（「廉将軍を視ること」構文断片）"
+  },
+  {
+   "word": "廉頗曰",
+   "rank": 1619,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「廉頗曰く」）"
+  },
+  {
+   "word": "弟子入",
+   "rank": 1620,
+   "freq": 2,
+   "exclude_reason": "404（「弟子入りて」構文断片）"
+  },
+  {
+   "word": "弥〻堅",
+   "rank": 1621,
+   "freq": 2,
+   "exclude_reason": "404（「弥〻堅し」構文断片）"
+  },
+  {
+   "word": "弥〻高",
+   "rank": 1622,
+   "freq": 2,
+   "exclude_reason": "404（「弥〻高く」構文断片）"
+  },
+  {
+   "word": "従者病",
+   "rank": 1624,
+   "freq": 2,
+   "exclude_reason": "404（「従者病みて」構文断片）"
+  },
+  {
+   "word": "得意曰",
+   "rank": 1625,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「得意曰く」）"
+  },
+  {
+   "word": "循循然",
+   "rank": 1626,
+   "freq": 2,
+   "exclude_reason": "404（「循循然として善く人を誘う」構文断片）"
+  },
+  {
+   "word": "怒髪上",
+   "rank": 1627,
+   "freq": 2,
+   "exclude_reason": "404（「怒髪上りて」構文断片）"
+  },
+  {
+   "word": "怨言無",
+   "rank": 1628,
+   "freq": 2,
+   "exclude_reason": "404（X+無 構文断片「怨言無かりき」）"
+  },
+  {
+   "word": "恂恂如",
+   "rank": 1629,
+   "freq": 2,
+   "exclude_reason": "404（「恂恂如たり」構文断片）"
+  },
+  {
+   "word": "恵王曰",
+   "rank": 1630,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「恵王曰く」）"
+  },
+  {
+   "word": "悲風多",
+   "rank": 1631,
+   "freq": 2,
+   "exclude_reason": "404（「悲風多く」構文断片）"
+  },
+  {
+   "word": "成何曰",
+   "rank": 1632,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「成何曰く」）"
+  },
+  {
+   "word": "所謂人",
+   "rank": 1633,
+   "freq": 2,
+   "exclude_reason": "404（「所謂人を形せしむる者」構文断片）"
+  },
+  {
+   "word": "所謂知",
+   "rank": 1634,
+   "freq": 2,
+   "exclude_reason": "404（「所謂知を致すは」構文断片）"
+  },
+  {
+   "word": "扁鵲曰",
+   "rank": 1635,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「扁鵲曰く」）"
+  },
+  {
+   "word": "抑〻之",
+   "rank": 1636,
+   "freq": 2,
+   "exclude_reason": "404（「抑〻之を与えたるか」構文断片）"
+  },
+  {
+   "word": "教道明",
+   "rank": 1637,
+   "freq": 2,
+   "exclude_reason": "404（「教道明らかならず」構文断片）"
+  },
+  {
+   "word": "数千里",
+   "rank": 1638,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「数千里」）"
+  },
+  {
+   "word": "敵人我",
+   "rank": 1639,
+   "freq": 2,
+   "exclude_reason": "404（「敵人我が糧道を絶つ」構文断片）"
+  },
+  {
+   "word": "文侯曰",
+   "rank": 1640,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「文侯曰く」）"
+  },
+  {
+   "word": "文王既",
+   "rank": 1641,
+   "freq": 2,
+   "exclude_reason": "404（「文王既に没し」構文断片）"
+  },
+  {
+   "word": "斉衰者",
+   "rank": 1642,
+   "freq": 2,
+   "exclude_reason": "404（「斉衰者を見れば」構文断片）"
+  },
+  {
+   "word": "新令尹",
+   "rank": 1643,
+   "freq": 2,
+   "exclude_reason": "404（「新令尹に告ぐ」構文断片）"
+  },
+  {
+   "word": "日月逝",
+   "rank": 1644,
+   "freq": 2,
+   "exclude_reason": "404（「日月逝けり」構文断片）"
+  },
+  {
+   "word": "旧令尹",
+   "rank": 1645,
+   "freq": 2,
+   "exclude_reason": "404（「旧令尹の政」構文断片）"
+  },
+  {
+   "word": "明日遂",
+   "rank": 1646,
+   "freq": 2,
+   "exclude_reason": "404（「明日遂に行る」構文断片）"
+  },
+  {
+   "word": "春服既",
+   "rank": 1647,
+   "freq": 2,
+   "exclude_reason": "404（「春服既に成る」構文断片）"
+  },
+  {
+   "word": "晏子見",
+   "rank": 1648,
+   "freq": 2,
+   "exclude_reason": "404（「晏子見ゆ」構文断片）"
+  },
+  {
+   "word": "晨門曰",
+   "rank": 1649,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「晨門曰く」）"
+  },
+  {
+   "word": "曹公云",
+   "rank": 1650,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「曹公云う」）"
+  },
+  {
+   "word": "曾晳後",
+   "rank": 1651,
+   "freq": 2,
+   "exclude_reason": "404（「曾晳後る」構文断片）"
+  },
+  {
+   "word": "曾晳曰",
+   "rank": 1652,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「曾晳曰く」）"
+  },
+  {
+   "word": "朋友死",
+   "rank": 1653,
+   "freq": 2,
+   "exclude_reason": "404（「朋友死して」構文断片）"
+  },
+  {
+   "word": "杖者出",
+   "rank": 1654,
+   "freq": 2,
+   "exclude_reason": "404（「杖者出づれば」構文断片）"
+  },
+  {
+   "word": "桀溺曰",
+   "rank": 1655,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「桀溺曰く」）"
+  },
+  {
+   "word": "桀溺耦",
+   "rank": 1656,
+   "freq": 2,
+   "exclude_reason": "404（「桀溺耦して耕す」構文断片）"
+  },
+  {
+   "word": "楊氏曰",
+   "rank": 1657,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「楊氏曰く」）"
+  },
+  {
+   "word": "楚人勝",
+   "rank": 1658,
+   "freq": 2,
+   "exclude_reason": "404（「楚人勝たん」構文断片）"
+  },
+  {
+   "word": "樊遅未",
+   "rank": 1659,
+   "freq": 2,
+   "exclude_reason": "404（「樊遅未だ達せず」構文断片）"
+  },
+  {
+   "word": "樊遲曰",
+   "rank": 1660,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「樊遲曰く」）"
+  },
+  {
+   "word": "毛遂曰",
+   "rank": 1661,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「毛遂曰く」）"
+  },
+  {
+   "word": "民手足",
+   "rank": 1662,
+   "freq": 2,
+   "exclude_reason": "404（「民手足を錯く所無し」構文断片）"
+  },
+  {
+   "word": "水沫至",
+   "rank": 1663,
+   "freq": 2,
+   "exclude_reason": "404（「水沫至らば」構文断片）"
+  },
+  {
+   "word": "河内凶",
+   "rank": 1664,
+   "freq": 2,
+   "exclude_reason": "404（「河内凶なれば」構文断片）"
+  },
+  {
+   "word": "河東凶",
+   "rank": 1665,
+   "freq": 2,
+   "exclude_reason": "404（「河東凶なるも」構文断片）"
+  },
+  {
+   "word": "洛陽城",
+   "rank": 1666,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（国語辞書条目なし）"
+  },
+  {
+   "word": "涓人曰",
+   "rank": 1667,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「涓人曰く」）"
+  },
+  {
+   "word": "無門曰",
+   "rank": 1668,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「無門曰く」）"
+  },
+  {
+   "word": "燕人曰",
+   "rank": 1669,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「燕人曰く」）"
+  },
+  {
+   "word": "父母在",
+   "rank": 1670,
+   "freq": 2,
+   "exclude_reason": "404（「父母在せば」構文断片）"
+  },
+  {
+   "word": "狐白裘",
+   "rank": 1671,
+   "freq": 2,
+   "exclude_reason": "404（「狐白裘を得ん」構文断片）"
+  },
+  {
+   "word": "狡兎死",
+   "rank": 1672,
+   "freq": 2,
+   "exclude_reason": "404（「狡兎死して」構文断片）"
+  },
+  {
+   "word": "王孫賈",
+   "rank": 1674,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（衛の大夫义・国語辞書条目なし）"
+  },
+  {
+   "word": "王者必",
+   "rank": 1675,
+   "freq": 2,
+   "exclude_reason": "404（「王者必ず禁ぜよ」構文断片）"
+  },
+  {
+   "word": "甯武子",
+   "rank": 1676,
+   "freq": 2,
+   "exclude_reason": "404（論語の人名「甯武子」）"
+  },
+  {
+   "word": "申包胥",
+   "rank": 1677,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（楚の大夫义・国語辞書条目なし）"
+  },
+  {
+   "word": "白日寒",
+   "rank": 1678,
+   "freq": 2,
+   "exclude_reason": "404（「白日寒し」構文断片）"
+  },
+  {
+   "word": "白雲飛",
+   "rank": 1679,
+   "freq": 2,
+   "exclude_reason": "404（「白雲飛ぶ」構文断片）"
+  },
+  {
+   "word": "百姓足",
+   "rank": 1680,
+   "freq": 2,
+   "exclude_reason": "404（「百姓足らば」構文断片）"
+  },
+  {
+   "word": "百姓過",
+   "rank": 1681,
+   "freq": 2,
+   "exclude_reason": "404（「百姓過ち有らば」構文断片）"
+  },
+  {
+   "word": "百戦殆",
+   "rank": 1682,
+   "freq": 2,
+   "exclude_reason": "404（「百戦殆うからず」構文断片）"
+  },
+  {
+   "word": "皆辛苦",
+   "rank": 1683,
+   "freq": 2,
+   "exclude_reason": "404（「皆辛苦なるを」構文断片）"
+  },
+  {
+   "word": "盗臣有",
+   "rank": 1684,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「盗臣有れ」）"
+  },
+  {
+   "word": "相如以",
+   "rank": 1685,
+   "freq": 2,
+   "exclude_reason": "404（「相如以えらく」構文断片）"
+  },
+  {
+   "word": "相如聞",
+   "rank": 1686,
+   "freq": 2,
+   "exclude_reason": "404（「相如聞きて」構文断片）"
+  },
+  {
+   "word": "相識無",
+   "rank": 1687,
+   "freq": 2,
+   "exclude_reason": "404（X+無 構文断片「相識無く」）"
+  },
+  {
+   "word": "知己無",
+   "rank": 1688,
+   "freq": 2,
+   "exclude_reason": "404（X+無 構文断片「知己無きを」）"
+  },
+  {
+   "word": "硜硜乎",
+   "rank": 1690,
+   "freq": 2,
+   "exclude_reason": "404（「硜硜乎たり」構文断片）"
+  },
+  {
+   "word": "硜硜然",
+   "rank": 1691,
+   "freq": 2,
+   "exclude_reason": "404（「硜硜然として小人なるかな」構文断片）"
+  },
+  {
+   "word": "礼楽興",
+   "rank": 1692,
+   "freq": 2,
+   "exclude_reason": "404（「礼楽興らざれば」構文断片）"
+  },
+  {
+   "word": "秆一石",
+   "rank": 1693,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「秆一石」）"
+  },
+  {
+   "word": "秋風起",
+   "rank": 1694,
+   "freq": 2,
+   "exclude_reason": "404（「秋風起りて」構文断片）"
+  },
+  {
+   "word": "童子見",
+   "rank": 1695,
+   "freq": 2,
+   "exclude_reason": "404（「童子見ゆ」構文断片）"
+  },
+  {
+   "word": "端章甫",
+   "rank": 1696,
+   "freq": 2,
+   "exclude_reason": "404（論語「端章甫して」構文断片）"
+  },
+  {
+   "word": "第六章",
+   "rank": 1697,
+   "freq": 2,
+   "exclude_reason": "機械区のみ（ウィキペディア小見出し辞書・国語辞書条目なし）"
+  },
+  {
+   "word": "粟五秉",
+   "rank": 1698,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「粟五秉」）"
+  },
+  {
+   "word": "終夜寝",
+   "rank": 1699,
+   "freq": 2,
+   "exclude_reason": "404（「終夜寝ねず」構文断片）"
+  },
+  {
+   "word": "終日食",
+   "rank": 1700,
+   "freq": 2,
+   "exclude_reason": "404（「終日食わず」構文断片）"
+  },
+  {
+   "word": "美玉有",
+   "rank": 1702,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「斯に美玉有り」）"
+  },
+  {
+   "word": "羽書飛",
+   "rank": 1703,
+   "freq": 2,
+   "exclude_reason": "404（「羽書飛ぶ」構文断片）"
+  },
+  {
+   "word": "老母有",
+   "rank": 1704,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「老母有るを知れれば」）"
+  },
+  {
+   "word": "聖人云",
+   "rank": 1705,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「聖人云う」）"
+  },
+  {
+   "word": "胡人吹",
+   "rank": 1706,
+   "freq": 2,
+   "exclude_reason": "404（「胡人吹く」構文断片）"
+  },
+  {
+   "word": "臣亮言",
+   "rank": 1707,
+   "freq": 2,
+   "exclude_reason": "404（出師表冒頭「臣亮言す」構文断片）"
+  },
+  {
+   "word": "臣以為",
+   "rank": 1708,
+   "freq": 2,
+   "exclude_reason": "404（「臣以為えらく」構文断片）"
+  },
+  {
+   "word": "臧武仲",
+   "rank": 1709,
+   "freq": 2,
+   "exclude_reason": "404（論語の人名「臧武仲」）"
+  },
+  {
+   "word": "舅犯曰",
+   "rank": 1710,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「舅犯曰く」）"
+  },
+  {
+   "word": "舟楫無",
+   "rank": 1711,
+   "freq": 2,
+   "exclude_reason": "404（X+無 構文断片「舟楫無く」）"
+  },
+  {
+   "word": "良狗亨",
+   "rank": 1712,
+   "freq": 2,
+   "exclude_reason": "404（「良狗亨られ」構文断片）"
+  },
+  {
+   "word": "色勃如",
+   "rank": 1713,
+   "freq": 2,
+   "exclude_reason": "404（「色勃如たり」構文断片）"
+  },
+  {
+   "word": "葉蓁蓁",
+   "rank": 1714,
+   "freq": 2,
+   "exclude_reason": "404（詩経「其の葉蓁蓁たり」構文断片）"
+  },
+  {
+   "word": "蕩蕩乎",
+   "rank": 1715,
+   "freq": 2,
+   "exclude_reason": "404（「蕩蕩乎として」構文断片）"
+  },
+  {
+   "word": "薪食給",
+   "rank": 1716,
+   "freq": 2,
+   "exclude_reason": "404（「薪食給し」構文断片）"
+  },
+  {
+   "word": "蘇秦曰",
+   "rank": 1717,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「蘇秦曰く」）"
+  },
+  {
+   "word": "虎兕柙",
+   "rank": 1718,
+   "freq": 2,
+   "exclude_reason": "404（論語「虎兕柙より出で」構文断片）"
+  },
+  {
+   "word": "行人少",
+   "rank": 1719,
+   "freq": 2,
+   "exclude_reason": "404（「行人少なし」構文断片）"
+  },
+  {
+   "word": "行陣未",
+   "rank": 1721,
+   "freq": 2,
+   "exclude_reason": "404（「行陣未だ定まらざるは」構文断片）"
+  },
+  {
+   "word": "言忠信",
+   "rank": 1722,
+   "freq": 2,
+   "exclude_reason": "404（「言忠信にして」構文断片）"
+  },
+  {
+   "word": "許伯曰",
+   "rank": 1723,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「許伯曰く」）"
+  },
+  {
+   "word": "許由曰",
+   "rank": 1724,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「許由曰く」）"
+  },
+  {
+   "word": "詹尹乃",
+   "rank": 1725,
+   "freq": 2,
+   "exclude_reason": "404（「詹尹乃ち策を端し」構文断片）"
+  },
+  {
+   "word": "説者曰",
+   "rank": 1726,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「説者曰く」）"
+  },
+  {
+   "word": "誾誾如",
+   "rank": 1727,
+   "freq": 2,
+   "exclude_reason": "404（「誾誾如たり」構文断片）"
+  },
+  {
+   "word": "讙兜曰",
+   "rank": 1728,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「讙兜曰く」）"
+  },
+  {
+   "word": "貨賂至",
+   "rank": 1729,
+   "freq": 2,
+   "exclude_reason": "404（「貨賂至らず」構文断片）"
+  },
+  {
+   "word": "走狗烹",
+   "rank": 1730,
+   "freq": 2,
+   "exclude_reason": "404（「走狗烹らる」構文断片）"
+  },
+  {
+   "word": "趙王歇",
+   "rank": 1731,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（赵王歇义・国語辞書条目なし）"
+  },
+  {
+   "word": "趙襄子",
+   "rank": 1732,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（[src] 同頁別語 趙無恤で国語辞書条目なし）"
+  },
+  {
+   "word": "足躩如",
+   "rank": 1733,
+   "freq": 2,
+   "exclude_reason": "404（「足躩如たり」構文断片）"
+  },
+  {
+   "word": "路漫漫",
+   "rank": 1734,
+   "freq": 2,
+   "exclude_reason": "404（「路漫漫」構文断片）"
+  },
+  {
+   "word": "踧踖如",
+   "rank": 1735,
+   "freq": 2,
+   "exclude_reason": "404（「踧踖如たり」構文断片）"
+  },
+  {
+   "word": "車千乗",
+   "rank": 1736,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「車千乗」）"
+  },
+  {
+   "word": "連弩自",
+   "rank": 1737,
+   "freq": 2,
+   "exclude_reason": "404（「連弩自ら副たり」構文断片）"
+  },
+  {
+   "word": "過客止",
+   "rank": 1738,
+   "freq": 2,
+   "exclude_reason": "404（老子「過客止まる」構文断片）"
+  },
+  {
+   "word": "道路難",
+   "rank": 1739,
+   "freq": 2,
+   "exclude_reason": "404（「道路難し」構文断片）"
+  },
+  {
+   "word": "遠人服",
+   "rank": 1740,
+   "freq": 2,
+   "exclude_reason": "404（「遠人服せざれば」構文断片）"
+  },
+  {
+   "word": "金屈卮",
+   "rank": 1741,
+   "freq": 2,
+   "exclude_reason": "404（詩語「金屈卮」＝酒器）"
+  },
+  {
+   "word": "長幼順",
+   "rank": 1742,
+   "freq": 2,
+   "exclude_reason": "404（「長幼順なり」構文断片）"
+  },
+  {
+   "word": "門人惑",
+   "rank": 1743,
+   "freq": 2,
+   "exclude_reason": "404（「門人惑う」構文断片）"
+  },
+  {
+   "word": "陳亢退",
+   "rank": 1745,
+   "freq": 2,
+   "exclude_reason": "404（「陳亢退きて」構文断片）"
+  },
+  {
+   "word": "陳子禽",
+   "rank": 1746,
+   "freq": 2,
+   "exclude_reason": "404（論語の人名「陳子禽」）"
+  },
+  {
+   "word": "雄剣動",
+   "rank": 1747,
+   "freq": 2,
+   "exclude_reason": "404（「雄剣動き」構文断片）"
+  },
+  {
+   "word": "雪紛紛",
+   "rank": 1748,
+   "freq": 2,
+   "exclude_reason": "404（「雪紛紛」構文断片）"
+  },
+  {
+   "word": "非礼動",
+   "rank": 1749,
+   "freq": 2,
+   "exclude_reason": "404（「非礼動くこと勿かれ」構文断片）"
+  },
+  {
+   "word": "非礼聴",
+   "rank": 1750,
+   "freq": 2,
+   "exclude_reason": "404（「非礼聴くこと勿かれ」構文断片）"
+  },
+  {
+   "word": "非礼視",
+   "rank": 1751,
+   "freq": 2,
+   "exclude_reason": "404（「非礼視ること勿かれ」構文断片）"
+  },
+  {
+   "word": "非礼言",
+   "rank": 1752,
+   "freq": 2,
+   "exclude_reason": "404（「非礼言うこと勿かれ」構文断片）"
+  },
+  {
+   "word": "項王乃",
+   "rank": 1754,
+   "freq": 2,
+   "exclude_reason": "404（「項王乃ち大いに驚き」構文断片）"
+  },
+  {
+   "word": "顓頊崩",
+   "rank": 1755,
+   "freq": 2,
+   "exclude_reason": "404（「顓頊崩ず」構文断片）"
+  },
+  {
+   "word": "顔淵仁",
+   "rank": 1756,
+   "freq": 2,
+   "exclude_reason": "404（「顔淵仁を問う」構文断片）"
+  },
+  {
+   "word": "風雨多",
+   "rank": 1757,
+   "freq": 2,
+   "exclude_reason": "404（「風雨多し」構文断片）"
+  },
+  {
+   "word": "飢色有",
+   "rank": 1758,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「飢色有り」）"
+  },
+  {
+   "word": "高帝曰",
+   "rank": 1759,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「高帝曰く」）"
+  },
+  {
+   "word": "高祖曰",
+   "rank": 1760,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「高祖曰く」）"
+  },
+  {
+   "word": "魏武曰",
+   "rank": 1761,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「魏武曰く」）"
+  },
+  {
+   "word": "鮑叔以",
+   "rank": 1762,
+   "freq": 2,
+   "exclude_reason": "404（「鮑叔以て貪と為さず」構文断片）"
+  },
+  {
+   "word": "黄帝曰",
+   "rank": 1764,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「黄帝曰く」）"
+  },
+  {
+   "word": "一丈五尺",
+   "rank": 1766,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「一丈五尺」）"
+  },
+  {
+   "word": "一予一奪",
+   "rank": 1767,
+   "freq": 2,
+   "exclude_reason": "404（韓非子「一予一奪」構文断片）"
+  },
+  {
+   "word": "一人貪戻",
+   "rank": 1768,
+   "freq": 2,
+   "exclude_reason": "404（大学「一人貪戻なれば」構文断片）"
+  },
+  {
+   "word": "一勝一負",
+   "rank": 1769,
+   "freq": 2,
+   "exclude_reason": "404（孫子「一勝一負す」構文断片）"
+  },
+  {
+   "word": "一合一離",
+   "rank": 1770,
+   "freq": 2,
+   "exclude_reason": "404（六韜「一合一離」構文断片）"
+  },
+  {
+   "word": "一喜一怒",
+   "rank": 1771,
+   "freq": 2,
+   "exclude_reason": "404（韓非子「一喜一怒」構文断片）"
+  },
+  {
+   "word": "一坐一起",
+   "rank": 1772,
+   "freq": 2,
+   "exclude_reason": "404（六韜「一坐一起」構文断片）"
+  },
+  {
+   "word": "一文一武",
+   "rank": 1773,
+   "freq": 2,
+   "exclude_reason": "404（韓非子「一文一武」構文断片）"
+  },
+  {
+   "word": "一死一生",
+   "rank": 1774,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（短編小説作品名辞典）＋史記構文断片"
+  },
+  {
+   "word": "一盈一虚",
+   "rank": 1775,
+   "freq": 2,
+   "exclude_reason": "404（六韜「一盈一虚」構文断片）"
+  },
+  {
+   "word": "一聚一散",
+   "rank": 1776,
+   "freq": 2,
+   "exclude_reason": "404（六韜「一聚一散」構文断片）"
+  },
+  {
+   "word": "一貧一富",
+   "rank": 1777,
+   "freq": 2,
+   "exclude_reason": "404（史記「一貧一富」構文断片）"
+  },
+  {
+   "word": "七尺以上",
+   "rank": 1778,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「七尺以上」）"
+  },
+  {
+   "word": "万方罪有",
+   "rank": 1779,
+   "freq": 2,
+   "exclude_reason": "404（X+有 構文断片「万方罪有らば」）"
+  },
+  {
+   "word": "三五相同",
+   "rank": 1780,
+   "freq": 2,
+   "exclude_reason": "404（六韜「三五相同じくし」構文断片）"
+  },
+  {
+   "word": "三十二具",
+   "rank": 1781,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「三十二具」）"
+  },
+  {
+   "word": "三子者出",
+   "rank": 1782,
+   "freq": 2,
+   "exclude_reason": "404（「三子者出づ」構文断片）"
+  },
+  {
+   "word": "三尺以上",
+   "rank": 1783,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「三尺以上」）"
+  },
+  {
+   "word": "三軍恐怖",
+   "rank": 1784,
+   "freq": 2,
+   "exclude_reason": "404（「三軍恐怖し」構文断片）"
+  },
+  {
+   "word": "三軍震動",
+   "rank": 1785,
+   "freq": 2,
+   "exclude_reason": "404（「三軍震動するとき」構文断片）"
+  },
+  {
+   "word": "三軍驚駭",
+   "rank": 1786,
+   "freq": 2,
+   "exclude_reason": "404（「三軍驚駭せば」構文断片）"
+  },
+  {
+   "word": "上下周旋",
+   "rank": 1787,
+   "freq": 2,
+   "exclude_reason": "404（「上下周旋し」構文断片）"
+  },
+  {
+   "word": "上下恐駭",
+   "rank": 1788,
+   "freq": 2,
+   "exclude_reason": "404（「上下恐駭せんことを恐る」構文断片）"
+  },
+  {
+   "word": "世人皆濁",
+   "rank": 1789,
+   "freq": 2,
+   "exclude_reason": "404（楚辞「世人皆濁らば」構文断片）"
+  },
+  {
+   "word": "丘牛大車",
+   "rank": 1790,
+   "freq": 2,
+   "exclude_reason": "404（孫子「丘牛大車」構文断片）"
+  },
+  {
+   "word": "丘陵水泉",
+   "rank": 1791,
+   "freq": 2,
+   "exclude_reason": "404（六韜「丘陵水泉」構文断片）"
+  },
+  {
+   "word": "中人以上",
+   "rank": 1792,
+   "freq": 2,
+   "exclude_reason": "404（論語「中人以上は」構文断片）"
+  },
+  {
+   "word": "中人以下",
+   "rank": 1793,
+   "freq": 2,
+   "exclude_reason": "404（論語「中人以下は」構文断片）"
+  },
+  {
+   "word": "中外相合",
+   "rank": 1794,
+   "freq": 2,
+   "exclude_reason": "404（「中外相合して」構文断片）"
+  },
+  {
+   "word": "亀玉櫝中",
+   "rank": 1795,
+   "freq": 2,
+   "exclude_reason": "404（論語「亀玉櫝中に毀れなば」構文断片）"
+  },
+  {
+   "word": "予小子履",
+   "rank": 1796,
+   "freq": 2,
+   "exclude_reason": "404（論語「予小子履」構文断片）"
+  },
+  {
+   "word": "二十五人",
+   "rank": 1797,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「二十五人」）"
+  },
+  {
+   "word": "人民係累",
+   "rank": 1798,
+   "freq": 2,
+   "exclude_reason": "404（「人民係累せられて」構文断片）"
+  },
+  {
+   "word": "什伍相連",
+   "rank": 1799,
+   "freq": 2,
+   "exclude_reason": "404（「什伍相連なり」構文断片）"
+  },
+  {
+   "word": "今高后崩",
+   "rank": 1800,
+   "freq": 2,
+   "exclude_reason": "404（「今高后崩じ」構文断片）"
+  },
+  {
+   "word": "令色絪縕",
+   "rank": 1801,
+   "freq": 2,
+   "exclude_reason": "404（「令色絪縕たり」構文断片）"
+  },
+  {
+   "word": "伍子胥曰",
+   "rank": 1802,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「伍子胥曰く」）"
+  },
+  {
+   "word": "傍若無人",
+   "rank": 1803,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（新語時事用語辞典＝N82 許可線外）"
+  },
+  {
+   "word": "僕射一人",
+   "rank": 1804,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「僕射一人」）"
+  },
+  {
+   "word": "兄弟五人",
+   "rank": 1805,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「兄弟五人」）"
+  },
+  {
+   "word": "先聖後聖",
+   "rank": 1806,
+   "freq": 2,
+   "exclude_reason": "404（「先聖後聖、其れ揆るる所一」構文断片）"
+  },
+  {
+   "word": "公叔文子",
+   "rank": 1807,
+   "freq": 2,
+   "exclude_reason": "404（論語の人名「公叔文子」）"
+  },
+  {
+   "word": "公子心曰",
+   "rank": 1808,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「公子心曰く」）"
+  },
+  {
+   "word": "公子目夷",
+   "rank": 1809,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（宋の公子义・国語辞書条目なし）"
+  },
+  {
+   "word": "公子糾敗",
+   "rank": 1810,
+   "freq": 2,
+   "exclude_reason": "404（「公子糾敗れ」構文断片）"
+  },
+  {
+   "word": "公子糾死",
+   "rank": 1811,
+   "freq": 2,
+   "exclude_reason": "404（「公子糾死するに及び」構文断片）"
+  },
+  {
+   "word": "公孫丑曰",
+   "rank": 1812,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「公孫丑曰く」）"
+  },
+  {
+   "word": "公山弗擾",
+   "rank": 1813,
+   "freq": 2,
+   "exclude_reason": "404（論語の人名「公山弗擾」）"
+  },
+  {
+   "word": "六伐七伐",
+   "rank": 1814,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「六伐七伐」）"
+  },
+  {
+   "word": "前後相去",
+   "rank": 1815,
+   "freq": 2,
+   "exclude_reason": "404（「前後相去ること」構文断片）"
+  },
+  {
+   "word": "前後相待",
+   "rank": 1816,
+   "freq": 2,
+   "exclude_reason": "404（「前後相待ち」構文断片）"
+  },
+  {
+   "word": "前後相知",
+   "rank": 1817,
+   "freq": 2,
+   "exclude_reason": "404（「前後相知り」構文断片）"
+  },
+  {
+   "word": "前拒一隊",
+   "rank": 1818,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「前拒一隊」）"
+  },
+  {
+   "word": "剛柔皆得",
+   "rank": 1819,
+   "freq": 2,
+   "exclude_reason": "404（孫子「剛柔皆得るは」構文断片）"
+  },
+  {
+   "word": "劉蛻舎人",
+   "rank": 1821,
+   "freq": 2,
+   "exclude_reason": "404（「劉蛻舎人、荊の解を以て」構文断片）"
+  },
+  {
+   "word": "勇力材士",
+   "rank": 1822,
+   "freq": 2,
+   "exclude_reason": "404（六韜「勇力材士」構文断片）"
+  },
+  {
+   "word": "北海若曰",
+   "rank": 1824,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「北海若曰く」）"
+  },
+  {
+   "word": "十年教訓",
+   "rank": 1825,
+   "freq": 2,
+   "exclude_reason": "404（「越十年生聚し、十年教訓す」構文断片）"
+  },
+  {
+   "word": "千村万落",
+   "rank": 1826,
+   "freq": 2,
+   "exclude_reason": "404（詩語「千村万落」）"
+  },
+  {
+   "word": "南宮适出",
+   "rank": 1827,
+   "freq": 2,
+   "exclude_reason": "404（「南宮适出づ」構文断片）"
+  },
+  {
+   "word": "反覆沈痼",
+   "rank": 1828,
+   "freq": 2,
+   "exclude_reason": "404（「反覆沈痼」構文断片）"
+  },
+  {
+   "word": "同位相訕",
+   "rank": 1829,
+   "freq": 2,
+   "exclude_reason": "404（「同位相訕る」構文断片）"
+  },
+  {
+   "word": "同好相趨",
+   "rank": 1830,
+   "freq": 2,
+   "exclude_reason": "404（六韜「同好相趨く」構文断片）"
+  },
+  {
+   "word": "同情相成",
+   "rank": 1831,
+   "freq": 2,
+   "exclude_reason": "404（六韜「同情相成し」構文断片）"
+  },
+  {
+   "word": "同憂相救",
+   "rank": 1832,
+   "freq": 2,
+   "exclude_reason": "404（「同憂相救う」構文断片）"
+  },
+  {
+   "word": "同病相憐",
+   "rank": 1833,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（短編小説作品名辞典＝N82 許可線外）"
+  },
+  {
+   "word": "后天下平",
+   "rank": 1834,
+   "freq": 2,
+   "exclude_reason": "404（「后天下平らかなり」構文断片）"
+  },
+  {
+   "word": "吾一日爾",
+   "rank": 1835,
+   "freq": 2,
+   "exclude_reason": "404（「吾一日爾より長ずるを以て」構文断片）"
+  },
+  {
+   "word": "呉王宮裏",
+   "rank": 1837,
+   "freq": 2,
+   "exclude_reason": "404（詩語「呉王宮裏の人」）"
+  },
+  {
+   "word": "周旋進退",
+   "rank": 1838,
+   "freq": 2,
+   "exclude_reason": "404（「周旋進退し」構文断片）"
+  },
+  {
+   "word": "商紂暴虐",
+   "rank": 1839,
+   "freq": 2,
+   "exclude_reason": "404（「商紂暴虐にして」構文断片）"
+  },
+  {
+   "word": "喔咿儒兒",
+   "rank": 1840,
+   "freq": 2,
+   "exclude_reason": "404（楚辞「喔咿儒兒として」構文断片）"
+  },
+  {
+   "word": "嘿嘿昧昧",
+   "rank": 1841,
+   "freq": 2,
+   "exclude_reason": "404（六韜「嘿嘿昧昧たるも」構文断片）"
+  },
+  {
+   "word": "四十九年",
+   "rank": 1842,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「四十九年の非」）"
+  },
+  {
+   "word": "四面八向",
+   "rank": 1843,
+   "freq": 2,
+   "exclude_reason": "404（「四面八向、皆準を取る」構文断片）"
+  },
+  {
+   "word": "四頭八尾",
+   "rank": 1844,
+   "freq": 2,
+   "exclude_reason": "404（「四頭八尾」構文断片）"
+  },
+  {
+   "word": "国家事無",
+   "rank": 1845,
+   "freq": 2,
+   "exclude_reason": "404（X+無 構文断片「国家事無し」）"
+  },
+  {
+   "word": "土階三等",
+   "rank": 1846,
+   "freq": 2,
+   "exclude_reason": "404（「土階三等のみ」構文断片）"
+  },
+  {
+   "word": "地利三人",
+   "rank": 1847,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「地利三人」）"
+  },
+  {
+   "word": "地勢形便",
+   "rank": 1848,
+   "freq": 2,
+   "exclude_reason": "404（戦国策「地勢形便なり」構文断片）"
+  },
+  {
+   "word": "士力疲敝",
+   "rank": 1849,
+   "freq": 2,
+   "exclude_reason": "404（「士力疲敝す」構文断片）"
+  },
+  {
+   "word": "士卒恐懼",
+   "rank": 1850,
+   "freq": 2,
+   "exclude_reason": "404（「士卒恐懼し」構文断片）"
+  },
+  {
+   "word": "大中四年",
+   "rank": 1851,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「大中四年」）"
+  },
+  {
+   "word": "大要何如",
+   "rank": 1852,
+   "freq": 2,
+   "exclude_reason": "404（「大要何如」構文断片）"
+  },
+  {
+   "word": "大風甚雨",
+   "rank": 1853,
+   "freq": 2,
+   "exclude_reason": "404（「大風甚雨の利」構文断片）"
+  },
+  {
+   "word": "天下安定",
+   "rank": 1854,
+   "freq": 2,
+   "exclude_reason": "404（「天下安定し」構文断片）"
+  },
+  {
+   "word": "天下熙熙",
+   "rank": 1855,
+   "freq": 2,
+   "exclude_reason": "404（「天下熙熙として」構文断片）"
+  },
+  {
+   "word": "天下皆驚",
+   "rank": 1856,
+   "freq": 2,
+   "exclude_reason": "404（「天下皆驚く」構文断片）"
+  },
+  {
+   "word": "天地明察",
+   "rank": 1857,
+   "freq": 2,
+   "exclude_reason": "sense-mismatch（dict＝冲方丁の小説名义・语料＝天地を明察する古典义で対位せず）"
+  },
+  {
+   "word": "天地草昧",
+   "rank": 1858,
+   "freq": 2,
+   "exclude_reason": "404（「天地草昧にして」構文断片）"
+  },
+  {
+   "word": "天文三人",
+   "rank": 1859,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「天文三人」）"
+  },
+  {
+   "word": "天災地妖",
+   "rank": 1860,
+   "freq": 2,
+   "exclude_reason": "404（「天災地妖も」構文断片）"
+  },
+  {
+   "word": "天門開闔",
+   "rank": 1862,
+   "freq": 2,
+   "exclude_reason": "404（老子「天門開闔して」構文断片）"
+  },
+  {
+   "word": "太宗俛首",
+   "rank": 1863,
+   "freq": 2,
+   "exclude_reason": "404（「太宗俛首す」構文断片）"
+  },
+  {
+   "word": "太華夜碧",
+   "rank": 1864,
+   "freq": 2,
+   "exclude_reason": "404（「太華夜碧くして」構文断片）"
+  },
+  {
+   "word": "夫子喟然",
+   "rank": 1865,
+   "freq": 2,
+   "exclude_reason": "404（「夫子喟然として歎じて」構文断片）"
+  },
+  {
+   "word": "夫子莞爾",
+   "rank": 1866,
+   "freq": 2,
+   "exclude_reason": "404（「夫子莞爾として笑いて」構文断片）"
+  },
+  {
+   "word": "奇正皆得",
+   "rank": 1867,
+   "freq": 2,
+   "exclude_reason": "404（「奇正皆得るは」構文断片）"
+  },
+  {
+   "word": "契苾何力",
+   "rank": 1868,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（唐の蕃将义・国語辞書条目なし）"
+  },
+  {
+   "word": "妻子臣妾",
+   "rank": 1869,
+   "freq": 2,
+   "exclude_reason": "404（「妻子臣妾は」構文断片）"
+  },
+  {
+   "word": "子服景伯",
+   "rank": 1871,
+   "freq": 2,
+   "exclude_reason": "機械区のみ（ウィキペディア小見出し辞書・国語辞書条目なし）"
+  },
+  {
+   "word": "子桑伯子",
+   "rank": 1872,
+   "freq": 2,
+   "exclude_reason": "404（論語の人名「子桑伯子」）"
+  },
+  {
+   "word": "子程子曰",
+   "rank": 1873,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「子程子曰く」）"
+  },
+  {
+   "word": "子路君子",
+   "rank": 1874,
+   "freq": 2,
+   "exclude_reason": "404（「子路君子を問う」構文断片）"
+  },
+  {
+   "word": "存亡禍福",
+   "rank": 1875,
+   "freq": 2,
+   "exclude_reason": "404（「存亡禍福は皆己に在る」構文断片）"
+  },
+  {
+   "word": "孟武伯問",
+   "rank": 1876,
+   "freq": 2,
+   "exclude_reason": "404（「孟武伯問う」構文断片）"
+  },
+  {
+   "word": "孟献子曰",
+   "rank": 1877,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「孟献子曰く」）"
+  },
+  {
+   "word": "守車一隊",
+   "rank": 1878,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「守車一隊」）"
+  },
+  {
+   "word": "尊卑相若",
+   "rank": 1879,
+   "freq": 2,
+   "exclude_reason": "404（「尊卑相若き」構文断片）"
+  },
+  {
+   "word": "左右中軍",
+   "rank": 1880,
+   "freq": 2,
+   "exclude_reason": "404（「左右中軍、皆分職有り」構文断片）"
+  },
+  {
+   "word": "左右二歩",
+   "rank": 1881,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「左右二歩」）"
+  },
+  {
+   "word": "左右六歩",
+   "rank": 1882,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「左右六歩」）"
+  },
+  {
+   "word": "左右四歩",
+   "rank": 1883,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「左右四歩」）"
+  },
+  {
+   "word": "左右皆泣",
+   "rank": 1884,
+   "freq": 2,
+   "exclude_reason": "404（「左右皆泣き」構文断片）"
+  },
+  {
+   "word": "巫峽千尋",
+   "rank": 1886,
+   "freq": 2,
+   "exclude_reason": "404（「巫峽千尋にして」構文断片）"
+  },
+  {
+   "word": "巫蠱左道",
+   "rank": 1887,
+   "freq": 2,
+   "exclude_reason": "404（「巫蠱左道」構文断片）"
+  },
+  {
+   "word": "平原君曰",
+   "rank": 1888,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「平原君曰く」）"
+  },
+  {
+   "word": "幽鳥相逐",
+   "rank": 1890,
+   "freq": 2,
+   "exclude_reason": "404（「幽鳥相逐う」構文断片）"
+  },
+  {
+   "word": "弱卒車騎",
+   "rank": 1891,
+   "freq": 2,
+   "exclude_reason": "404（六韜「弱卒車騎」構文断片）"
+  },
+  {
+   "word": "強弩六千",
+   "rank": 1892,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「強弩六千」）"
+  },
+  {
+   "word": "強弩材士",
+   "rank": 1893,
+   "freq": 2,
+   "exclude_reason": "404（「強弩材士」構文断片）"
+  },
+  {
+   "word": "強弩矛戟",
+   "rank": 1894,
+   "freq": 2,
+   "exclude_reason": "404（六韜「強弩矛戟」構文断片）"
+  },
+  {
+   "word": "強弱相虜",
+   "rank": 1895,
+   "freq": 2,
+   "exclude_reason": "404（「強弱相虜めて」構文断片）"
+  },
+  {
+   "word": "強梁多力",
+   "rank": 1896,
+   "freq": 2,
+   "exclude_reason": "404（「強梁多力にして」構文断片）"
+  },
+  {
+   "word": "形容枯槁",
+   "rank": 1897,
+   "freq": 2,
+   "exclude_reason": "国語辞書条目なし（楚辞「形容枯槁す」構文断片）"
+  },
+  {
+   "word": "役財驕溢",
+   "rank": 1898,
+   "freq": 2,
+   "exclude_reason": "404（「役財驕溢し」構文断片）"
+  },
+  {
+   "word": "微妙玄通",
+   "rank": 1899,
+   "freq": 2,
+   "exclude_reason": "404（老子「微妙玄通」構文断片）"
+  },
+  {
+   "word": "志士仁人",
+   "rank": 1900,
+   "freq": 2,
+   "exclude_reason": "404（論語「志士仁人は」構文断片）"
+  },
+  {
+   "word": "志趣驕逸",
+   "rank": 1901,
+   "freq": 2,
+   "exclude_reason": "404（「志趣驕逸す」構文断片）"
+  },
+  {
+   "word": "怠傲失惑",
+   "rank": 1902,
+   "freq": 2,
+   "exclude_reason": "404（「怠傲失惑す」構文断片）"
+  },
+  {
+   "word": "愚夫蠢婦",
+   "rank": 1903,
+   "freq": 2,
+   "exclude_reason": "404（「愚夫蠢婦も」構文断片）"
+  },
+  {
+   "word": "戟楯蔽櫓",
+   "rank": 1904,
+   "freq": 2,
+   "exclude_reason": "404（孫子「戟楯蔽櫓」構文断片）"
+  },
+  {
+   "word": "戟櫓二千",
+   "rank": 1905,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「戟櫓二千」）"
+  },
+  {
+   "word": "所謂大臣",
+   "rank": 1907,
+   "freq": 2,
+   "exclude_reason": "404（「所謂大臣とは」構文断片）"
+  },
+  {
+   "word": "所謂陰謀",
+   "rank": 1908,
+   "freq": 2,
+   "exclude_reason": "404（「所謂陰謀なり」構文断片）"
+  },
+  {
+   "word": "技巧華飾",
+   "rank": 1909,
+   "freq": 2,
+   "exclude_reason": "404（「技巧華飾を為し」構文断片）"
+  },
+  {
+   "word": "擗踊哭泣",
+   "rank": 1911,
+   "freq": 2,
+   "exclude_reason": "404（孝経「擗踊哭泣して」構文断片）"
+  },
+  {
+   "word": "攻守皆得",
+   "rank": 1912,
+   "freq": 2,
+   "exclude_reason": "404（「攻守皆得るは」構文断片）"
+  },
+  {
+   "word": "教化陵夷",
+   "rank": 1913,
+   "freq": 2,
+   "exclude_reason": "404（「教化陵夷し」構文断片）"
+  },
+  {
+   "word": "敵人夜来",
+   "rank": 1914,
+   "freq": 2,
+   "exclude_reason": "404（「敵人夜来り」構文断片）"
+  },
+  {
+   "word": "敵人恐懼",
+   "rank": 1915,
+   "freq": 2,
+   "exclude_reason": "404（「敵人恐懼し」構文断片）"
+  },
+  {
+   "word": "敵人開闔",
+   "rank": 1916,
+   "freq": 2,
+   "exclude_reason": "404（孫子「敵人開闔すれば」構文断片）"
+  },
+  {
+   "word": "敵人驚動",
+   "rank": 1917,
+   "freq": 2,
+   "exclude_reason": "404（「敵人驚動すれば」構文断片）"
+  },
+  {
+   "word": "文史星暦",
+   "rank": 1918,
+   "freq": 2,
+   "exclude_reason": "404（「文史星暦、卜祝の間に近し」構文断片）"
+  },
+  {
+   "word": "斥候懈怠",
+   "rank": 1919,
+   "freq": 2,
+   "exclude_reason": "404（「斥候懈怠し」構文断片）"
+  },
+  {
+   "word": "方七百里",
+   "rank": 1920,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「方七百里」）"
+  },
+  {
+   "word": "日月星宿",
+   "rank": 1921,
+   "freq": 2,
+   "exclude_reason": "404（列子「日月星宿も」構文断片）"
+  },
+  {
+   "word": "明白四達",
+   "rank": 1922,
+   "freq": 2,
+   "exclude_reason": "404（老子「明白四達して」構文断片）"
+  },
+  {
+   "word": "晦盲否塞",
+   "rank": 1923,
+   "freq": 2,
+   "exclude_reason": "404（「晦盲否塞」構文断片）"
+  },
+  {
+   "word": "曼曼綿綿",
+   "rank": 1924,
+   "freq": 2,
+   "exclude_reason": "404（六韜「曼曼綿綿たるも」構文断片）"
+  },
+  {
+   "word": "月氏遁逃",
+   "rank": 1925,
+   "freq": 2,
+   "exclude_reason": "404（「月氏遁逃して」構文断片）"
+  },
+  {
+   "word": "村南村北",
+   "rank": 1926,
+   "freq": 2,
+   "exclude_reason": "404（詩語「村南村北」）"
+  },
+  {
+   "word": "来往千載",
+   "rank": 1927,
+   "freq": 2,
+   "exclude_reason": "404（「来往千載とは」構文断片）"
+  },
+  {
+   "word": "某甲某士",
+   "rank": 1928,
+   "freq": 2,
+   "exclude_reason": "404（「某甲某士、と」構文断片）"
+  },
+  {
+   "word": "樵汲五人",
+   "rank": 1929,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「樵汲五人」）"
+  },
+  {
+   "word": "死喪相救",
+   "rank": 1930,
+   "freq": 2,
+   "exclude_reason": "404（「死喪相救い」構文断片）"
+  },
+  {
+   "word": "死士三百",
+   "rank": 1931,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「死士三百」）"
+  },
+  {
+   "word": "死生契闊",
+   "rank": 1932,
+   "freq": 2,
+   "exclude_reason": "404（詩経「死生契闊」構文断片）"
+  },
+  {
+   "word": "民利百倍",
+   "rank": 1933,
+   "freq": 2,
+   "exclude_reason": "404（老子「民利百倍す」構文断片）"
+  },
+  {
+   "word": "水涸山阻",
+   "rank": 1934,
+   "freq": 2,
+   "exclude_reason": "404（「水涸山阻」構文断片）"
+  },
+  {
+   "word": "水理漩洑",
+   "rank": 1935,
+   "freq": 2,
+   "exclude_reason": "404（「水理漩洑して」構文断片）"
+  },
+  {
+   "word": "沃野千里",
+   "rank": 1936,
+   "freq": 2,
+   "exclude_reason": "404（「沃野千里」構文断片）"
+  },
+  {
+   "word": "沽酒市脯",
+   "rank": 1937,
+   "freq": 2,
+   "exclude_reason": "404（論語「沽酒市脯は食らわず」構文断片）"
+  },
+  {
+   "word": "法算二人",
+   "rank": 1938,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「法算二人」）"
+  },
+  {
+   "word": "泣数行下",
+   "rank": 1939,
+   "freq": 2,
+   "exclude_reason": "404（「泣数行下る」構文断片）"
+  },
+  {
+   "word": "流鶯比隣",
+   "rank": 1940,
+   "freq": 2,
+   "exclude_reason": "404（「流鶯比隣す」構文断片）"
+  },
+  {
+   "word": "淑人君子",
+   "rank": 1941,
+   "freq": 2,
+   "exclude_reason": "404（詩経「淑人君子」構文断片）"
+  },
+  {
+   "word": "澹台滅明",
+   "rank": 1943,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（孔子の弟子义・国語辞書条目なし）"
+  },
+  {
+   "word": "炊子十人",
+   "rank": 1944,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「炊子十人」）"
+  },
+  {
+   "word": "父子相保",
+   "rank": 1945,
+   "freq": 2,
+   "exclude_reason": "404（「父子相保てり」構文断片）"
+  },
+  {
+   "word": "父子相夷",
+   "rank": 1946,
+   "freq": 2,
+   "exclude_reason": "404（孟子「父子相夷うなり」構文断片）"
+  },
+  {
+   "word": "率長一人",
+   "rank": 1947,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「率長一人」）"
+  },
+  {
+   "word": "王子敬云",
+   "rank": 1949,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「王子敬云う」）"
+  },
+  {
+   "word": "王韶之少",
+   "rank": 1950,
+   "freq": 2,
+   "exclude_reason": "404（「王韶之少きとき」構文断片）"
+  },
+  {
+   "word": "田里相伍",
+   "rank": 1951,
+   "freq": 2,
+   "exclude_reason": "404（「田里相伍するは」構文断片）"
+  },
+  {
+   "word": "甲冑矢弩",
+   "rank": 1952,
+   "freq": 2,
+   "exclude_reason": "404（孫子「甲冑矢弩」構文断片）"
+  },
+  {
+   "word": "甲士万人",
+   "rank": 1953,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「甲士万人」）"
+  },
+  {
+   "word": "甲士三人",
+   "rank": 1954,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「甲士三人」）"
+  },
+  {
+   "word": "疏雨相過",
+   "rank": 1955,
+   "freq": 2,
+   "exclude_reason": "404（「疏雨相過ぐ」構文断片）"
+  },
+  {
+   "word": "益州疲弊",
+   "rank": 1956,
+   "freq": 2,
+   "exclude_reason": "404（出師表「益州疲弊せり」構文断片）"
+  },
+  {
+   "word": "矛戟扶胥",
+   "rank": 1958,
+   "freq": 2,
+   "exclude_reason": "404（六韜「矛戟扶胥の軽車」構文断片）"
+  },
+  {
+   "word": "矛楯二千",
+   "rank": 1959,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「矛楯二千」）"
+  },
+  {
+   "word": "破車罷馬",
+   "rank": 1960,
+   "freq": 2,
+   "exclude_reason": "404（孫子「破車罷馬」構文断片）"
+  },
+  {
+   "word": "社稷安寧",
+   "rank": 1961,
+   "freq": 2,
+   "exclude_reason": "404（「社稷安寧なり」構文断片）"
+  },
+  {
+   "word": "禁舎開塞",
+   "rank": 1962,
+   "freq": 2,
+   "exclude_reason": "404（「禁舎開塞に明らかに」構文断片）"
+  },
+  {
+   "word": "禾黍油油",
+   "rank": 1963,
+   "freq": 2,
+   "exclude_reason": "404（「禾黍油油たり」構文断片）"
+  },
+  {
+   "word": "空碧悠悠",
+   "rank": 1964,
+   "freq": 2,
+   "exclude_reason": "404（「空碧悠悠たり」構文断片）"
+  },
+  {
+   "word": "筆硯紙墨",
+   "rank": 1965,
+   "freq": 2,
+   "exclude_reason": "404（「筆硯紙墨、皆精良を極む」構文断片）"
+  },
+  {
+   "word": "管仲貧困",
+   "rank": 1966,
+   "freq": 2,
+   "exclude_reason": "404（「管仲貧困、常に鮑叔を欺く」構文断片）"
+  },
+  {
+   "word": "紛紛渺渺",
+   "rank": 1967,
+   "freq": 2,
+   "exclude_reason": "404（「紛紛渺渺として」構文断片）"
+  },
+  {
+   "word": "綱紀穨阤",
+   "rank": 1968,
+   "freq": 2,
+   "exclude_reason": "404（「綱紀穨阤す」構文断片）"
+  },
+  {
+   "word": "緇車騎寇",
+   "rank": 1969,
+   "freq": 2,
+   "exclude_reason": "404（六韜「緇車騎寇、一に電車と名づく」構文断片）"
+  },
+  {
+   "word": "縦横相去",
+   "rank": 1970,
+   "freq": 2,
+   "exclude_reason": "404（「縦横相去ること」構文断片）"
+  },
+  {
+   "word": "美色珍玩",
+   "rank": 1971,
+   "freq": 2,
+   "exclude_reason": "404（「美色珍玩」構文断片）"
+  },
+  {
+   "word": "羔裘玄冠",
+   "rank": 1972,
+   "freq": 2,
+   "exclude_reason": "404（論語「羔裘玄冠しては」構文断片）"
+  },
+  {
+   "word": "羽翼四人",
+   "rank": 1973,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「羽翼四人」）"
+  },
+  {
+   "word": "股肱四人",
+   "rank": 1974,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「股肱四人」）"
+  },
+  {
+   "word": "腹心一人",
+   "rank": 1975,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「腹心一人」）"
+  },
+  {
+   "word": "臣等不肖",
+   "rank": 1976,
+   "freq": 2,
+   "exclude_reason": "404（「臣等不肖なり」構文断片）"
+  },
+  {
+   "word": "芳草鮮美",
+   "rank": 1977,
+   "freq": 2,
+   "exclude_reason": "404（「芳草鮮美にして」構文断片）"
+  },
+  {
+   "word": "英俊烏集",
+   "rank": 1978,
+   "freq": 2,
+   "exclude_reason": "404（「英俊烏集す」構文断片）"
+  },
+  {
+   "word": "菉竹猗猗",
+   "rank": 1979,
+   "freq": 2,
+   "exclude_reason": "404（詩経「菉竹猗猗たり」構文断片）"
+  },
+  {
+   "word": "落英繽紛",
+   "rank": 1980,
+   "freq": 2,
+   "exclude_reason": "404（「落英繽紛たり」構文断片）"
+  },
+  {
+   "word": "蓄積饒多",
+   "rank": 1981,
+   "freq": 2,
+   "exclude_reason": "404（「蓄積饒多にして」構文断片）"
+  },
+  {
+   "word": "虚論高議",
+   "rank": 1983,
+   "freq": 2,
+   "exclude_reason": "404（「虚論高議して」構文断片）"
+  },
+  {
+   "word": "衆人皆酔",
+   "rank": 1984,
+   "freq": 2,
+   "exclude_reason": "404（楚辞「衆人皆酔わば」構文断片）"
+  },
+  {
+   "word": "諄諄翕翕",
+   "rank": 1985,
+   "freq": 2,
+   "exclude_reason": "404（孫子「諄諄翕翕として」構文断片）"
+  },
+  {
+   "word": "論議談語",
+   "rank": 1986,
+   "freq": 2,
+   "exclude_reason": "404（「論議談語し」構文断片）"
+  },
+  {
+   "word": "諸葛亮言",
+   "rank": 1987,
+   "freq": 2,
+   "exclude_reason": "404（「諸葛亮言う」構文断片）"
+  },
+  {
+   "word": "諸部連繞",
+   "rank": 1988,
+   "freq": 2,
+   "exclude_reason": "404（「諸部連繞す」構文断片）"
+  },
+  {
+   "word": "謀士五人",
+   "rank": 1989,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「謀士五人」）"
+  },
+  {
+   "word": "謝太傅云",
+   "rank": 1990,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部「謝太傅云う」）"
+  },
+  {
+   "word": "越王句践",
+   "rank": 1991,
+   "freq": 2,
+   "exclude_reason": "404（「越王句践、余兵を以て」構文断片）"
+  },
+  {
+   "word": "車騎鋭士",
+   "rank": 1992,
+   "freq": 2,
+   "exclude_reason": "404（「車騎鋭士、堅く吾が後ろに」構文断片）"
+  },
+  {
+   "word": "載祀六百",
+   "rank": 1993,
+   "freq": 2,
+   "exclude_reason": "404（「載祀六百」構文断片）"
+  },
+  {
+   "word": "迅雷風烈",
+   "rank": 1994,
+   "freq": 2,
+   "exclude_reason": "404（論語「迅雷風烈には必ず変ず」構文断片）"
+  },
+  {
+   "word": "通才二人",
+   "rank": 1995,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「通才二人」）"
+  },
+  {
+   "word": "通糧四人",
+   "rank": 1996,
+   "freq": 2,
+   "exclude_reason": "404（数え構文「通糧四人」）"
+  },
+  {
+   "word": "進退盈縮",
+   "rank": 1997,
+   "freq": 2,
+   "exclude_reason": "404（「進退盈縮、時と変化す」構文断片）"
+  },
+  {
+   "word": "邦畿千里",
+   "rank": 1998,
+   "freq": 2,
+   "exclude_reason": "404（詩経「邦畿千里」構文断片）"
+  },
+  {
+   "word": "郊望禘嘗",
+   "rank": 1999,
+   "freq": 2,
+   "exclude_reason": "404（「郊望禘嘗するは」構文断片）"
+  }
+ ]
+}

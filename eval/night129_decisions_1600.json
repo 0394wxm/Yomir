@@ -1,0 +1,364 @@
+{
+ "start": 1600,
+ "note": "N129 batch rank 1600-1649: 2 in (noun 0/proper 2/verb 0/modifier 0/function 0) / 48 out",
+ "decisions": [
+  {
+   "word": "定公曰",
+   "rank": 1600,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「定公曰く」）"
+  },
+  {
+   "word": "宰我出",
+   "rank": 1601,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「宰我出づ」構文断片）"
+  },
+  {
+   "word": "寵辱驚",
+   "rank": 1602,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「寵辱驚くが若く」構文断片）"
+  },
+  {
+   "word": "小人窮",
+   "rank": 1603,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「小人窮すれば」構文断片）"
+  },
+  {
+   "word": "小子何",
+   "rank": 1604,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「小子何ぞ」構文断片）"
+  },
+  {
+   "word": "少師陽",
+   "rank": 1605,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（論語の人名「少師陽」）"
+  },
+  {
+   "word": "屈原既",
+   "rank": 1606,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「屈原既に放たれて」構文断片）"
+  },
+  {
+   "word": "山河在",
+   "rank": 1607,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「山河在り」構文断片）"
+  },
+  {
+   "word": "山谷云",
+   "rank": 1608,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「山谷云う」）"
+  },
+  {
+   "word": "帝嚳崩",
+   "rank": 1609,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「帝嚳崩じて」構文断片）"
+  },
+  {
+   "word": "帝摯立",
+   "rank": 1610,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「帝摯立ちて」構文断片）"
+  },
+  {
+   "word": "帝顓頊",
+   "rank": 1611,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（人名「帝顓頊」）"
+  },
+  {
+   "word": "師冕出",
+   "rank": 1612,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「師冕出づ」構文断片）"
+  },
+  {
+   "word": "師冕見",
+   "rank": 1613,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「師冕見ゆ」構文断片）"
+  },
+  {
+   "word": "平原君",
+   "rank": 1614,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "proper",
+   "reading": "へいげんくん",
+   "meaning": "戦国趙の公子趙勝。戦国四君の一。食客三千を養った。",
+   "dict_evidence": "weblio デジタル大辞泉；へいげん‐くん【平原君】；読み方：へいげんくん（cand_1614_平原君.txt）",
+   "corpus_evidence": "golden_8165 2行。例 eidatsu-2「ん。特だに其の末の見るるのみに非ず、と。平原君、竟に毛遂と偕にす。」"
+  },
+  {
+   "word": "幸姫曰",
+   "rank": 1615,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「幸姫曰く」）"
+  },
+  {
+   "word": "庶人議",
+   "rank": 1616,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「庶人議せず」構文断片）"
+  },
+  {
+   "word": "康子曰",
+   "rank": 1617,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「康子曰く」）"
+  },
+  {
+   "word": "廉将軍",
+   "rank": 1618,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「廉将軍を視ること」構文断片）"
+  },
+  {
+   "word": "廉頗曰",
+   "rank": 1619,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「廉頗曰く」）"
+  },
+  {
+   "word": "弟子入",
+   "rank": 1620,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「弟子入りて」構文断片）"
+  },
+  {
+   "word": "弥〻堅",
+   "rank": 1621,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「弥〻堅し」構文断片）"
+  },
+  {
+   "word": "弥〻高",
+   "rank": 1622,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「弥〻高く」構文断片）"
+  },
+  {
+   "word": "張僧繇",
+   "rank": 1623,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "proper",
+   "reading": "ちょうそうよう",
+   "meaning": "南朝梁の画家。没骨画法を创始したと伝わる。",
+   "dict_evidence": "weblio デジタル大辞泉；ちょう‐そうよう〔チヤウソウエウ〕【張僧繇】；読み方：ちょうそうよう（cand_1623_張僧繇.txt）",
+   "corpus_evidence": "golden_8165 2行。例 garyo-1「張僧繇は、呉中の人なり。」"
+  },
+  {
+   "word": "従者病",
+   "rank": 1624,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「従者病みて」構文断片）"
+  },
+  {
+   "word": "得意曰",
+   "rank": 1625,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「得意曰く」）"
+  },
+  {
+   "word": "循循然",
+   "rank": 1626,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「循循然として善く人を誘う」構文断片）"
+  },
+  {
+   "word": "怒髪上",
+   "rank": 1627,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「怒髪上りて」構文断片）"
+  },
+  {
+   "word": "怨言無",
+   "rank": 1628,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（X+無 構文断片「怨言無かりき」）"
+  },
+  {
+   "word": "恂恂如",
+   "rank": 1629,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「恂恂如たり」構文断片）"
+  },
+  {
+   "word": "恵王曰",
+   "rank": 1630,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「恵王曰く」）"
+  },
+  {
+   "word": "悲風多",
+   "rank": 1631,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「悲風多く」構文断片）"
+  },
+  {
+   "word": "成何曰",
+   "rank": 1632,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「成何曰く」）"
+  },
+  {
+   "word": "所謂人",
+   "rank": 1633,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「所謂人を形せしむる者」構文断片）"
+  },
+  {
+   "word": "所謂知",
+   "rank": 1634,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「所謂知を致すは」構文断片）"
+  },
+  {
+   "word": "扁鵲曰",
+   "rank": 1635,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「扁鵲曰く」）"
+  },
+  {
+   "word": "抑〻之",
+   "rank": 1636,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「抑〻之を与えたるか」構文断片）"
+  },
+  {
+   "word": "教道明",
+   "rank": 1637,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「教道明らかならず」構文断片）"
+  },
+  {
+   "word": "数千里",
+   "rank": 1638,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「数千里」）"
+  },
+  {
+   "word": "敵人我",
+   "rank": 1639,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「敵人我が糧道を絶つ」構文断片）"
+  },
+  {
+   "word": "文侯曰",
+   "rank": 1640,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「文侯曰く」）"
+  },
+  {
+   "word": "文王既",
+   "rank": 1641,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「文王既に没し」構文断片）"
+  },
+  {
+   "word": "斉衰者",
+   "rank": 1642,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「斉衰者を見れば」構文断片）"
+  },
+  {
+   "word": "新令尹",
+   "rank": 1643,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「新令尹に告ぐ」構文断片）"
+  },
+  {
+   "word": "日月逝",
+   "rank": 1644,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「日月逝けり」構文断片）"
+  },
+  {
+   "word": "旧令尹",
+   "rank": 1645,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「旧令尹の政」構文断片）"
+  },
+  {
+   "word": "明日遂",
+   "rank": 1646,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「明日遂に行る」構文断片）"
+  },
+  {
+   "word": "春服既",
+   "rank": 1647,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「春服既に成る」構文断片）"
+  },
+  {
+   "word": "晏子見",
+   "rank": 1648,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「晏子見ゆ」構文断片）"
+  },
+  {
+   "word": "晨門曰",
+   "rank": 1649,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「晨門曰く」）"
+  }
+ ]
+}

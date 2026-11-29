@@ -14,12 +14,12 @@ from backend.glossary_lexicon import GLOSSARY_LEXICON  # noqa: E402
 import backend.glossary_lexicon_extra as _extra_mod  # noqa: E402
 from backend.glossary_lexicon_extra2 import LEXICON_EXTRA2, _ORDERED_ALL  # noqa: E402
 
-# N129 累計（批 1: 241・批 2: +248＝489）
+# N129 累計（批 1: 241・批 2: +248・批 3: +29＝518）
 N_BASE = 498          # N127 死条目 2 削除（old 207＋extra 291）
 N_EXTRA2_PRE = 1031   # N79〜N89 追加済み
-N_N129 = 489          # N129 批 1-2 累計収録
-N_EXTRA2 = N_EXTRA2_PRE + N_N129   # 1520
-N_TOTAL = 1529 + N_N129            # 2018
+N_N129 = 518          # N129 批 1-3 累計収録
+N_EXTRA2 = N_EXTRA2_PRE + N_N129   # 1549
+N_TOTAL = 1529 + N_N129            # 2047
 
 
 def test_n129_lexicon_totals():
