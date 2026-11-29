@@ -102,7 +102,7 @@ def test_full_domain_only_two_rows_lock():
     assert sim["guard_miss_c4"] == ["shiki050-4"]
     # 行分类・词库・基线（N104 链尾）不動
     assert sim["class"] == {"engine": 7916, "echo": 30, "rerun": 218, "no_tail": 1}
-    assert sim["lexicon"]["ordered_all"] == 1531
+    assert sim["lexicon"]["ordered_all"] == 1531  # N107 時点の記録値（night107_sim.json は凍結归档・実库は N127 死条目 2 削除で 1529＝test_night127_dead_entries）
     assert abs(sim["baseline"]["avg4000"] - 13.460) <= 0.0005
     assert abs(sim["baseline"]["avg8165"] - 13.467) <= 0.0005
 
