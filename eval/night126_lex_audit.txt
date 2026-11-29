@@ -1,0 +1,67 @@
+== night126_lex_audit（N126 旧账逐項在庫核・assert-only） ==
+verdict: PASS (fails=0)
+S3 gate: core 500 (old 209) + extra 291 + extra2 1031 = ordered 1531
+#1 N79 同語彙 3: 而る後(在庫),而ち(在庫),何如(在庫)
+#1 N79 Wikipedia 8: 昭王(在庫),秦王(在庫),景公(在庫),恵王(在庫),司馬法(在庫),鮑叔(在庫),玉関(在庫),十万(在庫)
+#1 in_stock = 11 / 11
+#2 N80 Wikipedia-only 4: n_named 4 / excluded_ok 4
+   令尹 in_stock=False excluded=True | weblio 辞書区=Wikipedia のみ（令尹＝楚の官名）。N79 待拍板路子（Wikipedia 采録）
+   元王 in_stock=False excluded=True | weblio 辞書区=Wikipedia のみ（周の元王＝专名）。N79 待拍板路子本夜未承認のため保守排除
+   宰我 in_stock=False excluded=True | weblio 辞書区=Wikipedia のみ（宰我＝孔子弟子 专名）。N79 待拍板路子本夜未承認のため保守排
+   大象 in_stock=False excluded=True | weblio 辞書区=Wikipedia のみ（老子「大象無形」哲学語）。N79 待拍板路子本夜未承認のため保守
+#3 N82 Wikipedia-only 20: n_named 20 / excluded_ok 20
+   斉王 in_stock=False excluded=True | weblio 国語辞書条目なし、Wikipedia のみ＝保守排除（N80 令尹・元王 先例——後日承認なら翻案
+   昌意 in_stock=False excluded=True | weblio 国語辞書条目なし、Wikipedia のみ＝保守排除（N80 先例——後日承認なら翻案可）。人名 
+   江城 in_stock=False excluded=True | weblio 国語辞書条目なし、Wikipedia のみ＝保守排除（後日承認なら翻案可）。漢詩語「江城」。
+   江声 in_stock=False excluded=True | weblio 国語辞書条目なし、Wikipedia のみ＝保守排除（後日承認なら翻案可）。漢詩語「江声」。
+   江海 in_stock=False excluded=True | weblio 国語辞書条目なし、Wikipedia のみ＝保守排除（後日承認なら翻案可）。漢文語「江海」（老子）
+   清江 in_stock=False excluded=True | weblio 国語辞書条目なし、Wikipedia のみ＝保守排除。漢詩語「清江」——後日承認なら翻案可。
+   終南 in_stock=False excluded=True | weblio 国語辞書条目なし、Wikipedia のみ＝保守排除。漢詩の山名 終南（終南山）——後日承認なら翻
+   趙王 in_stock=False excluded=True | weblio 国語辞書条目なし、Wikipedia のみ＝保守排除（N80 令尹・元王 先例——後日承認なら翻案
+   高辛 in_stock=False excluded=True | weblio 国語辞書条目なし、Wikipedia のみ＝保守排除（N80 先例——後日承認なら翻案可）。人名 
+   高樹 in_stock=False excluded=True | weblio 国語辞書条目なし（src=高樹郷＝台湾の郷）＝別義＋Wikipedia のみ＝保守排除。漢詩語「高
+   黄鶴 in_stock=False excluded=True | weblio 辞書区=近代文学作品名辞典のみ（別義）＋Wikipedia のみ＝保守排除。崔顥黄鶴楼の詩語 黄鶴
+   武城 in_stock=False excluded=True | weblio 国語辞書条目なし（src=武城県、Wikipedia 区のみ）＝保守排除。論語の魯の邑 武城——後
+   武陵 in_stock=False excluded=True | weblio 辞書区=三国志小事典のみ（読み方・释义不載）＋Wikipedia のみ＝保守排除。桃花源記の武陵—
+   司馬穣苴 in_stock=False excluded=True | weblio 国語辞書条目なし、Wikipedia のみ＝保守排除。人名 司馬穣苴（史記司馬穣苴列伝）——後日承
+   李将軍 in_stock=False excluded=True | weblio 国語辞書条目なし、Wikipedia のみ＝保守排除。史記の呼称 李将軍（李広）——後日承認なら翻
+   公子糾 in_stock=False excluded=True | weblio 国語辞書条目なし、Wikipedia のみ＝保守排除（N80 先例）。人名 公子糾（斉の公子）——
+   夏后氏 in_stock=False excluded=True | weblio 国語辞書条目なし、Wikipedia のみ＝保守排除。王朝呼称 夏后氏——後日承認なら翻案可。
+   飛将 in_stock=False excluded=True | weblio 国語辞書条目なし、Wikipedia のみ＝保守排除。王昌齢の詩語「飛将」（飛将軍李広）——後日承
+   桑乾 in_stock=False excluded=True | weblio 辞書区=三国志小事典のみ（読み方・释义不載）。漢詩の河名 桑乾（桑乾河）——保守排除。
+   尾生 in_stock=False excluded=True | weblio 辞書区=地名辞典のみ（日本の地名）＝別義、人物義は Wikipedia のみ＝保守排除（N80 宰
+#4 N89 Wikipedia-only 10: n_named 10 / excluded_ok 10
+   一経 in_stock=False excluded=True | Wikipedia のみ保守排除（一経＝一つの経書、語料义は翻案可を注明・N80 令尹 同例）
+   上六 in_stock=False excluded=True | Wikipedia のみ保守排除（易経爻名・翻案可を注明）
+   上将 in_stock=False excluded=True | Wikipedia のみ保守排除（上将軍義・翻案可を注明）
+   予譲 in_stock=False excluded=True | Wikipedia のみ保守排除（人名 豫譲・翻案可を注明・N80 令尹 同例）
+   劉氏 in_stock=False excluded=True | Wikipedia のみ保守排除（漢の劉氏・翻案可を注明）
+   北人 in_stock=False excluded=True | Wikipedia のみ保守排除（世説語・翻案可を注明）
+   太清 in_stock=False excluded=True | Wikipedia のみ保守排除（天空义・翻案可を注明）
+   南斗 in_stock=False excluded=True | Wikipedia のみ保守排除（星宿名・翻案可を注明）
+   宣王 in_stock=False excluded=True | Wikipedia のみ保守排除（斉の宣王等・翻案可を注明）
+   小白 in_stock=False excluded=True | 機械区のみ（ウィキペディア小見出し・人名 小白＝斉桓公）
+#4 N89 未許可専門辞書 18: n_named 18 / excluded_ok 18
+   南湖 in_stock=False excluded=True | 専門辞典（河川・湖沼名辞典）のみ・未許可（N82 許可済みは実用日本語表現・植物名のみ）
+   城池 in_stock=False excluded=True | sense-mismatch・専門辞典（河川・湖沼名辞典）のみ：読み シロイケ＝日本の地名で语料（城壁と濠）と対
+   北門 in_stock=False excluded=True | 専門辞典（地名辞典）のみ・読み キタモンで语料（北の城門・商君書）と対位せず
+   十里 in_stock=False excluded=True | 専門辞典（地名辞典）のみ（地名義）で语料（十里の堤＝距離）と対位せず・未許可
+   堂前 in_stock=False excluded=True | sense-mismatch・専門辞典（地名辞典）のみ：読み ドウマエ＝日本地名で语料（堂の前）と対位せず・未許
+   大林 in_stock=False excluded=True | sense-mismatch・専門辞典（地名辞典）のみ：読み オオバヤシ＝日本地名で语料（大きな林・六韜）と対位
+   原上 in_stock=False excluded=True | sense-mismatch・専門辞典（地名辞典）のみ：読み ハルガミ＝日本の地名で语料（原の上）と対位せず・未
+   国門 in_stock=False excluded=True | 名字辞典のみ（名字義）で语料（国の城門・尉繚子）と対位せず・未許可
+   三勝 in_stock=False excluded=True | 専門辞典（隠語大辞典）のみ・読み さんかつ 不審で语料「兵の三勝」と义一致を確認できず（N82 専門辞典は语料义
+   五火 in_stock=False excluded=True | 専門辞典（隠語大辞典）のみ・読み こび／ごび 不審で语料（孫子 五火の変）と読み义一致を確認できず
+   六四 in_stock=False excluded=True | 専門辞典（隠語大辞典）のみ・読み むし 不審で语料（易経爻名）と义一致を確認できず
+   六寸 in_stock=False excluded=True | 専門辞典（隠語大辞典）のみ（長さ六寸・実用日本語表現・植物名辞典以外の専門辞典は未許可）
+   夷道 in_stock=False excluded=True | sense-mismatch・専門辞典（三国志小事典）のみ＝地名夷道县、语料＝老子「夷道は纇なるが若し」（平坦な
+   居延 in_stock=False excluded=True | 専門辞典（三国志小事典）のみ＝地名居延・未許可（翻案可を注明）
+   共工 in_stock=False excluded=True | 専門辞典（世界宗教用語大事典）のみ・N82 許可済み専門辞典（実用日本語表現・植物名）以外は未許可（翻案可を注明
+   大尊 in_stock=False excluded=True | 専門辞典（世界宗教用語大事典）のみ＝日本神名おおさざきのみこと、语料（大いなる尊位）と sense-mismat
+   人未 in_stock=False excluded=True | 短編小説作品名辞典のみ・语料は「人未だ」構文断片
+   三山 in_stock=False excluded=True | 新語時事用語辞典（現代コブト）のみで国語辞書条目なし・语料（蓬莱方丈瀛洲の仙山义）と不一致、Wikipedia 
+#5 死条目: 鼓腹撃壌(在庫=True,corpus=0),三人虎(在庫=True,corpus=0),㡯(在庫=True,corpus=0),食ぶ(在庫=True,corpus=0),孟母断機(在庫=True,corpus=0)
+#6 玷く: idx135 在庫=True reading=おかす meaning=瑕をつける・傷つける（「之を玷く」）。 corpus(akujisenri-3)=True
+#7 活用形: 辞書形命中=['収拾す', '書'] / 連用形文本 hits=['書', 'つ'] / 活用行 hits=['過', 'ず'] → 未実施確認
+#8 六处: 乃ち(idx0,rTrue,nTrue,fTrue),孰(idx43,rTrue,nTrue,fTrue),牧す(idx69,rTrue,nTrue,fTrue),大いに(idx26,rTrue,nTrue,fTrue),一朝一夕(idx115,rTrue,nTrue,fTrue),利し(idx185,rTrue,nTrue,fTrue)
+Wikipedia-only 合計 = 34 (4+20+10)

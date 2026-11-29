@@ -1,0 +1,594 @@
+{
+ "script": "tools/night126_lex_audit.py",
+ "night": 126,
+ "mode": "旧账拍板群决策夜・词庫逐項在庫核（assert-only・不写归档）",
+ "verdict": "PASS",
+ "fails": [],
+ "items": {
+  "1": {
+   "group": "N79 同語彙 3＋Wikipedia 8（已入库）",
+   "homo3": [
+    {
+     "word": "而る後",
+     "reading": "しかるのち",
+     "dict_evidence_head": "weblio 実用日本語表現辞典「然る後 読み方：しかるのち」＝接続詞「そうしてから」（extra_",
+     "stock": true,
+     "verdict": "include"
+    },
+    {
+     "word": "而ち",
+     "reading": "すなわち",
+     "dict_evidence_head": "weblio デジタル大辞泉「すなわち【▽即ち／▽則ち／×乃ち】読み方：すなわち［接］つまり。まさし",
+     "stock": true,
+     "verdict": "include"
+    },
+    {
+     "word": "何如",
+     "reading": "いかん",
+     "dict_evidence_head": "weblio デジタル大辞泉「いか‐ん【如＝何／奈＝何】読み方：いかん」（cand_009_奈何.t",
+     "stock": true,
+     "verdict": "include"
+    }
+   ],
+   "wiki8": [
+    {
+     "word": "昭王",
+     "reading": "しょうおう",
+     "dict_evidence_head": "weblio ウィキペディア「昭王（しょうおう）は、東アジア世界において王に対して与えられた諡号の一",
+     "stock": true,
+     "verdict": "include"
+    },
+    {
+     "word": "秦王",
+     "reading": "しんおう",
+     "dict_evidence_head": "weblio ウィキペディア「秦王（しんおう）は、中国における諸侯王、あるいは地方政権の君主の王号」",
+     "stock": true,
+     "verdict": "include"
+    },
+    {
+     "word": "景公",
+     "reading": "けいこう",
+     "dict_evidence_head": "weblio ウィキペディア「景公（けいこう）は、中国の諸侯に対して贈られた諡号の一つ」（cand_",
+     "stock": true,
+     "verdict": "include"
+    },
+    {
+     "word": "恵王",
+     "reading": "けいおう",
+     "dict_evidence_head": "weblio ウィキペディア「恵王（けいおう）は、東アジア世界で王に対して与えられた諡号の一つ」（c",
+     "stock": true,
+     "verdict": "include"
+    },
+    {
+     "word": "司馬法",
+     "reading": "しばほう",
+     "dict_evidence_head": "weblio ウィキペディア「『司馬法』（しばほう）は、司馬穰苴によって書かれたとされる兵法書である",
+     "stock": true,
+     "verdict": "include"
+    },
+    {
+     "word": "鮑叔",
+     "reading": "ほうしゅく",
+     "dict_evidence_head": "weblio ウィキペディア「鮑叔（ほうしゅく）は、中国春秋時代の斉の政治家。姓は姒、氏は封地から鮑",
+     "stock": true,
+     "verdict": "include"
+    },
+    {
+     "word": "玉関",
+     "reading": "ぎょっかん",
+     "dict_evidence_head": "weblio Wiktionary日本語版「玉関（ぎょっかん）名詞：玉門関の略」（cand_469_",
+     "stock": true,
+     "verdict": "include"
+    },
+    {
+     "word": "十万",
+     "reading": "じゅうまん",
+     "dict_evidence_head": "weblio ウィキペディア「100000（十万、じゅうまん…）は、自然数また整数において、9999",
+     "stock": true,
+     "verdict": "include"
+    }
+   ],
+   "in_stock": 11
+  },
+  "2": {
+   "group": "#2 N80 Wikipedia-only",
+   "n_named": 4,
+   "excluded_ok": 4,
+   "note": null,
+   "rows": [
+    {
+     "word": "令尹",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 辞書区=Wikipedia のみ（令尹＝楚の官名）。N79 待拍板路子（Wikipedia 采録）は本夜未承認のため保守排除——後日承認なら翻案可"
+    },
+    {
+     "word": "元王",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 辞書区=Wikipedia のみ（周の元王＝专名）。N79 待拍板路子本夜未承認のため保守排除"
+    },
+    {
+     "word": "宰我",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 辞書区=Wikipedia のみ（宰我＝孔子弟子 专名）。N79 待拍板路子本夜未承認のため保守排除"
+    },
+    {
+     "word": "大象",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 辞書区=Wikipedia のみ（老子「大象無形」哲学語）。N79 待拍板路子本夜未承認のため保守排除"
+    }
+   ]
+  },
+  "3": {
+   "group": "#3 N82 Wikipedia-only",
+   "n_named": 20,
+   "excluded_ok": 20,
+   "note": null,
+   "rows": [
+    {
+     "word": "斉王",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 国語辞書条目なし、Wikipedia のみ＝保守排除（N80 令尹・元王 先例——後日承認なら翻案可）。呼称部「斉王」。"
+    },
+    {
+     "word": "昌意",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 国語辞書条目なし、Wikipedia のみ＝保守排除（N80 先例——後日承認なら翻案可）。人名 昌意（黄帝の子）。"
+    },
+    {
+     "word": "江城",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 国語辞書条目なし、Wikipedia のみ＝保守排除（後日承認なら翻案可）。漢詩語「江城」。"
+    },
+    {
+     "word": "江声",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 国語辞書条目なし、Wikipedia のみ＝保守排除（後日承認なら翻案可）。漢詩語「江声」。"
+    },
+    {
+     "word": "江海",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 国語辞書条目なし、Wikipedia のみ＝保守排除（後日承認なら翻案可）。漢文語「江海」（老子）。"
+    },
+    {
+     "word": "清江",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 国語辞書条目なし、Wikipedia のみ＝保守排除。漢詩語「清江」——後日承認なら翻案可。"
+    },
+    {
+     "word": "終南",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 国語辞書条目なし、Wikipedia のみ＝保守排除。漢詩の山名 終南（終南山）——後日承認なら翻案可。"
+    },
+    {
+     "word": "趙王",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 国語辞書条目なし、Wikipedia のみ＝保守排除（N80 令尹・元王 先例——後日承認なら翻案可）。呼称部「趙王」。"
+    },
+    {
+     "word": "高辛",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 国語辞書条目なし、Wikipedia のみ＝保守排除（N80 先例——後日承認なら翻案可）。人名 高辛（帝嚳の号）。"
+    },
+    {
+     "word": "高樹",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 国語辞書条目なし（src=高樹郷＝台湾の郷）＝別義＋Wikipedia のみ＝保守排除。漢詩語「高樹」——後日承認なら翻案可。"
+    },
+    {
+     "word": "黄鶴",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 辞書区=近代文学作品名辞典のみ（別義）＋Wikipedia のみ＝保守排除。崔顥黄鶴楼の詩語 黄鶴——後日承認なら翻案可。"
+    },
+    {
+     "word": "武城",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 国語辞書条目なし（src=武城県、Wikipedia 区のみ）＝保守排除。論語の魯の邑 武城——後日承認なら翻案可。"
+    },
+    {
+     "word": "武陵",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 辞書区=三国志小事典のみ（読み方・释义不載）＋Wikipedia のみ＝保守排除。桃花源記の武陵——後日承認なら翻案可。"
+    },
+    {
+     "word": "司馬穣苴",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 国語辞書条目なし、Wikipedia のみ＝保守排除。人名 司馬穣苴（史記司馬穣苴列伝）——後日承認なら翻案可。"
+    },
+    {
+     "word": "李将軍",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 国語辞書条目なし、Wikipedia のみ＝保守排除。史記の呼称 李将軍（李広）——後日承認なら翻案可。"
+    },
+    {
+     "word": "公子糾",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 国語辞書条目なし、Wikipedia のみ＝保守排除（N80 先例）。人名 公子糾（斉の公子）——後日承認なら翻案可。"
+    },
+    {
+     "word": "夏后氏",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 国語辞書条目なし、Wikipedia のみ＝保守排除。王朝呼称 夏后氏——後日承認なら翻案可。"
+    },
+    {
+     "word": "飛将",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 国語辞書条目なし、Wikipedia のみ＝保守排除。王昌齢の詩語「飛将」（飛将軍李広）——後日承認なら翻案可。"
+    },
+    {
+     "word": "桑乾",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 辞書区=三国志小事典のみ（読み方・释义不載）。漢詩の河名 桑乾（桑乾河）——保守排除。"
+    },
+    {
+     "word": "尾生",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "weblio 辞書区=地名辞典のみ（日本の地名）＝別義、人物義は Wikipedia のみ＝保守排除（N80 宰我・元王 先例——後日承認なら翻案可）。"
+    }
+   ]
+  },
+  "4": {
+   "group": "#4 N89 Wikipedia-only",
+   "n_named": 10,
+   "excluded_ok": 10,
+   "note": "小白の excluded.json reason 文言＝「機械区のみ（ウィキペディア小見出し・人名 小白＝斉桓公）」＝N89 §1.3 文章両列（Wikipedia-only 10／機械生成区のみ 20）の微妙差。両分類とも排除済みで拍板影響なし（REPORT §2/§4 注記）。",
+   "rows": [
+    {
+     "word": "一経",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "Wikipedia のみ保守排除（一経＝一つの経書、語料义は翻案可を注明・N80 令尹 同例）"
+    },
+    {
+     "word": "上六",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "Wikipedia のみ保守排除（易経爻名・翻案可を注明）"
+    },
+    {
+     "word": "上将",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "Wikipedia のみ保守排除（上将軍義・翻案可を注明）"
+    },
+    {
+     "word": "予譲",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "Wikipedia のみ保守排除（人名 豫譲・翻案可を注明・N80 令尹 同例）"
+    },
+    {
+     "word": "劉氏",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "Wikipedia のみ保守排除（漢の劉氏・翻案可を注明）"
+    },
+    {
+     "word": "北人",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "Wikipedia のみ保守排除（世説語・翻案可を注明）"
+    },
+    {
+     "word": "太清",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "Wikipedia のみ保守排除（天空义・翻案可を注明）"
+    },
+    {
+     "word": "南斗",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "Wikipedia のみ保守排除（星宿名・翻案可を注明）"
+    },
+    {
+     "word": "宣王",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "Wikipedia のみ保守排除（斉の宣王等・翻案可を注明）"
+    },
+    {
+     "word": "小白",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "機械区のみ（ウィキペディア小見出し・人名 小白＝斉桓公）"
+    }
+   ]
+  },
+  "4d": {
+   "group": "#4 N89 未許可専門辞書",
+   "n_named": 18,
+   "excluded_ok": 18,
+   "note": "報告 §1.3 列挙 18 語（7 辞書種）＝実測対象。任務書「専門辞書 9」＝N89 §3 内訳行「未許可専門辞典のみ 9」の値（sense-mismatch 27 と分離した部分集合）——実体 18 語との差異を REPORT §4 坑位に記録。",
+   "rows": [
+    {
+     "word": "南湖",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "専門辞典（河川・湖沼名辞典）のみ・未許可（N82 許可済みは実用日本語表現・植物名のみ）"
+    },
+    {
+     "word": "城池",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "sense-mismatch・専門辞典（河川・湖沼名辞典）のみ：読み シロイケ＝日本の地名で语料（城壁と濠）と対位せず・未許可"
+    },
+    {
+     "word": "北門",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "専門辞典（地名辞典）のみ・読み キタモンで语料（北の城門・商君書）と対位せず"
+    },
+    {
+     "word": "十里",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "専門辞典（地名辞典）のみ（地名義）で语料（十里の堤＝距離）と対位せず・未許可"
+    },
+    {
+     "word": "堂前",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "sense-mismatch・専門辞典（地名辞典）のみ：読み ドウマエ＝日本地名で语料（堂の前）と対位せず・未許可"
+    },
+    {
+     "word": "大林",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "sense-mismatch・専門辞典（地名辞典）のみ：読み オオバヤシ＝日本地名で语料（大きな林・六韜）と対位せず・未許可"
+    },
+    {
+     "word": "原上",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "sense-mismatch・専門辞典（地名辞典）のみ：読み ハルガミ＝日本の地名で语料（原の上）と対位せず・未許可"
+    },
+    {
+     "word": "国門",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "名字辞典のみ（名字義）で语料（国の城門・尉繚子）と対位せず・未許可"
+    },
+    {
+     "word": "三勝",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "専門辞典（隠語大辞典）のみ・読み さんかつ 不審で语料「兵の三勝」と义一致を確認できず（N82 専門辞典は语料义一致時のみ・未達）"
+    },
+    {
+     "word": "五火",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "専門辞典（隠語大辞典）のみ・読み こび／ごび 不審で语料（孫子 五火の変）と読み义一致を確認できず"
+    },
+    {
+     "word": "六四",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "専門辞典（隠語大辞典）のみ・読み むし 不審で语料（易経爻名）と义一致を確認できず"
+    },
+    {
+     "word": "六寸",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "専門辞典（隠語大辞典）のみ（長さ六寸・実用日本語表現・植物名辞典以外の専門辞典は未許可）"
+    },
+    {
+     "word": "夷道",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "sense-mismatch・専門辞典（三国志小事典）のみ＝地名夷道县、语料＝老子「夷道は纇なるが若し」（平坦な道）・未許可"
+    },
+    {
+     "word": "居延",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "専門辞典（三国志小事典）のみ＝地名居延・未許可（翻案可を注明）"
+    },
+    {
+     "word": "共工",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "専門辞典（世界宗教用語大事典）のみ・N82 許可済み専門辞典（実用日本語表現・植物名）以外は未許可（翻案可を注明）"
+    },
+    {
+     "word": "大尊",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "専門辞典（世界宗教用語大事典）のみ＝日本神名おおさざきのみこと、语料（大いなる尊位）と sense-mismatch・未許可"
+    },
+    {
+     "word": "人未",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "短編小説作品名辞典のみ・语料は「人未だ」構文断片"
+    },
+    {
+     "word": "三山",
+     "in_stock": false,
+     "excluded": true,
+     "exclude_reason": "新語時事用語辞典（現代コブト）のみで国語辞書条目なし・语料（蓬莱方丈瀛洲の仙山义）と不一致、Wikipedia 区のみ（N82 江城 同例）"
+    }
+   ]
+  },
+  "5": {
+   "group": "#5 死条目 5（N76 §3.3）",
+   "rows": [
+    {
+     "word": "鼓腹撃壌",
+     "in_stock": true,
+     "corpus_hits": 0,
+     "reading": "こふくげきじょう",
+     "meaning": "腹を鼓り土を打って歌う、太平の様子（荘子）。"
+    },
+    {
+     "word": "三人虎",
+     "in_stock": true,
+     "corpus_hits": 0,
+     "reading": "さんにんとら",
+     "meaning": "三人が虎を言えば虎と信じる＝流言の恐ろしさ（戦国策）。"
+    },
+    {
+     "word": "㡯",
+     "in_stock": true,
+     "corpus_hits": 0,
+     "reading": "とこ",
+     "meaning": "※异体字につき通常「途」を用いる。"
+    },
+    {
+     "word": "食ぶ",
+     "in_stock": true,
+     "corpus_hits": 0,
+     "reading": "くらう",
+     "meaning": "※「食らう」の文語表記（虎が狐を食ぶ）。"
+    },
+    {
+     "word": "孟母断機",
+     "in_stock": true,
+     "corpus_hits": 0,
+     "reading": "もうぼだんき",
+     "meaning": "孟子の母が機を断って学業の大切さを諭した故事。"
+    }
+   ],
+   "in_stock": 5
+  },
+  "6": {
+   "word": "玷く",
+   "idx": 135,
+   "idx_ok": true,
+   "reading": "おかす",
+   "meaning": "瑕をつける・傷つける（「之を玷く」）。",
+   "corpus_row_akujisenri-3": true,
+   "status": "在庫内・現値維持（N75 §2.2「不改」のまま・古語辞典级来源待ち）"
+  },
+  "7": {
+   "group": "#7 活用形展开（N75 §3-3）",
+   "dict_form_hit": [
+    "収拾す",
+    "書"
+   ],
+   "renyo_text": "焚毀の書を収拾しつつある",
+   "renyo_hits": [
+    "書",
+    "つ"
+   ],
+   "nibi_text": "過ちを弐びせず",
+   "nibi_hits": [
+    "過",
+    "ず"
+   ],
+   "status": "未実施確認",
+   "gates": [
+    true,
+    true,
+    true
+   ]
+  },
+  "8": {
+   "group": "#8 N77 §5 六处",
+   "rows": [
+    {
+     "word": "乃ち",
+     "idx": 0,
+     "idx_ok": true,
+     "reading": "すなわち",
+     "reading_ok": true,
+     "meaning": "すなわち。あるいは「そこで」。",
+     "need_ok": true,
+     "forbid_ok": true
+    },
+    {
+     "word": "孰",
+     "idx": 43,
+     "idx_ok": true,
+     "reading": "いずれ・たれ",
+     "reading_ok": true,
+     "meaning": "どれ・どちら（比較・選択の疑問）。「孰れか」＝どちらが。また「孰か」＝誰が（反語）。",
+     "need_ok": true,
+     "forbid_ok": true
+    },
+    {
+     "word": "牧す",
+     "idx": 69,
+     "idx_ok": true,
+     "reading": "ぼくす",
+     "reading_ok": true,
+     "meaning": "飼う・牧す（牛馬を）。",
+     "need_ok": true,
+     "forbid_ok": true
+    },
+    {
+     "word": "大いに",
+     "idx": 26,
+     "idx_ok": true,
+     "reading": "おおいに",
+     "reading_ok": true,
+     "meaning": "はなはだ。",
+     "need_ok": true,
+     "forbid_ok": true
+    },
+    {
+     "word": "一朝一夕",
+     "idx": 115,
+     "idx_ok": true,
+     "reading": "いっちょういっせき",
+     "reading_ok": true,
+     "meaning": "一夜両日ではない＝短期ではできない（易・坤文言）。",
+     "need_ok": true,
+     "forbid_ok": true
+    },
+    {
+     "word": "利し",
+     "idx": 185,
+     "idx_ok": true,
+     "reading": "とし",
+     "reading_ok": true,
+     "meaning": "鋭い（「矛の利」＝矛の鋭さ）。",
+     "need_ok": true,
+     "forbid_ok": true
+    }
+   ]
+  }
+ },
+ "lexicon": {
+  "core": 500,
+  "core_old_size": 209,
+  "extra": 291,
+  "extra2": 1031,
+  "ordered_all": 1531,
+  "gate": true
+ },
+ "wikipedia_only_total": 34,
+ "impact_if_decided": {
+  "認める": 0,
+  "N79_削除": -11,
+  "死条目_削除": -5,
+  "翻案追加_W4": 4,
+  "翻案追加_W20": 20,
+  "翻案追加_W10": 10,
+  "専門辞書_許可入库": 18
+ }
+}
