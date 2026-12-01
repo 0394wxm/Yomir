@@ -1,0 +1,28 @@
+# N130 判定カテゴリ割り当て（批 5＝rank 2500-2999・批 6＝rank 3000-3073・574 形）。
+# 形式：開始 rank|以降 50 形（3050 行のみ 24 形）のカテゴリコードを rank 順に並べる。
+# 各 rank の語形は tools/night130_judge_gen.py が eval/night129_candidates.json から引き、
+# この表と突き合わせて eval/night129_judge_<start>.txt（7 欄 pipe 行）を生成する。
+# 割り当ては 574 形の全語形（＋必要に応じ digest の hbcorpus）を agent が逐条読んで決めた個別判定。
+# 辞書証拠の実測（eval/night129_dict_cache・N130 再抓チェック込み）：574 形中 572 形 HTTP404・
+# 2 形 weblio OK だが作品名辞典のみ → 全形 dual-evidence gate 不成立＝排除。
+# カテゴリ：
+#   A = 404（主語＋述語／述語＋目的語 連接断片・辞書不載）
+#   B = 404（引用句・成句断片・辞書不載）
+#   C = 404（句末助辞含み断片・辞書不載）        … 也・矣・乎・與・耶・哉・耳・焉・夫・諸・兮 等
+#   D = 404（名詞句断片・辞書不載）              … 〜之人／〜之聲／〜者 等
+#   E = 404（数え構文・辞書不載）
+#   F = 404（呼称部・問答句断片・辞書不載）      … X曰／X問Y／X謂Y／何謂X
+#   G = 404（接続節・そのほか構文断片・辞書不載）… 而・則・故・雖・必・以 頭の従節等
+#   Z = weblio OK だが作品名辞典のみ（未許可専門辞典・国語辞書条目なし）
+2500|A A A A A A A E C D  B A D C A A B B D A  C B A A A D C A A A  A C A C A A G F A B  C B C A G C C D D D
+2550|A A A A D D B B B A  A B A G G B A Z A G  A A A C G A A D A A  D A B B A B B B B A  B D A A G A B A A A
+2600|B A G G G G G G G D  A A C A B C A A A A  A A B G A C A A D A  A A B C D G A A A C  A A A A A A G A B G
+2650|C F A A C G A C C B  D C A C A D B B B D  G B D A D G A D A G  G A A C B B B B C F  A G A B A B C G D D
+2700|B B A A C C C A G C  A C A C A A A A C G  G G C B C B C C C A  A C C C A A B D A G  C G C A A A C C C C
+2750|C C C D C C C A A A  A C D G C A F F F F  A F A B A D G G G B  C C A C G G B D C A  D G G G G G C G C C
+2800|C D A B B A D D D B  B D B A C A C C A D  A A C B A D A C B G  C C G A A A C A A B  D A G A G C C A A E
+2850|C G C C A A A A A B  B A G A G G A G A C  C G C G C F F C A G  B A G A G B B E A C  A C B A C A A B C C
+2900|A G A A C G A A B F  F C G G G C F G C B  C G D C G G A G D G  G G C C C C D B D C  E E A A C C C G A G
+2950|A A C C C C B C A C  G C C A D C A C G A  G F F A A A G F A A  C A G G C C C C G G  C F C G G C A E G G
+3000|C G E A C B A G B G  D A C A G C C C C F  E B C F F C Z G G C  G G C C C A C A G C  A G A G A A A F D A
+3050|A A C C A C G A B A  D C C C C C C G C B  G C F F

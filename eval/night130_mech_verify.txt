@@ -1,0 +1,23 @@
+# night130_mech_verify.py output (U+7232 shown as 6-char escape; real glyph never written)
+[OK] py_str writes 6-char escape: "無\u7232"
+[OK] literal roundtrip decodes to real glyph in memory
+[OK] no real glyph in written literal
+[OK] py_str roundtrip with backslash/quote/glyph/literal-esc-sequence
+[OK] glyph form and literal 6-char data are written differently
+[OK] dump_json_escaped: file text glyph-free, json.load returns real glyph
+[OK] real extra2 source baseline: 0 real-glyph bytes
+[OK] sandbox file bytes: 0 real-glyph bytes (file-byte gate)
+[OK] sandbox source contains the escaped tuple exactly once: ("無\u7232", "ぶい", "あえてしないこと。自然のままにしておくこと。老子の語。"),
+[OK] sandbox = real + exactly one inserted line (no other byte changes)
+[OK] sandbox in-memory entry has real-glyph word + reading/meaning intact
+[OK] sandbox counts: extra2 1570 (real 1569 + 1), lexicon_total 2068 (real 2067 + 1)
+[OK] all other entries byte-identical to the real module
+corpus: golden_8165 rows with U+7232 in hakubun = 793 ; rows containing the synthetic word form = 22
+[OK] sandbox find_in_lexicon2 (no cap) hits the word on all 22 real corpus rows
+[OK] sandbox find_in_lexicon2 (production form, max_hits=5) hits on 20/22 rows
+  max_hits=5 hit ids: keiko-1, onoreuya-1, owariwotsu-1, gishin-1, rongo0611-1, p-bakugyaku-1, toushisen049-7, rikutou09-7, roushi02-3, roushi10-4, roushi29-1, roushi37-1, roushi38-1, roushi43-2, roushi48-2, roushi57-3, roushi63-1, roushi64-3, utsuryo11-4, utsuryo03-6
+  max_hits=5 miss ids: rikutou02-4, roushi03-2
+  miss detail rikutou02-4: top-5 hits = 無為 / 廉潔 / 布衣 / 農桑 / 愛敬
+[OK] negative control: real (unmodified) lexicon does not return the word on any corpus row
+[OK] negative control: core find_in_lexicon unaffected
+RESULT: PASS (fails=0)
