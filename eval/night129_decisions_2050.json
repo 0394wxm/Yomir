@@ -312,7 +312,7 @@
    "reading": "むしゅう",
    "meaning": "「無着」に同じ。執着しないこと。",
    "dict_evidence": "weblio デジタル大辞泉；む‐しゅう〔‐シフ〕【無執】；読み方：むしゅう（cand_2089_無執.txt）",
-   "corpus_evidence": "golden_8165 2行（白文）。例 owariwotsu-1「是以聖人、無□、故無敗。無執、故無失。」（□＝U+7232 哨兵置换・U+7232 字形防护）双読み確認済・CE 自動（kkd/hb サンプル）"
+   "corpus_evidence": "golden_8165 2行（白文）。例 owariwotsu-1「是以聖人、無\\u7232、故無敗。無執、故無失。」（U+7232 转义复原）双読み確認済・CE 自動（kkd/hb サンプル）"
   },
   {
    "word": "無\u7232",

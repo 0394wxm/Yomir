@@ -146,15 +146,15 @@ def test_n130_excluded_files_store_u7232_as_escape():
 
 
 def test_batch1_4_u7232_dispositions_untouched():
-    """任務書 §2 境界：批 1-4 区の U+7232 形は触らない（無□ は排除のまま・無執 は □ 哨兵のまま収録）。"""
+    """N132: 批 1-4 区の U+7232 処置（無爲 2090 登録完備・無執 2089 の □ 哨兵は \u7232 転義に復元完備）。"""
     by_rank = {}
     for p in _decision_files(500, 2499):
         for d in json.load(io.open(p, encoding="utf-8"))["decisions"]:
             by_rank[d["rank"]] = d
     assert by_rank[2090]["word"] == "無" + G and by_rank[2090]["verdict"] == "include"
     assert by_rank[2089]["word"] == "無執" and by_rank[2089]["verdict"] == "include"
-    assert "□" in by_rank[2089]["corpus_evidence"]
-    assert G not in by_rank[2089]["corpus_evidence"]
+    assert ESC in by_rank[2089]["corpus_evidence"]  # now uses \u7232 escape
+    assert "□" not in by_rank[2089]["corpus_evidence"]
     n13 = sum(1 for r in (2169, 2206, 2230, 2291, 2310, 2312, 2331, 2347, 2352, 2448, 2455, 2456, 2494)
               if G in by_rank[r]["word"] and by_rank[r]["verdict"] == "exclude")
     assert n13 == 13

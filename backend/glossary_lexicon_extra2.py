@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""glossary_lexicon_extra2.py — 词库扩充第二波（N79：500 → 824；N80 追加 261 条 → 1085；N82 追加 216 条 → 1301；N89 追加 230 条 → 1531；N129 追加 538 条 → 2067）＋N132 追加 1 条 → 2068）。自动生成，请勿手改。
+"""glossary_lexicon_extra2.py — 词库扩充第二波（N79：500 → 824；N80 追加 261 条 → 1085；N82 追加 216 条 → 1301；N89 追加 230 条 → 1531；N129 追加 538 条 → 2067）；N132 追加 1 条 → 2068）。自动生成，请勿手改。
 
 生成源：eval/night79_candidates.json（golden_8165 汉字复合词频次挖矿）
 ＋ eval/night79_decisions_*.json（逐条人工判定）＋ tools/night79_build.py（装配）。
