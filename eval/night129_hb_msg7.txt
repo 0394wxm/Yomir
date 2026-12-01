@@ -1,0 +1,1 @@
+收工：批5/6 partial 记录・accept 129 终跑 PASS fail=0 skip=0 50.5s 七门全绿・REPORT_NIGHT129.md 落盘（§0 结论・§1 开工・§2 逐批〔1-4 完成・5-6 未实施〕・§3 fallback 不该当・§4 坑位 7 项・§5 验收・§6 待拍板 3 项）
