@@ -1,0 +1,372 @@
+{
+ "start": 1850,
+ "note": "N129 batch rank 1850-1899: 4 in (noun 3/proper 0/verb 0/modifier 1/function 0) / 46 out",
+ "decisions": [
+  {
+   "word": "士卒恐懼",
+   "rank": 1850,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「士卒恐懼し」構文断片）"
+  },
+  {
+   "word": "大中四年",
+   "rank": 1851,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「大中四年」）"
+  },
+  {
+   "word": "大要何如",
+   "rank": 1852,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「大要何如」構文断片）"
+  },
+  {
+   "word": "大風甚雨",
+   "rank": 1853,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「大風甚雨の利」構文断片）"
+  },
+  {
+   "word": "天下安定",
+   "rank": 1854,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「天下安定し」構文断片）"
+  },
+  {
+   "word": "天下熙熙",
+   "rank": 1855,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「天下熙熙として」構文断片）"
+  },
+  {
+   "word": "天下皆驚",
+   "rank": 1856,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「天下皆驚く」構文断片）"
+  },
+  {
+   "word": "天地明察",
+   "rank": 1857,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "sense-mismatch（dict＝冲方丁の小説名义・语料＝天地を明察する古典义で対位せず）"
+  },
+  {
+   "word": "天地草昧",
+   "rank": 1858,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「天地草昧にして」構文断片）"
+  },
+  {
+   "word": "天文三人",
+   "rank": 1859,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「天文三人」）"
+  },
+  {
+   "word": "天災地妖",
+   "rank": 1860,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「天災地妖も」構文断片）"
+  },
+  {
+   "word": "天網恢恢",
+   "rank": 1861,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "modifier",
+   "reading": "てんもうかいかい",
+   "meaning": "天の網は広く大きい。悪事は必ず天罰を受けることのたとえ。",
+   "dict_evidence": "weblio weblio 実用日本語表現辞典 天網恢恢＝天の網は広く大きく、悪事は必ず天罰を受けることのたとえ（N82 許可済・cand_1861_天網恢恢.txt）（cand_1861_天網恢恢.txt）",
+   "corpus_evidence": "golden_8165 2行。例 roushi73-3「天の道は争わずして善く勝ち、言わずして善く応じ、召さずして自ずから来り、繟然として善く謀る。天網恢恢、疏にして失わず。」"
+  },
+  {
+   "word": "天門開闔",
+   "rank": 1862,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（老子「天門開闔して」構文断片）"
+  },
+  {
+   "word": "太宗俛首",
+   "rank": 1863,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「太宗俛首す」構文断片）"
+  },
+  {
+   "word": "太華夜碧",
+   "rank": 1864,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「太華夜碧くして」構文断片）"
+  },
+  {
+   "word": "夫子喟然",
+   "rank": 1865,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「夫子喟然として歎じて」構文断片）"
+  },
+  {
+   "word": "夫子莞爾",
+   "rank": 1866,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「夫子莞爾として笑いて」構文断片）"
+  },
+  {
+   "word": "奇正皆得",
+   "rank": 1867,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「奇正皆得るは」構文断片）"
+  },
+  {
+   "word": "契苾何力",
+   "rank": 1868,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "Wikipedia のみ（唐の蕃将义・国語辞書条目なし）"
+  },
+  {
+   "word": "妻子臣妾",
+   "rank": 1869,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「妻子臣妾は」構文断片）"
+  },
+  {
+   "word": "子子孫孫",
+   "rank": 1870,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "ししそんそん",
+   "meaning": "子に子、孫に孫と、代々続くこと。",
+   "dict_evidence": "weblio デジタル大辞泉；しし‐そんそん【子子孫孫】；読み方：ししそんそん（cand_1870_子子孫孫.txt）",
+   "corpus_evidence": "golden_8165 2行。例 p-guko-6「又子を生む。子に又子有り、子に又孫有り。子子孫孫、窮匱無し。而るに山は加増せず。何若ぞ平らかならざらん、と。河曲の智叟、」"
+  },
+  {
+   "word": "子服景伯",
+   "rank": 1871,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "機械区のみ（ウィキペディア小見出し辞書・国語辞書条目なし）"
+  },
+  {
+   "word": "子桑伯子",
+   "rank": 1872,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（論語の人名「子桑伯子」）"
+  },
+  {
+   "word": "子程子曰",
+   "rank": 1873,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「子程子曰く」）"
+  },
+  {
+   "word": "子路君子",
+   "rank": 1874,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「子路君子を問う」構文断片）"
+  },
+  {
+   "word": "存亡禍福",
+   "rank": 1875,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「存亡禍福は皆己に在る」構文断片）"
+  },
+  {
+   "word": "孟武伯問",
+   "rank": 1876,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「孟武伯問う」構文断片）"
+  },
+  {
+   "word": "孟献子曰",
+   "rank": 1877,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「孟献子曰く」）"
+  },
+  {
+   "word": "守車一隊",
+   "rank": 1878,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「守車一隊」）"
+  },
+  {
+   "word": "尊卑相若",
+   "rank": 1879,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「尊卑相若き」構文断片）"
+  },
+  {
+   "word": "左右中軍",
+   "rank": 1880,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「左右中軍、皆分職有り」構文断片）"
+  },
+  {
+   "word": "左右二歩",
+   "rank": 1881,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「左右二歩」）"
+  },
+  {
+   "word": "左右六歩",
+   "rank": 1882,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「左右六歩」）"
+  },
+  {
+   "word": "左右四歩",
+   "rank": 1883,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「左右四歩」）"
+  },
+  {
+   "word": "左右皆泣",
+   "rank": 1884,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「左右皆泣き」構文断片）"
+  },
+  {
+   "word": "巧言令色",
+   "rank": 1885,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "こうげんれいしょく",
+   "meaning": "口先だけの美しい言葉と、作り笑い。うわべだけのへりくだった態度。",
+   "dict_evidence": "weblio デジタル大辞泉；こうげん‐れいしょく〔カウゲン‐〕【巧言令色】；読み方：こうげんれいしょく（cand_1885_巧言令色.txt）",
+   "corpus_evidence": "golden_8165 2行。例 rongo0103-1「子曰く、巧言令色、鮮なし仁。」"
+  },
+  {
+   "word": "巫峽千尋",
+   "rank": 1886,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「巫峽千尋にして」構文断片）"
+  },
+  {
+   "word": "巫蠱左道",
+   "rank": 1887,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「巫蠱左道」構文断片）"
+  },
+  {
+   "word": "平原君曰",
+   "rank": 1888,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「平原君曰く」）"
+  },
+  {
+   "word": "年年歳歳",
+   "rank": 1889,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "ねんねんさいさい",
+   "meaning": "毎年。年々歳々。",
+   "dict_evidence": "weblio デジタル大辞泉；ねんねん‐さいさい【年年歳歳】；読み方：ねんねんさいさい（cand_1889_年年歳歳.txt）",
+   "corpus_evidence": "golden_8165 2行。例 toushisen016-52「年年歳歳一牀の書」"
+  },
+  {
+   "word": "幽鳥相逐",
+   "rank": 1890,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「幽鳥相逐う」構文断片）"
+  },
+  {
+   "word": "弱卒車騎",
+   "rank": 1891,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（六韜「弱卒車騎」構文断片）"
+  },
+  {
+   "word": "強弩六千",
+   "rank": 1892,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「強弩六千」）"
+  },
+  {
+   "word": "強弩材士",
+   "rank": 1893,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「強弩材士」構文断片）"
+  },
+  {
+   "word": "強弩矛戟",
+   "rank": 1894,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（六韜「強弩矛戟」構文断片）"
+  },
+  {
+   "word": "強弱相虜",
+   "rank": 1895,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「強弱相虜めて」構文断片）"
+  },
+  {
+   "word": "強梁多力",
+   "rank": 1896,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「強梁多力にして」構文断片）"
+  },
+  {
+   "word": "形容枯槁",
+   "rank": 1897,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "国語辞書条目なし（楚辞「形容枯槁す」構文断片）"
+  },
+  {
+   "word": "役財驕溢",
+   "rank": 1898,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「役財驕溢し」構文断片）"
+  },
+  {
+   "word": "微妙玄通",
+   "rank": 1899,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（老子「微妙玄通」構文断片）"
+  }
+ ]
+}

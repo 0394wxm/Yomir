@@ -1,0 +1,368 @@
+{
+ "start": 1800,
+ "note": "N129 batch rank 1800-1849: 3 in (noun 0/proper 1/verb 0/modifier 2/function 0) / 47 out",
+ "decisions": [
+  {
+   "word": "今高后崩",
+   "rank": 1800,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「今高后崩じ」構文断片）"
+  },
+  {
+   "word": "令色絪縕",
+   "rank": 1801,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「令色絪縕たり」構文断片）"
+  },
+  {
+   "word": "伍子胥曰",
+   "rank": 1802,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「伍子胥曰く」）"
+  },
+  {
+   "word": "傍若無人",
+   "rank": 1803,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "未許可専門辞典のみ（新語時事用語辞典＝N82 許可線外）"
+  },
+  {
+   "word": "僕射一人",
+   "rank": 1804,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「僕射一人」）"
+  },
+  {
+   "word": "兄弟五人",
+   "rank": 1805,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「兄弟五人」）"
+  },
+  {
+   "word": "先聖後聖",
+   "rank": 1806,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「先聖後聖、其れ揆るる所一」構文断片）"
+  },
+  {
+   "word": "公叔文子",
+   "rank": 1807,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（論語の人名「公叔文子」）"
+  },
+  {
+   "word": "公子心曰",
+   "rank": 1808,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「公子心曰く」）"
+  },
+  {
+   "word": "公子目夷",
+   "rank": 1809,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "Wikipedia のみ（宋の公子义・国語辞書条目なし）"
+  },
+  {
+   "word": "公子糾敗",
+   "rank": 1810,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「公子糾敗れ」構文断片）"
+  },
+  {
+   "word": "公子糾死",
+   "rank": 1811,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「公子糾死するに及び」構文断片）"
+  },
+  {
+   "word": "公孫丑曰",
+   "rank": 1812,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「公孫丑曰く」）"
+  },
+  {
+   "word": "公山弗擾",
+   "rank": 1813,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（論語の人名「公山弗擾」）"
+  },
+  {
+   "word": "六伐七伐",
+   "rank": 1814,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「六伐七伐」）"
+  },
+  {
+   "word": "前後相去",
+   "rank": 1815,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「前後相去ること」構文断片）"
+  },
+  {
+   "word": "前後相待",
+   "rank": 1816,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「前後相待ち」構文断片）"
+  },
+  {
+   "word": "前後相知",
+   "rank": 1817,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「前後相知り」構文断片）"
+  },
+  {
+   "word": "前拒一隊",
+   "rank": 1818,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「前拒一隊」）"
+  },
+  {
+   "word": "剛柔皆得",
+   "rank": 1819,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（孫子「剛柔皆得るは」構文断片）"
+  },
+  {
+   "word": "剛毅木訥",
+   "rank": 1820,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "modifier",
+   "reading": "ごうきぼくとつ",
+   "meaning": "気性が強く果断で、飾り気のないこと。（論語：剛毅木訥仁に近し）",
+   "dict_evidence": "weblio weblio 実用日本語表現辞典 剛毅木訥＝刚毅で木訥なるさま・石にかじりついても朴実で物静かな人を言う（N82 許可済・cand_1820_剛毅木訥.txt）（cand_1820_剛毅木訥.txt）",
+   "corpus_evidence": "golden_8165 2行。例 rongo1327-1「子曰く、剛毅木訥は、仁に近し。」"
+  },
+  {
+   "word": "劉蛻舎人",
+   "rank": 1821,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「劉蛻舎人、荊の解を以て」構文断片）"
+  },
+  {
+   "word": "勇力材士",
+   "rank": 1822,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（六韜「勇力材士」構文断片）"
+  },
+  {
+   "word": "勇猛果敢",
+   "rank": 1823,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "modifier",
+   "reading": "ゆうもうかかん",
+   "meaning": "勇敢で猛々しく、断固として果断なさま。",
+   "dict_evidence": "weblio weblio 実用日本語表現辞典 勇猛果敢＝勇敢で猛々しいこと、果断に事を処すること（N82 許可済・cand_1823_勇猛果敢.txt）（cand_1823_勇猛果敢.txt）",
+   "corpus_evidence": "golden_8165 2行。例 yumokakan-2「人に過絶し、勇猛果敢、事を処するに疑わず、居る所皆残賊酷虐を尚ぶ。」"
+  },
+  {
+   "word": "北海若曰",
+   "rank": 1824,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「北海若曰く」）"
+  },
+  {
+   "word": "十年教訓",
+   "rank": 1825,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「越十年生聚し、十年教訓す」構文断片）"
+  },
+  {
+   "word": "千村万落",
+   "rank": 1826,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（詩語「千村万落」）"
+  },
+  {
+   "word": "南宮适出",
+   "rank": 1827,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「南宮适出づ」構文断片）"
+  },
+  {
+   "word": "反覆沈痼",
+   "rank": 1828,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「反覆沈痼」構文断片）"
+  },
+  {
+   "word": "同位相訕",
+   "rank": 1829,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「同位相訕る」構文断片）"
+  },
+  {
+   "word": "同好相趨",
+   "rank": 1830,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（六韜「同好相趨く」構文断片）"
+  },
+  {
+   "word": "同情相成",
+   "rank": 1831,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（六韜「同情相成し」構文断片）"
+  },
+  {
+   "word": "同憂相救",
+   "rank": 1832,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「同憂相救う」構文断片）"
+  },
+  {
+   "word": "同病相憐",
+   "rank": 1833,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "未許可専門辞典のみ（短編小説作品名辞典＝N82 許可線外）"
+  },
+  {
+   "word": "后天下平",
+   "rank": 1834,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「后天下平らかなり」構文断片）"
+  },
+  {
+   "word": "吾一日爾",
+   "rank": 1835,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「吾一日爾より長ずるを以て」構文断片）"
+  },
+  {
+   "word": "呂氏春秋",
+   "rank": 1836,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "proper",
+   "reading": "りょししゅんじゅう",
+   "meaning": "戦国末、呂不韋が食客に編纂させた書。八覧・六論・十二紀。雑家の代表。",
+   "dict_evidence": "weblio デジタル大辞泉；りょししゅんじゅう〔リヨシシユンジウ〕【呂氏春秋】；読み方：りょししゅんじゅう（cand_1836_呂氏春秋.txt）",
+   "corpus_evidence": "golden_8165 2行。例 ichiji-4「えらく、天地万物古今の事を備うと。号して呂氏春秋と曰う。咸陽の市門に布き、千金を其の上に懸け、諸侯の游士賓客を延く、能く」"
+  },
+  {
+   "word": "呉王宮裏",
+   "rank": 1837,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（詩語「呉王宮裏の人」）"
+  },
+  {
+   "word": "周旋進退",
+   "rank": 1838,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「周旋進退し」構文断片）"
+  },
+  {
+   "word": "商紂暴虐",
+   "rank": 1839,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「商紂暴虐にして」構文断片）"
+  },
+  {
+   "word": "喔咿儒兒",
+   "rank": 1840,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（楚辞「喔咿儒兒として」構文断片）"
+  },
+  {
+   "word": "嘿嘿昧昧",
+   "rank": 1841,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（六韜「嘿嘿昧昧たるも」構文断片）"
+  },
+  {
+   "word": "四十九年",
+   "rank": 1842,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「四十九年の非」）"
+  },
+  {
+   "word": "四面八向",
+   "rank": 1843,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「四面八向、皆準を取る」構文断片）"
+  },
+  {
+   "word": "四頭八尾",
+   "rank": 1844,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「四頭八尾」構文断片）"
+  },
+  {
+   "word": "国家事無",
+   "rank": 1845,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（X+無 構文断片「国家事無し」）"
+  },
+  {
+   "word": "土階三等",
+   "rank": 1846,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「土階三等のみ」構文断片）"
+  },
+  {
+   "word": "地利三人",
+   "rank": 1847,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「地利三人」）"
+  },
+  {
+   "word": "地勢形便",
+   "rank": 1848,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（戦国策「地勢形便なり」構文断片）"
+  },
+  {
+   "word": "士力疲敝",
+   "rank": 1849,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「士力疲敝す」構文断片）"
+  }
+ ]
+}

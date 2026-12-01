@@ -1,0 +1,258 @@
+[[2000] 鍾子期曰  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 鍾子期曰く、善きかな、琴を鼓すること。
+  hbcorpus: [hb]鍾子期曰、善哉乎、鼓琴。
+  [no-real-dict-region]
+
+[[2001] 鍾子期死  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 呂氏春秋に曰く、鍾子期死す。伯牙琴を破り絃を絶ちて、終身復た琴を鼓せず。以為えらく、為に鼓す
+  hbcorpus: [hb]呂氏春秋曰、鍾子期死。伯牙破琴絶絃、終身不復鼓琴。以爲無足爲鼓者。
+  [no-real-dict-region]
+
+[[2002] 長史楊儀  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 長史楊儀、軍を整えて還る。
+  hbcorpus: [hb]長史楊儀、整軍還。
+  [no-real-dict-region]
+
+[[2003] 長短相形  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 故に有無相生じ、難易相成り、長短相形し、高下相傾き、音声相和し、前後相随う。
+  hbcorpus: [hb]故有無相生、難易相成、長短相形、高下相傾、音聲相和、前後相隨。
+  [no-real-dict-region]
+
+[[2004] 長頸烏喙  freq=2 h=1 k=1 len=4 status=OK bytes=180023
+  corpus: 狡兎死して、走狗烹らる。越王の人と為り、長頸烏喙なり、与に患難を共にす可し、与に楽しみを共に
+  hbcorpus: [hb]鳥盡、良弓藏、狡兔死、走狗烹。越王爲人、長頸烏喙、可與共患難、不可與共樂。子何不
+  [src] 長頸烏喙の意味・解説
+  def: デジタル大辞泉
+  def: ちょうけい‐うかい〔チヤウケイ‐〕【長×頸×烏×喙】
+  [read] 読み方：ちょうけいうかい
+  [read] 読み方：チョウケイウカイ（ｃｈｏｕｋｅｉｕｋａｉ）
+
+[[2005] 閎廓深遠  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 太史公曰く、余、司馬の兵法を読むに、閎廓深遠、三代の征伐と雖も、未だ其の義を竟くす能わず。
+  hbcorpus: [hb]曰（い）う。06太史公曰、余讀司馬兵法、閎廓深遠、雖三代征伐、未能竟其義。
+  [no-real-dict-region]
+
+[[2006] 陽貨孔子  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+  corpus: 陽貨孔子を見んと欲す。孔子見えず。孔子に豚を帰る。孔子其の亡きを時として、往きて之を拝す。諸; 陽貨孔子を見んと欲す。孔
+  [no-real-dict-region]
+
+[[2007] 難易相成  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 故に有無相生じ、難易相成り、長短相形し、高下相傾き、音声相和し、前後相随う。
+  hbcorpus: [hb]故有無相生、難易相成、長短相形、高下相傾、音聲相和、前後相隨。
+  [no-real-dict-region]
+
+[[2008] 震震冥冥  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 風の如く、雨の如く、雷の如く、霆の如く、震震冥冥として、天下皆驚く。
+  hbcorpus: [hb]一人之兵、如狼如虎、如風如雨、如雷如霆、震震冥冥、天下皆驚。
+  [no-real-dict-region]
+
+[[2009] 霍氏謀反  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 霍氏謀反し、誅に伏す。其の族を夷ぐ。告ぐる者皆列侯に封ぜらる。初め霍氏、奢縦なり。茂陵の徐福
+  hbcorpus: [hb]霍氏謀反、伏誅。夷其族。告者皆封列侯。初霍氏奢縱。茂陵徐福上疏言、宣以時抑制、無
+  [no-real-dict-region]
+
+[[2010] 風俗頽敗  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 周の衰うるに及んで、賢聖の君作らず、学校の政修まらず、教化陵夷し風俗頽敗す。
+  hbcorpus: [hb]及周之衰、賢聖之君不作、學校之政不脩、教化陵夷、風俗頽敗。
+  [no-real-dict-region]
+
+[[2011] 飛橋一間  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 溝塹を渡るには、飛橋一間、広さ一丈五尺、長さ二丈以上にして、転関、轆轤を著けたるもの八具、環
+  hbcorpus: [hb]渡溝塹、飛橋一間、廣一丈五尺、長二丈以上、著轉關轆轤八具、以環利通索張之。
+  [no-real-dict-region]
+
+[[2012] 飽食終日  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 子曰く、飽食終日、心を用うる所無きは、難いかな。博弈なる者有らずや。之を為すは猶お已むに賢れ
+  hbcorpus: [hb]子曰、飽食終日、無所用心、難矣哉。不有博弈者乎。爲之猶賢乎已。
+  [no-real-dict-region]
+
+[[2013] 騈邑三百  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+  corpus: や彼をや。管仲を問う。曰く、人や、伯氏の騈邑三百を奪う。疏食を飯い、歯を没するまで怨言無かり; 管仲を問う。曰く、人や、
+  [no-real-dict-region]
+
+[[2014] 骨節相救  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 、則ち策、遺す無し。適く所、肢体相随い、骨節相救うが如く、天道の自然、其の巧、間無し。
+  hbcorpus: [hb]夫爲國之道、恃賢與民。信賢如腹心、使民如四肢、則策無遺。所適如肢體相隨、骨節相救
+  [no-real-dict-region]
+
+[[2015] 髀肉皆消  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: て備に問う。備曰く、吾常に身鞍を離れず、髀肉皆消ゆ。今復た騎らず、髀の裏に肉生ず。日月馳する
+  hbcorpus: [hb]還坐、表怪問備。備曰、吾常身不離鞍、髀肉皆消。今不復騎、髀裏肉生。日月若馳、老將
+  [no-real-dict-region]
+
+[[2016] 高下相傾  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 故に有無相生じ、難易相成り、長短相形し、高下相傾き、音声相和し、前後相随う。
+  hbcorpus: [hb]故有無相生、難易相成、長短相形、高下相傾、音聲相和、前後相隨。
+  [no-real-dict-region]
+
+[[2017] 高城深池  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: を聞けば則ち喜び、金声を聞けば則ち怒り、高城深池、矢石繁く下るも、士、先を争いて登り、白刃始
+  hbcorpus: [hb]飽。故三軍之衆、聞鼓聲則喜、聞金聲則怒、高城深池、矢石繁下、士爭先登、白刃始合、
+  [no-real-dict-region]
+
+[[2018] 鵬風翺翔  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+  corpus: 水理漩洑して、鵬風翺翔す。
+  hbcorpus: [hb]水理漩洑、鵬風翺翔。
+  [no-real-dict-region]
+
+[[2019] 五百一十具  freq=2 h=1 k=1 len=5 status=HTTP404 bytes=0
+  corpus: 刃、扶胥、広さ一丈五尺、高さ八尺なるもの五百一十具。
+  hbcorpus: [hb]十具。虎落劔刃扶胥、廣一丈五尺、高八尺、五百一十具。
+  [no-real-dict-region]
+
+[[2020] 今天下三分  freq=2 h=1 k=1 len=5 status=HTTP404 bytes=0
+  corpus: 臣亮言す。先帝創業未だ半ばならずして、中道にして崩殂す。今天下三分して、益州疲弊せり。此れ誠
+  hbcorpus: [hb]臣亮言。先帝創業未半、而中道崩殂。今天下三分、益州疲弊。此誠危急存亡之秋也。
+  [no-real-dict-region]
+
+[[2021] 伏旗鼓三人  freq=2 h=1 k=1 len=5 status=HTTP404 bytes=0
+  corpus: 伏旗鼓三人、旗鼓を伏せ、耳目を明らかにし、符印を詭り、号令を謬り、闇忽として往来し、出入する
+  hbcorpus: [hb]知（し）らざらしむるを主（つかさど）る。伏旗鼓三人、主伏旗鼓、明耳目、詭符印、謬
+  [no-real-dict-region]
+
+[[2022] 十五日以前  freq=2 h=1 k=1 len=5 status=HTTP404 bytes=0
+  corpus: 草有り庭に生ず。十五日以前は、日に一葉を生じ、以後は日に一葉を落す。月小にして尽くれば、則ち
+  hbcorpus: [hb]有草生庭。十五日以前、日生一葉、以後日落一葉。月小盡、則一葉厭而不落。名曰蓂莢。
+  [no-real-dict-region]
+
+[[2023] 多多益〻弁  freq=2 h=0 k=2 len=5 status=HTTP404 bytes=0
+  corpus: 曰く、公の如きは何如。曰く、臣の如きは、多多益〻弁ずるのみ、と。; 上笑いて曰く、多多益〻弁ぜば、何為れぞ我が禽と為る、
+  [no-real-dict-region]
+
+[[2024] 定公十年春  freq=2 h=1 k=1 len=5 status=HTTP404 bytes=0
+  corpus: 定公十年春、斉と平らぐ。夏、斉の大夫黎鉏、景公に言いて曰く、魯、孔丘を用う。其の勢い、斉を危
+  hbcorpus: [hb]定公十年春、及齊平。夏、齊大夫黎鉏言於景公曰、魯用孔丘。其勢危齊。乃使使告魯爲好
+  [no-real-dict-region]
+
+[[2025] 左右角二隊  freq=2 h=1 k=1 len=5 status=HTTP404 bytes=0
+  corpus: 公の新書に云く、攻車七十五人、前拒一隊、左右角二隊。守車一隊、炊子十人、守装五人、厩養五人、
+  hbcorpus: [hb]臣案、曹公新書云、攻車七十五人、前拒一隊、左右角二隊。守車一隊、炊子十人、守裝五
+  [no-real-dict-region]
+
+[[2026] 帝堯陶唐氏  freq=2 h=1 k=1 len=5 status=HTTP404 bytes=0
+  corpus: 帝堯陶唐氏は、伊祁姓なり。或いは曰く、名は放勛と。帝嚳の子なり。
+  hbcorpus: [hb]帝堯陶唐氏、伊祁姓。或曰、名放勛。帝嚳子也。
+  [no-real-dict-region]
+
+[[2027] 年四十以下  freq=2 h=0 k=2 len=5 status=HTTP404 bytes=0
+  corpus: 太公曰く、車士を選ぶの法は、年四十以下、長七尺五寸以上にして、走りて能く奔馬を逐い、及び馳せ; 太公曰く、騎士を選ぶの法
+  [no-real-dict-region]
+
+[[2028] 虎賁三千人  freq=2 h=1 k=1 len=5 status=HTTP404 bytes=0
+  corpus: 都に於いて、以て井畝を建つ。戎車三百輌、虎賁三千人、以て軍制を立つ。
+  hbcorpus: [hb]靖曰、周之始興、則太公實繕其法、始於岐都、以建井畝。戎車三百輛、虎賁三千人、以立
+  [no-real-dict-region]
+
+[[2029] 越十年生聚  freq=2 h=1 k=1 len=5 status=HTTP404 bytes=0
+  corpus: 越十年生聚し、十年教訓す。
+  hbcorpus: [hb]越十年生聚、十年教訓。
+  [no-real-dict-region]
+
+[[2030] 車馬衣軽裘  freq=2 h=0 k=2 len=5 status=HTTP404 bytes=0
+  corpus: 各〻爾の志を言わざる。子路曰く、願わくは車馬衣軽裘、朋友と共にし、之を敝りて憾み無からん。顔; 各〻爾の志を言わざる。子
+  [no-real-dict-region]
+
+[[2031] 邦文崩離析  freq=2 h=1 k=1 len=5 status=HTTP404 bytes=0
+  corpus: け、遠人服せずして、而も来すこと能わず。邦文崩離析して、而も守ること能わざるなり。而して干戈
+  hbcorpus: [hb]由與求也、相夫子、遠人不服、而不能來也。邦文崩離析、而不能守也。而謀動干戈於邦内
+  [no-real-dict-region]
+
+[[2032] 門前雀羅張  freq=2 h=1 k=1 len=5 status=HTTP404 bytes=0
+  corpus: 門前雀羅張る。……
+  hbcorpus: [hb]門前雀羅張。……
+  [no-real-dict-region]
+
+[[2033] 一挙手一投足  freq=2 h=0 k=2 len=6 status=OK bytes=223415
+  corpus: 者、其の窮を哀れんで之を運転するは、蓋し一挙手一投足の労ならん。; 鳴号す。庸詎んぞ有力の者其の窮を哀れみ、一挙手一投足の労を忘れて、之を清波に転ぜざるを知らん
+  [src] 一挙手一投足の意味・解説
+  def: 実用日本語表現辞典
+  def: 一挙手一投足
+  [read] 読み方：いっきょしゅいっとうそく
+  [read] 読み方：いっきょしゅいっとうそく
+  [wikibody-cut] ウィキペディア
+
+[[2034] 士卒前後相顧  freq=2 h=1 k=1 len=6 status=HTTP404 bytes=0
+  corpus: するは、即ち之を陥れよ。陣、堅固ならず、士卒前後相顧みるは、即ち之を陥れよ。前に往きて疑い、
+  hbcorpus: [hb]卒或前或後、或左或右、即陷之。陳不堅固、士卒前後相顧、即陷之。前往而疑、後往而怯
+  [no-real-dict-region]
+
+[[2035] 攻車七十五人  freq=2 h=1 k=1 len=6 status=HTTP404 bytes=0
+  corpus: 臣案ずるに、曹公の新書に云く、攻車七十五人、前拒一隊、左右角二隊。守車一隊、炊子十人、守装五
+  hbcorpus: [hb]臣案、曹公新書云、攻車七十五人、前拒一隊、左右角二隊。守車一隊、炊子十人、守裝五
+  [no-real-dict-region]
+
+[[2036] 日月星辰斗柄  freq=2 h=1 k=1 len=6 status=HTTP404 bytes=0
+  corpus: 太公曰く、日月星辰斗柄、一は左に一は右に、一は向かい一は背にす。此れを天陣と謂う。丘陵水泉、
+  hbcorpus: [hb]太公曰、日月星辰斗柄、一左一右、一向一背。此謂天陳。丘陵水泉、亦有前後左右之利。
+  [no-real-dict-region]
+
+[[2037] 衆寡強弱相等  freq=2 h=1 k=1 len=6 status=HTTP404 bytes=0
+  corpus: に入り、敵人の軍と相当りて、両陣相望み、衆寡強弱相等しく、未だ敢えて先ず挙げざるに、吾、敵人
+  hbcorpus: [hb]深入諸侯之地、與敵人之軍相當、兩陳相望、衆寡強弱相等、未敢先舉、吾欲令敵人將帥恐
+  [no-real-dict-region]
+
+[[2038] 御史中丞王拱辰  freq=2 h=1 k=1 len=7 status=HTTP404 bytes=0
+  corpus: 御史中丞王拱辰、素より衍等の為す所を便とせず。
+  hbcorpus: [hb]御史中丞王拱辰、素不便衍等所爲。
+  [no-real-dict-region]
+
+[[2039] 一也  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]法本第三十九昔之得一者、天得一以清、地得一以寧、神得一以靈、谷得一以盈、萬物得一; [hb]）を懼（おそ）れしむ
+  [no-real-dict-region]
+
+[[2040] 一軍  freq=2 h=2 k=0 len=2 status=OK bytes=251488
+  hbcorpus: [hb]を受（う）く、と。21軍讖曰、佞臣在上、一軍皆訟。引威自與、動違於衆、無進無退、; [hb]同舎伍人及吏、罰入糧爲饒、名爲軍實、是有一軍之名而有二實之出。國内空虚、自竭民歳
+  [src] 一軍の意味・解説
+  def: 実用日本語表現辞典
+  def: 一軍
+  [read] 読み方：いちぐん
+  [read] 読み方：ひといくさ
+  [read] 読み方：いちぐん
+  [wikibody-cut] ウィキペディア
+
+[[2041] 七政  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]辭。四曰巧。五曰火。六曰水。七曰兵。是謂七政。一（いち）に曰（いわ）く人（ひと）; [hb]）を観（み）る。11
+  [no-real-dict-region]
+
+[[2042] 三行  freq=2 h=2 k=0 len=2 status=OK bytes=192631
+  hbcorpus: [hb]）を励（はげ）ませ。於是武侯設坐廟庭、爲三行饗士大夫。上功坐前行、餚席兼重器上牢; [hb]卒有五章。前一行蒼章、次二行赤章、次三行黄章、次四行白章、次五行黒章。卒（そつ）
+  [src] 三行の意味・解説
+  def: デジタル大辞泉
+  def: さん‐こう〔‐カウ〕【三行】
+  [read] 読み方：さんこう
+
+[[2043] 不和  freq=2 h=2 k=0 len=2 status=OK bytes=223997
+  hbcorpus: [hb]有四不和。不和於國、不可以出軍。不和於軍、不可以出陣。不和於陣、不可以進戰。不和; [hb]参（せんさん）と謂（い）う。不服、不信、不和、怠疑、厭懾、枝柱、詘頓、肆崩緩。是
+  [src] 不和の意味・解説
+  def: デジタル大辞泉
+  def: ふ‐わ【不和】
+  [read] 読み方：ふわ
+  [wikibody-cut] ウィキペディア
+
+[[2044] 不服  freq=2 h=2 k=0 len=2 status=OK bytes=210271
+  hbcorpus: [hb]不服、則難用也。; [hb]（こ）れを戦参（せんさん）と謂（い）う。不服、不信、不和、怠疑、厭懾、枝柱、詘頓
+  [src] 不服の意味・解説
+  def: デジタル大辞泉
+  def: ふ‐ふく【不服】
+  [read] 読み方：ふふく
+  [wikibody-cut] ウィキペディア
+
+[[2045] 不笑  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]子問公叔文子於公明賈曰、信乎、夫子不言、不笑、不取乎。公明賈對曰、以告者過也。夫; [hb]同異第四十一上士聞道
+  [no-real-dict-region]
+
+[[2046] 久矣  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]子曰、甚矣、吾衰也。久矣、吾不復夢見周公。; [hb]三寳第六十七天下皆謂我道大似不肖。夫唯大、故似不肖。若肖、
+  [no-real-dict-region]
+
+[[2047] 九曰  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]也。八曰、全曲。謂曲折相從、皆有分部也。九曰、金鼓。謂興有功、致有德也。十曰、陳; [hb]の地（ち）必（かなら
+  [no-real-dict-region]
+
+[[2048] 交〻  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]爲之職、惟權視之。両（りょう）心（しん）交〻（こもごも）定（さだ）まらば、両（り; [hb]）は雲（くも）の若（
+  [no-real-dict-region]
+
+[[2049] 人也  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]或問子產。子曰、惠人也。問子西。曰、彼哉彼哉。問管仲。曰、人也、奪伯氏騈邑三百。; [hb]問管仲。曰、人也、奪
+  [no-real-dict-region]

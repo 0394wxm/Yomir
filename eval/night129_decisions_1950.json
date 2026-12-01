@@ -1,0 +1,364 @@
+{
+ "start": 1950,
+ "note": "N129 batch rank 1950-1999: 2 in (noun 0/proper 1/verb 0/modifier 1/function 0) / 48 out",
+ "decisions": [
+  {
+   "word": "王韶之少",
+   "rank": 1950,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「王韶之少きとき」構文断片）"
+  },
+  {
+   "word": "田里相伍",
+   "rank": 1951,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「田里相伍するは」構文断片）"
+  },
+  {
+   "word": "甲冑矢弩",
+   "rank": 1952,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（孫子「甲冑矢弩」構文断片）"
+  },
+  {
+   "word": "甲士万人",
+   "rank": 1953,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「甲士万人」）"
+  },
+  {
+   "word": "甲士三人",
+   "rank": 1954,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「甲士三人」）"
+  },
+  {
+   "word": "疏雨相過",
+   "rank": 1955,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「疏雨相過ぐ」構文断片）"
+  },
+  {
+   "word": "益州疲弊",
+   "rank": 1956,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（出師表「益州疲弊せり」構文断片）"
+  },
+  {
+   "word": "益者三友",
+   "rank": 1957,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "proper",
+   "reading": "えきしゃさんゆう",
+   "meaning": "得になる三種の友。直・諒・多聞（論語季氏）。",
+   "dict_evidence": "weblio デジタル大辞泉；えきしゃ‐さんゆう〔‐サンイウ〕【益者三友】；読み方：えきしゃさんゆう（cand_1957_益者三友.txt）",
+   "corpus_evidence": "golden_8165 2行。例 ekisanyu-1「孔子曰く、益者三友、損者三友あり。直を友とし、諒を友とし、多聞を友とするは、益なり。便辟を友とし、善柔を友とし、便佞を友」"
+  },
+  {
+   "word": "矛戟扶胥",
+   "rank": 1958,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（六韜「矛戟扶胥の軽車」構文断片）"
+  },
+  {
+   "word": "矛楯二千",
+   "rank": 1959,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「矛楯二千」）"
+  },
+  {
+   "word": "破車罷馬",
+   "rank": 1960,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（孫子「破車罷馬」構文断片）"
+  },
+  {
+   "word": "社稷安寧",
+   "rank": 1961,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「社稷安寧なり」構文断片）"
+  },
+  {
+   "word": "禁舎開塞",
+   "rank": 1962,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「禁舎開塞に明らかに」構文断片）"
+  },
+  {
+   "word": "禾黍油油",
+   "rank": 1963,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「禾黍油油たり」構文断片）"
+  },
+  {
+   "word": "空碧悠悠",
+   "rank": 1964,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「空碧悠悠たり」構文断片）"
+  },
+  {
+   "word": "筆硯紙墨",
+   "rank": 1965,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「筆硯紙墨、皆精良を極む」構文断片）"
+  },
+  {
+   "word": "管仲貧困",
+   "rank": 1966,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「管仲貧困、常に鮑叔を欺く」構文断片）"
+  },
+  {
+   "word": "紛紛渺渺",
+   "rank": 1967,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「紛紛渺渺として」構文断片）"
+  },
+  {
+   "word": "綱紀穨阤",
+   "rank": 1968,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「綱紀穨阤す」構文断片）"
+  },
+  {
+   "word": "緇車騎寇",
+   "rank": 1969,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（六韜「緇車騎寇、一に電車と名づく」構文断片）"
+  },
+  {
+   "word": "縦横相去",
+   "rank": 1970,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「縦横相去ること」構文断片）"
+  },
+  {
+   "word": "美色珍玩",
+   "rank": 1971,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「美色珍玩」構文断片）"
+  },
+  {
+   "word": "羔裘玄冠",
+   "rank": 1972,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（論語「羔裘玄冠しては」構文断片）"
+  },
+  {
+   "word": "羽翼四人",
+   "rank": 1973,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「羽翼四人」）"
+  },
+  {
+   "word": "股肱四人",
+   "rank": 1974,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「股肱四人」）"
+  },
+  {
+   "word": "腹心一人",
+   "rank": 1975,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「腹心一人」）"
+  },
+  {
+   "word": "臣等不肖",
+   "rank": 1976,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「臣等不肖なり」構文断片）"
+  },
+  {
+   "word": "芳草鮮美",
+   "rank": 1977,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「芳草鮮美にして」構文断片）"
+  },
+  {
+   "word": "英俊烏集",
+   "rank": 1978,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「英俊烏集す」構文断片）"
+  },
+  {
+   "word": "菉竹猗猗",
+   "rank": 1979,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（詩経「菉竹猗猗たり」構文断片）"
+  },
+  {
+   "word": "落英繽紛",
+   "rank": 1980,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「落英繽紛たり」構文断片）"
+  },
+  {
+   "word": "蓄積饒多",
+   "rank": 1981,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「蓄積饒多にして」構文断片）"
+  },
+  {
+   "word": "虎視眈眈",
+   "rank": 1982,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "modifier",
+   "reading": "こしたんたん",
+   "meaning": "虎が獲物をにらむように、機会をねらうさま。",
+   "dict_evidence": "weblio デジタル大辞泉；こし‐たんたん【虎視×眈×眈】；読み方：こしたんたん（cand_1982_虎視眈眈.txt）",
+   "corpus_evidence": "golden_8165 2行。例 koshi-1「六四、顚に頤わるるも吉なり。虎視眈眈たり、其の欲逐逐たり。咎無し。」"
+  },
+  {
+   "word": "虚論高議",
+   "rank": 1983,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「虚論高議して」構文断片）"
+  },
+  {
+   "word": "衆人皆酔",
+   "rank": 1984,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（楚辞「衆人皆酔わば」構文断片）"
+  },
+  {
+   "word": "諄諄翕翕",
+   "rank": 1985,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（孫子「諄諄翕翕として」構文断片）"
+  },
+  {
+   "word": "論議談語",
+   "rank": 1986,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「論議談語し」構文断片）"
+  },
+  {
+   "word": "諸葛亮言",
+   "rank": 1987,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「諸葛亮言う」構文断片）"
+  },
+  {
+   "word": "諸部連繞",
+   "rank": 1988,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「諸部連繞す」構文断片）"
+  },
+  {
+   "word": "謀士五人",
+   "rank": 1989,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「謀士五人」）"
+  },
+  {
+   "word": "謝太傅云",
+   "rank": 1990,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「謝太傅云う」）"
+  },
+  {
+   "word": "越王句践",
+   "rank": 1991,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「越王句践、余兵を以て」構文断片）"
+  },
+  {
+   "word": "車騎鋭士",
+   "rank": 1992,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「車騎鋭士、堅く吾が後ろに」構文断片）"
+  },
+  {
+   "word": "載祀六百",
+   "rank": 1993,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「載祀六百」構文断片）"
+  },
+  {
+   "word": "迅雷風烈",
+   "rank": 1994,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（論語「迅雷風烈には必ず変ず」構文断片）"
+  },
+  {
+   "word": "通才二人",
+   "rank": 1995,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「通才二人」）"
+  },
+  {
+   "word": "通糧四人",
+   "rank": 1996,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「通糧四人」）"
+  },
+  {
+   "word": "進退盈縮",
+   "rank": 1997,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「進退盈縮、時と変化す」構文断片）"
+  },
+  {
+   "word": "邦畿千里",
+   "rank": 1998,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（詩経「邦畿千里」構文断片）"
+  },
+  {
+   "word": "郊望禘嘗",
+   "rank": 1999,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「郊望禘嘗するは」構文断片）"
+  }
+ ]
+}

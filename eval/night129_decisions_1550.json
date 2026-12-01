@@ -1,0 +1,364 @@
+{
+ "start": 1550,
+ "note": "N129 batch rank 1550-1599: 2 in (noun 1/proper 1/verb 0/modifier 0/function 0) / 48 out",
+ "decisions": [
+  {
+   "word": "后国治",
+   "rank": 1550,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「后国治まる」構文断片）"
+  },
+  {
+   "word": "后家斉",
+   "rank": 1551,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「后家斉う」構文断片）"
+  },
+  {
+   "word": "君子之",
+   "rank": 1552,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「君子之に居らば」構文断片）"
+  },
+  {
+   "word": "君子固",
+   "rank": 1553,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「君子固より窮す」構文断片）"
+  },
+  {
+   "word": "君子者",
+   "rank": 1554,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「君子者を見ることを得れば」構文断片）"
+  },
+  {
+   "word": "吾季孫",
+   "rank": 1555,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「吾季孫の憂いは」構文断片）"
+  },
+  {
+   "word": "吾間然",
+   "rank": 1556,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「禹は吾間然するこ」構文断片）"
+  },
+  {
+   "word": "呂不韋",
+   "rank": 1557,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "proper",
+   "reading": "りょふい",
+   "meaning": "秦の政治家。秦始皇の擁立に貢献し、呂氏春秋を編纂させた。",
+   "dict_evidence": "weblio デジタル大辞泉；りょ‐ふい〔‐フヰ〕【呂不韋】；読み方：りょふい（cand_1557_呂不韋.txt）",
+   "corpus_evidence": "golden_8165 2行。例 ichiji-2「呂不韋、秦の彊きを以てして、如かざるを羞じ、亦た士を招致し、厚く之を遇す。食客三千人に至る。」"
+  },
+  {
+   "word": "周親有",
+   "rank": 1558,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（X+有 構文断片「周親有りと雖も」）"
+  },
+  {
+   "word": "善人是",
+   "rank": 1559,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「善人是れ富めり」構文断片）"
+  },
+  {
+   "word": "四体勤",
+   "rank": 1560,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「四体勤めず」構文断片）"
+  },
+  {
+   "word": "回不敏",
+   "rank": 1561,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「回不敏なり」構文断片）"
+  },
+  {
+   "word": "囹圄空",
+   "rank": 1562,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「囹圄空なり」構文断片）"
+  },
+  {
+   "word": "城一丈",
+   "rank": 1563,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「城一丈」）"
+  },
+  {
+   "word": "塞馬肥",
+   "rank": 1564,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「塞馬肥ゆ」構文断片）"
+  },
+  {
+   "word": "士大夫",
+   "rank": 1565,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "したいふ",
+   "meaning": "武官と文官。転じて、学問や官職につく身分の人。",
+   "dict_evidence": "weblio デジタル大辞泉；し‐たいふ【士大夫】；読み方：したいふ（cand_1565_士大夫.txt）",
+   "corpus_evidence": "golden_8165 2行。例 torimono-1「為に哀しみを尽くす。彼の其の忠実の心誠に士大夫に信ぜらるるなり。諺に曰く、桃李言わざれども、下自ずから蹊を成す、と。」"
+  },
+  {
+   "word": "士民備",
+   "rank": 1566,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「士民備わり」構文断片）"
+  },
+  {
+   "word": "士衆一",
+   "rank": 1567,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「士衆一なれば」構文断片）"
+  },
+  {
+   "word": "大夫種",
+   "rank": 1568,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「大夫種に書を遺り」構文断片＝文種）"
+  },
+  {
+   "word": "大将之",
+   "rank": 1569,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「大将之を握る」構文断片）"
+  },
+  {
+   "word": "大櫓刀",
+   "rank": 1570,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（六韜兵書語「大櫓刀」）"
+  },
+  {
+   "word": "大過無",
+   "rank": 1571,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（X+無 構文断片「大過無かる可し」）"
+  },
+  {
+   "word": "大道有",
+   "rank": 1572,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（X+有 構文断片「大道有り」）"
+  },
+  {
+   "word": "天下仁",
+   "rank": 1573,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「天下仁に帰せん」構文断片）"
+  },
+  {
+   "word": "天子大",
+   "rank": 1574,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「天子大いに説ぶ」構文断片）"
+  },
+  {
+   "word": "天禄永",
+   "rank": 1575,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「天禄永く終わらん」構文断片）"
+  },
+  {
+   "word": "天荒解",
+   "rank": 1576,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「天荒解」構文断片＝科挙故事）"
+  },
+  {
+   "word": "太子蘇",
+   "rank": 1577,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「太子蘇る」構文断片）"
+  },
+  {
+   "word": "夫子之",
+   "rank": 1578,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「夫子之に矢いて」構文断片）"
+  },
+  {
+   "word": "夫子何",
+   "rank": 1579,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「夫子何をか為す」構文断片）"
+  },
+  {
+   "word": "夫差曰",
+   "rank": 1580,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「夫差曰く」）"
+  },
+  {
+   "word": "女子来",
+   "rank": 1581,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「女子来らず」構文断片）"
+  },
+  {
+   "word": "妖星落",
+   "rank": 1582,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「妖星落ち」構文断片）"
+  },
+  {
+   "word": "婦人有",
+   "rank": 1583,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（X+有 構文断片「婦人有り」）"
+  },
+  {
+   "word": "子張仁",
+   "rank": 1584,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「子張仁を孔子に問う」構文断片）"
+  },
+  {
+   "word": "子皮曰",
+   "rank": 1585,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「子皮曰く」）"
+  },
+  {
+   "word": "子胥言",
+   "rank": 1586,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「子胥言う」構文断片）"
+  },
+  {
+   "word": "子路対",
+   "rank": 1587,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「子路対えず」構文断片）"
+  },
+  {
+   "word": "子路従",
+   "rank": 1588,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「子路従いて後る」構文断片）"
+  },
+  {
+   "word": "子路慍",
+   "rank": 1589,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「子路慍りて見えて」構文断片）"
+  },
+  {
+   "word": "子路説",
+   "rank": 1590,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「子路説ばず」構文断片）"
+  },
+  {
+   "word": "子駟曰",
+   "rank": 1591,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「子駟曰く」）"
+  },
+  {
+   "word": "孔子云",
+   "rank": 1592,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「孔子云く」）"
+  },
+  {
+   "word": "孔子見",
+   "rank": 1593,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「孔子見えず」構文断片）"
+  },
+  {
+   "word": "孔子退",
+   "rank": 1594,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「孔子退く」構文断片）"
+  },
+  {
+   "word": "孝慈有",
+   "rank": 1595,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（X+有 構文断片「孝慈有り」）"
+  },
+  {
+   "word": "孟公綽",
+   "rank": 1596,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（論語の人名「孟公綽」）"
+  },
+  {
+   "word": "季路侍",
+   "rank": 1597,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「顔淵・季路侍す」構文断片）"
+  },
+  {
+   "word": "孫子荊",
+   "rank": 1598,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（人名「孫子荊」）"
+  },
+  {
+   "word": "安平太",
+   "rank": 1599,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「安平太なり」構文断片）"
+  }
+ ]
+}

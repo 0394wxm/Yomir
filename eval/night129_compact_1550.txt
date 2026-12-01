@@ -1,0 +1,223 @@
+[[1550] 后国治  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: を修む。……身修まりて后家斉う。家斉いて后国治まる。国治まりて后天下平らかなり。; 家斉いて后国治まる。
+  [no-real-dict-region]
+
+[[1551] 后家斉  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: る者は、先ず其の身を修む。……身修まりて后家斉う。家斉いて后国治まる。国治まりて后天下平らか; 身修まりて后家斉う。
+  [no-real-dict-region]
+
+[[1552] 君子之  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 子、九夷に居らんと欲す。或ひと曰く、陋なり、之を如何せん。子曰く、君子之に居らば、何の陋か之; 中らざれば、則ち民手足を
+  [no-real-dict-region]
+
+[[1553] 君子固  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: く、君子も亦た窮すること有るか。子曰く、君子固より窮す。小人窮すれば斯に濫る。; く、君子も亦た窮すること有るか。子曰く
+  [no-real-dict-region]
+
+[[1554] 君子者  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 子曰く、聖人は吾得て之を見ず。君子者を見ることを得れば、斯に可なり。子曰く、善人は吾得て之を; 子曰く、論の篤きに是れ与
+  [no-real-dict-region]
+
+[[1555] 吾季孫  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 吾季孫の憂いは、顓臾に在らずして、蕭牆の内に在らんことを恐るるなり。; なり。而して干戈を邦内に動かさんと謀る。吾季孫の
+  [no-real-dict-region]
+
+[[1556] 吾間然  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 子曰く、禹は吾間然すること無し。飲食を菲くして、孝を鬼神に致し、衣服を悪しくして、美を黻冕に; 子曰く、禹は吾間然するこ
+  [no-real-dict-region]
+
+[[1557] 呂不韋  freq=2 h=0 k=2 len=3 status=OK bytes=300925
+  corpus: 呂不韋、秦の彊きを以てして、如かざるを羞じ、亦た士を招致し、厚く之を遇す。食客三千人に至る。; 乗進用饒かならず、居処困しみ、意を得ず。呂不韋、邯鄲に賈し、見て之を憐れんで曰く、此の奇貨居
+  [src] 呂不韋の意味・解説
+  def: デジタル大辞泉
+  def: りょ‐ふい〔‐フヰ〕【呂不韋】
+  [read] 読み方：りょふい
+  [wikibody-cut] ウィキペディア
+
+[[1558] 周親有  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: と。周に大いなる賚有り。善人是れ富めり。周親有りと雖も、仁人に如かず。百姓過ち有らば、予一人; 周に大いなる賚有り。善人
+  [no-real-dict-region]
+
+[[1559] 善人是  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 朕が躬に在らん、と。周に大いなる賚有り。善人是れ富めり。周親有りと雖も、仁人に如かず。百姓過; 周に大いなる賚有り。善人
+  [no-real-dict-region]
+
+[[1560] 四体勤  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: いて曰く、子、夫子を見たるか。丈人曰く、四体勤めず、五穀分たず、孰をか夫子と為すと。其の杖を; いて曰く、子、夫子を見た
+  [no-real-dict-region]
+
+[[1561] 回不敏  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: と勿かれ、非礼動くこと勿かれ。顔淵曰く、回不敏なりと雖も、請う斯の語を事とせん。; と勿かれ、非礼動くこと勿かれ。顔淵曰
+  [no-real-dict-region]
+
+[[1562] 囹圄空  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 道より出づれば、則ち欲心去り、争奪止み、囹圄空なり。野充ち粟多く、民を安んじ遠きを懐くれば、
+  hbcorpus: [hb]。反本縁理、出乎一道、則欲心去、爭奪止、囹圄空。野充粟多、安民懷遠、外無天下之難
+  [no-real-dict-region]
+
+[[1563] 城一丈  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: は、其の険を失わざる者なり。守りの法は、城一丈を十人之を守り、工食は与らず。出づる者は守らず
+  hbcorpus: [hb]夫守者、不失其險者也。守法、城一丈、十人守之、工食不與焉。出者不守、守者不出。一
+  [no-real-dict-region]
+
+[[1564] 塞馬肥  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 雲浄くして妖星落ち秋高くして塞馬肥ゆ; 秋高くして塞馬肥ゆ
+  [no-real-dict-region]
+
+[[1565] 士大夫  freq=2 h=0 k=2 len=3 status=OK bytes=218533
+  corpus: 為に哀しみを尽くす。彼の其の忠実の心誠に士大夫に信ぜらるるなり。諺に曰く、桃李言わざれども、; を離れざる無く、賈、肆宅を離れざる無く、士大夫、官府を離れざる無し。此の如く良民を関聯するは
+  [src] 士大夫の意味・解説
+  def: デジタル大辞泉
+  def: し‐たいふ【士大夫】
+  [read] 読み方：したいふ
+  [wikibody-cut] ウィキペディア
+
+[[1566] 士民備  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: りなり。池深くして広く、城堅くして厚く、士民備わり、薪食給し、弩堅く矢強く、矛戟之に称うは、
+  hbcorpus: [hb]丈之城則萬人之守也。池深而廣、城堅而厚、士民備、薪食給、弩堅矢強、矛戟稱之、此守
+  [no-real-dict-region]
+
+[[1567] 士衆一  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 欲す、と。将の謀密なれば、則ち姦心閉ず。士衆一なれば、則ち軍心結ぶ。敵を攻むるに疾ければ、則
+  hbcorpus: [hb]、士衆欲一、攻敵欲疾。將謀密、則姦心閉。士衆一、則軍心結。攻敵疾則備不及設。軍有
+  [no-real-dict-region]
+
+[[1568] 大夫種  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 范蠡遂に去り、斉より大夫種に書を遺りて曰く、蜚鳥尽きて、良弓蔵され、狡兎死して、走狗烹らる。; 国政を挙げて大夫種に属し
+  [no-real-dict-region]
+
+[[1569] 大将之  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 太宗曰く、陣数に九有り。中心の零は、大将之を握る。四面八向、皆準を取る。陣間に陣を容れ、隊間; 所謂数は五に起るなり。其
+  [no-real-dict-region]
+
+[[1570] 大櫓刀  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: る大鎌、柄の長さ七尺以上なるもの三百枚。大櫓刀、重さ八斤、柄の長さ六尺なるもの三百枚。委環の
+  hbcorpus: [hb]芟草木大鎌、柄長七尺以上、三百枚。大櫓刀、重八斤、柄長六尺、三百枚。委環鐵杙、長
+  [no-real-dict-region]
+
+[[1571] 大過無  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 年を加え、五十にして以て易を学べば、以て大過無かる可し。〔集注〕子曰く、我に数年を仮し、卒に; 子曰く、我に数年を加え、
+  [no-real-dict-region]
+
+[[1572] 大道有  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 是の故に君子に大道有り。必ず忠信以て之を得、驕泰以て之を失う。; 財を生ずるに大道有り。之を生ずる者衆くして、之を食らう
+  [no-real-dict-region]
+
+[[1573] 天下仁  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: るを仁と為す。一日己に克ちて礼に復れば、天下仁に帰せん。仁を為すは己に由る。而して人に由らん; るを仁と為す。一日己に克
+  [no-real-dict-region]
+
+[[1574] 天子大  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 帰し、因りて以て風諫す。之を天子に奏す。天子大いに説ぶ。; 天下既に平ぎ、天子大いに愷しめども、春は蒐し秋は獮し、諸侯、
+  [no-real-dict-region]
+
+[[1575] 天禄永  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: に在り。允に其の中を執れ。四海困窮せば、天禄永く終わらん、と。舜も亦た以て禹に命ず。曰く、予; 堯曰く、咨、爾舜、天の暦
+  [no-real-dict-region]
+
+[[1576] 天荒解  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 解送するも、多く名を成さず。号して曰く、天荒解、と。劉蛻舎人、荊の解を以て及第す。号して破天
+  hbcorpus: [hb]唐荊州衣冠藪澤、毎歳解送擧人、多不成名。號曰、天荒解。劉蛻舍人、以荊解及第。號爲
+  [no-real-dict-region]
+
+[[1577] 太子蘇  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 、以て外の三陽・五会を取る。間く有りて、太子蘇る。
+  hbcorpus: [hb]……扁鵲曰、若太子病、所謂尸蹷者也。……扁鵲乃使弟子子陽厲鍼砥石、以取外三陽五會
+  [no-real-dict-region]
+
+[[1578] 夫子之  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 子、南子に見ゆ。子路説ばず。夫子之に矢いて曰く、予が否らざる所の者は、天之を厭てん、天之を厭; り。何ぞ伐つことを以て為
+  [no-real-dict-region]
+
+[[1579] 夫子何  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: に使わす。孔子之に坐を与えて問う。曰く、夫子何をか為す。対えて曰く、夫子は其の過ちを寡なくせ; 子曰く、亦た各〻其の志を
+  [no-real-dict-region]
+
+[[1580] 夫差曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 夫差曰く、吾以て子胥を見る無し、と。
+  hbcorpus: [hb]夫差曰、吾無以見子胥。
+  [no-real-dict-region]
+
+[[1581] 女子来  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 信なること尾生の如きは、女子と梁下に期し、女子来らず、水至るも去らず、柱を抱きて死す。; 尾生、女子と梁下に期し、女子来
+  [no-real-dict-region]
+
+[[1582] 妖星落  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 雲浄くして妖星落ち秋高くして塞馬肥ゆ; 雲浄くして妖星落ち
+  [no-real-dict-region]
+
+[[1583] 婦人有  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: らずや。唐虞の際、斯より盛んなりと為す。婦人有り、九人のみ。天下を三分して其の二を有ち、以て; 路に飢えたる婦人有り
+  [no-real-dict-region]
+
+[[1584] 子張仁  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 子張仁を孔子に問う。孔子曰く、能く五つの者を天下に行うを仁と為す。之を請い問う。曰く、恭・寛; 子張仁を孔子に問う。孔子
+  [no-real-dict-region]
+
+[[1585] 子皮曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 子皮曰く、子独り涸沢の蛇を聞かずや。涸沢の蛇将に徙らんとす。小蛇有り、大蛇に謂いて曰く、子行
+  hbcorpus: [hb]子皮曰、子獨不聞涸澤之蛇乎。涸澤蛇將徙。有小蛇、謂大蛇曰、子行而我隨之、人以爲、
+  [no-real-dict-region]
+
+[[1586] 子胥言  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 子胥言う、不可なり、と。
+  hbcorpus: [hb]子胥言、不可。
+  [no-real-dict-region]
+
+[[1587] 子路対  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 葉公、孔子を子路に問う。子路対えず。子曰く、女奚ぞ曰わざる、其の人と為りや、憤りを発して食を; 路、禱らんことを請う。子
+  [no-real-dict-region]
+
+[[1588] 子路従  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 子路従いて後る。丈人の杖を以て蓧を荷うに遇う。子路問いて曰く、子、夫子を見たるか。丈人曰く、; 子路従いて後る。丈人の杖
+  [no-real-dict-region]
+
+[[1589] 子路慍  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 糧を絶つ。従者病みて、能く興つこと莫し。子路慍りて見えて曰く、君子も亦た窮すること有るか。子; 糧を絶つ。従者病みて、能
+  [no-real-dict-region]
+
+[[1590] 子路説  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 子、南子に見ゆ。子路説ばず。夫子之に矢いて曰く、予が否らざる所の者は、天之を厭てん、天之を厭; 擾、費を以て畔く。召す。
+  [no-real-dict-region]
+
+[[1591] 子駟曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 子駟曰く、周詩に之れ有り、曰く、河の清むを俟つも、人寿幾何ぞ。兆して云に詢ること多ければ、職
+  hbcorpus: [hb]子駟曰、周詩有之、曰、俟河之清、人壽幾何。兆云詢多、職競作羅。
+  [no-real-dict-region]
+
+[[1592] 孔子云  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 孔子云く、少成は天性の若く、習慣は自然の如しとは、是れなり。俗諺に曰く、婦を教うるには初めて
+  hbcorpus: [hb]孔子云、少成若天性、習慣如自然、是也。俗諺曰、教婦初來、教兒嬰孩。誠哉斯語。
+  [no-real-dict-region]
+
+[[1593] 孔子見  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 陽貨孔子を見んと欲す。孔子見えず。孔子に豚を帰る。孔子其の亡きを時として、往きて之を拝す。諸; 陽貨孔子を見んと欲す。孔
+  [no-real-dict-region]
+
+[[1594] 孔子退  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 公は礼を知れるか。孔子曰く、礼を知れり。孔子退く。巫馬期を揖して之を進めて曰く、吾聞く、君子
+  hbcorpus: [hb]陳司敗問、昭公知禮乎。孔子曰、知禮。孔子退。揖巫馬期而進之曰、吾聞、君子不黨。君
+  [no-real-dict-region]
+
+[[1595] 孝慈有  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: して人を愛する者は、其の禄を厚くす。民の孝慈有る者は、之を愛敬し、力を農桑に尽くす者は、之を; 六親和せずして、孝慈有り
+  [no-real-dict-region]
+
+[[1596] 孟公綽  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 子曰く、孟公綽は、趙・魏の老と為れば則ち優なり。以て滕・薛の大夫と為す可からず。
+  hbcorpus: [hb]子曰、孟公綽、爲趙魏老則優。不可以爲滕薛大夫也。
+  [no-real-dict-region]
+
+[[1597] 季路侍  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 顔淵・季路侍す。子曰く、盍ぞ各〻爾の志を言わざる。子路曰く、願わくは車馬衣軽裘、朋友と共にし; 顔淵・季路侍す。子曰く、
+  [no-real-dict-region]
+
+[[1598] 孫子荊  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 孫子荊、年少き時、隠れんと欲す。
+  hbcorpus: [hb]孫子荊、年少時、欲隱。
+  [no-real-dict-region]
+
+[[1599] 安平太  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 大象を執りて、天下に往けば、往きて害あらず、安平太なり。
+  hbcorpus: [hb]仁德第三十五執大象、天下往、往而不害、安平太。
+  [no-real-dict-region]

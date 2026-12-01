@@ -1,0 +1,368 @@
+{
+ "start": 1700,
+ "note": "N129 batch rank 1700-1749: 3 in (noun 2/proper 1/verb 0/modifier 0/function 0) / 47 out",
+ "decisions": [
+  {
+   "word": "終日食",
+   "rank": 1700,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「終日食わず」構文断片）"
+  },
+  {
+   "word": "美少年",
+   "rank": 1701,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "びしょうねん",
+   "meaning": "美しい少年。",
+   "dict_evidence": "weblio デジタル大辞泉；び‐しょうねん〔‐セウネン〕【美少年】；読み方：びしょうねん（cand_1701_美少年.txt）",
+   "corpus_evidence": "golden_8165 2行。例 toushisen018-16「伊れ昔紅顔の美少年」"
+  },
+  {
+   "word": "美玉有",
+   "rank": 1702,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（X+有 構文断片「斯に美玉有り」）"
+  },
+  {
+   "word": "羽書飛",
+   "rank": 1703,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「羽書飛ぶ」構文断片）"
+  },
+  {
+   "word": "老母有",
+   "rank": 1704,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（X+有 構文断片「老母有るを知れれば」）"
+  },
+  {
+   "word": "聖人云",
+   "rank": 1705,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「聖人云う」）"
+  },
+  {
+   "word": "胡人吹",
+   "rank": 1706,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「胡人吹く」構文断片）"
+  },
+  {
+   "word": "臣亮言",
+   "rank": 1707,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（出師表冒頭「臣亮言す」構文断片）"
+  },
+  {
+   "word": "臣以為",
+   "rank": 1708,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「臣以為えらく」構文断片）"
+  },
+  {
+   "word": "臧武仲",
+   "rank": 1709,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（論語の人名「臧武仲」）"
+  },
+  {
+   "word": "舅犯曰",
+   "rank": 1710,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「舅犯曰く」）"
+  },
+  {
+   "word": "舟楫無",
+   "rank": 1711,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（X+無 構文断片「舟楫無く」）"
+  },
+  {
+   "word": "良狗亨",
+   "rank": 1712,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「良狗亨られ」構文断片）"
+  },
+  {
+   "word": "色勃如",
+   "rank": 1713,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「色勃如たり」構文断片）"
+  },
+  {
+   "word": "葉蓁蓁",
+   "rank": 1714,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（詩経「其の葉蓁蓁たり」構文断片）"
+  },
+  {
+   "word": "蕩蕩乎",
+   "rank": 1715,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「蕩蕩乎として」構文断片）"
+  },
+  {
+   "word": "薪食給",
+   "rank": 1716,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「薪食給し」構文断片）"
+  },
+  {
+   "word": "蘇秦曰",
+   "rank": 1717,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「蘇秦曰く」）"
+  },
+  {
+   "word": "虎兕柙",
+   "rank": 1718,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（論語「虎兕柙より出で」構文断片）"
+  },
+  {
+   "word": "行人少",
+   "rank": 1719,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「行人少なし」構文断片）"
+  },
+  {
+   "word": "行路難",
+   "rank": 1720,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "proper",
+   "reading": "こうろなん",
+   "meaning": "楽府の題名。世路の艱難を歌う。（李白 行路難）",
+   "dict_evidence": "weblio デジタル大辞泉；こうろ‐なん〔カウロ‐〕【行路難】；読み方：こうろなん（cand_1720_行路難.txt）",
+   "corpus_evidence": "golden_8165 2行。例 toushisen315-1「誰か道う君王行路難しと」"
+  },
+  {
+   "word": "行陣未",
+   "rank": 1721,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「行陣未だ定まらざるは」構文断片）"
+  },
+  {
+   "word": "言忠信",
+   "rank": 1722,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「言忠信にして」構文断片）"
+  },
+  {
+   "word": "許伯曰",
+   "rank": 1723,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「許伯曰く」）"
+  },
+  {
+   "word": "許由曰",
+   "rank": 1724,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「許由曰く」）"
+  },
+  {
+   "word": "詹尹乃",
+   "rank": 1725,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「詹尹乃ち策を端し」構文断片）"
+  },
+  {
+   "word": "説者曰",
+   "rank": 1726,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「説者曰く」）"
+  },
+  {
+   "word": "誾誾如",
+   "rank": 1727,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「誾誾如たり」構文断片）"
+  },
+  {
+   "word": "讙兜曰",
+   "rank": 1728,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「讙兜曰く」）"
+  },
+  {
+   "word": "貨賂至",
+   "rank": 1729,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「貨賂至らず」構文断片）"
+  },
+  {
+   "word": "走狗烹",
+   "rank": 1730,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「走狗烹らる」構文断片）"
+  },
+  {
+   "word": "趙王歇",
+   "rank": 1731,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "Wikipedia のみ（赵王歇义・国語辞書条目なし）"
+  },
+  {
+   "word": "趙襄子",
+   "rank": 1732,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "Wikipedia のみ（[src] 同頁別語 趙無恤で国語辞書条目なし）"
+  },
+  {
+   "word": "足躩如",
+   "rank": 1733,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「足躩如たり」構文断片）"
+  },
+  {
+   "word": "路漫漫",
+   "rank": 1734,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「路漫漫」構文断片）"
+  },
+  {
+   "word": "踧踖如",
+   "rank": 1735,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「踧踖如たり」構文断片）"
+  },
+  {
+   "word": "車千乗",
+   "rank": 1736,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「車千乗」）"
+  },
+  {
+   "word": "連弩自",
+   "rank": 1737,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「連弩自ら副たり」構文断片）"
+  },
+  {
+   "word": "過客止",
+   "rank": 1738,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（老子「過客止まる」構文断片）"
+  },
+  {
+   "word": "道路難",
+   "rank": 1739,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「道路難し」構文断片）"
+  },
+  {
+   "word": "遠人服",
+   "rank": 1740,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「遠人服せざれば」構文断片）"
+  },
+  {
+   "word": "金屈卮",
+   "rank": 1741,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（詩語「金屈卮」＝酒器）"
+  },
+  {
+   "word": "長幼順",
+   "rank": 1742,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「長幼順なり」構文断片）"
+  },
+  {
+   "word": "門人惑",
+   "rank": 1743,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「門人惑う」構文断片）"
+  },
+  {
+   "word": "門弟子",
+   "rank": 1744,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "もんていし",
+   "meaning": "師の門下の弟子たち。",
+   "dict_evidence": "weblio デジタル大辞泉；もん‐ていし【門弟子】；読み方：もんていし（cand_1744_門弟子.txt）",
+   "corpus_evidence": "golden_8165 2行。例 rongo0803-1「曾子、疾有り。門弟子を召して曰く、予が足を啓け、予が手を啓け。詩に云う、戦戦兢兢として、深淵に臨むが如く、薄冰を履むが如」"
+  },
+  {
+   "word": "陳亢退",
+   "rank": 1745,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「陳亢退きて」構文断片）"
+  },
+  {
+   "word": "陳子禽",
+   "rank": 1746,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（論語の人名「陳子禽」）"
+  },
+  {
+   "word": "雄剣動",
+   "rank": 1747,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「雄剣動き」構文断片）"
+  },
+  {
+   "word": "雪紛紛",
+   "rank": 1748,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「雪紛紛」構文断片）"
+  },
+  {
+   "word": "非礼動",
+   "rank": 1749,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「非礼動くこと勿かれ」構文断片）"
+  }
+ ]
+}

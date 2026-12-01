@@ -1,0 +1,1 @@
+window=2000..2499 candidates=500 decided=500 (include=20 exclude=480) dup=0 missing=0

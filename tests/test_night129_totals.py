@@ -1,0 +1,33 @@
+# -*- coding: utf-8 -*-
+"""test_night129_totals.py — N129 词库 2 区 burn chain 累計総数断言（批跨ぎ単一箇所）。
+
+批別のテストは tests/test_night129_batch<N>.py（批別判定・収録/排除の集合断言）。
+総数は批ごとに増えるので本ファイルの定数だけを追記更新する（N79〜N89 必要伴随
+定数パターンの集約版）。
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+from backend.glossary_lexicon import GLOSSARY_LEXICON  # noqa: E402
+import backend.glossary_lexicon_extra as _extra_mod  # noqa: E402
+from backend.glossary_lexicon_extra2 import LEXICON_EXTRA2, _ORDERED_ALL  # noqa: E402
+
+# N129 累計（批 1: 241・批 2: +248・批 3: +29・批 4: +20＝538）
+N_BASE = 498          # N127 死条目 2 削除（old 207＋extra 291）
+N_EXTRA2_PRE = 1031   # N79〜N89 追加済み
+N_N129 = 538          # N129 批 1-4 累計収録
+N_EXTRA2 = N_EXTRA2_PRE + N_N129   # 1569
+N_TOTAL = 1529 + N_N129            # 2067
+
+
+def test_n129_lexicon_totals():
+    assert len(LEXICON_EXTRA2) == N_EXTRA2
+    assert len(_ORDERED_ALL) == N_TOTAL
+
+
+def test_n129_composition():
+    assert len({e["word"] for e in GLOSSARY_LEXICON}) == N_BASE
+    assert len({e["word"] for e in _extra_mod.as_dicts()}) == 291
+    assert len({e["word"] for e in LEXICON_EXTRA2}) == N_EXTRA2

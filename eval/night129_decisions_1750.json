@@ -1,0 +1,368 @@
+{
+ "start": 1750,
+ "note": "N129 batch rank 1750-1799: 3 in (noun 0/proper 2/verb 0/modifier 1/function 0) / 47 out",
+ "decisions": [
+  {
+   "word": "非礼聴",
+   "rank": 1750,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「非礼聴くこと勿かれ」構文断片）"
+  },
+  {
+   "word": "非礼視",
+   "rank": 1751,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「非礼視ること勿かれ」構文断片）"
+  },
+  {
+   "word": "非礼言",
+   "rank": 1752,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「非礼言うこと勿かれ」構文断片）"
+  },
+  {
+   "word": "鞠躬如",
+   "rank": 1753,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "modifier",
+   "reading": "きっきゅうじょ",
+   "meaning": "身を縮めて慎むさま。恭しくかしこまるさま。",
+   "dict_evidence": "weblio デジタル大辞泉；きっきゅう‐じょ〔キクキユウ‐〕【×鞠×躬如】；読み方：きっきゅうじょ（cand_1753_鞠躬如.txt）",
+   "corpus_evidence": "golden_8165 2行。例 rongo1004-1「公門に入るに、鞠躬如たり。容れられざるが如し。立つに門に中せず。行くに閾を履まず。位を過ぐるに、色勃如たり、足躩如たり。」"
+  },
+  {
+   "word": "項王乃",
+   "rank": 1754,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「項王乃ち大いに驚き」構文断片）"
+  },
+  {
+   "word": "顓頊崩",
+   "rank": 1755,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「顓頊崩ず」構文断片）"
+  },
+  {
+   "word": "顔淵仁",
+   "rank": 1756,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「顔淵仁を問う」構文断片）"
+  },
+  {
+   "word": "風雨多",
+   "rank": 1757,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「風雨多し」構文断片）"
+  },
+  {
+   "word": "飢色有",
+   "rank": 1758,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（X+有 構文断片「飢色有り」）"
+  },
+  {
+   "word": "高帝曰",
+   "rank": 1759,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「高帝曰く」）"
+  },
+  {
+   "word": "高祖曰",
+   "rank": 1760,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「高祖曰く」）"
+  },
+  {
+   "word": "魏武曰",
+   "rank": 1761,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「魏武曰く」）"
+  },
+  {
+   "word": "鮑叔以",
+   "rank": 1762,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「鮑叔以て貪と為さず」構文断片）"
+  },
+  {
+   "word": "鮑叔牙",
+   "rank": 1763,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "proper",
+   "reading": "ほうしゅくが",
+   "meaning": "春秋斉の賢大夫。管仲の友。",
+   "dict_evidence": "weblio デジタル大辞泉；ほう‐しゅくが〔ハウ‐〕【鮑叔牙】；読み方：ほうしゅくが（cand_1763_鮑叔牙.txt）",
+   "corpus_evidence": "golden_8165 2行。例 kanpo-1「仲夷吾は、潁の上の人なり。少かりし時常に鮑叔牙と游ぶ。鮑叔其の賢なるを知る。管仲貧困、常に鮑叔を欺くも、鮑叔は終に善く之」"
+  },
+  {
+   "word": "黄帝曰",
+   "rank": 1764,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「黄帝曰く」）"
+  },
+  {
+   "word": "黄鶴楼",
+   "rank": 1765,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "proper",
+   "reading": "こうかくろう",
+   "meaning": "中国湖北省武昌の名楼。黄鶴山に臨む。",
+   "dict_evidence": "weblio デジタル大辞泉；こうかく‐ろう〔クワウカク‐〕【黄鶴楼】；読み方：こうかくろう（cand_1765_黄鶴楼.txt）",
+   "corpus_evidence": "golden_8165 2行。例 toushisen170-2「此の地空しく余す黄鶴楼」"
+  },
+  {
+   "word": "一丈五尺",
+   "rank": 1766,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「一丈五尺」）"
+  },
+  {
+   "word": "一予一奪",
+   "rank": 1767,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（韓非子「一予一奪」構文断片）"
+  },
+  {
+   "word": "一人貪戻",
+   "rank": 1768,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（大学「一人貪戻なれば」構文断片）"
+  },
+  {
+   "word": "一勝一負",
+   "rank": 1769,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（孫子「一勝一負す」構文断片）"
+  },
+  {
+   "word": "一合一離",
+   "rank": 1770,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（六韜「一合一離」構文断片）"
+  },
+  {
+   "word": "一喜一怒",
+   "rank": 1771,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（韓非子「一喜一怒」構文断片）"
+  },
+  {
+   "word": "一坐一起",
+   "rank": 1772,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（六韜「一坐一起」構文断片）"
+  },
+  {
+   "word": "一文一武",
+   "rank": 1773,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（韓非子「一文一武」構文断片）"
+  },
+  {
+   "word": "一死一生",
+   "rank": 1774,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "未許可専門辞典のみ（短編小説作品名辞典）＋史記構文断片"
+  },
+  {
+   "word": "一盈一虚",
+   "rank": 1775,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（六韜「一盈一虚」構文断片）"
+  },
+  {
+   "word": "一聚一散",
+   "rank": 1776,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（六韜「一聚一散」構文断片）"
+  },
+  {
+   "word": "一貧一富",
+   "rank": 1777,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（史記「一貧一富」構文断片）"
+  },
+  {
+   "word": "七尺以上",
+   "rank": 1778,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「七尺以上」）"
+  },
+  {
+   "word": "万方罪有",
+   "rank": 1779,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（X+有 構文断片「万方罪有らば」）"
+  },
+  {
+   "word": "三五相同",
+   "rank": 1780,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（六韜「三五相同じくし」構文断片）"
+  },
+  {
+   "word": "三十二具",
+   "rank": 1781,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「三十二具」）"
+  },
+  {
+   "word": "三子者出",
+   "rank": 1782,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「三子者出づ」構文断片）"
+  },
+  {
+   "word": "三尺以上",
+   "rank": 1783,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「三尺以上」）"
+  },
+  {
+   "word": "三軍恐怖",
+   "rank": 1784,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「三軍恐怖し」構文断片）"
+  },
+  {
+   "word": "三軍震動",
+   "rank": 1785,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「三軍震動するとき」構文断片）"
+  },
+  {
+   "word": "三軍驚駭",
+   "rank": 1786,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「三軍驚駭せば」構文断片）"
+  },
+  {
+   "word": "上下周旋",
+   "rank": 1787,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「上下周旋し」構文断片）"
+  },
+  {
+   "word": "上下恐駭",
+   "rank": 1788,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「上下恐駭せんことを恐る」構文断片）"
+  },
+  {
+   "word": "世人皆濁",
+   "rank": 1789,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（楚辞「世人皆濁らば」構文断片）"
+  },
+  {
+   "word": "丘牛大車",
+   "rank": 1790,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（孫子「丘牛大車」構文断片）"
+  },
+  {
+   "word": "丘陵水泉",
+   "rank": 1791,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（六韜「丘陵水泉」構文断片）"
+  },
+  {
+   "word": "中人以上",
+   "rank": 1792,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（論語「中人以上は」構文断片）"
+  },
+  {
+   "word": "中人以下",
+   "rank": 1793,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（論語「中人以下は」構文断片）"
+  },
+  {
+   "word": "中外相合",
+   "rank": 1794,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「中外相合して」構文断片）"
+  },
+  {
+   "word": "亀玉櫝中",
+   "rank": 1795,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（論語「亀玉櫝中に毀れなば」構文断片）"
+  },
+  {
+   "word": "予小子履",
+   "rank": 1796,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（論語「予小子履」構文断片）"
+  },
+  {
+   "word": "二十五人",
+   "rank": 1797,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「二十五人」）"
+  },
+  {
+   "word": "人民係累",
+   "rank": 1798,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「人民係累せられて」構文断片）"
+  },
+  {
+   "word": "什伍相連",
+   "rank": 1799,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「什伍相連なり」構文断片）"
+  }
+ ]
+}

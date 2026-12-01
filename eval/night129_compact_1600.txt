@@ -1,0 +1,225 @@
+[[1600] 定公曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: え以て従う。請う左右の司馬を具えん、と。定公曰く、諾、と。
+  hbcorpus: [hb]孔子攝相事、曰、臣聞、有文事者必有武備。有武事者必有文備。古者諸侯出疆、必具官以
+  [no-real-dict-region]
+
+[[1601] 宰我出  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: に為さざるなり。今女安くば則ち之を為せ。宰我出づ。子曰く、予の不仁なるや。子生まれて三年、然
+  hbcorpus: [hb]樂、居處不安。故不爲也。今女安、則爲之。宰我出。子曰、予之不仁也。子生三年、然後
+  [no-real-dict-region]
+
+[[1602] 寵辱驚  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 寵辱驚くが若く、大患を貴ぶこと身の若し。; 何をか寵辱驚くが若しと謂う。寵を下と為す。之を得ては驚くが若く、之を失いては
+  [no-real-dict-region]
+
+[[1603] 小人窮  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: すること有るか。子曰く、君子固より窮す。小人窮すれば斯に濫る。; すること有るか。子曰く、君子固より窮す。小人窮すれば斯
+  [no-real-dict-region]
+
+[[1604] 小子何  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 子曰く、小子何ぞ夫の詩を学ぶこと莫きや。詩は以て興す可く、以て観る可く、以て群す可く、以て怨; と欲す。子貢曰く、子如し
+  [no-real-dict-region]
+
+[[1605] 少師陽  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: く。鼓方叔は河に入る。播鼗武は漢に入る。少師陽・撃磬襄は海に入る。
+  hbcorpus: [hb]大師摯適齊。亞飯干適楚。三飯繚適蔡。四飯缺適秦。鼓方叔入於河。播鼗武入於漢。少師
+  [no-real-dict-region]
+
+[[1606] 屈原既  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 屈原既に放たれて三年、復た見ゆるを得ず。知を竭し、忠を尽して、而も讒に蔽鄣せられ、心煩い慮い; 屈原既に放たれて、江潭に
+  [no-real-dict-region]
+
+[[1607] 山河在  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 漢国山河在り; 国破れて山河在り
+  [no-real-dict-region]
+
+[[1608] 山谷云  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 山谷云う、詩意窮まり無くして、人の才限り有り。限り有るの才を以て、窮まり無きの意を追えば、淵
+  hbcorpus: [hb]山谷云、詩意無窮、而人之才有限。以有限之才、追無窮之意、雖淵明少陵、不得工也。
+  [no-real-dict-region]
+
+[[1609] 帝嚳崩  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 帝嚳崩じて、摯代りて立つ。帝摯立ちて、不善なり。崩ず。而して弟放勲立つ。是を帝堯と為す。
+  hbcorpus: [hb]）を娶（めと）り、摯（し）を生（う）む。帝嚳崩、而摯代立。帝摯立、不善。崩。而弟
+  [no-real-dict-region]
+
+[[1610] 帝摯立  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 帝嚳崩じて、摯代りて立つ。帝摯立ちて、不善なり。崩ず。而して弟放勲立つ。是を帝堯と為す。
+  hbcorpus: [hb]摯（し）を生（う）む。帝嚳崩、而摯代立。帝摯立、不善。崩。而弟放勳立。是爲帝堯。
+  [no-real-dict-region]
+
+[[1611] 帝顓頊  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 其の孫、昌意の子なる高陽立つ。是を帝顓頊と為す。; と曰い、敬康の父は窮蝉と曰い、窮蝉の父は帝顓頊と曰い、顓頊の父は昌意
+  [no-real-dict-region]
+
+[[1612] 師冕出  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: げて曰く、某は斯に在り、某は斯に在りと。師冕出づ。子張問いて曰く、師と言うの道か。子曰く、然
+  hbcorpus: [hb]、席也。皆坐。子告之曰、某在斯、某在斯。師冕出。子張問曰、與師言之道與。子曰、然
+  [no-real-dict-region]
+
+[[1613] 師冕見  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 師冕見ゆ。階に及ぶ。子曰く、階なり。席に及ぶ。子曰く、席なり。皆坐す。子之に告げて曰く、某は
+  hbcorpus: [hb]師冕見。及階。子曰、階也。及席。子曰、席也。皆坐。子告之曰、某在斯、某在斯。師冕
+  [no-real-dict-region]
+
+[[1614] 平原君  freq=2 h=0 k=2 len=3 status=OK bytes=253039
+  corpus: ん。特だに其の末の見るるのみに非ず、と。平原君、竟に毛遂と偕にす。; 人をして却って平原君を憶わしむ
+  [src] 平原君の意味・解説
+  def: デジタル大辞泉
+  def: へいげん‐くん【平原君】
+  [read] 読み方：へいげんくん
+  [wikibody-cut] ウィキペディア
+
+[[1615] 幸姫曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: をして昭王の幸姫に抵り、解くを求めしむ。幸姫曰く、妾願わくは君の狐白裘を得ん、と。此の時孟嘗
+  hbcorpus: [hb]孟嘗君使人抵昭王幸姫求解。幸姫曰、妾願得君狐白裘。此時孟嘗君有一狐白裘。直千金、
+  [no-real-dict-region]
+
+[[1616] 庶人議  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 則ち政は大夫に在らず。天下道有れば、則ち庶人議せず。; 天下道有れば、則ち政は大夫に在らず。天下道有れば、則ち庶人議せず
+  [no-real-dict-region]
+
+[[1617] 康子曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 子、衛の霊公の無道を言う。康子曰く、夫れ是くの如くんば、奚ぞ喪びざる。孔子曰く、仲叔圉は賓客
+  hbcorpus: [hb]子言衞靈公之無道也。康子曰、夫如是、奚而不喪。孔子曰、仲叔圉治賓客、祝鮀治宗廟、
+  [no-real-dict-region]
+
+[[1618] 廉将軍  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 藺相如固く之を止めて曰く、公の廉将軍を視ること、秦王に孰与れぞ、と。; 相如駑なりと雖も、独り廉将軍を畏れんや。
+  [no-real-dict-region]
+
+[[1619] 廉頗曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 廉頗曰く、我、趙の将と為り、攻城野戦の大功有り。
+  hbcorpus: [hb]廉頗曰、我爲趙將、有攻城野戰之大功。
+  [no-real-dict-region]
+
+[[1620] 弟子入  freq=2 h=0 k=2 len=3 status=OK bytes=187795
+  corpus: 子曰く、弟子入りては則ち孝、出でては則ち弟、謹みて信あり、汎く衆を愛して仁に親しみ、行いて余; 子曰く、弟子入りては則ち孝、出でては則ち弟、謹みて信あり、汎く衆を愛して仁に親しみ、行いて余
+  [src] 弟子入の意味・解説
+
+[[1621] 弥〻堅  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: じて曰く、之を仰げば弥〻高く、之を鑚れば弥〻堅し。之を瞻れば前に在り、忽焉として後に在り。夫; 顔淵、喟然として歎じて曰
+  [no-real-dict-region]
+
+[[1622] 弥〻高  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 顔淵、喟然として歎じて曰く、之を仰げば弥〻高く、之を鑚れば弥〻堅し。之を瞻れば前に在り、忽焉; 顔淵、喟然として歎じて曰
+  [no-real-dict-region]
+
+[[1623] 張僧繇  freq=2 h=1 k=1 len=3 status=OK bytes=207878
+  corpus: 張僧繇は、呉中の人なり。
+  hbcorpus: [hb]張僧繇、呉中人也。
+  [src] 張僧繇の意味・解説
+  def: デジタル大辞泉
+  def: ちょう‐そうよう〔チヤウソウエウ〕【張僧繇】
+  [read] 読み方：ちょうそうよう
+  [wikibody-cut] ウィキペディア
+
+[[1624] 従者病  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 陳に在りて糧を絶つ。従者病みて、能く興つこと莫し。子路慍りて見えて曰く、君子も亦た窮すること; りと。明日遂に行る。陳に
+  [no-real-dict-region]
+
+[[1625] 得意曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: り此の人と時を同じくするを得ざるか、と。得意曰く、臣の邑人司馬相如、自ら此の賦を為ると言えり
+  hbcorpus: [hb]讀子虚賦而善之曰、朕獨不得與此人同時哉。得意曰、臣邑人司馬相如自言爲此賦。上驚、
+  [no-real-dict-region]
+
+[[1626] 循循然  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: れば前に在り、忽焉として後に在り。夫子、循循然として善く人を誘う。我を博むるに文を以てし、我; 之を瞻れば前に在り、忽焉
+  [no-real-dict-region]
+
+[[1627] 怒髪上  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 相如、因りて璧を持ち、却立して柱に倚り、怒髪上りて冠を衝く。; 相如、因りて璧を持ち、却立して柱に倚り、怒髪上りて冠を衝
+  [no-real-dict-region]
+
+[[1628] 怨言無  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 邑三百を奪う。疏食を飯い、歯を没するまで怨言無かりき。; 管仲を問う。曰く、人や、伯氏の騈邑三百を奪う。疏食を飯い、歯を
+  [no-real-dict-region]
+
+[[1629] 恂恂如  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 孔子、郷党に於いては、恂恂如たり。言うこと能わざる者に似たり。其の宗廟・朝廷に在るや、便便と; 孔子、郷党に於いては、恂
+  [no-real-dict-region]
+
+[[1630] 恵王曰  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 梁の恵王曰く、; 恵王曰く、善し、と。乃ち止む。
+  [no-real-dict-region]
+
+[[1631] 悲風多  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 高樹悲風多く; 白楊悲風多く、蕭蕭として人を愁殺す
+  [no-real-dict-region]
+
+[[1632] 成何曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 衛人、牛耳を執らんことを請う。成何曰く、衛は吾が温・原なり。焉くんぞ諸侯に視うるを得んや、と
+  hbcorpus: [hb]衞人請執牛耳。成何曰、衞吾温原也。焉得視諸侯。
+  [no-real-dict-region]
+
+[[1633] 所謂人  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: の奇、敵をして視て以て正と為さしむ。斯れ所謂人を形せしむる者か。奇を以て正と為し、正を以て奇; 夫れ所謂人を択ぶとは、各
+  [no-real-dict-region]
+
+[[1634] 所謂知  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 所謂知を致すは物に格るに在りとは、吾れの知を致さんと欲せば、物に即いて其の理を窮むるに在るを; 所謂知を致すは物に格るに
+  [no-real-dict-region]
+
+[[1635] 扁鵲曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: ……扁鵲曰く、太子の病の若きは、所謂尸蹷なる者なり、と。……扁鵲乃ち弟子子陽をして鍼を厲ぎ石
+  hbcorpus: [hb]……扁鵲曰、若太子病、所謂尸蹷者也。……扁鵲乃使弟子子陽厲鍼砥石、以取外三陽五會
+  [no-real-dict-region]
+
+[[1636] 抑〻之  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: るや、必ず其の政を聞く。之を求めたるか、抑〻之を与えたるか。子貢曰く、夫子は温・良・恭・倹・; と仁との若きは、則ち吾豈
+  [no-real-dict-region]
+
+[[1637] 教道明  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: のみ。臣案ずるに、孫子に曰えること有り、教道明らかならず、吏卒常無く、兵を陳ぬること縦横なる; 夫れ教道明らかならずとは
+  [no-real-dict-region]
+
+[[1638] 数千里  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 靖曰く、臣、突厥を討ちしとき、西に行くこと数千里。若し正兵に非ずんば、安んぞ能く遠きを致さん; 臣、西のかた突厥を討ちし
+  [no-real-dict-region]
+
+[[1639] 敵人我  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 。是の如くならば、則ち我が軍堅固にして、敵人我が糧道を絶つこと能わず、又、我が前後を越ゆるこ; えば則ち勝たず、以て守れ
+  [no-real-dict-region]
+
+[[1640] 文侯曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 呉起、儒服し、兵機を以て魏の文侯に見ゆ。文侯曰く、寡人、軍旅の事を好まず。
+  hbcorpus: [hb]呉起儒服、以兵機見魏文侯。文侯曰、寡人不好軍旅之事。
+  [no-real-dict-region]
+
+[[1641] 文王既  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 子、匡に畏す。曰く、文王既に没し、文茲に在らずや。天の将に斯の文を喪ぼさんとするや、後死の者; 子、匡に畏す。曰く、文王
+  [no-real-dict-region]
+
+[[1642] 斉衰者  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 寝ぬるに尸せず。居るに容づくらず。斉衰者を見れば、狎れたりと雖も必ず変ず。冕者と瞽者とを見れ; 斉衰者を見れば、狎れたり
+  [no-real-dict-region]
+
+[[1643] 新令尹  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: るれども慍る色無し。旧令尹の政、必ず以て新令尹に告ぐ。何如ぞや。子曰く、忠なり。曰く、仁なる; るれども慍る色無し。旧令
+  [no-real-dict-region]
+
+[[1644] 日月逝  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 失うは、知と謂う可きか。曰く、不可なり。日月逝けり、歳我と与ならず。孔子曰く、諾、吾将に仕え; 日月逝けり、歳我と与なら
+  [no-real-dict-region]
+
+[[1645] 旧令尹  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: し。三たび之を已めらるれども慍る色無し。旧令尹の政、必ず以て新令尹に告ぐ。何如ぞや。子曰く、; し。三たび之を已めらるれ
+  [no-real-dict-region]
+
+[[1646] 明日遂  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: り。軍旅の事は、未だ之を学ばざるなりと。明日遂に行る。陳に在りて糧を絶つ。従者病みて、能く興; り。軍旅の事は、未だ之を
+  [no-real-dict-region]
+
+[[1647] 春服既  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: た各〻其の志を言うなり。曰く、莫春には、春服既に成る。冠者五六人、童子六七人、沂に浴し、舞雩; た各〻其の志を言うなり。
+  [no-real-dict-region]
+
+[[1648] 晏子見  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 晏子見ゆ。公問いて曰く、寡人、吏をして女子にして男子の飾りするを禁じ、其の衣帯を裂断せしむる
+  hbcorpus: [hb]晏子見。公問曰、寡人使吏禁女子而男子飾、裂斷其衣帶、相望而不止者何也。
+  [no-real-dict-region]
+
+[[1649] 晨門曰  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 子路石門に宿す。晨門曰く、奚れ自りする。子路曰く、孔氏自りす。曰く、是れ其の不可なるを知りて
+  hbcorpus: [hb]子路宿於石門。晨門曰、奚自。子路曰、自孔氏。曰、是知其不可、而爲之者與。
+  [no-real-dict-region]

@@ -1,0 +1,2887 @@
+{
+ "generated": "2026-11-30T02:44",
+ "batch": 4,
+ "rule": "dual evidence gate: weblio dictionary + corpus (golden_8165 lines); Wikipedia/Wiktionary-only & unlicensed-specialty-dictionary-only & 404/fragment & sense-mismatch exclude (N126 拍板 #2-#4 維持排除 継承)",
+ "excluded": [
+  {
+   "word": "鍾子期曰",
+   "rank": 2000,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "鍾子期死",
+   "rank": 2001,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "長史楊儀",
+   "rank": 2002,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "長短相形",
+   "rank": 2003,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "閎廓深遠",
+   "rank": 2005,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "陽貨孔子",
+   "rank": 2006,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "難易相成",
+   "rank": 2007,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "震震冥冥",
+   "rank": 2008,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "霍氏謀反",
+   "rank": 2009,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "風俗頽敗",
+   "rank": 2010,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "飛橋一間",
+   "rank": 2011,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "飽食終日",
+   "rank": 2012,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "騈邑三百",
+   "rank": 2013,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "骨節相救",
+   "rank": 2014,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "髀肉皆消",
+   "rank": 2015,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "高下相傾",
+   "rank": 2016,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "高城深池",
+   "rank": 2017,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "鵬風翺翔",
+   "rank": 2018,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "五百一十具",
+   "rank": 2019,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "今天下三分",
+   "rank": 2020,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "伏旗鼓三人",
+   "rank": 2021,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "十五日以前",
+   "rank": 2022,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "多多益〻弁",
+   "rank": 2023,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "定公十年春",
+   "rank": 2024,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "左右角二隊",
+   "rank": 2025,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "帝堯陶唐氏",
+   "rank": 2026,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "年四十以下",
+   "rank": 2027,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "虎賁三千人",
+   "rank": 2028,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "越十年生聚",
+   "rank": 2029,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "車馬衣軽裘",
+   "rank": 2030,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "邦文崩離析",
+   "rank": 2031,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "門前雀羅張",
+   "rank": 2032,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "士卒前後相顧",
+   "rank": 2034,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "攻車七十五人",
+   "rank": 2035,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "日月星辰斗柄",
+   "rank": 2036,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "衆寡強弱相等",
+   "rank": 2037,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "御史中丞王拱辰",
+   "rank": 2038,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "一也",
+   "rank": 2039,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "七政",
+   "rank": 2041,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "三行",
+   "rank": 2042,
+   "freq": 2,
+   "exclude_reason": "sense-mismatch（dict さんこう＝三つのよい行い义・语料＝宴席の三つの列义で対位せず）"
+  },
+  {
+   "word": "不笑",
+   "rank": 2045,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "久矣",
+   "rank": 2046,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "九曰",
+   "rank": 2047,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "交〻",
+   "rank": 2048,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "人也",
+   "rank": 2049,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "什長",
+   "rank": 2050,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "信乎",
+   "rank": 2051,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "入曰",
+   "rank": 2052,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "八曰",
+   "rank": 2053,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "出曰",
+   "rank": 2055,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "勢也",
+   "rank": 2056,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "十曰",
+   "rank": 2057,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "命也",
+   "rank": 2058,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "問政",
+   "rank": 2059,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "問知",
+   "rank": 2060,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "回也",
+   "rank": 2061,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "国容",
+   "rank": 2063,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "外内",
+   "rank": 2064,
+   "freq": 2,
+   "exclude_reason": "未許可専門辞典のみ（隠語大辞典＝建具义）＋名字辞典＝语料「外と内」义で対位せず"
+  },
+  {
+   "word": "大哉",
+   "rank": 2065,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "安平",
+   "rank": 2067,
+   "freq": 2,
+   "exclude_reason": "sense-mismatch（dict あんぺい＝安らかで穏やか义・语料＝斉の城名安平义で対位せず）"
+  },
+  {
+   "word": "將者",
+   "rank": 2068,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "嶽曰",
+   "rank": 2069,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "已而",
+   "rank": 2070,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "必偃",
+   "rank": 2072,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "忠矣",
+   "rank": 2073,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "怨乎",
+   "rank": 2074,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "悲夫",
+   "rank": 2075,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "愛人",
+   "rank": 2076,
+   "freq": 2,
+   "exclude_reason": "sense-mismatch（dict あいじん＝情交の関係にある人义・语料＝論語「樊遲問仁。子曰、愛人」义で対位せず）"
+  },
+  {
+   "word": "拖紳",
+   "rank": 2077,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "故藝",
+   "rank": 2078,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "易曰",
+   "rank": 2079,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "書云",
+   "rank": 2080,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "毋固",
+   "rank": 2084,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X+毋 構文断片）"
+  },
+  {
+   "word": "毋必",
+   "rank": 2085,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X+毋 構文断片）"
+  },
+  {
+   "word": "毋意",
+   "rank": 2086,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X+毋 構文断片）"
+  },
+  {
+   "word": "毋我",
+   "rank": 2087,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X+毋 構文断片）"
+  },
+  {
+   "word": "母嚚",
+   "rank": 2088,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "無爲",
+   "rank": 2090,
+   "freq": 2,
+   "exclude_reason": "U+7232 字形防护（生成文非含有＝blob 4 字守恒）＝大辞泉 ぶい【無為】条目実在も语料字形に U+7232 を含むため収録不可（将来拍板項：爲 エスケープ収録の可否）双読み確認済・CE 自動（kkd/hb サンプル）"
+  },
+  {
+   "word": "甚矣",
+   "rank": 2091,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "田氏",
+   "rank": 2092,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（田姓义・国語辞書条目なし）"
+  },
+  {
+   "word": "由也",
+   "rank": 2093,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "當斬",
+   "rank": 2094,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "皆曰",
+   "rank": 2096,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "直解",
+   "rank": 2097,
+   "freq": 2,
+   "exclude_reason": "機械区のみ（Weblio日本語例文用例辞書・武経直解の书名义）"
+  },
+  {
+   "word": "知人",
+   "rank": 2098,
+   "freq": 2,
+   "exclude_reason": "sense-mismatch（dict しりゅうと＝知り合い义・语料＝論語「子曰、知人」＝人を知る义で対位せず）"
+  },
+  {
+   "word": "答曰",
+   "rank": 2099,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "聞禮",
+   "rank": 2101,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "聞詩",
+   "rank": 2102,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "聽訟",
+   "rank": 2103,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "足乎",
+   "rank": 2104,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "軽足",
+   "rank": 2105,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "隘塞",
+   "rank": 2107,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "雷沢",
+   "rank": 2108,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（雷沢の神义・国語辞書条目なし）"
+  },
+  {
+   "word": "非彲",
+   "rank": 2109,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "非羆",
+   "rank": 2110,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "非虎",
+   "rank": 2111,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "馳騖",
+   "rank": 2112,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "一曰仁",
+   "rank": 2113,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "一瓢飮",
+   "rank": 2114,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "一簞食",
+   "rank": 2115,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "上好禮",
+   "rank": 2116,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不及亂",
+   "rank": 2117,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不多也",
+   "rank": 2118,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不知也",
+   "rank": 2119,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不貳過",
+   "rank": 2120,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不遷怒",
+   "rank": 2121,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "丘也幸",
+   "rank": 2122,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "丘也聞",
+   "rank": 2123,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "乗肥馬",
+   "rank": 2124,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "仁矣乎",
+   "rank": 2125,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "今女畫",
+   "rank": 2126,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "以奇勝",
+   "rank": 2127,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "何傷乎",
+   "rank": 2128,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "佞人殆",
+   "rank": 2129,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "便便言",
+   "rank": 2130,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "先人至",
+   "rank": 2131,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "入太廟",
+   "rank": 2132,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "公則説",
+   "rank": 2133,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "兵法曰",
+   "rank": 2134,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "其人曰",
+   "rank": 2135,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "其嚴乎",
+   "rank": 2136,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "其父曰",
+   "rank": 2137,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "出則弟",
+   "rank": 2138,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "則安之",
+   "rank": 2139,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "十一曰",
+   "rank": 2140,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "十二曰",
+   "rank": 2141,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "卑宮室",
+   "rank": 2142,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "又何怨",
+   "rank": 2143,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "叔齊與",
+   "rank": 2144,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "可妻也",
+   "rank": 2145,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "名不正",
+   "rank": 2146,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "君命召",
+   "rank": 2147,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "君視之",
+   "rank": 2148,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "君賜生",
+   "rank": 2149,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "君賜腥",
+   "rank": 2150,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "君賜食",
+   "rank": 2151,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "吾不試",
+   "rank": 2152,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "和無寡",
+   "rank": 2153,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "咨爾舜",
+   "rank": 2154,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "唯謹爾",
+   "rank": 2155,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "問子西",
+   "rank": 2156,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "問管仲",
+   "rank": 2157,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "善守者",
+   "rank": 2158,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "圓亦勝",
+   "rank": 2159,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "在爾躬",
+   "rank": 2160,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "在陋巷",
+   "rank": 2161,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "城不入",
+   "rank": 2162,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "塞其兌",
+   "rank": 2163,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "大破之",
+   "rank": 2164,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "天之道",
+   "rank": 2165,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "夫何故",
+   "rank": 2166,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "如禮何",
+   "rank": 2167,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "子欲往",
+   "rank": 2168,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "子爲政",
+   "rank": 2169,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "子疾病",
+   "rank": 2170,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "孝景帝",
+   "rank": 2171,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "守而降",
+   "rank": 2172,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "安無傾",
+   "rank": 2173,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "宣言曰",
+   "rank": 2174,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "富潤屋",
+   "rank": 2175,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "富與貴",
+   "rank": 2176,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "寢不尸",
+   "rank": 2177,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "寢不言",
+   "rank": 2178,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "尊五美",
+   "rank": 2179,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "居不容",
+   "rank": 2180,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "屛四惡",
+   "rank": 2181,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "弗如也",
+   "rank": 2182,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "形於外",
+   "rank": 2183,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "後人發",
+   "rank": 2184,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "後死者",
+   "rank": 2185,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "從者病",
+   "rank": 2186,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "德潤身",
+   "rank": 2187,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "德畜之",
+   "rank": 2188,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "必有鄰",
+   "rank": 2189,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "必畜之",
+   "rank": 2190,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "思無邪",
+   "rank": 2191,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "患失之",
+   "rank": 2192,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "患得之",
+   "rank": 2193,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "惠人也",
+   "rank": 2194,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "惡衣服",
+   "rank": 2195,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "或不盈",
+   "rank": 2196,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "擧逸民",
+   "rank": 2197,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "放鄭聲",
+   "rank": 2198,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "故無失",
+   "rank": 2199,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "故無敗",
+   "rank": 2200,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "故退之",
+   "rank": 2201,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "故進之",
+   "rank": 2202,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "敗歩騎",
+   "rank": 2203,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "敢問死",
+   "rank": 2204,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "斯可矣",
+   "rank": 2205,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "斯爲美",
+   "rank": 2206,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "方亦勝",
+   "rank": 2207,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "既來之",
+   "rank": 2208,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "既得之",
+   "rank": 2209,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "明賞罰",
+   "rank": 2210,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "有以也",
+   "rank": 2211,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "未可也",
+   "rank": 2212,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "未知生",
+   "rank": 2213,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "東郷坐",
+   "rank": 2214,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "此三者",
+   "rank": 2215,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "此四者",
+   "rank": 2216,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "武経本",
+   "rank": 2217,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "毎事問",
+   "rank": 2218,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "求也問",
+   "rank": 2219,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "求也退",
+   "rank": 2220,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "沽之哉",
+   "rank": 2221,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "浴乎沂",
+   "rank": 2222,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "漁雷澤",
+   "rank": 2223,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "焉得仁",
+   "rank": 2224,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "焉用殺",
+   "rank": 2225,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "焉知死",
+   "rank": 2226,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "無小大",
+   "rank": 2227,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "無敢慢",
+   "rank": 2228,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "無施勞",
+   "rank": 2229,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "爲孔丘",
+   "rank": 2230,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "狡兔死",
+   "rank": 2231,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "由也問",
+   "rank": 2232,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "畜馬乘",
+   "rank": 2233,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "當其無",
+   "rank": 2235,
+   "freq": 2,
+   "exclude_reason": "404（X+有/無 構文断片）"
+  },
+  {
+   "word": "當是時",
+   "rank": 2236,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "穰苴曰",
+   "rank": 2237,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "繼絶世",
+   "rank": 2238,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "而令行",
+   "rank": 2239,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "膏之下",
+   "rank": 2240,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "臣愚謂",
+   "rank": 2241,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "與之庾",
+   "rank": 2242,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "與之釜",
+   "rank": 2243,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "與若芧",
+   "rank": 2244,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "興滅國",
+   "rank": 2245,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "苟有過",
+   "rank": 2246,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "莫春者",
+   "rank": 2247,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "莫能興",
+   "rank": 2248,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "莫能行",
+   "rank": 2249,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "菲飮食",
+   "rank": 2250,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "薄賦斂",
+   "rank": 2251,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "行中慮",
+   "rank": 2252,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "行必果",
+   "rank": 2253,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "衣輕裘",
+   "rank": 2254,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "要窮寇",
+   "rank": 2255,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "見君子",
+   "rank": 2256,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "見火起",
+   "rank": 2257,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "言不順",
+   "rank": 2258,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "言中倫",
+   "rank": 2259,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "言必信",
+   "rank": 2260,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "詠而歸",
+   "rank": 2261,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "請問之",
+   "rank": 2262,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "謬號令",
+   "rank": 2263,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "謹而信",
+   "rank": 2264,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "貧與賤",
+   "rank": 2265,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "赤也惑",
+   "rank": 2266,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "赦小過",
+   "rank": 2267,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "迂其途",
+   "rank": 2268,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "遇諸塗",
+   "rank": 2269,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "遠佞人",
+   "rank": 2270,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "遮走北",
+   "rank": 2271,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "鄭聲淫",
+   "rank": 2272,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "陶河濱",
+   "rank": 2273,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "雖得之",
+   "rank": 2274,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "難矣哉",
+   "rank": 2275,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "難言也",
+   "rank": 2276,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "非公事",
+   "rank": 2277,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "食不語",
+   "rank": 2278,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "飯疏食",
+   "rank": 2279,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "三年之喪",
+   "rank": 2280,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "三軍之士",
+   "rank": 2281,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "三軍拒守",
+   "rank": 2282,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "三軍無備",
+   "rank": 2283,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "三軍疾戰",
+   "rank": 2284,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "不亦可乎",
+   "rank": 2285,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不亦樂乎",
+   "rank": 2286,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不仕無義",
+   "rank": 2287,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不以其道",
+   "rank": 2288,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不可廢也",
+   "rank": 2289,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不可杇也",
+   "rank": 2290,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不可爲也",
+   "rank": 2291,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不可用也",
+   "rank": 2292,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不可長保",
+   "rank": 2293,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不在顓臾",
+   "rank": 2294,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不如仁人",
+   "rank": 2295,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不如其已",
+   "rank": 2296,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不如學也",
+   "rank": 2297,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不時不食",
+   "rank": 2298,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不曰堅乎",
+   "rank": 2299,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "不曰白乎",
+   "rank": 2300,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "不畜牛羊",
+   "rank": 2301,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不責於人",
+   "rank": 2302,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不辱其身",
+   "rank": 2303,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不辱君命",
+   "rank": 2304,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不道早已",
+   "rank": 2305,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不降其志",
+   "rank": 2306,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "中道而廢",
+   "rank": 2307,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "亂而取之",
+   "rank": 2308,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "亂邦不居",
+   "rank": 2309,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "五人爲伍",
+   "rank": 2310,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "五穀不分",
+   "rank": 2311,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "亡而爲有",
+   "rank": 2312,
+   "freq": 2,
+   "exclude_reason": "404（X+有/無 構文断片）"
+  },
+  {
+   "word": "亦不從也",
+   "rank": 2313,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "人之有技",
+   "rank": 2314,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "人之視己",
+   "rank": 2315,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "人事而已",
+   "rank": 2316,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "人必知之",
+   "rank": 2317,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "人而不仁",
+   "rank": 2318,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "仁者不憂",
+   "rank": 2319,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "以事一人",
+   "rank": 2320,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "以就有道",
+   "rank": 2321,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "以弱撃強",
+   "rank": 2322,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "以徇三軍",
+   "rank": 2323,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "以道事君",
+   "rank": 2324,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "以順天下",
+   "rank": 2325,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "仰之彌高",
+   "rank": 2326,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "仲弓問仁",
+   "rank": 2327,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "伐冰之家",
+   "rank": 2328,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "伯夷叔齊",
+   "rank": 2329,
+   "freq": 2,
+   "exclude_reason": "Wikipedia のみ（伯夷・叔斉义・N126 拍板 #2〜#4 維持排除継承）"
+  },
+  {
+   "word": "何事於仁",
+   "rank": 2330,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "何以文爲",
+   "rank": 2331,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "何以知之",
+   "rank": 2332,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "何德之衰",
+   "rank": 2333,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "何足算也",
+   "rank": 2334,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "侍食於君",
+   "rank": 2335,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "俎豆之事",
+   "rank": 2336,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "假我數年",
+   "rank": 2337,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "傳不習乎",
+   "rank": 2338,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "允執其中",
+   "rank": 2339,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "先治其國",
+   "rank": 2340,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "先王之道",
+   "rank": 2341,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "先脩其身",
+   "rank": 2342,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "先致其知",
+   "rank": 2343,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "先齊其家",
+   "rank": 2344,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "其仁如天",
+   "rank": 2345,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "其儀不忒",
+   "rank": 2346,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "其爲人也",
+   "rank": 2347,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "其由也與",
+   "rank": 2348,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "其相救也",
+   "rank": 2349,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "其知如神",
+   "rank": 2350,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "凡此五者",
+   "rank": 2351,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "分爲三隊",
+   "rank": 2352,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "刑罰不中",
+   "rank": 2353,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "利而誘之",
+   "rank": 2354,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "則事不成",
+   "rank": 2355,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "則以學文",
+   "rank": 2356,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "則何益矣",
+   "rank": 2357,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "則民不服",
+   "rank": 2358,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "則無敗事",
+   "rank": 2359,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "則言不順",
+   "rank": 2360,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "前後拒守",
+   "rank": 2361,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "劉蛻舍人",
+   "rank": 2362,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "力不足也",
+   "rank": 2363,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "力不足者",
+   "rank": 2364,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "加我數年",
+   "rank": 2365,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "勇者不懼",
+   "rank": 2366,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "務民之義",
+   "rank": 2367,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "勞而無功",
+   "rank": 2368,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "匈奴聞之",
+   "rank": 2369,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "十手所指",
+   "rank": 2370,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "十日又問",
+   "rank": 2371,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "十目所視",
+   "rank": 2372,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "千乘之國",
+   "rank": 2373,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "千二百枚",
+   "rank": 2374,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "千里饋糧",
+   "rank": 2375,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "南人學問",
+   "rank": 2376,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "博我以文",
+   "rank": 2377,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "博者不知",
+   "rank": 2378,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "危而不持",
+   "rank": 2379,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "危邦不入",
+   "rank": 2380,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "卻立倚柱",
+   "rank": 2381,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "古之聖人",
+   "rank": 2382,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "古人有言",
+   "rank": 2383,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "召忽死之",
+   "rank": 2384,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "可以長久",
+   "rank": 2385,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "可使足民",
+   "rank": 2386,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "可謂孝矣",
+   "rank": 2387,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "可謂知矣",
+   "rank": 2388,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "合表乃起",
+   "rank": 2389,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "合軍聚衆",
+   "rank": 2390,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "吏卒無常",
+   "rank": 2391,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "君子不黨",
+   "rank": 2392,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "君子務本",
+   "rank": 2393,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "君子去仁",
+   "rank": 2394,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "君子固窮",
+   "rank": 2395,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "君祭先飯",
+   "rank": 2397,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "君臣之義",
+   "rank": 2398,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "吾不與也",
+   "rank": 2399,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "吾將仕矣",
+   "rank": 2400,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "吾少也賤",
+   "rank": 2401,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "吾猶人也",
+   "rank": 2402,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "吾聞之也",
+   "rank": 2403,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "吾與點也",
+   "rank": 2404,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "周有大賚",
+   "rank": 2405,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "和之至也",
+   "rank": 2406,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "哀而不傷",
+   "rank": 2407,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "唯酒無量",
+   "rank": 2408,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "問一得三",
+   "rank": 2409,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "善人是富",
+   "rank": 2410,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "善者不辯",
+   "rank": 2411,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "四面受敵",
+   "rank": 2412,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "四體不勤",
+   "rank": 2413,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "回雖不敏",
+   "rank": 2414,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "國乃可安",
+   "rank": 2415,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "國受其害",
+   "rank": 2416,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "國家無事",
+   "rank": 2417,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "圍地則謀",
+   "rank": 2418,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "在予一人",
+   "rank": 2419,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "在陳絶糧",
+   "rank": 2420,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "地之道也",
+   "rank": 2421,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "士卒用命",
+   "rank": 2422,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "夏不操扇",
+   "rank": 2423,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "大方無隅",
+   "rank": 2425,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "大白若辱",
+   "rank": 2426,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "大象無形",
+   "rank": 2427,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "大音希聲",
+   "rank": 2428,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "天下無道",
+   "rank": 2429,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "天之暦數",
+   "rank": 2430,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "天祿永終",
+   "rank": 2431,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "夫唯不爭",
+   "rank": 2432,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "夷道若纇",
+   "rank": 2433,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "奇正之變",
+   "rank": 2434,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "女子不來",
+   "rank": 2435,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "如好好色",
+   "rank": 2436,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "如履薄冰",
+   "rank": 2437,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "如左右手",
+   "rank": 2438,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "如惡惡臭",
+   "rank": 2439,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "如殺無道",
+   "rank": 2440,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "如臨深淵",
+   "rank": 2441,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "威加於敵",
+   "rank": 2442,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "婦人織紝",
+   "rank": 2443,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "子之武城",
+   "rank": 2444,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "子告之曰",
+   "rank": 2445,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "子將奚先",
+   "rank": 2446,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "子弑其父",
+   "rank": 2447,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "子爲恭也",
+   "rank": 2448,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "子生三年",
+   "rank": 2449,
+   "freq": 2,
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "孔子不見",
+   "rank": 2450,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "孔子過之",
+   "rank": 2451,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "存亡之道",
+   "rank": 2452,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "孟獻子曰",
+   "rank": 2453,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "孰不知禮",
+   "rank": 2454,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "孰爲夫子",
+   "rank": 2455,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "孰爲此者",
+   "rank": 2456,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "孰能窮之",
+   "rank": 2457,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "學則不固",
+   "rank": 2458,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "守死善道",
+   "rank": 2459,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "宗廟致敬",
+   "rank": 2460,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "宜兄宜弟",
+   "rank": 2461,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "宜其家人",
+   "rank": 2462,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "富且貴焉",
+   "rank": 2463,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "富而無驕",
+   "rank": 2464,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "寧有盜臣",
+   "rank": 2465,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "將之過也",
+   "rank": 2466,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "尊其瞻視",
+   "rank": 2467,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "小人革面",
+   "rank": 2468,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "少者懷之",
+   "rank": 2469,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "就之如日",
+   "rank": 2470,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "已知之矣",
+   "rank": 2471,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "巽與之言",
+   "rank": 2472,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "式負版者",
+   "rank": 2473,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "弑父與君",
+   "rank": 2474,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "彼哉彼哉",
+   "rank": 2475,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "從而不改",
+   "rank": 2476,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "心廣體胖",
+   "rank": 2477,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "必也聖乎",
+   "rank": 2478,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "忽焉在後",
+   "rank": 2479,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "恂恂如也",
+   "rank": 2480,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "恭則不侮",
+   "rank": 2481,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "情動於中",
+   "rank": 2482,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "惟家之索",
+   "rank": 2483,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "惡乎成名",
+   "rank": 2484,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "愼終如始",
+   "rank": 2485,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "成事不説",
+   "rank": 2486,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "我先居之",
+   "rank": 2487,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "我可以往",
+   "rank": 2488,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "或左或右",
+   "rank": 2489,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "戰勝於外",
+   "rank": 2490,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "揜其不善",
+   "rank": 2492,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "揣而鋭之",
+   "rank": 2493,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "改之爲貴",
+   "rank": 2494,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "攻其無備",
+   "rank": 2495,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "政之寶也",
+   "rank": 2496,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "故當不義",
+   "rank": 2497,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "故聖人云",
+   "rank": 2498,
+   "freq": 2,
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "故迂其途",
+   "rank": 2499,
+   "freq": 2,
+   "exclude_reason": "404（構文断片・辞書不載）"
+  }
+ ]
+}

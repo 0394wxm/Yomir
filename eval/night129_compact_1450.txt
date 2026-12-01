@@ -1,0 +1,302 @@
+[[1450] 馳道  freq=2 h=0 k=2 len=2 status=OK bytes=184845
+  corpus: 青松馳道を夾み; 径に入りて馳道に迷い
+  [src] 馳道の意味・解説
+  def: デジタル大辞泉
+  def: ち‐どう〔‐ダウ〕【×馳道】
+  [read] 読み方：ちどう
+
+[[1451] 駟馬  freq=2 h=0 k=2 len=2 status=OK bytes=182866
+  corpus: 其の夫、相の御と為り、大蓋を擁し、駟馬に策ち、意気揚揚として、甚だ自得するなり。; 故に天子を立て、三公を置き、拱璧以て駟馬に先だつ有りと雖も、坐して此の道を進むに如かず。
+  [src] 駟馬の意味・解説
+  def: デジタル大辞泉
+  def: し‐ば【×駟馬】
+  [read] 読み方：しば
+  [read] 読み方：しめ
+  [read] 読み方：シバ（ｓｈｉｂａ）
+
+[[1452] 騅逝  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 時利あらず騅逝かず; 騅逝かざる奈何す可き
+  [no-real-dict-region]
+
+[[1453] 騎士  freq=2 h=0 k=2 len=2 status=OK bytes=533427
+  corpus: 武王、太公に問うて曰く、騎士を選ぶこと奈何。; 太公曰く、騎士を選ぶの法は、年四十以下、長七尺五寸以上にして、壮健捷疾、倫等を超絶し、能く馳
+  [src] 騎士の意味・解説
+  def: デジタル大辞泉
+  def: き‐し【騎士】
+  [read] 読み方：きし
+
+[[1454] 驕奢  freq=2 h=0 k=2 len=2 status=OK bytes=187082
+  corpus: 自ら謂う驕奢五公を凌ぐと; 自ら言う千載長えに驕奢せんと
+  [src] 驕奢の意味・解説
+  def: デジタル大辞泉
+  def: きょう‐しゃ〔ケウ‐〕【×驕×奢】
+  [read] 読み方：きょうしゃ
+
+[[1455] 驟雨  freq=2 h=0 k=2 len=2 status=OK bytes=330339
+  corpus: 希言は自然なり。飄風は朝を終えず、驟雨は日を終えず。孰か此を為す者ぞ。天地なり。天地すら尚お; 希言は自然なり。飄風は朝を終えず、驟雨は日を終えず。孰か此を為す者ぞ。天地なり。天地すら尚お
+  [src] 驟雨の意味・解説
+  def: デジタル大辞泉
+  def: しゅう‐う〔シウ‐〕【×驟雨】
+  [read] 読み方：しゅうう
+  [read] 読み方：しゅうう
+  [read] 読み方：シュウウ（ｓｈｕｕｕ）
+
+[[1456] 高台  freq=2 h=0 k=2 len=2 status=OK bytes=265348
+  corpus: 陳迹惟だ高台のみ; 相送りて高台に臨めば
+  [src] 高台の意味・解説
+  def: デジタル大辞泉
+  def: こう‐だい〔カウ‐〕【高台】
+  [read] 読み方：こうだい
+  [read] 読み方：たかだい
+  [read] 読み方：こうだい
+  [read] 読み方：コウダイ
+  [read] 読み方：たかだい
+  [read] 読み方：たかだい
+  [read] 読み方：タカダイ（ｔａｋａｄａｉ）
+
+[[1457] 高城  freq=2 h=0 k=2 len=2 status=OK bytes=239775
+  corpus: 一たび高城に上れば万里愁う; 月は高城に隠れて鐘漏稀なり
+  [src] 高城の意味・解説
+  def: デジタル大辞泉
+  def: たか‐き【高▽城】
+  [read] 読み方：たかき
+  [read] 読み方：タカギ（ｔａｋａｇｉ）
+  [read] 読み方：タカギ（ｔａｋａｇｉ）
+  [read] 読み方：タカギ（ｔａｋａｇｉ）
+  [read] 読み方：タカジョウ（ｔａｋａｊｏｕ）
+  [read] 読み方：タカジョウ（ｔａｋａｊｏｕ）
+  [read] 読み方：タカジョウ（ｔａｋａｊｏｕ）
+  [read] 読み方：タカシロ（ｔａｋａｓｈｉｒｏ）
+  [read] 読み方：タカジョウ（ｔａｋａｊｏｕ）
+
+[[1458] 高掌  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 白日高掌に懸かり; 高掌曙雲開く
+  [no-real-dict-region]
+
+[[1459] 高曰  freq=2 h=1 k=1 len=2 status=HTTP404 bytes=0
+  corpus: 高曰く、今者、主上、姦を興し、邪臣を飾し、小善を好み、讒賊に聴き、擅に律令を変更し、諸侯の地
+  hbcorpus: [hb]高曰、今者主上興於姦、飾於邪臣、好小善、聽讒賊、擅變更律令、侵奪諸侯之地、徴求滋
+  [no-real-dict-region]
+
+[[1460] 鬱鬱  freq=2 h=0 k=2 len=2 status=OK bytes=184539
+  corpus: 青青たる河畔の草、鬱鬱たる園中の柳; 洛中何ぞ鬱鬱として、冠帯自ずから相索む
+  [src] 鬱鬱の意味・解説
+  def: デジタル大辞泉
+  def: うつ‐うつ【鬱鬱】
+  [read] 読み方：うつうつ
+
+[[1461] 魚海  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 兵を魚海に洗えば雲陣を迎え; 魚海路常に難し
+  [no-real-dict-region]
+
+[[1462] 魚竜  freq=2 h=0 k=2 len=2 status=OK bytes=318997
+  corpus: 魚竜梵声を聴く; 魚竜潜躍して水文を成す
+  [src] 魚竜の意味・解説
+  def: デジタル大辞泉
+  def: ぎょ‐りゅう【魚竜】
+  [read] 読み方：ぎょりゅう
+  [read] 読み方：ぎょりょう
+  [wikibody-cut] ウィキペディア
+
+[[1463] 鮑子  freq=2 h=0 k=2 len=2 status=OK bytes=181593
+  corpus: 我を生みし者は父母なるも、我を知れる者は鮑子なり、と。; 仲曰く、我を生む者は父母、我を知る者は鮑子なり。桓公、諸侯を九合し、天下を一匡せしは、皆仲の
+  [src] 鮑子の意味・解説
+  def: 名字辞典
+  def: 鮑子
+
+[[1464] 鳥空  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 六朝夢の如く鳥空しく啼く; 春山一路鳥空しく啼く
+  [no-real-dict-region]
+
+[[1465] 鳥銜  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 処処鳥銜んで飛ぶ; 御苑鳥銜の残りに関わるに非ず
+  [no-real-dict-region]
+
+[[1466] 鳥雀  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 鳥雀舎を繞りて鳴く; 惟だ黄昏鳥雀の悲しむ有るのみ
+  [no-real-dict-region]
+
+[[1467] 鳥飛  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 千山鳥飛ぶこと絶え; 渚清く沙白くして鳥飛び廻る
+  [no-real-dict-region]
+
+[[1468] 鳧雁  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 鳧雁迴塘に満つ; 君王の鳧雁光輝有り
+  [no-real-dict-region]
+
+[[1469] 鴻毛  freq=2 h=0 k=2 len=2 status=OK bytes=194478
+  corpus: 人固より一死有り、或いは泰山より重く、或いは鴻毛より軽し、用の趨く所異なればなり。; 人固より一死有り、或いは太山より重く、或いは鴻毛より軽し。用の趨く所異なればなり。
+  [src] 鴻毛の意味・解説
+  def: デジタル大辞泉
+  def: こう‐もう【×鴻毛】
+  [read] 読み方：こうもう
+  [read] 読み方：コウモウ（ｋｏｕｍｏｕ）
+
+[[1470] 鴻雁  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 鴻雁長く飛んで光度らず; 鴻雁愁裏に聴くに堪えず
+  [no-real-dict-region]
+
+[[1471] 鶏豚  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 孟献子曰く、馬乗を畜うものは、鶏豚を察せず。伐氷の家は、牛羊を畜わず。百乗の家は、聚斂の臣を; 孟献子曰く、馬乗を畜うも
+  [no-real-dict-region]
+
+[[1472] 鶯啼  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 鶯啼いて山客猶お眠る; 千里鶯啼いて緑紅に映ず
+  [no-real-dict-region]
+
+[[1473] 鷙鳥  freq=2 h=0 k=2 len=2 status=OK bytes=186861
+  corpus: 鷙鳥の疾くして、毀折に至る者は、節なり。; むる者は、必ず吾が効用する所と為るなり。鷙鳥、雀を逐うに、人の懐を襲い、人の室に入る者有り。
+  [src] 鷙鳥の意味・解説
+  def: デジタル大辞泉
+  def: し‐ちょう〔‐テウ〕【×鷙鳥】
+  [read] 読み方：しちょう
+
+[[1474] 鷸曰  freq=2 h=1 k=1 len=2 status=HTTP404 bytes=0
+  corpus: 鷸曰く、今日雨ふらず、明日雨ふらずんば、即ち死蚌有らん、と。
+  hbcorpus: [hb]鷸曰、今日不雨、明日不雨、即有死蚌。
+  [no-real-dict-region]
+
+[[1475] 鹿角  freq=2 h=1 k=1 len=2 status=OK bytes=206240
+  corpus: 偏箱、鹿角は兵の大要なり。
+  hbcorpus: [hb]偏箱、鹿角、兵之大要。
+  [src] 鹿角の意味・解説
+  def: デジタル大辞泉
+  def: かづの【鹿角】
+  [read] 読み方：かづの
+  [read] 読み方：ろっかく
+  [wikibody-cut] ウィキペディア小見出し辞書
+
+[[1476] 麏麚  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 但だ麏麚の跡有るのみ; 青莎樹に雑わり薠草靃靡たり、白鹿と麏麚と或いは騰り或いは倚る。
+  [no-real-dict-region]
+
+[[1477] 麟閣  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 天子預め麟閣を開いて待つ; 帰って麟閣の名を邀むること莫れ
+  [no-real-dict-region]
+
+[[1478] 麦秀  freq=2 h=0 k=2 len=2 status=OK bytes=179388
+  corpus: かんと欲すれば其れ婦人に近しと為す。乃ち麦秀の詩を作り、以て之を歌詠す。; 其の詩に曰く、麦秀でて漸漸たり、禾黍油油たり。彼の狡僮、我と好からず、と。
+  [src] 麦秀の意味・解説
+  def: デジタル大辞泉
+  def: ばく‐しゅう〔‐シウ〕【麦秀】
+  [read] 読み方：ばくしゅう
+
+[[1479] 黄山  freq=2 h=0 k=2 len=2 status=OK bytes=318083
+  corpus: 黄山は旧と漢宮を繞って斜めなり; 黄山の道を望まんと欲すれども
+  [src] 黄山の意味・解説
+  def: 世界遺産
+  def: 画像一覧
+  [wikibody-cut] ウィキペディア
+
+[[1480] 黄扉  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 寵は就く黄扉の日; 黄扉戚里に通ず
+  [no-real-dict-region]
+
+[[1481] 黄河  freq=2 h=0 k=2 len=2 status=OK bytes=442907
+  corpus: 黄河海に入りて流る; 黄河遠く上る白雲の間
+  [src] 黄河の意味・解説
+  def: デジタル大辞泉
+  def: こう‐が〔クワウ‐〕【黄河】
+  [read] 読み方：こうが
+  [wikibody-cut] ウィキペディア
+
+[[1482] 黄花  freq=2 h=0 k=2 len=2 status=OK bytes=200634
+  corpus: 黄雀黄花を銜み; 聞道らく黄花の戍
+  [src] 黄花の意味・解説
+  def: デジタル大辞泉
+  def: き‐ばな【黄花】
+  [read] 読み方：きばな
+  [read] 読み方：コウカ（ｋｏｕｋａ）
+
+[[1483] 黄葉  freq=2 h=0 k=2 len=2 status=OK bytes=517159
+  corpus: 蟬は黄葉に鳴く漢宮の秋; 故園の黄葉青苔に満つ
+  [src] 黄葉の意味・解説
+  def: デジタル大辞泉
+  def: もみじ〔もみぢ〕【紅‐葉／黄＝葉】
+  [read] 読み方：もみじ
+  [read] 読み方：もみじば
+  [read] 読み方：こうよう
+  [read] 読み方：モミジ（ｍｏｍｉｊｉ），　コウヨウ（ｋｏｕｙｏｕ）
+  [read] 読み方：モミジ（ｍｏｍｉｊｉ）
+  [read] 読み方：モミジ（ｍｏｍｉｊｉ）
+  [read] 読み方：モミチ（ｍｏｍｉｃｈｉ）
+  [read] 読み方：コウヨウ（ｋｏｕｙｏｕ），　モミジ（ｍｏｍｉｊｉ）
+  [wikibody-cut] ウィキペディア
+
+[[1484] 黄衣  freq=2 h=0 k=2 len=2 status=OK bytes=194710
+  corpus: て之を出す。緇衣には羔裘、素衣には麑裘、黄衣には狐裘。褻裘は長く、右の袂を短くす。必ず寝衣有; 黄衣の使者白衫の児
+  [src] 黄衣の意味・解説
+  def: デジタル大辞泉
+  def: こう‐え〔クワウ‐〕【黄▽衣】
+  [read] 読み方：こうえ
+
+[[1485] 黄鵠  freq=2 h=1 k=1 len=2 status=HTTP404 bytes=0
+  corpus: 寧ろ黄鵠と翼を比べんか。
+  hbcorpus: [hb]容虖神明、渉丹水而駝騁兮、右大夏之遺風、黄鵠之一舉兮、知山川之紆曲、再舉兮、睹天
+  [no-real-dict-region]
+
+[[1486] 黎民  freq=2 h=0 k=2 len=2 status=OK bytes=193225
+  corpus: 啻に其の口より出づるが若くなるのみならず、寔に能く之を容れ、以て能く我が子孫・黎民を保んず。; 寔に容るる能わず、以て我が子孫・黎民を保んずる能わず。亦た曰く殆ういかな、と。
+  [src] 黎民の意味・解説
+  def: デジタル大辞泉
+  def: れい‐みん【×黎民】
+  [read] 読み方：れいみん
+  [read] 読み方：レイミン（ｒｅｉｍｉｎ）
+  [read] 読み方：レイミン（ｒｅｉｍｉｎ）
+  [wikibody-cut] Wiktionary日本語版（日本語カテ
+
+[[1487] 黻冕  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 、孝を鬼神に致し、衣服を悪しくして、美を黻冕に致し、宮室を卑くして、力を溝洫に尽くす。禹は吾; 、孝を鬼神に致し、衣服を
+  [no-real-dict-region]
+
+[[1488] 鼓声  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 戦には先を争いて赴き、金声を聞きて怒り、鼓声を聞きて喜ばしめんと欲す。之を為すこと奈何。; 寒暑、労苦、飢飽を共にす。故
+  [no-real-dict-region]
+
+[[1489] 鼓行  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 平旦、大将の旗鼓を建て、鼓行して井陘口より出づ。; 鼓行して闘いを交えるに、則ち行に前だちて進むを、難を犯すと為し、行に
+  [no-real-dict-region]
+
+[[1490] 鼓譟  freq=2 h=0 k=2 len=2 status=OK bytes=180630
+  corpus: ず、後陣は走らんと欲し、前陣は数〻顧み、鼓譟して之に乗じ、敵人をして遂に走らしめんと欲す。之; 山・深谷に、卒然として相遇わば、必ず先ず鼓譟して之に乗じ、弓と弩とを進め、且つ射、且つ虜にす
+  [src] 鼓譟の意味・解説
+  def: デジタル大辞泉
+  def: こ‐そう〔‐サウ〕【鼓×譟／鼓騒】
+  [read] 読み方：こそう
+
+[[1491] 鼓鼙  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 戦士営を連ねて鼓鼙を候う; 万里家を辞して鼓鼙を事とす
+  [no-real-dict-region]
+
+[[1492] 一家仁  freq=2 h=1 k=1 len=3 status=HTTP404 bytes=0
+  corpus: 一家仁なれば、一国仁に興り、一家譲なれば、一国譲に興り、一人貪戻なれば、一国乱を作す。其の機
+  hbcorpus: [hb]一家仁、一國興仁、一家讓、一國興讓、一人貪戻、一國作亂。其機如此。
+  [no-real-dict-region]
+
+[[1493] 一日己  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 。子曰く、己に克ちて礼に復るを仁と為す。一日己に克ちて礼に復れば、天下仁に帰せん。仁を為すは; 。子曰く、己に克ちて礼に
+  [no-real-dict-region]
+
+[[1494] 一死有  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 人固より一死有り、或いは泰山より重く、或いは鴻毛より軽し、用の趨く所異なればなり。; 人固より一死有り、或いは太山より重
+  [no-real-dict-region]
+
+[[1495] 一片明  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 秋水蘆花一片明らかなり; 樹裏の南湖一片明らかなり
+  [no-real-dict-region]
+
+[[1496] 万余里  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 両地の江山万余里; 相去ること万余里、各〻天の一涯に在り
+  [no-real-dict-region]
+
+[[1497] 万物之  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 大道は氾として、其れ左右す可し。万物之を恃みて生ずるも、而も辞せず。; 常に無欲なれば、小と名づく可し。万物之に帰すれど
+  [no-real-dict-region]
+
+[[1498] 万物将  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 侯王若し能く之を守れば、万物将に自ずから賓せんとす。天地は相合して、以て甘露を降し、民は之に; 侯王若し能く之を守れば、
+  [no-real-dict-region]
+
+[[1499] 万里余  freq=2 h=0 k=2 len=3 status=HTTP404 bytes=0
+  corpus: 東のかた長安を去って万里余; 西のかた輪台に向うこと万里余
+  [no-real-dict-region]

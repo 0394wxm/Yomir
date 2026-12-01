@@ -1,0 +1,376 @@
+{
+ "start": 2000,
+ "note": "N129 batch rank 2000-2049: 5 in (noun 5/proper 0/verb 0/modifier 0/function 0) / 45 out",
+ "decisions": [
+  {
+   "word": "鍾子期曰",
+   "rank": 2000,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "鍾子期死",
+   "rank": 2001,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "長史楊儀",
+   "rank": 2002,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "長短相形",
+   "rank": 2003,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "長頸烏喙",
+   "rank": 2004,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "ちょうけいうかい",
+   "meaning": "首が長く口がとがっていること。范蠡が越王勾践の人となりを評した語。",
+   "dict_evidence": "weblio デジタル大辞泉；ちょうけい‐うかい〔チヤウケイ‐〕【長×頸×烏×喙】；読み方：ちょうけいうかい（cand_2004_長頸烏喙.txt）",
+   "corpus_evidence": "golden_8165 2行。例 koto-1「狡兎死して、走狗烹らる。越王の人と為り、長頸烏喙なり、与に患難を共にす可し、与に楽しみを共にす可からず。子何ぞ去らざる、」"
+  },
+  {
+   "word": "閎廓深遠",
+   "rank": 2005,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "陽貨孔子",
+   "rank": 2006,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "難易相成",
+   "rank": 2007,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "震震冥冥",
+   "rank": 2008,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "霍氏謀反",
+   "rank": 2009,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "風俗頽敗",
+   "rank": 2010,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "飛橋一間",
+   "rank": 2011,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "飽食終日",
+   "rank": 2012,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "騈邑三百",
+   "rank": 2013,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "骨節相救",
+   "rank": 2014,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "髀肉皆消",
+   "rank": 2015,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "高下相傾",
+   "rank": 2016,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "高城深池",
+   "rank": 2017,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "鵬風翺翔",
+   "rank": 2018,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "五百一十具",
+   "rank": 2019,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "今天下三分",
+   "rank": 2020,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "伏旗鼓三人",
+   "rank": 2021,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "十五日以前",
+   "rank": 2022,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "多多益〻弁",
+   "rank": 2023,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "定公十年春",
+   "rank": 2024,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "左右角二隊",
+   "rank": 2025,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "帝堯陶唐氏",
+   "rank": 2026,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "年四十以下",
+   "rank": 2027,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "虎賁三千人",
+   "rank": 2028,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "越十年生聚",
+   "rank": 2029,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "車馬衣軽裘",
+   "rank": 2030,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "邦文崩離析",
+   "rank": 2031,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "門前雀羅張",
+   "rank": 2032,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "一挙手一投足",
+   "rank": 2033,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "いっきょしゅいっとうそく",
+   "meaning": "ひとつひとつの動作。ほんの些細な労力。",
+   "dict_evidence": "weblio デジタル大辞泉；いっきょしゅ‐いっとうそく【一挙手一投足】；読み方：いっきょしゅいっとうそく（cand_2033_一挙手一投足.txt）",
+   "corpus_evidence": "golden_8165 2行。例 ikkyosyu-2「者、其の窮を哀れんで之を運転するは、蓋し一挙手一投足の労ならん。」"
+  },
+  {
+   "word": "士卒前後相顧",
+   "rank": 2034,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "攻車七十五人",
+   "rank": 2035,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "日月星辰斗柄",
+   "rank": 2036,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "衆寡強弱相等",
+   "rank": 2037,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "御史中丞王拱辰",
+   "rank": 2038,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "一也",
+   "rank": 2039,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "一軍",
+   "rank": 2040,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "いちぐん",
+   "meaning": "一個の軍団。全軍。",
+   "dict_evidence": "weblio デジタル大辞泉；ひと‐いくさ【一戦／一▽軍】；読み方：ひといくさ（cand_2040_一軍.txt）",
+   "corpus_evidence": "golden_8165 白文 2行。例 sanryaku01-23「21軍讖曰、佞臣在上、一軍皆訟…」"
+  },
+  {
+   "word": "七政",
+   "rank": 2041,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "三行",
+   "rank": 2042,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "sense-mismatch（dict さんこう＝三つのよい行い义・语料＝宴席の三つの列义で対位せず）"
+  },
+  {
+   "word": "不和",
+   "rank": 2043,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "ふわ",
+   "meaning": "仲が悪いこと。調和しないこと。",
+   "dict_evidence": "weblio デジタル大辞泉；ふ‐わ【不和】；読み方：ふわ（cand_2043_不和.txt）",
+   "corpus_evidence": "golden_8165 2行（白文）。例 goshi01-2「有四不和。不和於國、不可以出軍。不和於軍、不可以出陣。不和於陣、不可以進戰。不和於戰、不可以決勝。四（よ）つの不和（ふわ」"
+  },
+  {
+   "word": "不服",
+   "rank": 2044,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "ふふく",
+   "meaning": "納得がいかず不満に思うこと。従わないこと。",
+   "dict_evidence": "weblio デジタル大辞泉；ふ‐ふく【不服】；読み方：ふふく（cand_2044_不服.txt）",
+   "corpus_evidence": "golden_8165 2行（白文）。例 sonshi09-58「不服、則難用也。」"
+  },
+  {
+   "word": "不笑",
+   "rank": 2045,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "久矣",
+   "rank": 2046,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "九曰",
+   "rank": 2047,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "交〻",
+   "rank": 2048,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "人也",
+   "rank": 2049,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  }
+ ]
+}

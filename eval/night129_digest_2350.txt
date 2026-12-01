@@ -1,0 +1,224 @@
+# night129 digest rank 2350..2399 (count=50)
+
+=== [2350] 其知如神  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]其仁如天、其知如神。; [hb]帝堯者放勳、其仁如天、其知如神、就之如日、望之如雲。
+  (no dictionary region found)
+
+=== [2351] 凡此五者  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]凡此五者、將莫不聞。; [hb]凡此五者、將之過也、用兵之災也。
+  (no dictionary region found)
+
+=== [2352] 分爲三隊  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]楚山澤之國、車少而人多。分爲三隊、則與周制同矣。; [hb]一爲左角、一爲右角、一爲前拒、分爲三隊。此一乘法也。千萬乘皆然。
+  (no dictionary region found)
+
+=== [2353] 刑罰不中  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]事不成。事不成、則禮樂不興。禮樂不興、則刑罰不中。刑罰不中、則民無所錯手足。故君; [hb]禮樂不興、則刑罰不中。刑罰不中、則民無所錯手足。
+  (no dictionary region found)
+
+=== [2354] 利而誘之  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]、用而示之不用、近而示之遠、遠而示之近、利而誘之、亂而取之、實而備之、強而避之、; [hb]法曰、利而誘之、亂而取之。老生不知兵、恃勇急進、不意斷後、見擒於陛下。此所謂以奇
+  (no dictionary region found)
+
+=== [2355] 則事不成  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]知、蓋闕如也。名不正、則言不順。言不順、則事不成。事不成、則禮樂不興。禮樂不興、; [hb]名不正、則言不順。言不順、則事不成。
+  (no dictionary region found)
+
+=== [2356] 則以學文  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]子曰、弟子入則孝、出則弟、謹而信、汎愛衆而親仁、行有餘力、則以學文。; [hb]子曰、弟子入則孝、出則弟、謹而信、汎愛衆而親仁、行有餘力、則以學文。
+  (no dictionary region found)
+
+=== [2357] 則何益矣  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]小人閒居爲不善、無所不至。見君子、而后厭然、揜其不善、而著其善。人之視己、如見其; [hb]人之視己、如見其肺肝然、則何益矣。
+  (no dictionary region found)
+
+=== [2358] 則民不服  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]哀公問曰、何爲則民服。孔子對曰、舉直錯諸枉、則民服。舉枉錯諸直、則民不服。; [hb]令不素行以教其民、則民不服。
+  (no dictionary region found)
+
+=== [2359] 則無敗事  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]爲者敗之、執者失之。是以聖人、無爲、故無敗。無執、故無失。民之從事、常於幾成而敗; [hb]民之從事、常於幾成而敗之。愼終如始、則無敗事。
+  (no dictionary region found)
+
+=== [2360] 則言不順  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]由也。君子於其所不知、蓋闕如也。名不正、則言不順。言不順、則事不成。事不成、則禮; [hb]名不正、則言不順。言不順、則事不成。
+  (no dictionary region found)
+
+=== [2361] 前後拒守  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]以武衝扶胥、前後拒守、武翼大櫓、以備左右。; [hb]凡三軍有大事、莫不習用器械。若攻城圍邑則有轒轀臨衝。視城中則有雲梯飛樓。三軍行止
+  (no dictionary region found)
+
+=== [2362] 劉蛻舍人  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]唐荊州衣冠藪澤、毎歳解送擧人、多不成名。號曰、天荒解。劉蛻舍人、以荊解及第。號爲; [hb]荊南解、比號天荒。大中四年、劉蛻舍人、以是府解及第。時崔魏公作鎭、以破天荒、錢七
+  (no dictionary region found)
+
+=== [2363] 力不足也  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]冉求曰、非不説子之道。力不足也。子曰、力不足者、中道而廢。今女畫。; [hb]冉求曰、非不說子之道。力不足也。子曰、力不足者、中道而廢。今女畫。
+  (no dictionary region found)
+
+=== [2364] 力不足者  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]冉求曰、非不説子之道。力不足也。子曰、力不足者、中道而廢。今女畫。; [hb]冉求曰、非不說子之道。力不足也。子曰、力不足者、中道而廢。今女畫。
+  (no dictionary region found)
+
+=== [2365] 加我數年  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]子曰、加我數年、五十以學易、可以無大過矣。子曰、假我數年、卒以學易、可以無大過矣; [hb]子曰、加我數年、五十以學易、可以無大過矣。
+  (no dictionary region found)
+
+=== [2366] 勇者不懼  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]子曰、知者不惑。仁者不憂。勇者不懼。; [hb]子曰、君子道者三、我無能焉。仁者不憂、知者不惑、勇者不懼。子貢曰、夫子自道也。
+  (no dictionary region found)
+
+=== [2367] 務民之義  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]樊遲問知。子曰、務民之義、敬鬼神而遠之。可謂知矣。問仁。曰、仁者先難而後獲。可謂; [hb]樊遲問知。子曰、務民之義、敬鬼神而遠之。可謂知矣。
+  (no dictionary region found)
+
+=== [2368] 勞而無功  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]今蘄行周於魯、是猶推舟於陸也。勞而無功、身必有殃。; [hb]釋近謀遠者、勞而無功、釋遠謀近者、佚而有終。佚政多忠臣、勞政多怨民。故曰、務廣地
+  (no dictionary region found)
+
+=== [2369] 匈奴聞之  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]廣居右北平。匈奴聞之、號曰漢之飛將軍、避之數歳、不敢入右北平。; [hb]（しち）月（げつ）。呉楚敗於梁、不能西。匈奴聞之、亦止、不肯入漢邊。呉（ご）・楚
+  (no dictionary region found)
+
+=== [2370] 十手所指  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]曾子曰、十目所視、十手所指、其嚴乎。; [hb]曾子曰、十目所視、十手所指、其嚴乎。富潤屋、德潤身。心廣體胖。
+  (no dictionary region found)
+
+=== [2371] 十日又問  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]十日又問。曰、未也。猶應嚮景。十日又問。曰、未也。猶疾視而盛氣。; [hb]十日又問。曰、幾矣。鷄雖有鳴者、已無變矣。望之似木鷄矣。其德全矣。異鷄無敢應者、
+  (no dictionary region found)
+
+=== [2372] 十目所視  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]曾子曰、十目所視、十手所指、其嚴乎。; [hb]曾子曰、十目所視、十手所指、其嚴乎。富潤屋、德潤身。心廣體胖。
+  (no dictionary region found)
+
+=== [2373] 千乘之國  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]路仁乎。子曰、不知也。又問。子曰、由也、千乘之國、可使治其賦也。不知其仁也。求也; [hb]2）子路率爾對曰、千乘之國、攝乎大國之間、加之以師旅、因之以饑饉。由也爲之、比及
+  (no dictionary region found)
+
+=== [2374] 千二百枚  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]方首鐵棓維朌、重十二斤、柄長五尺以上、千二百枚、一名天棓。大柯斧、刃長八寸、重八; [hb]野居、結虎落柴營。環利鐵鎖、長二丈以上、千二百枚。環利大通索、大四寸、長四丈以上
+  (no dictionary region found)
+
+=== [2375] 千里饋糧  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]孫子曰、凡用兵之法、馳車千駟、革車千乘、帶甲十萬、千里饋糧、則内外之費、賓客之用; [hb]無軍旅之難、而運糧者虚也。民菜色者窮也。千里饋糧、士有飢色。樵蘇後爨、師不宿飽。
+  (no dictionary region found)
+
+=== [2376] 南人學問  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]褚季野語孫安國云、北人學問、淵綜廣博。孫答曰、南人學問、淸通簡要。; [hb]支道林聞之曰、聖賢固所忘言。自中人以還、北人看書、如顯處視月、南人學問、如牖中窺
+  (no dictionary region found)
+
+=== [2377] 博我以文  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]。瞻之在前、忽焉在後。夫子循循然善誘人。博我以文、約我以禮。欲罷不能。旣竭吾才。; [hb]博我以文、約我以禮。欲罷不能。旣竭吾才。
+  (no dictionary region found)
+
+=== [2378] 博者不知  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]信言不美、美言不信。善者不辯、辯者不善。知者不博、博者不知。; [hb]顯質第八十一信言不美、美言不信。善者不辯、辯者不善。知者不博、博者不知。
+  (no dictionary region found)
+
+=== [2379] 危而不持  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]危而不持、顚而不扶、則將焉用彼相矣。且爾言過矣。虎兕出於柙、龜玉毀於櫝中、是誰之; [hb]、求、周任有言、曰、陳力就列、不能者止。危而不持、顚而不扶、則將焉用彼相矣。且爾
+  (no dictionary region found)
+
+=== [2380] 危邦不入  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]子曰、篤信好學、守死善道。危邦不入、亂邦不居。天下有道則見、無道則隱。; [hb]子曰、篤信好學、守死善道。危邦不入、亂邦不居。天下有道則見、無道則隱。邦有道、貧
+  (no dictionary region found)
+
+=== [2381] 卻立倚柱  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]相如視秦王無意償趙城、乃前曰、璧有瑕。請指示王。王授璧。相如因持璧、卻立倚柱、怒; [hb]相如因持璧、卻立倚柱、怒髮上衝冠。
+  (no dictionary region found)
+
+=== [2382] 古之聖人  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]え）に能（よ）く名（な）彰（あらわ）る。古之聖人、聚人而爲家、聚家而爲國、聚國而; [hb]得福、又曰、天時不如地利、地利不如人和。古之聖人、謹人事而已。故（ゆえ）に曰（い
+  (no dictionary region found)
+
+=== [2383] 古人有言  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]王曰、古人有言。牝雞無晨。牝雞之晨、惟家之索。今殷王紂、維婦人言是用、自弃其先祖; [hb]王曰、古人有言、曰、牝雞無晨。牝雞之晨、惟家之索。今商王受、惟婦言是用。
+  (no dictionary region found)
+
+=== [2384] 召忽死之  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]鮑叔不以我爲怯。知我有老母也。公子糾敗、召忽死之。吾幽囚受辱。鮑叔不以我爲無恥。; [hb]子路曰、桓公殺公子糾。召忽死之、管仲不死。曰、未仁乎。子曰、桓公九合諸侯、不以兵
+  (no dictionary region found)
+
+=== [2385] 可以長久  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]是故甚愛必大費。多藏必厚亡。知足不辱、知止不殆、可以長久。; [hb]有國之母、可以長久。是謂深根固柢、長生久視之道。
+  (no dictionary region found)
+
+=== [2386] 可使足民  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]方六七十、如五六十、求也爲之、比及三年、可使足民。; [hb]3）求爾何如。對曰、方六七十、如五六十、求也爲之、比及三年、可使足民。如其禮樂、
+  (no dictionary region found)
+
+=== [2387] 可謂孝矣  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]子曰、父在觀其志、父沒觀其行。三年無改於父之道、可謂孝矣。; [hb]子曰、三年無改於父之道、可謂孝矣。
+  (no dictionary region found)
+
+=== [2388] 可謂知矣  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]樊遲問知。子曰、務民之義、敬鬼神而遠之。可謂知矣。問仁。曰、仁者先難而後獲。可謂; [hb]樊遲問知。子曰、務民之義、敬鬼神而遠之。可謂知矣。
+  (no dictionary region found)
+
+=== [2389] 合表乃起  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]所謂踵軍者、去大軍百里、期於會地。爲三日熟食、前軍而行、爲戰合之表、合表乃起。踵; [hb]興軍者、前踵軍而行、合表乃起。去大軍一倍其道。去踵軍百里、期於會地。爲六日熟食、
+  (no dictionary region found)
+
+=== [2390] 合軍聚衆  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]孫子曰、凡用兵之法、將受命於君、合軍聚衆、交和而舍、莫難於軍爭。; [hb]孫子曰、凡用兵之法、將受命於君、合軍聚衆、圮地無舍、衢地交合、絶地無留、圍地則謀
+  (no dictionary region found)
+
+=== [2391] 吏卒無常  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]靖曰、武侯有所激云爾。臣案孫子有曰、教道不明、吏卒無常、陳兵縱橫曰亂。; [hb]將弱不嚴、教道不明、吏卒無常、陳兵縱橫曰亂。
+  (no dictionary region found)
+
+=== [2392] 君子不黨  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]、知禮。孔子退。揖巫馬期而進之曰、吾聞、君子不黨。君子亦黨乎。君取於呉。爲同姓、; [hb]吾聞、君子不黨。君子亦黨乎。
+  (no dictionary region found)
+
+=== [2393] 君子務本  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]有子曰、其爲人也、孝弟而好犯上者鮮矣。不好犯上而好作亂者、未之有也。君子務本。本; [hb]有子曰、其爲人也孝弟、而好犯上者鮮矣。不好犯上、而好作亂者未之有也。君子務本。本
+  (no dictionary region found)
+
+=== [2394] 君子去仁  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]賤、是人之所惡也。不以其道、得之不去也。君子去仁、惡乎成名。君子無終食之間違仁。; [hb]君子去仁、惡乎成名。君子無終食之間違仁。造次必於是。顚沛必於是。
+  (no dictionary region found)
+
+=== [2395] 君子固窮  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]在陳絶糧。從者病、莫能興。子路慍見曰、君子亦有窮乎。子曰、君子固窮。小人窮斯濫矣; [hb]莫能興。子路慍見曰、君子亦有窮乎。子曰、君子固窮。小人窮斯濫矣。
+  (no dictionary region found)
+
+=== [2396] 君子豹變  freq=2 h=2 k=0 len=4 status=OK bytes=217520
+hbcorpus: [hb]上六、君子豹變、小人革面。征凶、居貞吉。; [hb]象曰、君子豹變、其文蔚也。小人革面、順以從君也。
+  | Weblio 辞書 > 辞書・百科事典 > デジタル大辞泉 > 君子豹變の意味・解説
+  | デジタル大辞泉
+  | くんし‐ひょうへん〔‐ヘウヘン〕【君子×豹変】
+  | 読み方：くんしひょうへん
+  | ⇒君子は豹変す
+  | ウィキペディア
+  | 君子は豹変す
+  | (君子豹變 から転送)
+  | この項目の現在の内容は百科事典というよりは辞書に適しています。 百科事典的な記事に加筆・修正するか、姉妹プロジェクトのウィクショナリーへの移動を検討してください（ウィクショナリーへの移動方法）。（2025年12月）
+  | 君子は豹変す（くんしはひょうへんす）は、古代中国からのことわざ。
+  | 概要
+  | 位の高い者や徳が備わっている者というのは、時代の変化に応じて自らを改めていくということである。または過ちがあるならば、すぐに改めるということである。君子というのは過ちを改めて善い方向に移るということがはっきりとしているということである[1]。現在では、要領の良い人というのは今までの態度をすぐに変えてしまい、主義も思想も捨ててしまうというように、その人のそれが良くないようなことを示すような用いられ方がされている[2]。
+  | 歴史
+  | この言葉は『易経』の「革」が由来となっている。孔子の作とされている易の十翼を象徴する象伝に、「君子は豹変す、小人は面を革む」とある。これは君子というのは時が変わるのに応じて誤りをきっぱりと認め、それは豹の毛皮が秋に一変して模様が変わるようなものであるということである[3]。そして小人はこのような場合には、表面的な態度を改めて、君子のいうとおりに従えばよいということである[2]。
+  | 王弼はこの言葉に対して政治的な解釈をする。それは大人とは天子・諸侯のことであり、君子とはその下にいる士大夫のことである。だから大人は虎で表されて、君子は虎よりも小型の豹で表されている。その天子の改革が士大夫に変革をもたらして、小人である被支配者というのはそれに従うだけということであった[2]。
+  | 朱子はこの言葉に対して道徳的な解釈をする。それは聖人が感化するということは君子には及ぶが、小人は態度を表面的に変えるのみであるということであった[2]。
+  | 脚注
+  | ↑ 日本国語大辞典,ことわざを知る辞典,故事成語を知る辞典, デジタル大辞泉,精選版. “君子は豹変す(クンシハヒョウヘンス)とは？ 意味や使い方”. コトバンク. 2025年1月7日閲覧。
+  | 1 2 3 4 “君子（くんし）は豹変（ひょうへん）す | 今週のことわざ（三省堂辞書編集部） | 三省堂 ことばのコラム”. 三省堂WORD-WISE WEB　-Dictionaries & Beyond- (2008年2月18日). 2025年1月7日閲覧。
+  | ↑ “『潮流』 豹変のススメ”. 中国新聞ヒロシマ平和メディアセンター. 2026年4月25日閲覧。
+  | 関連項目
+  | 中国語版ウィキソースに本記事に関連した原文があります。
+  | 周易/革
+  | ウィキクォートに易経に関する引用句集があります。
+
+=== [2397] 君祭先飯  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]君賜食、必正席先嘗之。君賜腥、必熟而薦之。君賜生、必畜之。侍食於君、君祭先飯。; [hb]、必熟而薦之。君賜生、必畜之。侍食於君、君祭先飯。疾、君視之、東首加朝服、拖紳。
+  (no dictionary region found)
+
+=== [2398] 君臣之義  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]。子路曰、不仕無義。長幼之節、不可廢也。君臣之義、如之何其可廢之。欲絜其身而亂大; [hb]子路曰、不仕無義。長幼之節、不可廢也。君臣之義、如之何其可廢之。欲絜其身而亂大倫
+  (no dictionary region found)
+
+=== [2399] 吾不與也  freq=2 h=2 k=0 len=4 status=HTTP404 bytes=0
+hbcorpus: [hb]軍、則誰與。子曰、暴虎馮河、死而無悔者、吾不與也。必也臨事而懼、好謀而成者也。; [hb]子曰、暴虎馮河、死而無悔者、吾不與也。必也臨事而懼、好謀而成者也。
+  (no dictionary region found)

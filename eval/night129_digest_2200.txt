@@ -1,0 +1,212 @@
+# night129 digest rank 2200..2249 (count=50)
+
+=== [2200] 故無敗  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]爲者敗之、執者失之。是以聖人、無爲、故無敗。無執、故無失。民之從事、常於幾成而敗; [hb]爲者敗之、執者失之。是以聖人、無爲、故無敗。無執、故無失。
+  (no dictionary region found)
+
+=== [2201] 故退之  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]。敢問。子曰、求也退。故進之。由也兼人。故退之。; [hb]。敢問。子曰、求也退。故進之。由也兼人。故退之。
+  (no dictionary region found)
+
+=== [2202] 故進之  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]、聞斯行之。赤也惑。敢問。子曰、求也退。故進之。由也兼人。故退之。; [hb]、聞斯行之。赤也惑。敢問。子曰、求也退。故進之。由也兼人。故退之。
+  (no dictionary region found)
+
+=== [2203] 敗歩騎  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]八斤、柄長五尺以上、千二百枚、一名天鎚。敗歩騎羣寇。飛鈎長八寸、鈎芒長四寸、柄長; [hb]、矛戟扶胥、百二十具。黄帝所以敗蚩尤氏。敗歩騎、要窮寇、遮走北。軸旋（じくせん）
+  (no dictionary region found)
+
+=== [2204] 敢問死  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]季路問事鬼神。子曰、未能事人、焉能事鬼。曰、敢問死。曰、未知生、焉知死。; [hb]季路問事鬼神。子曰、未能事人、焉能事鬼。曰、敢問死。曰、未知生、焉知死。
+  (no dictionary region found)
+
+=== [2205] 斯可矣  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]子曰、善人吾不得而見之矣。得見有恆者、斯可矣。亡而爲有、虚而爲盈、約而爲泰。難乎; [hb]子曰、聖人吾不得而見之矣。得見君子者、斯可矣。子曰、善人吾不得而見之矣。得見有恆
+  (no dictionary region found)
+
+=== [2206] 斯爲美  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]有子曰、禮之用和爲貴。先王之道、斯爲美。小大由之、有所不行。知和而和、不以禮節之; [hb]有子曰、禮之用和爲貴。先王之道、斯爲美。
+  (no dictionary region found)
+
+=== [2207] 方亦勝  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]兵之所及、羊腸亦勝、鋸齒亦勝、縁山亦勝、入谷亦勝、方亦勝、圓亦勝。; [hb]（ため）すに閲（えつ）を以（もっ）てす。方亦勝、圓亦勝、錯斜亦勝、臨險亦勝。敵在
+  (no dictionary region found)
+
+=== [2208] 既來之  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]傾。夫如是。故遠人不服、則修文德以來之。既來之、則安之。今由與求也、相夫子、遠人; [hb]故遠人不服、則修文德以來之。既來之、則安之。
+  (no dictionary region found)
+
+=== [2209] 既得之  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]子曰、鄙夫可與事君也與哉。其未得之也、患得之。既得之、患失之。苟患失之、無所不至; [hb]子曰、鄙夫可與事君也與哉。其未得之也、患得之。既得之、患失之。苟患失之、無所不至
+  (no dictionary region found)
+
+=== [2210] 明賞罰  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]謀士五人、主圖安危、慮未萌、論行能、明賞罰、授官位、决嫌疑、定可否。; [hb]審法制、明賞罰、便器用、使民有必戰之心。此威勝也。破軍殺將、乗闉發機、潰衆奪地、
+  (no dictionary region found)
+
+=== [2211] 有以也  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]如四肢應心也。前軍絶行亂陳、破堅如潰者、有以也。此之謂兵教、所以開封疆、守社稷、; [hb]背國門之限、决死生之分、教之死而不疑者、有以也。令守者必固、戰者必闘、姦謀不作、
+  (no dictionary region found)
+
+=== [2212] 未可也  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]子貢問曰、郷人皆好之、何如。子曰、未可也。郷人皆惡之、何如。子曰、未可也。不如郷; [hb]數分之一耳。夫勇者必輕合。輕合而不知利、未可也。
+  (no dictionary region found)
+
+=== [2213] 未知生  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]季路問事鬼神。子曰、未能事人、焉能事鬼。曰、敢問死。曰、未知生、焉知死。; [hb]季路問事鬼神。子曰、未能事人、焉能事鬼。曰、敢問死。曰、未知生、焉知死。
+  (no dictionary region found)
+
+=== [2214] 東郷坐  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]信乃令軍中毋殺廣武君、有能生得者購千金。於是有縛廣武君而致戲下者。信乃解其縛、東; [hb]反（かえ）り走（はし）る。田單乃起引還、東郷坐、師事之。
+  (no dictionary region found)
+
+=== [2215] 此三者  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]此三者、以爲文不足。故令有所屬。見素抱樸、少私寡欲。; [hb]興師動衆、而人樂戰、交兵接刃、而人樂死。此三者、人主之所恃也。起（き）、対（こた
+  (no dictionary region found)
+
+=== [2216] 此四者  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]老而無妻曰鰥、老而無夫曰寡、老而無子曰獨、幼而無父曰孤。此四者、天下之窮民而無告; [hb]、勇也、將之所重。動也、怒也、將之所用。此四者、將之明誡也。
+  (no dictionary region found)
+
+=== [2217] 武経本  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]せんけん）と謂（い）う。凡…底本および『武経本』では「凢」に作るが、『直解』に従; [hb]しく戦車を配置しているのは。兵車…戦車。武経本には「車」の字なし。期也…決戦を期
+  (no dictionary region found)
+
+=== [2218] 毎事問  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]子入太廟、毎事問。或曰、孰謂鄹人之子知禮乎。入太廟、毎事問。子聞之曰、是禮也。; [hb]入太廟、毎事問。
+  (no dictionary region found)
+
+=== [2219] 求也問  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]華曰、由也問、聞斯行諸。子曰、有父兄在。求也問、聞斯行諸。子曰、聞斯行之。赤也惑; [hb]華曰、由也問、聞斯行諸。子曰、有父兄在。求也問、聞斯行諸。子曰、聞斯行之。赤也惑
+  (no dictionary region found)
+
+=== [2220] 求也退  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]諸。子曰、聞斯行之。赤也惑。敢問。子曰、求也退。故進之。由也兼人。故退之。; [hb]諸。子曰、聞斯行之。赤也惑。敢問。子曰、求也退。故進之。由也兼人。故退之。
+  (no dictionary region found)
+
+=== [2221] 沽之哉  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]子貢曰、有美玉於斯。韞匵而藏諸。求善賈而沽諸。子曰、沽之哉、沽之哉。我待賈者也。; [hb]子貢曰、有美玉於斯。韞匵而藏諸。求善賈而沽諸。子曰、沽之哉、沽之哉。我待賈者也
+  (no dictionary region found)
+
+=== [2222] 浴乎沂  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]春者、春服既成。冠者五六人、童子六七人、浴乎沂、風乎舞雩、詠而歸。夫子喟然歎曰、; [hb]春者、春服既成。冠者五六人、童子六七人、浴乎沂、風乎舞雩、詠而歸。夫子喟然歎曰、
+  (no dictionary region found)
+
+=== [2223] 漁雷澤  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]舜冀州之人也。舜耕歷山、漁雷澤、陶河濱、作什器於壽丘、就時於負夏。舜（しゅん）は; [hb]堯九男皆益篤。舜耕歷山、歷山之人皆讓畔。漁雷澤、雷澤上人皆讓居。陶河濱、河濱器皆
+  (no dictionary region found)
+
+=== [2224] 焉得仁  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]何如。子曰、忠矣。曰、仁矣乎。曰、未知。焉得仁。崔子弑齊君。陳文子有馬十乘。棄而; [hb]何如。子曰、忠矣。曰、仁矣乎。曰、未知。焉得仁。
+  (no dictionary region found)
+
+=== [2225] 焉用殺  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]無道、以就有道、何如。孔子對曰、子爲政、焉用殺。子欲善而民善矣。君子之德風。小人; [hb]季康子問政於孔子曰、如殺無道、以就有道、何如。孔子對曰、子爲政、焉用殺。子欲善而
+  (no dictionary region found)
+
+=== [2226] 焉知死  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]季路問事鬼神。子曰、未能事人、焉能事鬼。曰、敢問死。曰、未知生、焉知死。; [hb]季路問事鬼神。子曰、未能事人、焉能事鬼。曰、敢問死。曰、未知生、焉知死。
+  (no dictionary region found)
+
+=== [2227] 無小大  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]又誰怨。欲仁而得仁。又焉貧。君子無衆寡、無小大、無敢慢。斯不亦泰而不驕乎。君子正; [hb]君子無衆寡、無小大、無敢慢。斯不亦泰而不驕乎。
+  (no dictionary region found)
+
+=== [2228] 無敢慢  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]欲仁而得仁。又焉貧。君子無衆寡、無小大、無敢慢。斯不亦泰而不驕乎。君子正其衣冠、; [hb]君子無衆寡、無小大、無敢慢。斯不亦泰而不驕乎。
+  (no dictionary region found)
+
+=== [2229] 無施勞  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]與朋友共、敝之而無憾。顏淵曰、願無伐善、無施勞。子路曰、願聞子之志。子曰、老者安; [hb]顏淵季路侍。子曰、盍各言爾志。子路曰、願車馬衣輕裘、與朋友共、敝之而無憾。顏淵曰
+  (no dictionary region found)
+
+=== [2230] 爲孔丘  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]路問津焉。長沮曰、夫執輿者爲誰。子路曰、爲孔丘。曰、是魯孔丘與。曰、是也。曰、是; [hb]長沮桀溺耦而耕。孔子過之、使子路問津焉。長沮曰、夫執輿者爲誰。子路曰、爲孔丘。曰
+  (no dictionary region found)
+
+=== [2231] 狡兔死  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]遂去、自齊遺大夫種書曰、蜚鳥盡、良弓藏、狡兔死、走狗烹。越王爲人、長頸烏喙、可與; [hb]信曰、果若人言。狡兔死、良狗亨、高鳥盡、良弓藏、敵國破、謀臣亡。天下已定、我固當
+  (no dictionary region found)
+
+=== [2232] 由也問  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]問、聞斯行諸。子曰、聞斯行之。公西華曰、由也問、聞斯行諸。子曰、有父兄在。求也問; [hb]問、聞斯行諸。子曰、聞斯行之。公西華曰、由也問、聞斯行諸。子曰、有父兄在。求也問
+  (no dictionary region found)
+
+=== [2233] 畜馬乘  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]孟獻子曰、畜馬乘、不察於雞豚。伐冰之家、不畜牛羊。百乘之家、不畜聚斂之臣。與其有; [hb]孟獻子曰、畜馬乘、不察於雞豚。伐冰之家、不畜牛羊。百乘之家、不畜聚斂之臣。與其有
+  (no dictionary region found)
+
+=== [2234] 異体字  freq=2 h=2 k=0 len=3 status=OK bytes=213387
+hbcorpus: [hb]、『直解』に従い改めた。「凢」は「凡」の異体字。凡戰間遠觀邇、因時因財。貴信惡疑; [hb]、『直解』に従い改めた。「冝」は「宜」の異体字。春夏夫出於南畒、秋冬女練於布帛、
+  | Weblio 辞書 > 同じ種類の言葉 > 言葉 > 言葉 > 字 > 異体字の意味・解説
+  | デジタル大辞泉
+  | いたい‐じ【異体字】
+  | 読み方：いたいじ
+  | 標準の字体とは異なるが、意味・発音が同じで、通用する漢字。「煙」に対する「烟」、「群」に対する「羣」など。また、広く異体仮名を含めていう場合もある。異体文字。
+  | IT用語辞典バイナリ
+  | 画像一覧
+  | 異体字
+  | 読み方：いたいじ
+  | 異体字とは、読み方や用い方が同じでも字形に異なる部分のある字体のことである。旧字体と新字体がある漢字などに多く見られ、例えば「沢」と「澤」は異体字の関係にある。
+  | 産業・技術のほかの用語一覧
+  | 情報処理：  アセンダ  エックスハイト  Excel方眼紙  異体字  インフォグラフィック  オプティカルカーニング  音声アシスタント
+
+=== [2235] 當其無  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]無用第十一三十輻共一轂。當其無、有車之用。; [hb]挻埴以爲器。當其無、有器之用。鑿戸牖以爲室。當其無、有室之用。
+  (no dictionary region found)
+
+=== [2236] 當是時  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]當是時、魏有信陵君、楚有春申君、趙有平原君、齊有孟嘗君。皆下士、喜賓客、以相傾。; [hb]當是時、臣唯獨知韓信、非知陛下也。且天下鋭精持鋒、欲爲陛下所爲者甚衆、顧力不能耳
+  (no dictionary region found)
+
+=== [2237] 穰苴曰  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]景公患之。晏嬰乃薦田穰苴曰、穰苴雖田氏庶孽、然其人文能附眾、武能威敵。願君試之。; [hb]正曰、當斬。使者大懼。穰苴曰、君之使、不可殺之。乃斬其僕、車之左駙、馬之左驂、以
+  (no dictionary region found)
+
+=== [2238] 繼絶世  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]興滅國、繼絶世、擧逸民、天下之民歸心焉。; [hb]、審法度、修廢官、四方之政行焉。興滅國、繼絶世、擧逸民、天下之民歸心焉。所重民食
+  (no dictionary region found)
+
+=== [2239] 而令行  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]武王問太公曰、將何以爲威、何以爲明、何以爲禁止、而令行。; [hb]將以誅大爲威、以賞小爲明、以罰審爲禁止、而令行。太公（たいこう）曰（いわ）く、将
+  (no dictionary region found)
+
+=== [2240] 膏之下  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]在肓之上、膏之下、攻之不可。; [hb]其一曰、居肓之上、膏之下、若我何。
+  (no dictionary region found)
+
+=== [2241] 臣愚謂  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]臣愚謂、大衆所合爲正、將所自出爲奇。烏有先後旁擊之拘哉。; [hb]臣愚謂、兵無不是機。安在乎握而言也。當爲餘奇則是。
+  (no dictionary region found)
+
+=== [2242] 與之庾  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]冉子爲其母請粟。子曰、與之釜。請益。曰、與之庾。冉子與之粟五秉。子曰、赤之適齊也; [hb]冉子爲其母請粟。子曰、與之釜。請益。曰、與之庾。冉子與之粟五秉。子曰、赤之適齊也
+  (no dictionary region found)
+
+=== [2243] 與之釜  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]子華使於齊。冉子爲其母請粟。子曰、與之釜。請益。曰、與之庾。冉子與之粟五秉。子曰; [hb]子華使於齊。冉子爲其母請粟。子曰、與之釜。請益。曰、與之庾。冉子與之粟五秉。子曰
+  (no dictionary region found)
+
+=== [2244] 與若芧  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]俄而曰、與若芧、朝四而暮三、足乎。; [hb]與若芧、朝三而暮四、足乎。
+  (no dictionary region found)
+
+=== [2245] 興滅國  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]興滅國、繼絶世、擧逸民、天下之民歸心焉。; [hb]。謹權量、審法度、修廢官、四方之政行焉。興滅國、繼絶世、擧逸民、天下之民歸心焉。
+  (no dictionary region found)
+
+=== [2246] 苟有過  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]子曰、丘也幸。苟有過、人必知之。; [hb]禮、孰不知禮。巫馬期以告。子曰、丘也幸。苟有過、人必知之。
+  (no dictionary region found)
+
+=== [2247] 莫春者  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]子曰、何傷乎。亦各言其志也。曰、莫春者、春服既成。冠者五六人、童子六七人、浴乎沂; [hb]者之撰。子曰、何傷乎。亦各言其志也。曰、莫春者、春服既成。冠者五六人、童子六七人
+  (no dictionary region found)
+
+=== [2248] 莫能興  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]在陳絶糧。從者病、莫能興。子路慍見曰、君子亦有窮乎。子曰、君子固窮。小人窮斯濫矣; [hb]、未之學也。明日遂行。在陳絶糧。從者病、莫能興。子路慍見曰、君子亦有窮乎。子曰、
+  (no dictionary region found)
+
+=== [2249] 莫能行  freq=2 h=2 k=0 len=3 status=HTTP404 bytes=0
+hbcorpus: [hb]知難第七十吾言甚易知、甚易行、天下莫能知、莫能行。; [hb]弱之勝強、柔之勝剛、天下莫不知、莫能行。
+  (no dictionary region found)

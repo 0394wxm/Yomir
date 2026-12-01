@@ -1,0 +1,372 @@
+{
+ "start": 1500,
+ "note": "N129 batch rank 1500-1549: 4 in (noun 1/proper 3/verb 0/modifier 0/function 0) / 46 out",
+ "decisions": [
+  {
+   "word": "三人行",
+   "rank": 1500,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（論語「三人行えば」構文断片）"
+  },
+  {
+   "word": "三宝有",
+   "rank": 1501,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（X+有 構文断片「六守、三宝有り」）"
+  },
+  {
+   "word": "三疾有",
+   "rank": 1502,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（X+有 構文断片「民に三疾有り」）"
+  },
+  {
+   "word": "三軍卒",
+   "rank": 1503,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「三軍卒かに」構文断片）"
+  },
+  {
+   "word": "上将軍",
+   "rank": 1504,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "proper",
+   "reading": "じょうしょうぐん",
+   "meaning": "軍の最高位の将軍。諸将の上に立つ将。",
+   "dict_evidence": "weblio デジタル大辞泉；じょう‐しょうぐん〔ジヤウシヤウグン〕【上将軍】；読み方：じょうしょうぐん（cand_1504_上将軍.txt）",
+   "corpus_evidence": "golden_8165 2行。例 roushi31-3「び、凶事には右を尚ぶ。偏将軍は左に居り、上将軍は右に居る。喪礼を以て之に処るを言う。人を殺すことの衆ければ、悲哀を以て之」"
+  },
+  {
+   "word": "不善人",
+   "rank": 1505,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「不善人の師とし」構文断片）"
+  },
+  {
+   "word": "予一人",
+   "rank": 1506,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「予一人に在り」構文断片）"
+  },
+  {
+   "word": "二十歩",
+   "rank": 1507,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「二十歩」）"
+  },
+  {
+   "word": "二千里",
+   "rank": 1508,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "にせんり",
+   "meaning": "千里の2倍。",
+   "dict_evidence": "weblio デジタル大辞泉；にせん‐り【二千里】；読み方：にせんり（cand_1508_二千里.txt）",
+   "corpus_evidence": "golden_8165 2行。例 sanryaku01-19「れ糧を運ぶこと千里なれば、一年の食無し。二千里なれば、二年の食無し。三千里なれば、三年の食無し。是れを国虚しと謂う。国虚」"
+  },
+  {
+   "word": "五十里",
+   "rank": 1509,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "未許可専門辞典のみ（地名辞典イカリ）＝语料数え構文义と別义"
+  },
+  {
+   "word": "五穀分",
+   "rank": 1510,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「五穀分たず」構文断片）"
+  },
+  {
+   "word": "今女安",
+   "rank": 1511,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「今女安くば」構文断片）"
+  },
+  {
+   "word": "今日君",
+   "rank": 1512,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「今日君を送る」構文断片）"
+  },
+  {
+   "word": "仲尼曰",
+   "rank": 1513,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「仲尼曰く」）"
+  },
+  {
+   "word": "仲尼豈",
+   "rank": 1514,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「仲尼豈に子よりも賢らんや」構文断片）"
+  },
+  {
+   "word": "伊尹曰",
+   "rank": 1515,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「伊尹曰く」）"
+  },
+  {
+   "word": "伊祁姓",
+   "rank": 1516,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「伊祁姓なり」構文断片）"
+  },
+  {
+   "word": "伝十章",
+   "rank": 1517,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「伝十章は」構文断片）"
+  },
+  {
+   "word": "伯牙琴",
+   "rank": 1518,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「伯牙琴を鼓し」構文断片）"
+  },
+  {
+   "word": "余力有",
+   "rank": 1519,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（X+有 構文断片「行いて余力有り」）"
+  },
+  {
+   "word": "使者出",
+   "rank": 1520,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「使者出づ」構文断片）"
+  },
+  {
+   "word": "使者曰",
+   "rank": 1521,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「使者曰く」）"
+  },
+  {
+   "word": "侯王若",
+   "rank": 1522,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「侯王若し」構文断片）"
+  },
+  {
+   "word": "倉廩実",
+   "rank": 1523,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「倉廩実ちて」構文断片）"
+  },
+  {
+   "word": "先生曰",
+   "rank": 1524,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「先生曰く」）"
+  },
+  {
+   "word": "先生留",
+   "rank": 1525,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「先生留まれ」構文断片）"
+  },
+  {
+   "word": "公冶長",
+   "rank": 1526,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "proper",
+   "reading": "こうやちょう",
+   "meaning": "孔子の弟子。孔子が娘を妻に与えた人物。",
+   "dict_evidence": "weblio デジタル大辞泉；こう‐やちょう〔‐ヤチヤウ〕【公冶長】；読み方：こうやちょう（cand_1526_公冶長.txt）",
+   "corpus_evidence": "golden_8165 2行。例 rongo0501-1「子、公冶長を謂う、妻す可きなり。縲絏の中に在りと雖も、其の罪に非ざるなりと。其の子を以て之に妻す。子、南容を謂う、邦に道」"
+  },
+  {
+   "word": "公孫子",
+   "rank": 1527,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「公孫子、正学を務めて」構文断片）"
+  },
+  {
+   "word": "公疾病",
+   "rank": 1528,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「公疾病なり」構文断片）"
+  },
+  {
+   "word": "公輸盤",
+   "rank": 1529,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "Wikipedia のみ（鲁の工匠公输盘义・国語辞書条目なし）"
+  },
+  {
+   "word": "冉子之",
+   "rank": 1530,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「冉子之に粟五秉を与う」構文断片）"
+  },
+  {
+   "word": "冉子其",
+   "rank": 1531,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「冉子其の母の為に」構文断片）"
+  },
+  {
+   "word": "冉有僕",
+   "rank": 1532,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「冉有僕たり」構文断片）"
+  },
+  {
+   "word": "函谷関",
+   "rank": 1533,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "proper",
+   "reading": "かんこくかん",
+   "meaning": "秦の関中を守る要塞の関。今の河南省霊宝県の地。",
+   "dict_evidence": "weblio デジタル大辞泉；かんこく‐かん〔‐クワン〕【函谷関】；読み方：かんこくかん（cand_1533_函谷関.txt）",
+   "corpus_evidence": "golden_8165 2行。例 keimei-4「更め、名姓を変じて、以て関を出づ。夜半に函谷関に至る。秦の昭王後に孟嘗君を出だししを悔い、之を求むれば已に去る。即ち人を」"
+  },
+  {
+   "word": "刑罰中",
+   "rank": 1534,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「刑罰中らず」構文断片）"
+  },
+  {
+   "word": "劉季曰",
+   "rank": 1535,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「劉季曰く」）"
+  },
+  {
+   "word": "匡人其",
+   "rank": 1536,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「匡人其れ予を如何せん」構文断片）"
+  },
+  {
+   "word": "十二紀",
+   "rank": 1537,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（呂氏春秋篇名「十二紀」・辞書不載）"
+  },
+  {
+   "word": "十五城",
+   "rank": 1538,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文「十五城」）"
+  },
+  {
+   "word": "十人之",
+   "rank": 1539,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「十人之を守り」構文断片）"
+  },
+  {
+   "word": "千万里",
+   "rank": 1540,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "Wikipedia のみ（数え構文义・国語辞書条目なし）"
+  },
+  {
+   "word": "南宮适",
+   "rank": 1541,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "機械区のみ（ウィキペディア小見出し辞書・国語辞書条目なし）"
+  },
+  {
+   "word": "又一年",
+   "rank": 1542,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「又一年」構文断片）"
+  },
+  {
+   "word": "又君子",
+   "rank": 1543,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「又君子の其の子を遠ざくるを聞けり」構文断片）"
+  },
+  {
+   "word": "古人云",
+   "rank": 1544,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「古人云う」）"
+  },
+  {
+   "word": "古人曰",
+   "rank": 1545,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「古人曰く」）"
+  },
+  {
+   "word": "古人言",
+   "rank": 1546,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「古人言える有り」構文断片）"
+  },
+  {
+   "word": "史編曰",
+   "rank": 1547,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部「史編曰く」）"
+  },
+  {
+   "word": "右軍少",
+   "rank": 1548,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「右軍少しく却きし」構文断片）"
+  },
+  {
+   "word": "各〻爾",
+   "rank": 1549,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（「各〻爾の志を言わざる」構文断片）"
+  }
+ ]
+}

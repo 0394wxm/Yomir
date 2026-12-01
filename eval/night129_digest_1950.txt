@@ -1,0 +1,279 @@
+# night129 digest rank 1950..1999 (count=50)
+
+=== [1950] 王韶之少  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 王韶之少きとき、家貧しきも学を好む。嘗て三日糧を絶つも、巻を執りて輟めず。家人之を誚めて曰く
+hbcorpus: [hb]王韶之少、家貧而好學。嘗三日絶糧、執卷不輟。家人誚之曰、困窮若此、何不耕。王徐答
+  (no dictionary region found)
+
+=== [1951] 田里相伍  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 田里相伍するは、其の約束符信なり。里に吏有り、官に長有るは、其の将帥なり。里に周垣有り、相過
+hbcorpus: [hb]たすは、其（そ）の堅守（けんしゅ）なり。田里相伍、其約束符信也。里有吏、官有長、
+  (no dictionary region found)
+
+=== [1952] 甲冑矢弩  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 公家の費、破車罷馬、甲冑矢弩、戟楯蔽櫓、丘牛大車、十に其の六を去る。
+hbcorpus: [hb]公家之費、破車罷馬、甲冑矢弩、戟楯蔽櫓、丘牛大車、十去其六。
+  (no dictionary region found)
+
+=== [1953] 甲士万人  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+corpus: 聞かん。太公曰く、凡そ兵を用うるの大数、甲士万人を将いるに、法、武衛の大扶胥三十六乗を用い、; 甲士万人、強弩六千、戟櫓二千、矛楯二千。攻具を修治し、兵器を砥砺する巧手三百人。此れ兵を挙ぐ
+  (no dictionary region found)
+
+=== [1954] 甲士三人  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 周の一乗は歩卒七十二人、甲士三人、二十五人を以て一甲と為す。凡そ三甲、共に七十五人なり。
+hbcorpus: [hb]周一乘歩卒七十二人、甲士三人、以二十五人爲一甲。凡三甲、共七十五人。
+  (no dictionary region found)
+
+=== [1955] 疏雨相過  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 花茆簷を覆い、疏雨相過ぐ。
+hbcorpus: [hb]花覆茆簷、疏雨相過。
+  (no dictionary region found)
+
+=== [1956] 益州疲弊  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 臣亮言す。先帝創業未だ半ばならずして、中道にして崩殂す。今天下三分して、益州疲弊せり。此れ誠
+hbcorpus: [hb]臣亮言。先帝創業未半、而中道崩殂。今天下三分、益州疲弊。此誠危急存亡之秋也。
+  (no dictionary region found)
+
+=== [1957] 益者三友  freq=2 h=1 k=1 len=4 status=OK bytes=180189
+corpus: 孔子曰く、益者三友、損者三友あり。直を友とし、諒を友とし、多聞を友とするは、益なり。便辟を友
+hbcorpus: [hb]孔子曰、益者三友、損者三友。友直、友諒、友多聞、益矣。友便辟、友善柔、友便佞、損
+  | Weblio 辞書 > 同じ種類の言葉 > 社会 > 人間関係 > 三友 > 益者三友の意味・解説
+  | デジタル大辞泉
+  | えきしゃ‐さんゆう〔‐サンイウ〕【益者三友】
+  | 読み方：えきしゃさんゆう
+  | 《「論語」季氏から》益者となる3種類の友人。正直な人、誠実な人、物知りな人をいう。⇔損者三友。
+  | 急上昇のことば
+  | 煮こごり
+  | 青天の霹靂
+  | 訝しむ
+  | 概ね
+  | 追加
+  | 益者三友と同じ種類の言葉
+  | 三友に関連する言葉
+  | 三友(さんゆう)  歳寒三友(さいかんさんゆう)  損者三友(そんしゃさんゆう)  益者三友(えきしゃさんゆう)
+
+=== [1958] 矛戟扶胥  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 陣を陥れ歩騎を敗る。寇、夜来るには、前の矛戟扶胥の軽車、一百六十乗。螳螂の武士三人、共に載す
+hbcorpus: [hb]軸旋短衝、矛戟扶胥、百二十具。黄帝所以敗蚩尤氏。敗歩騎、要窮寇、遮走北。軸旋（じ
+  (no dictionary region found)
+
+=== [1959] 矛楯二千  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 甲士万人、強弩六千、戟櫓二千、矛楯二千。攻具を修治し、兵器を砥砺する巧手三百人。此れ兵を挙ぐ
+hbcorpus: [hb]甲士萬人、強弩六千、戟櫓二千、矛楯二千。修治攻具、砥礪兵器巧手三百人。此舉兵軍用
+  (no dictionary region found)
+
+=== [1960] 破車罷馬  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 公家の費、破車罷馬、甲冑矢弩、戟楯蔽櫓、丘牛大車、十に其の六を去る。
+hbcorpus: [hb]公家之費、破車罷馬、甲冑矢弩、戟楯蔽櫓、丘牛大車、十去其六。
+  (no dictionary region found)
+
+=== [1961] 社稷安寧  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 無し。是の故に風雨時節あり、五穀豊登し、社稷安寧なり。
+hbcorpus: [hb]歡悦、將無咎殃。是故風雨時節、五穀豐登、社稷安寧。
+  (no dictionary region found)
+
+=== [1962] 禁舎開塞  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+corpus: けば、大なるも窕がず、小なるも恢ならず。禁舎開塞に明らかにして、民の流する者は之を親しみ、地; し。然れども功名を済すこと能わざる者は、禁舎開塞に明らかならざればなり。其の制を明らかにして
+  (no dictionary region found)
+
+=== [1963] 禾黍油油  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 其の詩に曰く、麦秀でて漸漸たり、禾黍油油たり。彼の狡僮、我と好からず、と。
+hbcorpus: [hb]其詩曰、麥秀漸漸兮、禾黍油油。彼狡僮兮、不與我好兮。
+  (no dictionary region found)
+
+=== [1964] 空碧悠悠  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 載ち瞻載ち止まり、空碧悠悠たり。
+hbcorpus: [hb]載瞻載止、空碧悠悠。
+  (no dictionary region found)
+
+=== [1965] 筆硯紙墨  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 蘇子美嘗て言う、明窓浄几、筆硯紙墨、皆精良を極むるは、亦た自ずから是れ人生の一楽なり、と。
+hbcorpus: [hb]蘇子美嘗言、明窓淨几、筆硯紙墨、皆極精良、亦自是人生一樂。
+  (no dictionary region found)
+
+=== [1966] 管仲貧困  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 常に鮑叔牙と游ぶ。鮑叔其の賢なるを知る。管仲貧困、常に鮑叔を欺くも、鮑叔は終に善く之を遇し、
+hbcorpus: [hb]管仲夷吾者、潁上人也。少時常與鮑叔牙游。鮑叔知其賢。管仲貧困、常欺鮑叔、鮑叔終善
+  (no dictionary region found)
+
+=== [1967] 紛紛渺渺  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 今、彼の有商は、衆口相惑わし、紛紛渺渺として、色を好むこと極まり無し。此れ亡国の証なり。
+hbcorpus: [hb]しょく）有（あ）り。今彼有商、衆口相惑、紛紛渺渺、好色無極。此亡國之證也。
+  (no dictionary region found)
+
+=== [1968] 綱紀穨阤  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 是の時朝庭日に乱れて、綱紀穨阤す。膺独り風裁を持し、以て声名自ずから高し。士の其の容接を被る
+hbcorpus: [hb]是時朝庭日亂、綱紀穨阤。膺獨持風裁、以聲名自高。士有被其容接者、名爲登龍門。
+  (no dictionary region found)
+
+=== [1969] 緇車騎寇  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 共に載す。以て縦横を撃ち強敵を敗る可し。緇車騎寇、一に電車と名づく。兵法に之を電撃と謂う。堅
+hbcorpus: [hb]六乗、螳螂武士共載。可以撃縱横、敗強敵。緇車騎寇、一名電車。兵法謂之電撃。陷堅陳
+  (no dictionary region found)
+
+=== [1970] 縦横相去  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+corpus: し、六十騎を一輩と為し、十騎に一吏あり。縦横相去ること百歩、周還して各〻故処に復る。; 六歩、隊の間は三十六歩。五車に一長あり。縦横相去ること一里、各〻故道に返る。
+  (no dictionary region found)
+
+=== [1971] 美色珍玩  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: を顕し、中州の善国、以て其の家を富まし、美色珍玩、以て其の心を悦ばしむ。夫れ人衆は一たび合す
+hbcorpus: [hb]人臣之位、以顯其功、中州善國、以富其家、美色珍玩、以悦其心。夫人衆一合而不可卒離
+  (no dictionary region found)
+
+=== [1972] 羔裘玄冠  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: る所無し。帷裳に非ざれば、必ず之を殺す。羔裘玄冠しては、以て弔せず。吉月には必ず朝服して朝す
+hbcorpus: [hb]之厚以居。去喪無所不佩。非帷裳、必殺之。羔裘玄冠、不以弔。吉月必朝服而朝。
+  (no dictionary region found)
+
+=== [1973] 羽翼四人  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 羽翼四人、名誉を揚げ、遠方を震わし、四境を動かし、以て敵の心を弱くするを主る。
+hbcorpus: [hb]）無（な）からしむるを主（つかさど）る。羽翼四人、主揚名譽、震遠方、動四境、以弱
+  (no dictionary region found)
+
+=== [1974] 股肱四人  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 股肱四人、重きに任じ難きを持し、溝塹を修め、壁塁を治め、以て守禦に備うるを主る。
+hbcorpus: [hb]股肱四人、主任重持難、修溝塹、治壁壘、以備守禦。
+  (no dictionary region found)
+
+=== [1975] 腹心一人  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 武王曰く、請う其の目を問わん。太公曰く、腹心一人、謀を賛け卒に応じ、天を揆り変を消し、計謀を
+hbcorpus: [hb]畢（お）わる。武王曰、請問其目。太公曰、腹心一人、主贊謀應卒、揆天消變、總攬計謀
+  (no dictionary region found)
+
+=== [1976] 臣等不肖  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 臣等不肖なり。
+hbcorpus: [hb]臣等不肖。
+  (no dictionary region found)
+
+=== [1977] 芳草鮮美  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 忽ち桃花の林に逢う、岸を夾むこと数百歩、中に雑樹無く、芳草鮮美にして、落英繽紛たり。
+hbcorpus: [hb]忽逢桃花林、夾岸數百歩、中無雜樹、芳草鮮美、落英繽紛。
+  (no dictionary region found)
+
+=== [1978] 英俊烏集  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 維弛むや、山東大いに擾れ、異姓並び起ち、英俊烏集す。秦、其の鹿を失うや、天下共に之を逐う。是
+hbcorpus: [hb]曰、秦之綱絶而維弛、山東大擾、異姓竝起、英俊烏集。秦失其鹿、天下共逐之。於是高材
+  (no dictionary region found)
+
+=== [1979] 菉竹猗猗  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 詩に云う、彼の淇澳を瞻れば、菉竹猗猗たり。斐たる君子有り、切するが如く磋するが如く、琢するが
+hbcorpus: [hb]詩云、瞻彼淇澳、菉竹猗猗。有斐君子、如切如磋、如琢如磨。瑟兮僩兮、赫兮喧兮。有斐
+  (no dictionary region found)
+
+=== [1980] 落英繽紛  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 忽ち桃花の林に逢う、岸を夾むこと数百歩、中に雑樹無く、芳草鮮美にして、落英繽紛たり。
+hbcorpus: [hb]忽逢桃花林、夾岸數百歩、中無雜樹、芳草鮮美、落英繽紛。
+  (no dictionary region found)
+
+=== [1981] 蓄積饒多  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: は殷富に、戦車万乗、奮撃百万、沃野千里、蓄積饒多にして、地勢形便なり。此れ所謂天府にして、天
+hbcorpus: [hb]、民殷富、戰車萬乘、奮撃百萬、沃野千里、蓄積饒多、地勢形便。此所謂天府、天下之雄
+  (no dictionary region found)
+
+=== [1982] 虎視眈眈  freq=2 h=1 k=1 len=4 status=OK bytes=222572
+corpus: 六四、顚に頤わるるも吉なり。虎視眈眈たり、其の欲逐逐たり。咎無し。
+hbcorpus: [hb]六四、顚頤吉。虎視眈眈、其欲逐逐。無咎。
+  | Weblio 辞書 > 辞書・百科事典 > デジタル大辞泉 > 虎視眈眈の意味・解説
+  | デジタル大辞泉
+  | こし‐たんたん【虎視×眈×眈】
+  | 読み方：こしたんたん
+  | ［ト・タル］［文］［形動タリ］《「易経」頤卦から》虎が、鋭い目つきで獲物をねらっているさま。転じて、じっと機会をねらっているさま。「―とチャンスをうかがう」
+  | 難読語辞典
+  | 虎視眈眈
+  | 読み方：コシタンタン（ｋｏｓｈｉｔａｎｔａｎ）
+  | 虎が獲物をねらって鋭い目でじっと見下ろすように、強者が機会をねらって形勢をうかがっているさま
+  | ウィキペディア
+  | 虎視眈眈
+  | 虎視眈眈（こしたんたん）は、『易経』においての概念。「頤」で出現[1]。
+  | 概要
+  | 隙あらばと狙い、機会が来るのをじっと待っているようなさまのことをいう[2]。隙があれば付け入ろうと伺っているさまである[3]。虎が獲物を鋭く見つめて、その獲物を襲う機会を待っている様子からこのようにいわれるようになった[1]。これは『易経』の頤で述べられていた事柄である[4]。そこでは上の立場の者が下の立場の者に養われるようなこととなろうともかまわないというようなことが述べられている。このようになろうとも上の立場の者は、虎が獲物を狙うように機会を逃さず、上の者としての徳を磨こうという意欲があるならば差し障りが無いとされていた[5]。これは上の立場の人間が、下の立場の人間に寝首をかかれないように用いられていたとのこと[6]。これは中島敦の『弟子』に出てくる。そこでは衛は南子の乱行を中心に紛争を重ねていた。そのときに公叔戍は、南子を排斥することを企てていたが、このことを知られたために魯に亡命する。続いて荘公蒯聵も南子を刺殺しようとしたが、失敗して晋に亡命する。太子であった荘公蒯聵が欠けて霊公が死去したため、荘公蒯聵の子であった出公に継がせる。それから晋に亡命していた荘公蒯聵は、晋の力を借りて衛の西部に侵入し、虎視眈眈と衛侯の地位を窺っていたと述べられている[7]。
+  | 脚注
+  | 1 2 “「虎視眈眈」（こしたんたん）の意味”. 四字熟語辞典オンライン. 2026年9月14日閲覧。
+  | ↑ “虎視眈眈 | スピーチに役立つ四字熟語辞典”. 知を探究する教養メディア imidas（イミダス）. 2026年9月14日閲覧。
+  | ↑ 日本国語大辞典,四字熟語を知る辞典, デジタル大辞泉,精選版. “虎視眈眈(コシタンタン)とは？ 意味や使い方”. コトバンク. 2026年9月14日閲覧。
+  | ↑ “虎視眈眈【こしたんたん】の意味と使い方や例文（語源由来・出典・類義語・英語訳） – 四字熟語の百科事典”. idiom-encyclopedia.com. 2026年9月14日閲覧。
+  | ↑ “No. 217　【虎視眈眈】 こしたんたん｜今日の四字熟語・故事成語｜福島みんなのNEWS - 福島ニュース 福島情報 イベント情報　企業・店舗情報　インタビュー記事”. www.fukushima-net.com. 2026年9月14日閲覧。
+  | ↑ Inc, Shogakukan. “もともと逆の意味だった？意外と知らない「虎視眈々」の意味と言葉の由来｜@DIME アットダイム”. @DIME アットダイム. 2026年9月14日閲覧。
+  | ↑ “No.2255【虎視眈眈】コシタンタン｜今日の四字熟語・故事成語｜福島みんなのNEWS - 福島ニュース 福島情報 イベント情報　企業・店舗情報　インタビュー記事”. www.fukushima-net.com. 2026年9月14日閲覧。
+
+=== [1983] 虚論高議  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 帯を奇にし、其の衣服を偉にし、博聞弁辞、虚論高議して、以て容美を為し、窮居静処して時俗を誹る
+hbcorpus: [hb]四曰、奇其冠帶、偉其衣服、博聞辯辭、虚論高議、以爲容美、窮居靜處、而誹時俗、此姦
+  (no dictionary region found)
+
+=== [1984] 衆人皆酔  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+corpus: 衆人皆酔わば、何ぞ其の糟を餔いて其の醨を歠らざる。; 衆人皆酔い、我独り醒めたり。
+  (no dictionary region found)
+
+=== [1985] 諄諄翕翕  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 諄諄翕翕として、徐に人と言うは、衆を失うなり。
+hbcorpus: [hb]諄諄翕翕、徐與人言者、失衆也。
+  (no dictionary region found)
+
+=== [1986] 論議談語  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 通才二人、遺を拾い過を補い、賓客に応偶し、論議談語し、患を消し結を解くを主る。
+hbcorpus: [hb]通才二人、主拾遺補過、應偶賓客、論議談語、消患解結。
+  (no dictionary region found)
+
+=== [1987] 諸葛亮言  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 太宗曰く、諸葛亮言う、有制の兵は無能の将なるも敗る可からず。無制の兵は有能の将なるも勝つ可か
+hbcorpus: [hb]太宗曰、諸葛亮言、有制之兵、無能之將、不可敗也。無制之兵、有能之將、不可勝也。朕
+  (no dictionary region found)
+
+=== [1988] 諸部連繞  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 虚しくし、大将之に居る。其の四面を環り、諸部連繞す。此れ所謂八に終るなり。
+hbcorpus: [hb]五爲陳法、四爲間地。此所謂數起於五也。虛其中、大將居之。環其四面、諸部連繞。此所
+  (no dictionary region found)
+
+=== [1989] 謀士五人  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 謀士五人、安危を図り、未萌を慮り、行能を論じ、賞罰を明らかにし、官位を授け、嫌疑を決し、可否
+hbcorpus: [hb]謀士五人、主圖安危、慮未萌、論行能、明賞罰、授官位、决嫌疑、定可否。
+  (no dictionary region found)
+
+=== [1990] 謝太傅云  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: て人人競いて写し、都下の紙之が為に貴し。謝太傅云う、爾るを得ず。此は是れ屋下に屋を架するのみ
+hbcorpus: [hb]京、四三都。於此人人競寫、都下紙爲之貴。謝太傅云、不得爾。此是屋下架屋耳。事事擬
+  (no dictionary region found)
+
+=== [1991] 越王句践  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+corpus: 越王句践、余兵を以て会稽山に棲み、臣と為り妻は妾と為らんと請う。; 越王句践呉を破って帰る
+  (no dictionary region found)
+
+=== [1992] 車騎鋭士  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 人、天燥疾風の利に因り、吾が上風を燔き、車騎鋭士、堅く吾が後ろに伏せば、三軍恐怖し、散乱して
+hbcorpus: [hb]疲倦休止、敵人因天燥疾風之利、燔吾上風、車騎鋭士、堅伏吾後、三軍恐怖、散亂而走。
+  (no dictionary region found)
+
+=== [1993] 載祀六百  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 桀に昏徳有りて、鼎は商に遷る。載祀六百。商紂暴虐にして、鼎は周に遷る。徳の休明ならば、小なり
+hbcorpus: [hb]桀有昏德、鼎遷于商。載祀六百。商紂暴虐、鼎遷于周。德之休明、雖小重也。其姦回昏亂
+  (no dictionary region found)
+
+=== [1994] 迅雷風烈  freq=2 h=0 k=2 len=4 status=HTTP404 bytes=0
+corpus: に式す。盛饌有れば、必ず色を変じて作つ。迅雷風烈には必ず変ず。; 迅雷風烈には必ず変ず。
+  (no dictionary region found)
+
+=== [1995] 通才二人  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 通才二人、遺を拾い過を補い、賓客に応偶し、論議談語し、患を消し結を解くを主る。
+hbcorpus: [hb]通才二人、主拾遺補過、應偶賓客、論議談語、消患解結。
+  (no dictionary region found)
+
+=== [1996] 通糧四人  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 通糧四人、飲食を度り、蓄積を備え、糧道を通じ、五穀を致し、三軍をして困乏せざらしむるを主る。
+hbcorpus: [hb]（し）挙（きょ）するを主（つかさど）る。通糧四人、主度飲食、備蓄積、通糧道、致五
+  (no dictionary region found)
+
+=== [1997] 進退盈縮  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 盛んなれば則ち衰うるは、天地の常数なり。進退盈縮、時と変化す。聖人の常道なり。
+hbcorpus: [hb]語曰、日中則移、月滿則虧。物盛則衰、天地之常數也。進退盈縮、與時變化。聖人之常道
+  (no dictionary region found)
+
+=== [1998] 邦畿千里  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 詩に云う、邦畿千里、惟れ民の止まる所、と。
+hbcorpus: [hb]詩云、邦畿千里、惟民所止。
+  (no dictionary region found)
+
+=== [1999] 郊望禘嘗  freq=2 h=1 k=1 len=4 status=HTTP404 bytes=0
+corpus: 聖王、徳を布き恵を施すは、其の報を百姓に求むるに非ざるなり。郊望禘嘗するは、福を鬼神に求むる
+hbcorpus: [hb]聖王布德施惠、非求其報於百姓也。郊望禘嘗、非求福於鬼神也。
+  (no dictionary region found)
