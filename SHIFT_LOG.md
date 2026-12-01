@@ -1135,3 +1135,4 @@ Night 110 heartbeat: 2026-11-27T10:06:44Z merge night done: one --no-ff merge 7b
 2026-12-01 20:52 N131 收工：N129→N130 顺序合并完成（2969bdd/f52f1ae）・SHIFT_LOG 两次冲突按 bytes 并集且日志顺序正确・N131 验收终跑 PASS 七门全绿 589/589・golden 两口径 byte-identical diff 0・REPORT_NIGHT131 落盘・未推远程
 2026-12-01 21:57 N132 master b449df5 pytest 589/lexicon 2067/ahead 0 全綠，branch night132-u7232-followup 切出。N130 待辦 4 項開工
 2026-12-01 23:49 N132 Step ③：無執 (rank 2089・□ 哨兵復原 \u7232 转义) 完备
+2026-12-02 00:00 N132 Step ④：中間文件转义化（tools/night129_weblio/compact/digest）完备
