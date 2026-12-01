@@ -1,0 +1,356 @@
+{
+ "start": 2900,
+ "note": "N129 batch rank 2900-2949: 0 in (noun 0/proper 0/verb 0/modifier 0/function 0) / 50 out",
+ "decisions": [
+  {
+   "word": "吾非斯人之徒",
+   "rank": 2900,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "嘉善而矜不能",
+   "rank": 2901,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "回也不改其樂",
+   "rank": 2902,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "地利不如人和",
+   "rank": 2903,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "天下之通喪也",
+   "rank": 2904,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "天下有道則見",
+   "rank": 2905,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "天地尚不能久",
+   "rank": 2906,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "天時不如地利",
+   "rank": 2907,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "夫執輿者\u7232誰",
+   "rank": 2908,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "夫子喟然歎曰",
+   "rank": 2909,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（呼称部・問答句断片・辞書不載）"
+  },
+  {
+   "word": "女與回也孰愈",
+   "rank": 2910,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（呼称部・問答句断片・辞書不載）"
+  },
+  {
+   "word": "好謀而成者也",
+   "rank": 2911,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "如循環之無端",
+   "rank": 2912,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "如有博施於民",
+   "rank": 2913,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "如見其肺肝然",
+   "rank": 2914,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "孔子時其亡也",
+   "rank": 2915,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "季路問事鬼神",
+   "rank": 2916,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（呼称部・問答句断片・辞書不載）"
+  },
+  {
+   "word": "家齊而后國治",
+   "rank": 2917,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "富而好禮者也",
+   "rank": 2918,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "小人比而不周",
+   "rank": 2919,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "小人窮斯濫矣",
+   "rank": 2920,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "己欲達而達人",
+   "rank": 2921,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "從我於陳蔡者",
+   "rank": 2922,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（名詞句断片・辞書不載）"
+  },
+  {
+   "word": "必也使無訟乎",
+   "rank": 2923,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "必也臨事而懼",
+   "rank": 2924,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "必以告新令尹",
+   "rank": 2925,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "必正席先嘗之",
+   "rank": 2926,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "惠則足以使人",
+   "rank": 2927,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "所謂誠其意者",
+   "rank": 2928,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（名詞句断片・辞書不載）"
+  },
+  {
+   "word": "撃其首則尾至",
+   "rank": 2929,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "故有道者不處",
+   "rank": 2930,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "敬鬼神而遠之",
+   "rank": 2931,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "斯可以從政矣",
+   "rank": 2932,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "於從政乎何有",
+   "rank": 2933,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "是人之所惡也",
+   "rank": 2934,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "是人之所欲也",
+   "rank": 2935,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "曾由與求之問",
+   "rank": 2936,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（名詞句断片・辞書不載）"
+  },
+  {
+   "word": "有朋自遠方來",
+   "rank": 2937,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "有澹臺滅明者",
+   "rank": 2938,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（名詞句断片・辞書不載）"
+  },
+  {
+   "word": "朽木不可雕也",
+   "rank": 2939,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "柄長七尺以上",
+   "rank": 2940,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文・辞書不載）"
+  },
+  {
+   "word": "柄長五尺以上",
+   "rank": 2941,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文・辞書不載）"
+  },
+  {
+   "word": "桓公九合諸侯",
+   "rank": 2942,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "桓公殺公子糾",
+   "rank": 2943,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "此天子之事也",
+   "rank": 2944,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "此謂知之至也",
+   "rank": 2945,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "求善賈而沽諸",
+   "rank": 2946,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "汎愛衆而親仁",
+   "rank": 2947,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "沽酒市脯不食",
+   "rank": 2948,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "焉能繫而不食",
+   "rank": 2949,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  }
+ ]
+}

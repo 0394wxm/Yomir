@@ -1,0 +1,356 @@
+{
+ "start": 2800,
+ "note": "N129 batch rank 2800-2849: 0 in (noun 0/proper 0/verb 0/modifier 0/function 0) / 50 out",
+ "decisions": [
+  {
+   "word": "是魯孔丘與",
+   "rank": 2800,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "有國有家者",
+   "rank": 2801,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（名詞句断片・辞書不載）"
+  },
+  {
+   "word": "有美玉於斯",
+   "rank": 2802,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "未若貧而樂",
+   "rank": 2803,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "本立而道生",
+   "rank": 2804,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "東首加朝服",
+   "rank": 2805,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "欲治其國者",
+   "rank": 2806,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（名詞句断片・辞書不載）"
+  },
+  {
+   "word": "欲誠其意者",
+   "rank": 2807,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（名詞句断片・辞書不載）"
+  },
+  {
+   "word": "欲齊其家者",
+   "rank": 2808,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（名詞句断片・辞書不載）"
+  },
+  {
+   "word": "此之謂自謙",
+   "rank": 2809,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "此謂誠於中",
+   "rank": 2810,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "死而無悔者",
+   "rank": 2811,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（名詞句断片・辞書不載）"
+  },
+  {
+   "word": "求仁而得仁",
+   "rank": 2812,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "没齒無怨言",
+   "rank": 2813,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "湛兮似或存",
+   "rank": 2814,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "滿酌不須辭",
+   "rank": 2815,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "無乃大簡乎",
+   "rank": 2816,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "無所不至矣",
+   "rank": 2817,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "猶犬羊之鞟",
+   "rank": 2818,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "生我者父母",
+   "rank": 2819,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（名詞句断片・辞書不載）"
+  },
+  {
+   "word": "男女公於官",
+   "rank": 2820,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "當暑袗絺綌",
+   "rank": 2821,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "皆不及門也",
+   "rank": 2822,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "盍各言爾志",
+   "rank": 2823,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "相如因持璧",
+   "rank": 2824,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "知彼知己者",
+   "rank": 2825,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（名詞句断片・辞書不載）"
+  },
+  {
+   "word": "知敵之可擊",
+   "rank": 2826,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "祿在其中矣",
+   "rank": 2827,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "粒粒皆辛苦",
+   "rank": 2828,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "而必\u7232之辭",
+   "rank": 2829,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "而況於人乎",
+   "rank": 2830,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "而由人乎哉",
+   "rank": 2831,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "而誘之以利",
+   "rank": 2832,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "聞弦歌之聲",
+   "rank": 2833,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "能使枉者直",
+   "rank": 2834,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "脩己以安人",
+   "rank": 2835,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "自古之政也",
+   "rank": 2836,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "自是者不彰",
+   "rank": 2837,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "自見者不明",
+   "rank": 2838,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "致知在格物",
+   "rank": 2839,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "舊令尹之政",
+   "rank": 2840,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（名詞句断片・辞書不載）"
+  },
+  {
+   "word": "花發多風雨",
+   "rank": 2841,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "若敵先居之",
+   "rank": 2842,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "虎兕出於柙",
+   "rank": 2843,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "質勝文則野",
+   "rank": 2844,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "赤之適齊也",
+   "rank": 2845,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "車之死地也",
+   "rank": 2846,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "軍容不入國",
+   "rank": 2847,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "造次必於是",
+   "rank": 2848,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "長二丈以上",
+   "rank": 2849,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文・辞書不載）"
+  }
+ ]
+}
