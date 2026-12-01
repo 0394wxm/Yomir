@@ -1,23 +1,22 @@
 {
   "night": 132,
-  "verdict": "FAIL",
-  "checked_at": "2026-12-02T00:04:30",
-  "elapsed_sec": 48.0,
+  "verdict": "PASS",
+  "checked_at": "2026-12-02T00:05:45",
+  "elapsed_sec": 51.9,
   "n_checks": 7,
-  "n_fail": 1,
+  "n_fail": 0,
   "n_skip": 0,
   "checks": [
     {
       "name": "repo_clean",
       "title": "git 工作区干净",
-      "status": "fail",
+      "status": "pass",
       "notes": [
-        "已跟踪文件有未提交改动：1 个",
+        "已跟踪文件无改动",
         "未跟踪：eval/accept_night_x.json, eval/merge61_pytest_start.txt, eval/merge62_facts.txt, eval/merge62_pytest_master.txt, eval/merge64_pytest_master.txt, eval/night113_pytest_start.txt, eval/night114_accept_final.txt, eval/night114_accept_trial.txt, eval/night114_eval_4000.txt, eval/night114_eval_8165.txt"
       ],
       "detail": {
         "changed": [
-          " M tools/accept_night.py",
           "?? eval/accept_night_x.json",
           "?? eval/merge61_pytest_start.txt",
           "?? eval/merge62_facts.txt",
@@ -1103,9 +1102,7 @@
           "?? eval/ocr_samples/gt36_view/",
           "?? eval/ocr_samples/hr_test.jpg"
         ],
-        "tracked_changes": [
-          " M tools/accept_night.py"
-        ],
+        "tracked_changes": [],
         "untracked": [
           "?? eval/accept_night_x.json",
           "?? eval/merge61_pytest_start.txt",
@@ -2191,9 +2188,6 @@
           "?? eval/ocr_samples/gt36_probe.png",
           "?? eval/ocr_samples/gt36_view/",
           "?? eval/ocr_samples/hr_test.jpg"
-        ],
-        "files": [
-          " M tools/accept_night.py"
         ]
       }
     },
@@ -2202,16 +2196,16 @@
       "title": "tests 全量通过",
       "status": "pass",
       "notes": [
-        "591 passed = 591 collected（24.8s，收集 10.8s）"
+        "591 passed = 591 collected（26.8s，收集 11.5s）"
       ],
       "detail": {
         "collected": 591,
-        "collect_sec": 10.8,
-        "elapsed_sec": 24.8,
+        "collect_sec": 11.5,
+        "elapsed_sec": 26.8,
         "tail": [
           "........................................................................ [ 97%]",
           "...............                                                          [100%]",
-          "591 passed in 21.29s"
+          "591 passed in 23.71s"
         ],
         "passed": 591
       }
@@ -5796,15 +5790,15 @@
       "title": "单句训读耗时在包络内",
       "status": "pass",
       "notes": [
-        "短句中位 13ms（包络 3000ms）"
+        "短句中位 12ms（包络 3000ms）"
       ],
       "detail": {
         "ms": [
-          26.0,
+          14.0,
           7.0,
-          13.0
+          12.0
         ],
-        "median_ms": 13.0,
+        "median_ms": 12.0,
         "limit_ms": 3000.0
       }
     },
