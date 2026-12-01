@@ -128,10 +128,10 @@ def _decision_files(lo, hi):
 
 
 def test_n130_decision_files_store_u7232_as_escape():
-    """N130 生成の decisions JSON はファイル字节に実字形を持たず、U+7232 語形は 6 文字エスケープで保存
-    （json.load が実字形に解く）。批 5＝rank 2500-2999・批 6＝rank 3000-3073（批 6 分は批 6 検査点で追加）。"""
-    files = _decision_files(2500, 2999)
-    assert len(files) == 10
+    """N130 生成の decisions JSON（批 5＝rank 2500-2999・批 6＝rank 3000-3073）はファイル字节に実字形を持たず、
+    U+7232 語形は 6 文字エスケープで保存（json.load が実字形に解く）。"""
+    files = _decision_files(2500, 3073)
+    assert len(files) == 11
     n_g = 0
     n_esc = 0
     for p in files:
@@ -142,15 +142,16 @@ def test_n130_decision_files_store_u7232_as_escape():
             if G in d["word"]:
                 n_g += 1
                 assert d["verdict"] == "exclude"
-    assert n_g == 18
-    assert n_esc == 18          # 18 語形がちょうど 18 回の 6 文字エスケープで保存されている
+    assert n_g == 26
+    assert n_esc == 26          # 26 語形（批 5 の 18＋批 6 の 8）がちょうど 26 回の 6 文字エスケープで保存されている
 
 
 def test_n130_excluded_files_store_u7232_as_escape():
-    for name in ("night129_excluded_b5.json", "night129_excluded.json"):
+    for name in ("night129_excluded_b5.json", "night129_excluded_b6.json", "night129_excluded.json"):
         assert open(os.path.join(EV, name), "rb").read().count(G_BYTES) == 0, name
     comb = json.load(io.open(os.path.join(EV, "night129_excluded.json"), encoding="utf-8"))["excluded"]
-    assert sum(1 for x in comb if G in x["word"]) == 32      # 批 1-4 の 14＋批 5 の 18（メモリ値は不変・表記のみ escape）
+    assert len(comb) == 2036
+    assert sum(1 for x in comb if G in x["word"]) == 40      # 批 1-4 の 14＋批 5/6 の 26（メモリ値は不変・表記のみ escape）
 
 
 def test_batch1_4_u7232_dispositions_untouched():
