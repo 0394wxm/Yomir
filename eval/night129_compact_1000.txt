@@ -1,0 +1,326 @@
+[[1000] 相待  freq=2 h=0 k=2 len=2 status=OK bytes=192347
+  corpus: 蒙曰く、士別れて三日なれば、即ち当に刮目して相待つべし、と。; 秋風相待たず
+  [src] 相待の意味・解説
+  def: デジタル大辞泉
+  def: そう‐だい〔サウ‐〕【相▽待】
+  [read] 読み方：そうだい
+
+[[1001] 相応  freq=2 h=0 k=2 len=2 status=OK bytes=252549
+  corpus: 太公曰く、夫れ士は外貌、中情と相応ぜざる者十五あり。; 天下の賤しむ所、聖人の貴ぶ所、凡人は知らず。大明有るに非ざれば、其の際を見ず。此れ士の外貌、
+  [src] 相応の意味・解説
+  def: 実用日本語表現辞典
+  def: 相応
+  [read] 読み方：そうおう
+  [read] 読み方：ソウオウ（ｓｏｕｏｕ），　フサイ（ｆｕｓａｉ）
+  [read] 読み方：そうおう(831～918)
+  [wikibody-cut] ウィキペディア
+
+[[1002] 相悪  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 夫れ呉人と越人と相悪む。; 夫れ呉人と越人と相悪むも、其の舟を同じくして済り風に遇うに当りては、其の相救うや左右の手の如
+  [no-real-dict-region]
+
+[[1003] 相憶  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 蓬萊闕下長く相憶うも; 閨中只だ是れ空しく相憶うも
+  [no-real-dict-region]
+
+[[1004] 相救  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 其の舟を同じくして済るに当たりて、風に遇わば、其の相救うや、左右の手の如し、と。; 夫れ呉人と越人と相悪むも、其の舟を同
+  [no-real-dict-region]
+
+[[1005] 相期  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 相期す邈かなる雲漢に; 返さんと欲するも尽くさず、相期して与に来る。
+  [no-real-dict-region]
+
+[[1006] 相生  freq=2 h=0 k=2 len=2 status=OK bytes=245693
+  corpus: 奇正の相生ずることは、循環の端無きが如し。; は、奇を出すこと窮まり無く、奇・正還りて相生ずること、環の端無きが如し。
+  [src] 相生の意味・解説
+  def: デジタル大辞泉
+  def: あい‐おい〔あひおひ〕【相生】
+  [read] 読み方：あいおい
+  [read] 読み方：あいおい
+  [read] 読み方：そうじょう
+  [read] 読み方：そうせい
+  [read] 読み方：ソウジョウ（ｓｏｕｊｏｕ）
+  [read] 読み方：アイオイ（ａｉｏｉ）
+
+[[1007] 相許  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 陰に達せん。可ならんか、と。雑然りとして相許す。; 縱令然諾して暫く相許すとも
+  [no-real-dict-region]
+
+[[1008] 相迎  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 朝より下るも相迎えず; 兵怒りて相迎え、久しくして合せず、又相去らざるは、必ず謹みて之を察せよ。
+  [no-real-dict-region]
+
+[[1009] 相近  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 子曰く、性、相近し、習い相遠し。; 相親しみ相近づく水中の鷗
+  [no-real-dict-region]
+
+[[1010] 相遇  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: いて深く諸侯の地に入り、敵人と険阨の中に相遇い、吾は山を左にして水を右にし、敵は山を右にして; 若し高山・深谷に、卒然と
+  [no-real-dict-region]
+
+[[1011] 相過  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 虎渓の間月引いて相過ぎ; に長有るは、其の将帥なり。里に周垣有り、相過ぐるを得ざるは、其の隊分なり。粟を輸し芻を取るは
+  [no-real-dict-region]
+
+[[1012] 看取  freq=2 h=0 k=2 len=2 status=OK bytes=199284
+  corpus: 蓮花の浄きを看取して; 請う君看取せよ鬢辺の糸
+  [src] 看取の意味・解説
+  def: 実用日本語表現辞典
+  def: 看取
+  [read] 読み方：かんしゅ
+  [read] 読み方：かんしゅ
+  [read] 読み方：カンシュ（ｋａｎｓｈｕ）
+
+[[1013] 県官  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 県官急に租を索むるも; 軍讖に曰く、世世姦を作し、県官を侵し盗み、進退して便を求め、委曲して文を弄し、以て其の君を危
+  [no-real-dict-region]
+
+[[1014] 瞻視  freq=2 h=0 k=2 len=2 status=OK bytes=178729
+  corpus: るにあらずや。君子は其の衣冠を正し、其の瞻視を尊くす。儼然として人望みて之を畏る。斯れ亦た威; 君子は其の衣冠を正し、其の瞻視を尊くす。儼然として人望みて之を畏る。斯れ亦た威ありて猛からざ
+  [src] 瞻視の意味・解説
+  def: デジタル大辞泉
+  def: せん‐し【×瞻視】
+  [read] 読み方：せんし
+
+[[1015] 知音  freq=2 h=0 k=2 len=2 status=OK bytes=190061
+  corpus: 情の竭くるは知音が為なり; 情の発するは知音が為なり
+  [src] 知音の意味・解説
+  def: デジタル大辞泉
+  def: ち‐いん【知音】
+  [read] 読み方：ちいん
+  [read] 読み方：チイン（ｃｈｉｉｎ）
+
+[[1016] 短兵  freq=2 h=1 k=1 len=2 status=OK bytes=196815
+  corpus: 乃ち騎をして皆馬を下りて歩行せしめ、短兵を持して接戦す。
+  hbcorpus: [hb]（いつ）なり。兵不雜、則不利。長兵以衞、短兵以守。兵（へい）、雑（まじ）えざれば
+  [src] 短兵の意味・解説
+  def: デジタル大辞泉
+  def: たん‐ぺい【短兵】
+  [read] 読み方：たんぺい
+  [wikibody-cut] Wiktionary日本語版（日本語カテ
+
+[[1017] 矯矯  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 矯矯たり珍木の巓; 落落として往かんと欲し、矯矯として群せず。
+  [no-real-dict-region]
+
+[[1018] 石上  freq=2 h=0 k=2 len=2 status=OK bytes=225179
+  corpus: 清泉石上に流る; 石上の青苔人を思殺す
+  [src] 石上の意味・解説
+  def: デジタル大辞泉
+  def: いそのかみ【石上】
+  [read] 読み方：いそのかみ
+  [read] 読み方：いそのかみ
+  [read] 読み方：せきじょう
+  [read] 読み方：イシカミ（ｉｓｈｉｋａｍｉ）
+  [read] 読み方：イシガミ（ｉｓｈｉｇａｍｉ）
+  [read] 読み方：イシガミ（ｉｓｈｉｇａｍｉ）
+  [read] 読み方：イシガミ（ｉｓｈｉｇａｍｉ）
+  [read] 読み方：イシガミ（ｉｓｈｉｇａｍｉ）
+
+[[1019] 石林  freq=2 h=0 k=2 len=2 status=OK bytes=282525
+  corpus: 赤日石林の気; 石林の精舎武渓の東
+  [src] 石林の意味・解説
+  def: 地名辞典
+  def: 石林
+  [read] 読み方：イシバヤシ（ｉｓｈｉｂａｙａｓｈｉ）
+  [wikibody-cut] ウィキペディア
+
+[[1020] 石蘭  freq=2 h=0 k=2 len=2 status=OK bytes=186137
+  corpus: 白玉を鎮と為し、石蘭を疏いて芳と為し、; 石蘭を被て杜衡を帯とし、芳馨を折りて思う所に遺る。
+  [src] 石蘭の意味・解説
+  def: 植物名辞典
+  def: 石蘭
+  [read] 読み方：セキラン（ｓｅｋｉｒａｎ）
+  [read] 読み方：セキラン（ｓｅｋｉｒａｎ）
+  [read] 読み方：セキラン（ｓｅｋｉｒａｎ）
+
+[[1021] 碧海  freq=2 h=0 k=2 len=2 status=OK bytes=184499
+  corpus: 明月は帰らず碧海に沈み; 碧海青天夜夜の心
+  [src] 碧海の意味・解説
+  def: デジタル大辞泉
+  def: へき‐かい【×碧海】
+  [read] 読み方：へきかい
+
+[[1022] 碧苔  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 桄榔碧苔を翳う; 乱山の喬木、碧苔の芳暉。
+  [no-real-dict-region]
+
+[[1023] 磊磊  freq=2 h=1 k=1 len=2 status=OK bytes=185234
+  corpus: 青青たる陵上の柏、磊磊たる澗中の石
+  hbcorpus: [hb]）を華（はな）さかせん。采三秀兮於山閒石磊磊兮葛蔓蔓三（さん）秀（しゅう）を山間
+  [src] 磊磊の意味・解説
+  def: デジタル大辞泉
+  def: らい‐らい【×磊×磊】
+  [read] 読み方：らいらい
+
+[[1024] 礼信  freq=2 h=1 k=1 len=2 status=HTTP404 bytes=0
+  corpus: 故に国に必ず礼信親愛の義有らば、則ち飢を以て飽に易う可く、国に必ず孝慈廉恥の俗有らば、則ち死
+  hbcorpus: [hb]て諸侯（しょこう）を平（たい）らかにし、礼信（れいしん）を以（もっ）て諸侯（しょ
+  [no-real-dict-region]
+
+[[1025] 礼有  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: して失うこと無く、人と与わるに恭しくして礼有らば、四海の内、皆兄弟なり。君子何ぞ兄弟無きを患; は、議を正すの術なり。諸
+  [no-real-dict-region]
+
+[[1026] 礼節  freq=2 h=0 k=2 len=2 status=OK bytes=203971
+  corpus: 挙すれば、則ち民、留処す。倉廩実ちて則ち礼節を知り、衣食足りて則ち栄辱を知る。; り、農は政の本為り。倉廩実つるときは則ち礼節を知り、衣食乏しきときは則ち廉恥を忘る。故に躬ら
+  [src] 礼節の意味・解説
+  def: デジタル大辞泉
+  def: れい‐せつ【礼節】
+  [read] 読み方：れいせつ
+  [wikibody-cut] ウィキペディア
+
+[[1027] 礼賞  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 百姓は其の然る所以を知らず。故に臣をして礼賞を待たずして功有り、美にして害無からしむ。; す。是の故に三略は衰世の為に作
+  [no-real-dict-region]
+
+[[1028] 祝鮀  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 子曰く、祝鮀の佞有らずして、宋朝の美有るは、難いかな今の世に免れんこと。; 喪びざる。孔子曰く、仲叔圉は賓客を治め、祝鮀
+  [no-real-dict-region]
+
+[[1029] 神知  freq=2 h=1 k=1 len=2 status=OK bytes=191157
+  corpus: 夜なれば知る者無し、と。震曰く、天知る、神知る、我知る、子知る、何ぞ知るもの無しと謂うや、と
+  hbcorpus: [hb]人、何也。密曰、暮夜無知者。震曰、天知、神知、我知、子知、何謂無知。密愧而出。
+  [src] 神知の意味・解説
+  def: デジタル大辞泉
+  def: しん‐ち【神知／神×智】
+  [read] 読み方：しんち
+
+[[1030] 神祇  freq=2 h=0 k=2 len=2 status=OK bytes=293898
+  corpus: 対えて曰く、之有り。誄に曰く、爾を上下の神祇に禱る、と。子曰く、丘の禱ること久し。; 冢宰、百官と与に令を軍に布きて曰く、罪人の地に入りて、神祇を暴すこと無かれ。
+  [src] 神祇の意味・解説
+  def: デジタル大辞泉
+  def: じん‐ぎ【神×祇】
+  [read] 読み方：じんぎ
+  [read] 読み方：ジンギ（ｊｉｎｇｉ）
+  [read] 読み方：ジンギ（ｊｉｎｇｉ）
+  [wikibody-cut] ウィキペディア
+
+[[1031] 神聖  freq=2 h=0 k=2 len=2 status=OK bytes=226443
+  corpus: 靖再拝して曰く、陛下は神聖にして、迥かに古人に出づ。臣の及ぶ所に非ず。; 靖再拝して曰く、陛下は神聖にして、人を知ること此の如し。老臣死すと雖も、昔賢に媿ずる無し。
+  [src] 神聖の意味・解説
+  def: デジタル大辞泉
+  def: しん‐せい【神聖】
+  [read] 読み方：しんせい
+  [wikibody-cut] ウィキペディア
+
+[[1032] 祭肉  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 、多くは食らわず。公に祭れば肉を宿せず。祭肉は三日を出でず。三日を出づれば、之を食らわず。食; 朋友死して、帰する所無け
+  [no-real-dict-region]
+
+[[1033] 禁止  freq=2 h=0 k=2 len=2 status=OK bytes=237069
+  corpus: 武王、太公に問うて曰く、将は何を以て威と為し、何を以て明と為し、何を以て禁止と為して、令行わ; にするを謂うなり。二に曰く、地禁。行道を禁止して、以て外姦を網するを謂うなり。三に曰く、全車
+  [src] 禁止の意味・解説
+  def: デジタル大辞泉
+  def: きん‐し【禁止】
+  [read] 読み方：きんし
+  [wikibody-cut] ウィキペディア
+
+[[1034] 禁闈  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 北闕の晴雲禁闈を捧ぐ; 行を分ちて禁闈に接す
+  [no-real-dict-region]
+
+[[1035] 禄其  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 。言に尤め寡なく、行いに悔い寡なければ、禄其の中に在り。; 子曰く、君子は道を謀りて食を謀らず。耕すや、餒其の中に在り。
+  [no-real-dict-region]
+
+[[1036] 禅寂  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 水月禅寂に通じ; 義公禅寂を習い
+  [no-real-dict-region]
+
+[[1037] 禾下  freq=2 h=1 k=1 len=2 status=HTTP404 bytes=0
+  corpus: 汗は滴る禾下の土
+  hbcorpus: [hb]）いて日（ひ）午（ご）に当（あ）たる汗滴禾下土汗（あせ）は滴（したた）る禾下（か
+  [no-real-dict-region]
+
+[[1038] 秋夜  freq=2 h=0 k=2 len=2 status=OK bytes=193336
+  corpus: 君を懐いて秋夜に属す; 秋夜の蘭灯灯ごとに九微
+  [src] 秋夜の意味・解説
+  def: デジタル大辞泉
+  def: しゅう‐や〔シウ‐〕【秋夜】
+  [read] 読み方：しゅうや
+  [read] 読み方：シュウヤ（ｓｈｕｕｙａ）
+
+[[1039] 秋天  freq=2 h=0 k=2 len=2 status=OK bytes=553455
+  corpus: 就中腸の断たれるは是れ秋天; 悵望すれば秋天墜葉鳴り
+  [src] 秋天の意味・解説
+  def: デジタル大辞泉
+  def: しゅう‐てん〔シウ‐〕【秋天】
+  [read] 読み方：しゅうてん
+  [read] 読み方：シュウテン（ｓｈｕｕｔｅｎ）
+  [wikibody-cut] ウィキペディア
+
+[[1040] 秋山  freq=2 h=0 k=2 len=2 status=OK bytes=254907
+  corpus: 数家の砧杵秋山の下; 笛を吹く秋山風月の清きに
+  [src] 秋山の意味・解説
+  def: デジタル大辞泉
+  def: あき‐やま【秋山】
+  [read] 読み方：あきやま
+  [read] 読み方：あきやま
+  [read] 読み方：アキヤマ（ａｋｉｙａｍａ），　シュウザン（ｓｈｕｕｚａｎ）
+  [read] 読み方：アキヤマ（ａｋｉｙａｍａ）
+  [read] 読み方：アキヤマ（ａｋｉｙａｍａ）
+  [read] 読み方：アキヤマ（ａｋｉｙａｍａ）
+  [read] 読み方：アキヤマ（ａｋｉｙａｍａ）
+  [read] 読み方：アキヤマ（ａｋｉｙａｍａ）
+  [read] 読み方：アキヤマ（ａｋｉｙａｍａ）
+
+[[1041] 秋日  freq=2 h=0 k=2 len=2 status=OK bytes=191698
+  corpus: 秋日荒涼石獣危うし; 荒山秋日午なり
+  [src] 秋日の意味・解説
+  def: デジタル大辞泉
+  def: しゅう‐じつ〔シウ‐〕【秋日】
+  [read] 読み方：しゅうじつ
+  [read] 読み方：アキビ（ａｋｉｂｉ）
+
+[[1042] 秋来  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 秋来何れの処か最も銷魂なる; 秋来故枝発す
+  [no-real-dict-region]
+
+[[1043] 秋水  freq=2 h=0 k=2 len=2 status=OK bytes=471820
+  corpus: 洞庭の秋水晩来波だつ; 秋水蘆花一片明らかなり
+  [src] 秋水の意味・解説
+  def: デジタル大辞泉
+  def: しゅう‐すい〔シウ‐〕【秋水】
+  [read] 読み方：しゅうすい
+  [read] 読み方：シュウスイ（ｓｈｕｕｓｕｉ）
+  [wikibody-cut] ウィキペディア
+
+[[1044] 秋霜  freq=2 h=0 k=2 len=2 status=OK bytes=202645
+  corpus: 秋霜果定めて肥えん; 何れの処にか秋霜を得たる
+  [src] 秋霜の意味・解説
+  def: デジタル大辞泉
+  def: しゅう‐そう〔シウサウ〕【秋霜】
+  [read] 読み方：しゅうそう
+  [read] 読み方：シュウソウ（ｓｈｕｕｓｏｕ）
+  [wikibody-cut] Wiktionary日本語版（日本語カテ
+
+[[1045] 秋高  freq=2 h=0 k=2 len=2 status=OK bytes=209900
+  corpus: 雲浄くして妖星落ち秋高くして塞馬肥ゆ; 秋高くして塞馬肥ゆ
+  [src] 秋高の意味・解説
+  def: デジタル大辞泉
+  def: あき‐だか【秋高】
+  [read] 読み方：あきだか
+  [read] 読み方：シュウコウ（ｓｈｕｕｋｏｕ）
+
+[[1046] 秦人  freq=2 h=1 k=1 len=2 status=HTTP404 bytes=0
+  corpus: 秦人、諸侯を恐喝して地を割かんことを求む。
+  hbcorpus: [hb]わす）れざるを著（あら）わす。行之三年、秦人興師臨於西河。魏士聞之、不待吏令、介
+  [no-real-dict-region]
+
+[[1047] 秦塞  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 渭水は自ずから秦塞を縈って曲り; 秦塞の重関一百二
+  [no-real-dict-region]
+
+[[1048] 秦関  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 河山は北のかた秦関に枕して険しく; 独り衰鬢を将って秦関に客たらんとは
+  [no-real-dict-region]
+
+[[1049] 程子  freq=2 h=0 k=2 len=2 status=OK bytes=194129
+  corpus: 今は程子の定むる所に因り、更に経文を考えて、別に序次を為すこと左の如し。; 間嘗みに窃かに程子の意を取りて、以て之を補いて曰く、
+  [src] 程子の意味・解説
+  def: デジタル大辞泉
+  def: てい‐し【程子】
+  [read] 読み方：ていし
+  [wikibody-cut] ウィキペディア

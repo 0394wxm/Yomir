@@ -1,0 +1,284 @@
+[[1400] 雕梁  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 青嶂雕梁に挿む; 日月雕梁に近し
+  [no-real-dict-region]
+
+[[1401] 難無  freq=2 h=0 k=2 len=2 status=OK bytes=188119
+  corpus: く、民を安んじ遠きを懐くれば、外、天下の難無く、内、暴乱の事無し。治の至りなり。; 察し、其の空隙を伺う、と。故に国に軍旅の難無くして、糧を運ぶ者は虚なり。民に菜色ある者は窮す
+  [src] 難無の意味・解説
+
+[[1402] 雨雪  freq=2 h=0 k=2 len=2 status=OK bytes=186051
+  corpus: 雨雪尚お漫漫たり; 雨雪関山暗く
+  [src] 雨雪の意味・解説
+  def: デジタル大辞泉
+  def: う‐せつ【雨雪】
+  [read] 読み方：うせつ
+
+[[1403] 雨露  freq=2 h=0 k=2 len=2 status=OK bytes=197980
+  corpus: 自ずから当に雨露に逢うべし; 嫩色曾て霑う雨露の恩
+  [src] 雨露の意味・解説
+  def: デジタル大辞泉
+  def: あめ‐つゆ【雨露】
+  [read] 読み方：あめつゆ
+  [read] 読み方：うろ
+
+[[1404] 雪後  freq=2 h=0 k=2 len=2 status=OK bytes=192069
+  corpus: 長安雪後春帰るに似たり; 梨花の雪後に酴醿の雪
+  [src] 雪後の意味・解説
+  def: デジタル大辞泉
+  def: せつ‐ご【雪後】
+  [read] 読み方：せつご
+
+[[1405] 雲夢  freq=2 h=0 k=2 len=2 status=OK bytes=189256
+  corpus: 気は蒸す雲夢の沢; 猟響雲夢を驚かし
+  [src] 雲夢の意味・解説
+  [wikibody-cut] ウィキペディア
+
+[[1406] 雲峰  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 数里雲峰に入る; 雲峰人行を断ち
+  [no-real-dict-region]
+
+[[1407] 雲散  freq=2 h=0 k=2 len=2 status=OK bytes=192117
+  corpus: 雪晴れ雲散じて北風寒く; 武帝祠前雲散らんと欲し
+  [src] 雲散の意味・解説
+  def: デジタル大辞泉
+  def: うん‐さん【雲散】
+  [read] 読み方：うんさん
+
+[[1408] 雲浄  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 雲浄くして妖星落ち秋高くして塞馬肥ゆ; 雲浄くして妖星落ち
+  [no-real-dict-region]
+
+[[1409] 雲煙  freq=2 h=0 k=2 len=2 status=OK bytes=189690
+  corpus: 誰か堪えん登望雲煙の裏; 毫を揮い紙に落せば雲煙の如し
+  [src] 雲煙の意味・解説
+  def: デジタル大辞泉
+  def: うん‐えん【雲煙／雲×烟】
+  [read] 読み方：うんえん
+  [read] 読み方：くもけぶり
+  [wikibody-cut] Wiktionary日本語版（日本語カテ
+
+[[1410] 雲雨  freq=2 h=0 k=2 len=2 status=OK bytes=199749
+  corpus: 津頭の雲雨湘山暗し; 雲雨巫山枉しく断腸
+  [src] 雲雨の意味・解説
+  def: デジタル大辞泉
+  def: うん‐う【雲雨】
+  [read] 読み方：うんう
+  [read] 読み方：うんう
+
+[[1411] 雲霄  freq=2 h=0 k=2 len=2 status=OK bytes=243597
+  corpus: 哭声直ちに上りて雲霄を干す; 雲霄何ぞ難しとするに足らん
+  [src] 雲霄の意味・解説
+  [wikibody-cut] ウィキペディア
+
+[[1412] 震曰  freq=2 h=1 k=1 len=2 status=HTTP404 bytes=0
+  corpus: 至り金十斤を懐にし、以て震に遺らんとす。震曰く、故人君を知る、君故人を知らざるは、何ぞや、と
+  hbcorpus: [hb]至夜懷金十斤、以遺震。震曰、故人知君、君不知故人、何也。密曰、暮夜無知者。震曰、
+  [no-real-dict-region]
+
+[[1413] 霍邑  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 且つ霍邑の戦いは、師、義を以て挙げしは正なり。建成馬より墜ちて、右軍少しく却きしは奇なり。; 太宗曰く、霍邑の戦いに、右
+  [no-real-dict-region]
+
+[[1414] 霜雪  freq=2 h=0 k=2 len=2 status=OK bytes=184310
+  corpus: 鮮潔にして霜雪の如し; 天涯の霜雪寒宵に霽る
+  [src] 霜雪の意味・解説
+  def: デジタル大辞泉
+  def: そう‐せつ〔サウ‐〕【霜雪】
+  [read] 読み方：そうせつ
+
+[[1415] 露井  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 昨夜風に開く露井の桃; 露井銀牀に凍る
+  [no-real-dict-region]
+
+[[1416] 青春  freq=2 h=0 k=2 len=2 status=OK bytes=331090
+  corpus: 青春紅萼を発く; 青春の鸚鵡、楊柳の楼台。
+  [src] 青春の意味・解説
+  def: デジタル大辞泉
+  def: せい‐しゅん【青春】
+  [read] 読み方：せいしゅん
+  [read] 読み方：せいしゅん
+
+[[1417] 青楓  freq=2 h=0 k=2 len=2 status=OK bytes=182582
+  corpus: 随意なり青楓に白露の寒きを; 青楓颯颯たり雨凄凄たり
+  [src] 青楓の意味・解説
+  def: 季語・季題辞典
+  def: 青楓
+  [read] 読み方：アオカエデ（ａｏｋａｅｄｅ）
+
+[[1418] 青煙  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 青煙は散じて五侯の家に入る; 銀燭青煙を吐き
+  [no-real-dict-region]
+
+[[1419] 青糸  freq=2 h=0 k=2 len=2 status=OK bytes=191889
+  corpus: 帰鞍競うて帯ぶ青糸の籠; 青糸頭に絡いて君が為に老ゆ
+  [src] 青糸の意味・解説
+  def: デジタル大辞泉
+  def: せい‐し【青糸】
+  [read] 読み方：せいし
+
+[[1420] 青門  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 復た青門に到らず; 青門遂に瓜を種う
+  [no-real-dict-region]
+
+[[1421] 青靄  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 青靄入りて看れば無し; 古木青靄に叢り
+  [no-real-dict-region]
+
+[[1422] 静女  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 静女其れ姝し; 静女其れ孌たり
+  [no-real-dict-region]
+
+[[1423] 革面  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 上六、君子は豹変し、小人は革面す。征けば凶、貞しきに居れば吉。; 象に曰く、君子は豹変すとは、其の文蔚たるなり。小人は革
+  [no-real-dict-region]
+
+[[1424] 音書  freq=2 h=0 k=2 len=2 status=OK bytes=198306
+  corpus: 人事音書漫に寂寥; 猶自も音書は一郷に滞る
+  [src] 音書の意味・解説
+  def: デジタル大辞泉
+  def: いん‐しょ【音書】
+  [read] 読み方：いんしょ
+
+[[1425] 韶舞  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: い、殷の輅に乗り、周の冕を服し、楽は則ち韶舞し、鄭声を放ち、佞人を遠ざく。鄭声は淫にして、佞; 楽は則ち韶舞し、鄭声を放
+  [no-real-dict-region]
+
+[[1426] 頑凶  freq=2 h=1 k=1 len=2 status=HTTP404 bytes=0
+  corpus: 堯曰く、吁、頑凶なり、用いられず、と。堯又曰く、誰か可なる者ぞ、と。讙兜曰く、共工は旁く聚め
+  hbcorpus: [hb]ゅ）開明（かいめい）なり、と。堯曰、吁、頑凶、不用。堯又曰、誰可者。讙兜曰、共工
+  [no-real-dict-region]
+
+[[1427] 頭已  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 想い得たり書を読んで頭已に白く; 路は嘉陵に半ばにして頭已に白し
+  [no-real-dict-region]
+
+[[1428] 題柱  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 題柱の盛名絶唱を兼ぬ; 漢宮の題柱仙郎を憶う
+  [no-real-dict-region]
+
+[[1429] 顓臾  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 吾季孫の憂いは、顓臾に在らずして、蕭牆の内に在らんことを恐るるなり。; 季氏、将に顓臾を伐たんとす。冉有・季路、孔子に見
+  [no-real-dict-region]
+
+[[1430] 風景  freq=2 h=0 k=2 len=2 status=OK bytes=320626
+  corpus: 宸遊の風景初年に入る; 風景は依稀として去年に似たり
+  [src] 風景の意味・解説
+  def: デジタル大辞泉
+  def: ふう‐けい【風景】
+  [read] 読み方：ふうけい
+
+[[1431] 風来  freq=2 h=0 k=2 len=2 status=OK bytes=201386
+  corpus: 水殿風来って珠翠香し; 地を巻き風来って忽ち吹き散ず
+  [src] 風来の意味・解説
+  def: デジタル大辞泉
+  def: ふう‐らい【風来】
+  [read] 読み方：ふうらい
+  [wikibody-cut] ウィキペディア小見出し辞書
+
+[[1432] 風沙  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 風沙自ずから解す紅顔老ゆることを; 縞素漠漠として風沙を開く
+  [no-real-dict-region]
+
+[[1433] 風煙  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 風煙五津を望む; 風煙越鳥を含み
+  [no-real-dict-region]
+
+[[1434] 風起  freq=2 h=0 k=2 len=2 status=OK bytes=199312
+  corpus: 風起りて春灯乱れ; 風起って楊花人を愁殺せん
+  [src] 風起の意味・解説
+  def: タレントデータベース
+  def: 画像一覧
+
+[[1435] 風雪  freq=2 h=0 k=2 len=2 status=OK bytes=349663
+  corpus: 白頭風雪長安に上る; 夜来の風雪江を過ぎて寒しと
+  [src] 風雪の意味・解説
+  def: デジタル大辞泉
+  def: ふう‐せつ【風雪】
+  [read] 読み方：ふうせつ
+  [read] 読み方：ふうせつ
+  [read] 読み方：フウセツ（ｆｕｕｓｅｔｓｕ）
+  [wikibody-cut] ウィキペディア
+
+[[1436] 風雷  freq=2 h=0 k=2 len=2 status=OK bytes=201544
+  corpus: 九州の生気風雷を恃む; 天仗風雷を役す
+  [src] 風雷の意味・解説
+  [wikibody-cut] ウィキペディア小見出し辞書
+
+[[1437] 風霜  freq=2 h=0 k=2 len=2 status=OK bytes=194459
+  corpus: 風霜瘴癘を駆り; 風霜草木稀なり
+  [src] 風霜の意味・解説
+  def: デジタル大辞泉
+  def: ふう‐そう〔‐サウ〕【風霜】
+  [read] 読み方：ふうそう
+  [read] 読み方：フウソウ（ｆｕｕｓｏｕ）
+
+[[1438] 飛鳥  freq=2 h=0 k=2 len=2 status=OK bytes=336045
+  corpus: 飛鳥相与に還る; 朝に看る飛鳥暮に飛び還る
+  [src] 飛鳥の意味・解説
+  def: デジタル大辞泉
+  def: あすか【ASCA】
+  [read] 読み方：あすか
+  [read] 読み方：あすか
+  [read] 読み方：ひちょう
+  [read] 読み方：アスカ（ａｓｕｋａ）
+
+[[1439] 食尽  freq=2 h=0 k=2 len=2 status=OK bytes=184862
+  corpus: 兵少く食尽く。; を有ち、而して諸侯皆之に附く。楚は兵罷れ食尽く。此れ天、楚を亡ぼすの時なり。其の機に因りて遂
+  [src] 食尽の意味・解説
+  def: デジタル大辞泉
+  def: しょく‐じん【食尽／×蝕甚】
+  [read] 読み方：しょくじん
+  [wikibody-cut] Wiktionary日本語版（日本語カテ
+
+[[1440] 食飽  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 子曰く、君子は食飽くを求むること無く、居安きを求むること無し。事に敏にして言に慎み、有道に就; ざるなり。是の馬や、千里
+  [no-real-dict-region]
+
+[[1441] 飢寒  freq=2 h=0 k=2 len=2 status=OK bytes=193720
+  corpus: 、其の賦役や甚だ寡し。故に万民富楽にして飢寒の色無く、百姓其の君を戴くこと日月の如く、其の君; 愛するが如く、兄の弟を愛するが如し。其の飢寒を見れば、則ち之が為に憂え、其の労苦を見れば、則
+  [src] 飢寒の意味・解説
+  def: デジタル大辞泉
+  def: き‐かん【飢寒／×饑寒】
+  [read] 読み方：きかん
+  [wikibody-cut] Wiktionary日本語版（日本語カテ
+
+[[1442] 飢飽  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 将、士卒と寒暑、労苦、飢飽を共にす。故に三軍の衆、鼓声を聞けば則ち喜び、金声を聞けば則ち怒り; う。将は身に止欲を服せざ
+  [no-real-dict-region]
+
+[[1443] 飲器  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 襄子、最も智伯を怨み、其の頭に漆して以て飲器と為す。予譲、山中に遁逃して曰く、嗟乎、士は己を; な言う、匈奴、月氏王を破
+  [no-real-dict-region]
+
+[[1444] 饒楽  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 松漠・饒楽の二都督を置き、安北都護に統べしむ。; 臣嘗て之と松漠・饒楽の山川道路、蕃情の逆順を言う。
+  [no-real-dict-region]
+
+[[1445] 馬乗  freq=2 h=0 k=2 len=2 status=OK bytes=190530
+  corpus: 孟献子曰く、馬乗を畜うものは、鶏豚を察せず。伐氷の家は、牛羊を畜わず。百乗の家は、聚斂の臣を; 孟献子曰く、馬乗を畜うものは、鶏豚を察せず。伐氷の家は、牛羊を畜わず。百乗の家は、聚斂の臣を
+  [src] 馬乗の意味・解説
+
+[[1446] 馬有  freq=2 h=0 k=2 len=2 status=HTTP404 bytes=0
+  corpus: 子曰く、吾は猶お史の闕文に及べり。馬有る者は、人に借して之に乗らしむ。今は亡きかな。; 世に伯楽有って、然る後に千里の馬
+  [no-real-dict-region]
+
+[[1447] 馬洗  freq=2 h=1 k=1 len=2 status=OK bytes=183797
+  corpus: すは、是れ刑、上に極まるなり。賞、牛竪、馬洗、廐養の徒に及ぶは、是れ賞、下に通ずるなり。刑、
+  hbcorpus: [hb]殺其當路貴重之人、是刑上極也。賞及牛竪、馬洗、廐養之徒、是賞下通也。刑上極、賞下
+  [src] 馬洗の意味・解説
+  def: 地名辞典
+  def: 馬洗
+  [read] 読み方：モウライ（ｍｏｕｒａｉ）
+
+[[1448] 馬良  freq=2 h=0 k=2 len=2 status=OK bytes=418513
+  corpus: 馬良、字は季常、襄陽宜城の人なり。兄弟五人、並びに才名有り。郷里之が諺を為りて曰く、馬氏の五; 武侯問いて曰く、車堅く馬良く、将勇にして兵強きも、卒かに敵人に遇い、乱れて行を失わば、則ち之
+  [src] 馬良の意味・解説
+  def: 三国志小事典
+  def: 馬良Ma Liang
+  [wikibody-cut] ウィキペディア
+
+[[1449] 馬隆  freq=2 h=0 k=2 len=2 status=OK bytes=268218
+  corpus: 太宗曰く、晋の馬隆、涼州を討ちしときも、亦た是れ八陣の図に依り、偏箱車を作る。; 一には則ち力を治め、一には則ち前み拒ぎ、一には則ち部伍を束ね、三者迭いに用を相為す。斯れ馬隆
+  [src] 馬隆の意味・解説
+  def: 三国志小事典
+  def: 馬隆Ma Long

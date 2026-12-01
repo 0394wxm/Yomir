@@ -1,0 +1,9 @@
+batch 4: files=10 included=20 excluded=480 (cum N129 538 -> total 2067)
+  proper    1
+  noun      18
+  verb      0
+  modifier  1
+  function  0
+post gate: extra2=1569 ordered=2067 lexicon_total=2067
+written: extra2 appended + D:\kanbun-kakikudashi\eval\night129_excluded_b4.json + D:\kanbun-kakikudashi\eval\night129_excluded.json
+exit=0

@@ -1,0 +1,263 @@
+[[2050] 什長  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]ぜんりょ）、誅（ちゅう）有（あ）り。吏自什長已上、至左右將、上下皆相保也。有干令; [hb]に撃（う）ちて坐（ざ
+  [no-real-dict-region]
+
+[[2051] 信乎  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]子問公叔文子於公明賈曰、信乎、夫子不言、不笑、不取乎。公明賈對曰、以告者過也。夫; [hb]地廣則用鹿角車營、路
+  [no-real-dict-region]
+
+[[2052] 入曰  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]曰、夫子爲衞君乎。子貢曰、諾。吾將問之。入曰、伯夷叔齊何人也。曰、古之賢人也。曰; [hb]入曰、伯夷叔齊何人也
+  [no-real-dict-region]
+
+[[2053] 八曰  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]七曰、五章。謂彰明行列、始卒不亂也。八曰、全曲。謂曲折相從、皆有分部也。九曰、金; [hb]（ちくせき）を空虚（
+  [no-real-dict-region]
+
+[[2054] 兵革  freq=2 h=2 k=0 len=2 status=OK bytes=186645
+  hbcorpus: [hb]奮威四人、主擇才力、論兵革、風馳電掣、不知所由。奮（ふん）威（い）四（よ）人（に; [hb]信親諸侯、以材力説諸侯、以謀人維諸侯、以兵革服諸侯。王（おう）覇（は）の諸侯（し
+  [src] 兵革の意味・解説
+  def: デジタル大辞泉
+  def: へい‐かく【兵革】
+  [read] 読み方：へいかく
+
+[[2055] 出曰  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]儀封人請見。曰、君子之至於斯也、吾未嘗不得見也。從者見之。出曰、二三子、何患於喪; [hb]人也。曰、怨乎。曰、
+  [no-real-dict-region]
+
+[[2056] 勢也  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]激水之疾、至於漂石者、勢也。; [hb]故善戰人之勢、如轉圓石於千仞之山者、勢也。
+  [no-real-dict-region]
+
+[[2057] 十曰  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]分部也。九曰、金鼓。謂興有功、致有德也。十曰、陳車。謂接連前矛、馬冒其目也。十一; [hb]なわ）ち大（おお）い
+  [no-real-dict-region]
+
+[[2058] 命也  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]。吾力猶能肆諸市朝。子曰、道之將行也與、命也。道之將廢也與、命也。公伯寮其如命何; [hb]見賢而不能舉、舉而不
+  [no-real-dict-region]
+
+[[2059] 問政  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]仲弓爲季氏宰、問政。子曰、先有司、赦小過、舉賢才。曰、焉知賢才而舉之。曰、舉爾所; [hb]子夏爲莒父宰、問政。
+  [no-real-dict-region]
+
+[[2060] 問知  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]樊遲問仁。子曰、愛人。問知。子曰、知人。樊遲未達。子曰、舉直錯諸枉、能使枉者直。; [hb]樊遲問仁。子曰、愛人
+  [no-real-dict-region]
+
+[[2061] 回也  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]子曰、回也、非助我者也。於吾言、無所不説。; [hb]子曰、回也、其心三月不違仁。其餘則日月至焉而已矣。
+  [no-real-dict-region]
+
+[[2062] 国内  freq=2 h=2 k=0 len=2 status=OK bytes=219007
+  hbcorpus: [hb]令（れい）を出（いだ）して、信（しん）、国内（こくない）に行（おこな）わる、と。; [hb]に）実（じつ）の出（い）づる有（あ）り。国内（こくない）空虚（くうきょ）にして、
+  [src] 国内の意味・解説
+  def: デジタル大辞泉
+  def: くぬち【▽国▽内】
+  [read] 読み方：くぬち
+  [read] 読み方：こくだい
+  [read] 読み方：こくない
+  [wikibody-cut] ウィキペディア
+
+[[2063] 国容  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]容不入國。故徳義不相踰。古（いにしえ）は国容（こくよう）、軍（ぐん）に入（い）ら; [hb]國。軍容入國、則民德
+  [no-real-dict-region]
+
+[[2064] 外内  freq=2 h=2 k=0 len=2 status=OK bytes=188749
+  hbcorpus: [hb]以怠爲敗。令我壘上、誰何不絶、人執旌旗、外内相望、以號相命、勿令乏音。太公（たい; [hb]公曰、凡攻城圍邑、車騎必遠屯衛、警戒阻其外内、中人絶糧、外不得輸、城人恐怖、其將
+  [src] 外内の意味・解説
+  def: 隠語大辞典
+  def: 外内
+  [read] 読み方：そとうち
+
+[[2065] 大哉  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]子曰、大哉、堯之爲君也。巍巍乎、唯天爲大。唯堯則之。蕩蕩乎、民無能名焉。巍巍乎、; [hb]、攻守之具、科品衆寡
+  [no-real-dict-region]
+
+[[2066] 威武  freq=2 h=2 k=0 len=2 status=OK bytes=189261
+  hbcorpus: [hb]み）るを主（つかさど）る。爪牙五人、主揚威武、激勵三軍、使冒難攻鋭、無所疑慮。爪; [hb]敬其將命、相喜以破敵、相陳以勇猛、相賢以威武、此強徴也。凡（およ）そ三軍（さんぐ
+  [src] 威武の意味・解説
+  def: デジタル大辞泉
+  def: い‐ぶ〔ヰ‐〕【威武】
+  [read] 読み方：いぶ
+  [wikibody-cut] ウィキペディア
+
+[[2067] 安平  freq=2 h=2 k=0 len=2 status=OK bytes=215929
+  hbcorpus: [hb]）に保（お）れり。燕師長驅平齊、而田單走安平。燕（えん）の師（し）、長（ちょう）; [hb]已而燕軍攻安平、城壞。齊人走爭塗。已（すで）にして燕軍（えんぐん）、安平（あんぺ
+  [src] 安平の意味・解説
+  def: デジタル大辞泉
+  def: あん‐ぺい【安平】
+  [read] 読み方：あんぺい
+  [read] 読み方：アビラ（ａｂｉｒａ）
+  [read] 読み方：ヤスヒラ（ｙａｓｕｈｉｒａ）
+  [read] 読み方：アビラ（ａｂｉｒａ）
+  [wikibody-cut] ウィキペディア
+
+[[2068] 將者  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]負薪之言、廊廟之語、興衰之事、將所宜聞。將者、能思士如渇、則策從焉。夫將拒諫、則; [hb]（いっさい）の師（し
+  [no-real-dict-region]
+
+[[2069] 嶽曰  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]）を毀（やぶ）る、不可（ふか）なり、と。嶽曰、异哉、試不可用而已。岳（がく）曰（; [hb]聞（き）けり。其（そ
+  [no-real-dict-region]
+
+[[2070] 已而  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]鳳兮鳳兮、何德之衰。往者不可諫、來者猶可追。已而、已而。今之從政者殆而。; [hb]鳳兮、何德之衰。往者不可諫、
+  [no-real-dict-region]
+
+[[2071] 底本  freq=2 h=2 k=0 len=2 status=OK bytes=218668
+  hbcorpus: [hb]）れを戦権（せんけん）と謂（い）う。凡…底本および『武経本』では「凢」に作るが、; [hb]に制（せい）を設（もう）くべきなり。宜…底本では「冝」に作るが、『直解』に従い改
+  [src] 底本の意味・解説
+  def: デジタル大辞泉
+  def: そこ‐ほん【底本】
+  [read] 読み方：そこほん
+  [read] 読み方：ていほん
+  [read] 読み方：テイホン（ｔｅｉｈｏｎ），　ソコホン（ｓｏｋｏｈｏｎ）
+  [wikibody-cut] ウィキペディア
+
+[[2072] 必偃  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]善矣。君子之德風。小人之德草。草上之風、必偃。; [hb]君子之德風。小人之德草。草上之風、必偃。
+  [no-real-dict-region]
+
+[[2073] 忠矣  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]。舊令尹之政、必以告新令尹。何如。子曰、忠矣。曰、仁矣乎。曰、未知。焉得仁。崔子; [hb]。舊令尹之政、必以告
+  [no-real-dict-region]
+
+[[2074] 怨乎  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]曰、伯夷叔齊何人也。曰、古之賢人也。曰、怨乎。曰、求仁而得仁。又何怨。出曰、夫子; [hb]入曰、伯夷叔齊何人也
+  [no-real-dict-region]
+
+[[2075] 悲夫  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]翟公乃大署其門曰、一死一生、乃知交情。一貧一富、乃知交態。一貴一賤、交情乃見。汲; [hb]噫、形之尨也、類有德
+  [no-real-dict-region]
+
+[[2076] 愛人  freq=2 h=2 k=0 len=2 status=OK bytes=270970
+  hbcorpus: [hb]樊遲問仁。子曰、愛人。問知。子曰、知人。樊遲未達。子曰、舉直錯諸枉、能使枉者直。; [hb]樊遲問仁。子曰、愛人。問知。子曰、知人。樊遲未達。子曰、舉直錯諸枉、能使枉者直。
+  [src] 愛人の意味・解説
+  def: 実用日本語表現辞典
+  def: 愛人
+  [read] 読み方：あいじん
+  [read] 読み方：あいじん
+  [read] 読み方：あいじん
+
+[[2077] 拖紳  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]疾、君視之、東首加朝服、拖紳。君命召、不俟駕行矣。; [hb]於君、君祭先飯。疾、君視之、東首加朝服、拖紳。君命
+  [no-real-dict-region]
+
+[[2078] 故藝  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]君子多乎哉、不多也。牢曰、子云、吾不試、故藝。; [hb]牢曰、子云、吾不試、故藝。
+  [no-real-dict-region]
+
+[[2079] 易曰  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]詩云、我心匪石、不可轉也。言守善篤也。易曰、渙汗其大號。言號令如汗、汗出而不反者; [hb]臣弑其君、子弑其父、
+  [no-real-dict-region]
+
+[[2080] 書云  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]或謂孔子曰、子奚不爲政。子曰、書云、孝乎惟孝、友于兄弟、施於有政。是亦爲政。奚其; [hb]子張曰、書云、高宗諒
+  [no-real-dict-region]
+
+[[2081] 有罪  freq=2 h=2 k=0 len=2 status=OK bytes=231070
+  hbcorpus: [hb]彰明有罪、乃告于皇天上帝、日月星辰、禱于后土、四海神祇、山川冢社、乃造于先王。有; [hb]と勿（な）かれ。敵若傷之、醫藥歸之。既誅有罪、王及諸侯、修正其國、舉賢立明、正復
+  [src] 有罪の意味・解説
+  def: デジタル大辞泉
+  def: ゆう‐ざい〔イウ‐〕【有罪】
+  [read] 読み方：ゆうざい
+  [wikibody-cut] ウィキペディア
+
+[[2082] 未知  freq=2 h=2 k=0 len=2 status=OK bytes=251469
+  hbcorpus: [hb]令尹。何如。子曰、忠矣。曰、仁矣乎。曰、未知。焉得仁。崔子弑齊君。陳文子有馬十乘; [hb]令尹。何如。子曰、忠矣。曰、仁矣乎。曰、未知。焉得仁。
+  [src] 未知の意味・解説
+  def: デジタル大辞泉
+  def: み‐ち【未知】
+  [read] 読み方：みち
+
+[[2083] 歴山  freq=2 h=2 k=0 len=2 status=OK bytes=207695
+  hbcorpus: [hb]しゅう）の人（ひと）なり。舜（しゅん）、歴山（れきざん）に耕（たがや）し、雷沢（; [hb]（ますます）篤（あつ）し。舜（しゅん）、歴山（れきざん）に耕（たがや）す、歴山（
+  [src] 歴山の意味・解説
+  def: デジタル大辞泉
+  def: れき‐ざん【歴山】
+  [read] 読み方：れきざん
+  [wikibody-cut] ウィキペディア
+
+[[2084] 毋固  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]子絶四。毋意、毋必、毋固、毋我。; [hb]子絕四。毋意、毋必、毋固、毋我。
+  [no-real-dict-region]
+
+[[2085] 毋必  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]子絶四。毋意、毋必、毋固、毋我。; [hb]子絕四。毋意、毋必、毋固、毋我。
+  [no-real-dict-region]
+
+[[2086] 毋意  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]子絶四。毋意、毋必、毋固、毋我。; [hb]子絕四。毋意、毋必、毋固、毋我。
+  [no-real-dict-region]
+
+[[2087] 毋我  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]子絶四。毋意、毋必、毋固、毋我。; [hb]子絕四。毋意、毋必、毋固、毋我。
+  [no-real-dict-region]
+
+[[2088] 母嚚  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]）れ何如（いかん）。嶽曰、盲者子。父頑、母嚚、弟傲、能和以孝、烝烝治不至姦。岳（; [hb]に負夏（ふか）に就（
+  [no-real-dict-region]
+
+[[2089] 無執  freq=2 h=2 k=0 len=2 status=OK bytes=179566
+  hbcorpus: [hb]爲者敗之、執者失之。是以聖人、無爲、故無敗。無執、故無失。民之從事、常於幾成而敗; [hb]爲者敗之、執者失之。是以聖人、無爲、故無敗。無執、故無失。
+  [src] 無執の意味・解説
+  def: デジタル大辞泉
+  def: む‐しゅう〔‐シフ〕【無執】
+  [read] 読み方：むしゅう
+
+[[2090] 無爲  freq=2 h=2 k=0 len=2 status=OK bytes=234202
+  hbcorpus: [hb]爲者敗之、執者失之。是以聖人、無爲、故無敗。無執、故無失。民之從事、常於幾成而敗; [hb]爲者敗之、執者失之。是以聖人、無爲、故無敗。無執、故無失。
+  [src] 無爲の意味・解説
+  def: デジタル大辞泉
+  def: ぶ‐い〔‐ヰ〕【無為】
+  [read] 読み方：ぶい
+  [read] 読み方：むい
+  [read] 読み方：ムイ（ｍｕｉ）
+
+[[2091] 甚矣  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]子曰、甚矣、吾衰也。久矣、吾不復夢見周公。; [hb]暑易節、始一反焉。河曲智叟、笑而止之曰、甚矣、汝之不惠。以
+  [no-real-dict-region]
+
+[[2092] 田氏  freq=2 h=2 k=0 len=2 status=OK bytes=333231
+  hbcorpus: [hb]景公患之。晏嬰乃薦田穰苴曰、穰苴雖田氏庶孽、然其人文能附眾、武能威敵。願君試之。; [hb]大（だい）司馬（しば）と為（な）す。05田氏日以益尊於齊。已而大夫鮑氏高國之屬害
+  [src] 田氏の意味・解説
+  [wikibody-cut] ウィキペディア
+
+[[2093] 由也  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]問、子路仁乎。子曰、不知也。又問。子曰、由也、千乘之國、可使治其賦也。不知其仁也; [hb]子曰、由也、女聞六言
+  [no-real-dict-region]
+
+[[2094] 當斬  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]。召軍正問曰、軍法期而後至者云何。對曰、當斬。莊賈懼、使人馳報景公請救。軍正（ぐ; [hb]正曰、當斬。使者大懼
+  [no-real-dict-region]
+
+[[2095] 白刃  freq=2 h=2 k=0 len=2 status=OK bytes=211317
+  hbcorpus: [hb]上戰無與戰。故爭勝於白刃之前者、非良將也。設備於已失之後者、非上聖也。智與衆同、; [hb]尺以上、千二百具。敗歩騎。突瞑來前促戰、白刃接、張地羅、鋪兩鏃蒺藜、參連織女、芒
+  [src] 白刃の意味・解説
+  def: デジタル大辞泉
+  def: しら‐は【白刃】
+  [read] 読み方：しらは
+  [read] 読み方：はくじん
+  [wikibody-cut] ウィキペディア
+
+[[2096] 皆曰  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]謂秦王曰、大王欲得璧、使人發書至趙王。趙王悉召群臣議。皆曰、秦貪負其彊、以空言求; [hb]）めしむる者（もの）
+  [no-real-dict-region]
+
+[[2097] 直解  freq=2 h=2 k=0 len=2 status=OK bytes=187348
+  hbcorpus: [hb]本および『武経本』では「凢」に作るが、『直解』に従い改めた。「凢」は「凡」の異体; [hb]べきなり。宜…底本では「冝」に作るが、『直解』に従い改めた。「冝」は「宜」の異体
+  [src] 直解の意味・解説
+
+[[2098] 知人  freq=2 h=2 k=0 len=2 status=OK bytes=206221
+  hbcorpus: [hb]樊遲問仁。子曰、愛人。問知。子曰、知人。樊遲未達。子曰、舉直錯諸枉、能使枉者直。; [hb]樊遲問仁。子曰、愛人。問知。子曰、知人。樊遲未達。子曰、舉直錯諸枉、能使枉者直。
+  [src] 知人の意味・解説
+  def: デジタル大辞泉
+  def: しり‐うと【知▽人】
+  [read] 読み方：しりうと
+  [read] 読み方：しりゅうと
+  [read] 読み方：ちじん
+
+[[2099] 答曰  freq=2 h=2 k=0 len=2 status=HTTP404 bytes=0
+  hbcorpus: [hb]……嘗有親客、久闊不復來。廣問其故。答曰、前在坐、蒙賜酒、方欲飮、見杯中有蛇。意; [hb]。復置酒於前處、謂客
+  [no-real-dict-region]
