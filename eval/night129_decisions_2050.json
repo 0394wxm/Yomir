@@ -315,11 +315,15 @@
    "corpus_evidence": "golden_8165 2行（白文）。例 owariwotsu-1「是以聖人、無□、故無敗。無執、故無失。」（□＝U+7232 哨兵置换・U+7232 字形防护）双読み確認済・CE 自動（kkd/hb サンプル）"
   },
   {
-   "word": "無爲",
+   "word": "無\u7232",
    "rank": 2090,
    "freq": 2,
-   "verdict": "exclude",
-   "exclude_reason": "U+7232 字形防护（生成文非含有＝blob 4 字守恒）＝大辞泉 ぶい【無為】条目実在も语料字形に U+7232 を含むため収録不可（将来拍板項：爲 エスケープ収録の可否）双読み確認済・CE 自動（kkd/hb サンプル）"
+   "verdict": "include",
+   "reading": "ぶい",
+   "meaning": "あえてしないこと。自然のままにしておくこと。老子の語。",
+   "cat": "noun",
+   "dict_evidence": "weblio デジタル大辞泉；ぶい【無為】；読み方：ぶい（cand_2090_無\u7232.txt）",
+   "corpus_evidence": "golden_8165 22行（白文）。例 owariwotsu-1「是以聖人、無\\u7232、故無敗。無執、故無失。」"
   },
   {
    "word": "甚矣",
