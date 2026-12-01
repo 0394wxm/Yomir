@@ -16,7 +16,10 @@
 N129 改良＝k=0（白文のみ）形の自動 CE：N89 は「k=0 は CE: 手差し必須」だったが、
 candidates に hakubun samples（samples_h）を併せ保持するようになったので、
 freq_kakikudashi==0 でも samples_h から白文行を自動採証する（字段标注 [白文]）。
-U+7232 字形防护：include の word/reading/meaning に U+7232 があれば拒否。
+U+7232 字形防护（N130 エスケープ収録機構・ユーザー拍板済 2026-12-01）：判定入力の
+word/reading/meaning/note は U+7232 実字形を書かず 6 文字エスケープ（バックスラッシュ＋u7232）
+で書く（展開器が実字形に解いて candidates と照合）→ decisions JSON は 6 文字エスケープで
+保存（json.load が自動で実字形に解く）。N129 までの「include 拒否」は廃止。
 用法: python -I tools/night129_judge.py <start_rank>
 """
 import json
@@ -33,6 +36,25 @@ EV = os.path.join(ROOT, "eval")
 CACHE = os.path.join(EV, "night129_dict_cache")
 BASE_RANK = 500
 CATS = ("proper", "noun", "verb", "modifier", "function")
+
+# N130 U+7232 エスケープ収録機構：U7232 は実行時の実字形・U7232_ESC は入力／JSON 記載形（6 文字 ASCII）。
+U7232 = "\u7232"
+U7232_ESC = chr(92) + "u7232"
+
+
+def unescape(s):
+    """判定入力の 6 文字エスケープを実字形に解く（他のバックスラッシュ列には触れない）。"""
+    return s.replace(U7232_ESC, U7232)
+
+
+def disp(s):
+    """表示用（stdout／ログ）：実字形をエスケープ表記に置き換えて出す。"""
+    return str(s).replace(U7232, U7232_ESC)
+
+
+def dump_json_escaped(obj, f):
+    """JSON 書き出し（U+7232 は 6 文字エスケープで保存＝ファイル字节に実字形を書かない）。"""
+    f.write(json.dumps(obj, ensure_ascii=False, indent=1).replace(U7232, U7232_ESC))
 
 DICTNAMES = (
     "デジタル大辞泉", "精選版 日本国語大辞典", "古語辞典", "日本語古語辞典",
@@ -124,13 +146,13 @@ def main():
             continue
         parts = line.split("|")
         if len(parts) != 7:
-            problems.append("列数!=7: %s" % line[:70])
+            problems.append("列数!=7: %s" % disp(line[:70]))
             continue
-        rank_s, word, v, cat, reading, meaning, note = (p.strip() for p in parts)
+        rank_s, word, v, cat, reading, meaning, note = (unescape(p.strip()) for p in parts)
         rank = int(rank_s)
         c = by_rank.get(rank)
         if c is None or c["word"] != word:
-            problems.append("rank/word 不一致: %s" % line[:70])
+            problems.append("rank/word 不一致: %s" % disp(line[:70]))
             continue
         if rank in seen:
             problems.append("rank 重複: %d" % rank)
@@ -139,14 +161,12 @@ def main():
         note = note.strip()
         if v == "I":
             if cat not in CATS:
-                problems.append("bad cat: %s" % line[:70])
+                problems.append("bad cat: %s" % disp(line[:70]))
                 continue
             if not reading or not meaning:
-                problems.append("include 缺 reading/meaning: %s" % line[:70])
+                problems.append("include 缺 reading/meaning: %s" % disp(line[:70]))
                 continue
-            if "\u7232" in word or "\u7232" in reading or "\u7232" in meaning:
-                problems.append("U+7232 字形防护違反（生成文非含有）: %d %s" % (rank, word))
-                continue
+            # N130：U+7232 含有の include は許容（build 側でエスケープ書き出し）
             if note.startswith("DE:"):
                 dict_ev = note[3:].strip()
                 de_src = "manual"
@@ -154,7 +174,7 @@ def main():
                 dict_ev = auto_dict_evidence(rank, word)
                 de_src = "auto"
             if not dict_ev:
-                problems.append("dict_evidence 無（自動抽出不可・DE: 必要）: %d %s" % (rank, word))
+                problems.append("dict_evidence 無（自動抽出不可・DE: 必要）: %d %s" % (rank, disp(word)))
                 continue
             dict_ev = ("weblio " + dict_ev + "（cand_%03d_%s.txt）" % (rank, safe_name(word)))
             if note.startswith("CE:"):
@@ -162,7 +182,7 @@ def main():
                 ce_src = "manual"
             else:
                 if c.get("freq_kakikudashi", 0) == 0 and not c.get("samples_h"):
-                    problems.append("k=0 且つ hakubun sample 無＝CE: 手差し必須: %d %s" % (rank, word))
+                    problems.append("k=0 且つ hakubun sample 無＝CE: 手差し必須: %d %s" % (rank, disp(word)))
                     continue
                 corpus_ev = auto_corpus_evidence(c)
                 ce_src = "auto"
@@ -172,15 +192,15 @@ def main():
                               "dict_evidence": dict_ev, "corpus_evidence": corpus_ev})
             n_in += 1
             cat_n[cat] = cat_n.get(cat, 0) + 1
-            print("[I] %d %s %s %s (dict=%s corpus=%s)" % (rank, word, cat, reading, de_src, ce_src))
+            print("[I] %d %s %s %s (dict=%s corpus=%s)" % (rank, disp(word), cat, disp(reading), de_src, ce_src))
         elif v == "X":
             if not note:
-                problems.append("exclude 缺 reason: %s" % line[:70])
+                problems.append("exclude 缺 reason: %s" % disp(line[:70]))
                 continue
             decisions.append({"word": word, "rank": rank, "freq": c["freq"],
                               "verdict": "exclude", "exclude_reason": note})
             n_out += 1
-            print("[X] %d %s %s" % (rank, word, note[:60]))
+            print("[X] %d %s %s" % (rank, disp(word), disp(note)[:60]))
         else:
             problems.append("bad verdict %r: %s" % (v, line[:70]))
     if problems:
@@ -195,8 +215,9 @@ def main():
     out = {"start": start, "note": note, "decisions": decisions}
     dst = os.path.join(EV, "night129_decisions_%03d.json" % start)
     with open(dst, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
-    print("\n%s\nwritten: %s (decisions=%d)" % (note, dst, len(decisions)))
+        dump_json_escaped(out, f)
+    n_esc = sum(1 for d in decisions if d["verdict"] == "include" and U7232 in (d["word"] + d["reading"] + d["meaning"]))
+    print("\n%s\nwritten: %s (decisions=%d U+7232_escaped_includes=%d)" % (note, dst, len(decisions), n_esc))
 
 
 if __name__ == "__main__":

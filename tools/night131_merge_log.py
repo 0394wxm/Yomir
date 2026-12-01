@@ -5,7 +5,7 @@ Clone of night128_merge_log.py, scoped to N129/N130/N131. Never decode or
 re-encode SHIFT_LOG.md: historical invalid UTF-8 bytes must remain untouched.
 Usage: python -I tools/night131_merge_log.py m1|m2
   m1: merge N129; output order N129 then N131.
-  m2: merge N130 after N129; output order N130 then N131.
+  m2: merge N130 after N129; only SHIFT_LOG conflicts, order N130 then N131.
 """
 import re
 import subprocess
@@ -90,20 +90,23 @@ def append_union(path, base, ordered_adds, evidence):
 def main():
     mode = sys.argv[1]
     conflicts = sh(["git", "diff", "--name-only", "--diff-filter=U"]).decode().split()
-    expected = ["SHIFT_LOG.md"] if mode == "m1" else ["SHIFT_LOG.md", "ACCEPT_LOG.md"]
-    assert sorted(conflicts) == sorted(expected), \
+    expected = ["SHIFT_LOG.md"]
+    assert sorted(conflicts) == expected, \
         "unexpected conflicts: %r (expected %r)" % (conflicts, expected)
     base_s = stage(1, "SHIFT_LOG.md")
     ours_s = stage(2, "SHIFT_LOG.md")
     theirs_s = stage(3, "SHIFT_LOG.md")
     append_union("SHIFT_LOG.md", base_s, [theirs_s, ours_s],
                  "eval/night131_merge_%s_shift.txt" % mode)
-    if mode == "m2" and "ACCEPT_LOG.md" in conflicts:
-        base_a = stage(1, "ACCEPT_LOG.md")
-        ours_a = stage(2, "ACCEPT_LOG.md")
-        theirs_a = stage(3, "ACCEPT_LOG.md")
-        append_union("ACCEPT_LOG.md", base_a, [ours_a, theirs_a],
-                     "eval/night131_merge_m2_acceptlog.txt")
+    if mode == "m2":
+        accept = sh(["git", "show", ":0:ACCEPT_LOG.md"])
+        assert b"| 129 |" in accept and b"| 130 |" in accept, \
+            "auto-merged ACCEPT_LOG lacks N129/N130 rows"
+        assert accept.find(b"| 129 |") < accept.find(b"| 130 |"), \
+            "auto-merged ACCEPT_LOG order 129<130 failed"
+        with open("eval/night131_merge_m2_acceptlog.txt", "wb") as f:
+            f.write(("ACCEPT_LOG auto-merged; N129 before N130; bytes=%d\\n" %
+                     len(accept)).encode())
 
 
 if __name__ == "__main__":

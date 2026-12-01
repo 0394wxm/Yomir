@@ -15,6 +15,8 @@ import backend.glossary_lexicon_extra as _extra_mod  # noqa: E402
 from backend.glossary_lexicon_extra2 import LEXICON_EXTRA2, _ORDERED_ALL  # noqa: E402
 
 # N129 累計（批 1: 241・批 2: +248・批 3: +29・批 4: +20＝538）
+# N130：批 5（rank 2500-2999・500 形）＋批 6（rank 3000-3073・74 形）は収録 0／排除 574 → 定数は不変
+#（2 区 2574 形の全判定完了＝収録 538／排除 2036・集合断言は tests/test_night129_batch6.py）
 N_BASE = 498          # N127 死条目 2 削除（old 207＋extra 291）
 N_EXTRA2_PRE = 1031   # N79〜N89 追加済み
 N_N129 = 538          # N129 批 1-4 累計収録

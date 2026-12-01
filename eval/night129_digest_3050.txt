@@ -1,0 +1,97 @@
+# night129 digest rank 3050..3073 (count=24)
+
+=== [3050] 三仕爲令尹無喜色  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]子張問曰、令尹子文、三仕爲令尹無喜色。三已之無慍色。舊令尹之政、必以告新令尹。何; [hb]子張問曰、令尹子文、三仕爲令尹無喜色。三已之無慍色。舊令尹之政、必以告新令尹。何
+  (no dictionary region found)
+
+=== [3051] 三年無改於父之道  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]子曰、父在觀其志、父沒觀其行。三年無改於父之道、可謂孝矣。; [hb]子曰、三年無改於父之道、可謂孝矣。
+  (no dictionary region found)
+
+=== [3052] 今之愚也詐而已矣  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]子曰、古者民有三疾。今也或是之亡也。古之狂也肆、今之狂也蕩。古之矜也廉、今之矜也; [hb]子曰、古者民有三疾。今也或是之亡也。古之狂也肆、今之狂也蕩。古之矜也廉、今之矜也
+  (no dictionary region found)
+
+=== [3053] 何如斯可以從政矣  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]子張問於孔子曰、何如斯可以從政矣。子曰、尊五美、屛四惡、斯可以從政矣。子張曰、何; [hb]子張問於孔子曰、何如斯可以從政矣。子曰、尊五美、屛四惡、斯可以從政矣。子張曰、何
+  (no dictionary region found)
+
+=== [3054] 君子疾夫舍曰欲之  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]費。今不取、後世必爲子孫憂。孔子曰、求、君子疾夫舍曰欲之、而必爲之辭。丘也聞、有; [hb]孔子曰、求、君子疾夫舍曰欲之、而必爲之辭。
+  (no dictionary region found)
+
+=== [3055] 唯其言而莫予違也  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]可以若是其幾也。人之言曰、予無樂乎爲君。唯其言而莫予違也。如其善而莫之違也、不亦; [hb]曰、一言而喪邦、有諸。孔子對曰、言不可以若是其幾也。人之言曰、予無樂乎爲君。唯其
+  (no dictionary region found)
+
+=== [3056] 因民之所利而利之  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]、威而不猛。子張曰、何謂惠而不費。子曰、因民之所利而利之。斯不亦惠而不費乎。擇可; [hb]子張曰、何謂惠而不費。子曰、因民之所利而利之。斯不亦惠而不費乎。
+  (no dictionary region found)
+
+=== [3057] 夫子循循然善誘人  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]仰之彌高、鑽之彌堅。瞻之在前、忽焉在後。夫子循循然善誘人。博我以文、約我以禮。欲; [hb]瞻之在前、忽焉在後。夫子循循然善誘人。
+  (no dictionary region found)
+
+=== [3058] 如之何其聞斯行之  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]子路問、聞斯行諸。子曰、有父兄在。如之何其聞斯行之。冉有問、聞斯行諸。子曰、聞斯; [hb]子路問、聞斯行諸。子曰、有父兄在。如之何其聞斯行之。冉有問、聞斯行諸。子曰、聞斯
+  (no dictionary region found)
+
+=== [3059] 子罕言利與命與仁  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]子罕言利與命與仁。子罕言利。與命與仁。; [hb]子罕言利與命與仁。
+  (no dictionary region found)
+
+=== [3060] 所謂致知在格物者  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]所謂致知在格物者、言欲致吾之知、在即物而窮其理也。; [hb]所謂致知在格物者、言欲致吾之知、在卽物而窮其理也。
+  (no dictionary region found)
+
+=== [3061] 攀援桂枝兮聊淹留  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]猨狖群嘯兮虎豹嘷、攀援桂枝兮聊淹留。; [hb]攀援桂枝兮聊淹留。桂（けい）枝（し）を攀（よ）じ援（ひ）いて聊（いささ）か淹（え
+  (no dictionary region found)
+
+=== [3062] 故君子必愼其獨也  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]所謂誠其意者、毋自欺也。如惡惡臭、如好好色。此之謂自謙。故君子必愼其獨也。; [hb]故君子必愼其獨也。
+  (no dictionary region found)
+
+=== [3063] 斯不亦威而不猛乎  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]君子正其衣冠、尊其瞻視。儼然人望而畏之。斯不亦威而不猛乎。子張曰、何謂四惡。子曰; [hb]君子正其衣冠、尊其瞻視。儼然人望而畏之。斯不亦威而不猛乎。
+  (no dictionary region found)
+
+=== [3064] 斯不亦惠而不費乎  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]、何謂惠而不費。子曰、因民之所利而利之。斯不亦惠而不費乎。擇可勞而勞之。又誰怨。; [hb]子張曰、何謂惠而不費。子曰、因民之所利而利之。斯不亦惠而不費乎。
+  (no dictionary region found)
+
+=== [3065] 斯不亦泰而不驕乎  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]仁。又焉貧。君子無衆寡、無小大、無敢慢。斯不亦泰而不驕乎。君子正其衣冠、尊其瞻視; [hb]君子無衆寡、無小大、無敢慢。斯不亦泰而不驕乎。
+  (no dictionary region found)
+
+=== [3066] 未嘗至於偃之室也  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]子游爲武城宰。子曰、女得人焉耳乎。曰、有澹臺滅明者。行不由徑。非公事、未嘗至於偃; [hb]有澹臺滅明者。行不由徑。非公事、未嘗至於偃之室也。
+  (no dictionary region found)
+
+=== [3067] 欲絜其身而亂大倫  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]節、不可廢也。君臣之義、如之何其可廢之。欲絜其身而亂大倫。君子之仕也、行其義也。; [hb]節、不可廢也。君臣之義、如之何其可廢之。欲絜其身而亂大倫。君子之仕也、行其義也。
+  (no dictionary region found)
+
+=== [3068] 此知迂直之計者也  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]故迂其途、而誘之以利、後人發、先人至、此知迂直之計者也。; [hb]此知迂直之計者也。
+  (no dictionary region found)
+
+=== [3069] 此謂國不以利爲利  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]不畜聚斂之臣。與其有聚斂之臣、寧有盜臣。此謂國不以利爲利、以義爲利也。; [hb]此謂國不以利爲利、以義爲利也。
+  (no dictionary region found)
+
+=== [3070] 然後免於父母之懷  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]之。宰我出。子曰、予之不仁也。子生三年、然後免於父母之懷。夫三年之喪、天下之通喪; [hb]已久矣。……子曰、予之不仁也。子生三年、然後免於父母之懷。夫三年之喪、天下之通喪
+  (no dictionary region found)
+
+=== [3071] 與朋友交而不信乎  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]曾子曰、吾日三省吾身。爲人謀而不忠乎。與朋友交而不信乎。傳不習乎。; [hb]曾子曰、吾日三省吾身。人謀而不忠乎。與朋友交而不信乎。傳不習乎。
+  (no dictionary region found)
+
+=== [3072] 衞靈公問陳於孔子  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]衞靈公問陳於孔子。孔子對曰、俎豆之事、則嘗聞之矣。軍旅之事、未之學也。明日遂行。; [hb]衞靈公問陳於孔子。孔子對曰、俎豆之事、則嘗聞之矣。軍旅之事、未之學也。明日遂行。
+  (no dictionary region found)
+
+=== [3073] 齊景公問政於孔子  freq=2 h=2 k=0 len=8 status=HTTP404 bytes=0
+hbcorpus: [hb]齊景公問政於孔子。孔子對曰、君君、臣臣、父父、子子。; [hb]齊景公問政於孔子。孔子對曰、君君、臣臣、父父、子子。公曰、善哉、信如君不君、臣不
+  (no dictionary region found)
