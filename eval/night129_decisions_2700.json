@@ -1,0 +1,356 @@
+{
+ "start": 2700,
+ "note": "N129 batch rank 2700-2749: 0 in (noun 0/proper 0/verb 0/modifier 0/function 0) / 50 out",
+ "decisions": [
+  {
+   "word": "一言以蔽之",
+   "rank": 2700,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "一言而喪邦",
+   "rank": 2701,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "上不制於天",
+   "rank": 2702,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "下不制於地",
+   "rank": 2703,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "不亦君子乎",
+   "rank": 2704,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "不俟駕行矣",
+   "rank": 2705,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "不可勝窮也",
+   "rank": 2706,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "不察於雞豚",
+   "rank": 2707,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "不得已則鬪",
+   "rank": 2708,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "且爾言過矣",
+   "rank": 2709,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "世將不能禁",
+   "rank": 2710,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "丘不與易也",
+   "rank": 2711,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "中不制於人",
+   "rank": 2712,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "予之不仁也",
+   "rank": 2713,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "五十以學易",
+   "rank": 2714,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "人不堪其憂",
+   "rank": 2715,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "人固有一死",
+   "rank": 2716,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "人生足別離",
+   "rank": 2717,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "今之狂也蕩",
+   "rank": 2718,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "以其不自生",
+   "rank": 2719,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "以其子妻之",
+   "rank": 2720,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "以守則不固",
+   "rank": 2721,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "以義\u7232利也",
+   "rank": 2722,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "似不能言者",
+   "rank": 2723,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "何有於我哉",
+   "rank": 2724,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "來者猶可追",
+   "rank": 2725,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "信則人任焉",
+   "rank": 2726,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "信則民任焉",
+   "rank": 2727,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "偃之言是也",
+   "rank": 2728,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "其事上也敬",
+   "rank": 2729,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "其使民也義",
+   "rank": 2730,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "其斯之謂與",
+   "rank": 2731,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "其斯而已矣",
+   "rank": 2732,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "其未得之也",
+   "rank": 2733,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "其行己也恭",
+   "rank": 2734,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "其養民也惠",
+   "rank": 2735,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "凡攻城圍邑",
+   "rank": 2736,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "凡\u7232客之道",
+   "rank": 2737,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（名詞句断片・辞書不載）"
+  },
+  {
+   "word": "凶服者式之",
+   "rank": 2738,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "則刑罰不中",
+   "rank": 2739,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "則嘗聞之矣",
+   "rank": 2740,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "則庶人不議",
+   "rank": 2741,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "前言戲之耳",
+   "rank": 2742,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "割不正不食",
+   "rank": 2743,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "勸君金屈巵",
+   "rank": 2744,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "又燔吾前後",
+   "rank": 2745,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "古之愚也直",
+   "rank": 2746,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "古之狂也肆",
+   "rank": 2747,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "古之矜也廉",
+   "rank": 2748,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "古之賢人也",
+   "rank": 2749,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  }
+ ]
+}

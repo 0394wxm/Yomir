@@ -1,0 +1,356 @@
+{
+ "start": 2650,
+ "note": "N129 batch rank 2650-2699: 0 in (noun 0/proper 0/verb 0/modifier 0/function 0) / 50 out",
+ "decisions": [
+  {
+   "word": "誾誾如也",
+   "rank": 2650,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "謂柳下惠",
+   "rank": 2651,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（呼称部・問答句断片・辞書不載）"
+  },
+  {
+   "word": "譬如\u7232山",
+   "rank": 2652,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "譬如率然",
+   "rank": 2653,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "貧且賤焉",
+   "rank": 2654,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "貧而無諂",
+   "rank": 2655,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "貴功養勞",
+   "rank": 2656,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "賢哉回也",
+   "rank": 2657,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "質猶文也",
+   "rank": 2658,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "質眞若渝",
+   "rank": 2659,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "赫赫師尹",
+   "rank": 2660,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（名詞句断片・辞書不載）"
+  },
+  {
+   "word": "足躩如也",
+   "rank": 2661,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "跨者不行",
+   "rank": 2662,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "踧踖如也",
+   "rank": 2663,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "身死家殘",
+   "rank": 2664,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "軍旅之事",
+   "rank": 2665,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（名詞句断片・辞書不載）"
+  },
+  {
+   "word": "辯者不善",
+   "rank": 2666,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "進道若退",
+   "rank": 2667,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "遂事不諫",
+   "rank": 2668,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "道之不行",
+   "rank": 2669,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（名詞句断片・辞書不載）"
+  },
+  {
+   "word": "金之則止",
+   "rank": 2670,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "金玉滿堂",
+   "rank": 2671,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "金鐸之聲",
+   "rank": 2672,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（名詞句断片・辞書不載）"
+  },
+  {
+   "word": "鑽之彌堅",
+   "rank": 2673,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "長幼之節",
+   "rank": 2674,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（名詞句断片・辞書不載）"
+  },
+  {
+   "word": "長而不宰",
+   "rank": 2675,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "陛下神聖",
+   "rank": 2676,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "險戰之法",
+   "rank": 2677,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（名詞句断片・辞書不載）"
+  },
+  {
+   "word": "雍之言然",
+   "rank": 2678,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "雖有周親",
+   "rank": 2679,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "雖狎必變",
+   "rank": 2680,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "離地逃衆",
+   "rank": 2681,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "雨不張蓋",
+   "rank": 2682,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "非其罪也",
+   "rank": 2683,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "非禮勿動",
+   "rank": 2684,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "非禮勿聽",
+   "rank": 2685,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "非禮勿視",
+   "rank": 2686,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "非禮勿言",
+   "rank": 2687,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "鞠躬如也",
+   "rank": 2688,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "顏淵問仁",
+   "rank": 2689,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（呼称部・問答句断片・辞書不載）"
+  },
+  {
+   "word": "願無伐善",
+   "rank": 2690,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "顚而不扶",
+   "rank": 2691,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "風乎舞雩",
+   "rank": 2692,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "食不厭精",
+   "rank": 2693,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "食旨不甘",
+   "rank": 2694,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（主語＋述語／述語＋目的語 連接断片・辞書不載）"
+  },
+  {
+   "word": "駟不及舌",
+   "rank": 2695,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（引用句・成句断片・辞書不載）"
+  },
+  {
+   "word": "鳳兮鳳兮",
+   "rank": 2696,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（句末助辞含み断片・辞書不載）"
+  },
+  {
+   "word": "鼓之則進",
+   "rank": 2697,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（接続節・そのほか構文断片・辞書不載）"
+  },
+  {
+   "word": "鼙鼓之聲",
+   "rank": 2698,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（名詞句断片・辞書不載）"
+  },
+  {
+   "word": "齊景公時",
+   "rank": 2699,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（名詞句断片・辞書不載）"
+  }
+ ]
+}

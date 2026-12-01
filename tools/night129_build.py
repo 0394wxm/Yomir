@@ -7,7 +7,10 @@ glossary_lexicon_extra2.py + excluded files（night89_build.py の night129 批�
   のみを読む（跨批二重 append 遮断＝N127 build 非冪等教訓の先回り）。
 - group lists（PROPER/NOUNS/VERBS/MODIFIERS/FUNCTION）tail へ追記（N89 同款・CRLF 保持）。
 - header docstring と source note は累計値で update-or-insert（正規表現＋出現数 assert）。
-- U+7232 字形防护：include の word/reading/meaning に U+7232 があれば即中断。
+- U+7232 字形防护（N130 エスケープ収録機構・ユーザー拍板済 2026-12-01）：U+7232 を含む include は
+  ソースに 6 文字 ASCII エスケープ（バックスラッシュ＋u7232）で書く（py_str・実字形は書かない）
+  → メモリは実字形（find_in_lexicon2 が語料原文に hit）・事後 gate はファイル字节（実字形 0 個）
+  とラウンドトリップ（reload 値＝decision 値）で判定。N129 までの「include 拒否」は廃止。
 - dual-evidence 機械 gate・既存語形重複拒收（N79/N80/N82/N89 同款）。
 - eval/night129_excluded_b<n>.json（批別）＋eval/night129_excluded.json（全批合成）。
 - 事後 gate：importlib reload で LEXICON_EXTRA2・_ORDERED_ALL・総数を実測断言。
@@ -32,6 +35,23 @@ CATS = ["proper", "noun", "verb", "modifier", "function"]
 CAT_LIST_NAME = {"proper": "PROPER", "noun": "NOUNS", "verb": "VERBS",
                  "modifier": "MODIFIERS", "function": "FUNCTION"}
 BATCH_SIZE = 500
+
+# N130 U+7232 エスケープ収録機構：U7232 は実行時の実字形（ソースにはエスケープで書く）・
+# U7232_ESC はソースファイル／JSON 記載形（6 文字 ASCII）。
+U7232 = "\u7232"
+U7232_ESC = chr(92) + "u7232"
+U7232_BYTES = U7232.encode("utf-8")
+
+
+def disp(s):
+    """表示用（stdout／ログ）：実字形をエスケープ表記に置き換えて出す。"""
+    return str(s).replace(U7232, U7232_ESC)
+
+
+def dump_json_escaped(obj, f):
+    """JSON 書き出し（U+7232 は 6 文字エスケープで保存＝ファイル字节に実字形を書かない。
+    json.load は自動で実字形に解く＝N130 機構の JSON 側）。"""
+    f.write(json.dumps(obj, ensure_ascii=False, indent=1).replace(U7232, U7232_ESC))
 
 
 def batch_range(batch_no):
@@ -71,8 +91,7 @@ def validate(decs, existing, cand_words):
                 bad.append((w, "bad cat %r" % d.get("cat")))
             if w in existing:
                 bad.append((w, "duplicates existing lexicon"))
-            if "\u7232" in w or "\u7232" in str(d.get("reading", "")) or "\u7232" in str(d.get("meaning", "")):
-                bad.append((w, "U+7232 protection: generated string contains U+7232"))
+            # N130：U+7232 含有の include は許容（py_str がエスケープで書く・事後 gate で検証）
         elif d.get("verdict") == "exclude":
             if not str(d.get("exclude_reason", "")).strip():
                 bad.append((w, "exclude without reason"))
@@ -82,7 +101,10 @@ def validate(decs, existing, cand_words):
 
 
 def py_str(s):
-    return '"%s"' % str(s).replace("\\", "\\\\").replace('"', '\\"')
+    """Python 文字列リテラル化。バックスラッシュ二重化の**後**で U+7232 を 6 文字エスケープに
+    置換（挿入したバックスラッシュが二重化されない＝N130 機構・ラウンドトリップ保証）。"""
+    s = str(s).replace("\\", "\\\\").replace('"', '\\"')
+    return '"%s"' % s.replace(U7232, U7232_ESC)
 
 
 def update_header(src, n_new_cum, total_after, nl, batch_no):
@@ -171,7 +193,7 @@ def main():
     if bad:
         print("[FAIL] decision validation:")
         for w, why in bad[:30]:
-            print("  - %s: %s" % (w, why))
+            print("  - %s: %s" % (disp(w), disp(why)))
         sys.exit(2)
 
     included = [d for d in decs.values() if d["verdict"] == "include"]
@@ -197,10 +219,23 @@ def main():
         print("[FAIL] post-append gate: extra2=%d（期待 %d） ordered=%d（期待 %d）"
               % (n_e2, 1031 + n_new_cum, n_ordered, n_total_before + len(included)))
         sys.exit(2)
+    # 事後 gate（N130・ファイル字节）：extra2 ソースに U+7232 実字形は 0 個であること
+    n_glyph = open(EXTRA2_PATH, "rb").read().count(U7232_BYTES)
+    if n_glyph:
+        print("[FAIL] post-append gate: U+7232 real glyph bytes in extra2 source: %d" % n_glyph)
+        sys.exit(2)
+    # 事後 gate（N130・ラウンドトリップ）：書いたエスケープが reload で実字形に戻り decision 値と一致
+    n_escaped = 0
+    e2_by_word = {e["word"]: e for e in _e2.LEXICON_EXTRA2}
     for w, d in decs.items():
-        if d["verdict"] == "include" and "\u7232" in json.dumps(d, ensure_ascii=False):
-            print("[FAIL] U+7232 leaked into decision output: %s" % w)
+        if d["verdict"] != "include":
+            continue
+        e = e2_by_word.get(w)
+        if e is None or e.get("reading") != d["reading"] or e.get("meaning") != d["meaning"]:
+            print("[FAIL] post-append gate: in-memory entry != decision: %s" % disp(w))
             sys.exit(2)
+        if U7232 in (w + d["reading"] + d["meaning"]):
+            n_escaped += 1
 
     # excluded: 批別＋全批合成
     exc = {
@@ -217,22 +252,22 @@ def main():
     }
     out_b = os.path.join(EV, "night129_excluded_b%d.json" % batch_no)
     with open(out_b, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(exc, f, ensure_ascii=False, indent=1)
+        dump_json_escaped(exc, f)
     combined = []
     for p in sorted(glob.glob(os.path.join(EV, "night129_excluded_b*.json")),
                     key=lambda p: int(re.search(r"_b(\d+)\.json$", p).group(1))):
         combined.extend(json.load(open(p, encoding="utf-8"))["excluded"])
     out_all = os.path.join(EV, "night129_excluded.json")
     with open(out_all, "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"generated": time.strftime("%Y-%m-%dT%H:%M"),
-                   "rule": exc["rule"], "excluded": combined},
-                  f, ensure_ascii=False, indent=1)
+        dump_json_escaped({"generated": time.strftime("%Y-%m-%dT%H:%M"),
+                           "rule": exc["rule"], "excluded": combined}, f)
 
     print("batch %d: files=%d included=%d excluded=%d (cum N129 %d -> total %d)"
           % (batch_no, n_files, len(included), len(excluded), n_new_cum, total_after))
     for cat in CATS:
         print("  %-9s %d" % (cat, len(groups[cat])))
-    print("post gate: extra2=%d ordered=%d lexicon_total=%d" % (n_e2, n_ordered, n_ordered))
+    print("post gate: extra2=%d ordered=%d lexicon_total=%d U+7232_escaped_entries=%d glyph_bytes_in_source=%d"
+          % (n_e2, n_ordered, n_ordered, n_escaped, n_glyph))
     print("written: extra2 appended + %s + %s" % (out_b, out_all))
 
 

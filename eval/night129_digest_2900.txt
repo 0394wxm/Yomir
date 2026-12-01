@@ -1,0 +1,201 @@
+# night129 digest rank 2900..2949 (count=50)
+
+=== [2900] 吾非斯人之徒  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]子路行以告。夫子憮然曰、鳥獸不可與同羣。吾非斯人之徒、與而誰與。天下有道、丘不與; [hb]鳥獸不可與同羣。吾非斯人之徒、與而誰與。天下有道、丘不與易也。
+  (no dictionary region found)
+
+=== [2901] 嘉善而矜不能  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]之。子張曰、異乎吾所聞。君子尊賢而容衆、嘉善而矜不能。我之大賢與、於人何所不容。; [hb]君子尊賢而容衆、嘉善而矜不能。
+  (no dictionary region found)
+
+=== [2902] 回也不改其樂  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]子曰、賢哉回也。一簞食、一瓢飮。在陋巷。人不堪其憂。回也不改其樂。賢哉回也。; [hb]子曰、賢哉回也。一簞食、一瓢飮、在陋巷。人不堪其憂。回也不改其樂。賢哉回也。
+  (no dictionary region found)
+
+=== [2903] 地利不如人和  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]又曰、天時不如地利、地利不如人和。聖人所貴、人事而已。又（また）曰（いわ）く、天; [hb]養勞、不禱祠而得福、又曰、天時不如地利、地利不如人和。古之聖人、謹人事而已。故（
+  (no dictionary region found)
+
+=== [2904] 天下之通喪也  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]子生三年、然後免於父母之懷。夫三年之喪、天下之通喪也。予也有三年之愛於其父母乎。; [hb]子生三年、然後免於父母之懷。夫三年之喪、天下之通喪也。予也有三年之愛於其父母乎。
+  (no dictionary region found)
+
+=== [2905] 天下有道則見  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]子曰、篤信好學、守死善道。危邦不入、亂邦不居。天下有道則見、無道則隱。; [hb]子曰、篤信好學、守死善道。危邦不入、亂邦不居。天下有道則見、無道則隱。邦有道、貧
+  (no dictionary region found)
+
+=== [2906] 天地尚不能久  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]希言自然。飄風不終朝、驟雨不終日。孰爲此者、天地。天地尚不能久、而況於人乎。; [hb]虛無第二十三希言自然。飄風不終朝、驟雨不終日。孰爲此者、天地。天地尚不能久、而況
+  (no dictionary region found)
+
+=== [2907] 天時不如地利  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]又曰、天時不如地利、地利不如人和。聖人所貴、人事而已。又（また）曰（いわ）く、天; [hb]筮而獲吉、貴功養勞、不禱祠而得福、又曰、天時不如地利、地利不如人和。古之聖人、謹
+  (no dictionary region found)
+
+=== [2908] 夫執輿者爲誰  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]耦而耕。孔子過之、使子路問津焉。長沮曰、夫執輿者爲誰。子路曰、爲孔丘。曰、是魯孔; [hb]長沮桀溺耦而耕。孔子過之、使子路問津焉。長沮曰、夫執輿者爲誰。子路曰、爲孔丘。曰
+  (no dictionary region found)
+
+=== [2909] 夫子喟然歎曰  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]、童子六七人、浴乎沂、風乎舞雩、詠而歸。夫子喟然歎曰、吾與點也。; [hb]、童子六七人、浴乎沂、風乎舞雩、詠而歸。夫子喟然歎曰、吾與點也。
+  (no dictionary region found)
+
+=== [2910] 女與回也孰愈  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]子謂子貢曰、女與回也孰愈。對曰、賜也何敢望回。回也聞一以知十。賜也聞一以知二。子; [hb]子謂子貢曰、女與回也孰愈。對曰、賜也何敢望回。回也聞一以知十。賜也聞一以知二。子
+  (no dictionary region found)
+
+=== [2911] 好謀而成者也  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]河、死而無悔者、吾不與也。必也臨事而懼、好謀而成者也。; [hb]子曰、暴虎馮河、死而無悔者、吾不與也。必也臨事而懼、好謀而成者也。
+  (no dictionary region found)
+
+=== [2912] 如循環之無端  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]唯孫武云、戰勢不過奇正、奇正之變、不可勝窮。奇正相生、如循環之無端。孰能窮之。斯; [hb]奇正相生、如循環之無端。
+  (no dictionary region found)
+
+=== [2913] 如有博施於民  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]子貢曰、如有博施於民、而能濟衆、何如。可謂仁乎。子曰、何事於仁。必也聖乎。堯舜其; [hb]子貢曰、如有博施於民、而能濟衆、何如。可謂仁乎。子曰、何事於仁。必也聖乎。堯舜其
+  (no dictionary region found)
+
+=== [2914] 如見其肺肝然  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]小人閒居爲不善、無所不至。見君子、而后厭然、揜其不善、而著其善。人之視己、如見其; [hb]人之視己、如見其肺肝然、則何益矣。
+  (no dictionary region found)
+
+=== [2915] 孔子時其亡也  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]陽貨欲見孔子。孔子不見。歸孔子豚。孔子時其亡也、而往拜之。遇諸塗。謂孔子曰、來、; [hb]陽貨欲見孔子。孔子不見。歸孔子豚。孔子時其亡也、而往拜之。遇諸塗。
+  (no dictionary region found)
+
+=== [2916] 季路問事鬼神  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]季路問事鬼神。子曰、未能事人、焉能事鬼。曰、敢問死。曰、未知生、焉知死。; [hb]季路問事鬼神。子曰、未能事人、焉能事鬼。曰、敢問死。曰、未知生、焉知死。
+  (no dictionary region found)
+
+=== [2917] 家齊而后國治  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]欲齊其家者、先脩其身。……身脩而后家齊。家齊而后國治。國治而后天下平。; [hb]家齊而后國治。
+  (no dictionary region found)
+
+=== [2918] 富而好禮者也  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]富而無驕、何如。子曰、可也。未若貧而樂、富而好禮者也。子貢曰、詩云、如切如磋、如; [hb]子貢曰、貧而無諂、富而無驕、何如。子曰、可也。未若貧而樂、富而好禮者也。
+  (no dictionary region found)
+
+=== [2919] 小人比而不周  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]子曰、君子周而不比。小人比而不周。; [hb]子曰、君子周而不比、小人比而不周。
+  (no dictionary region found)
+
+=== [2920] 小人窮斯濫矣  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]在陳絶糧。從者病、莫能興。子路慍見曰、君子亦有窮乎。子曰、君子固窮。小人窮斯濫矣; [hb]路慍見曰、君子亦有窮乎。子曰、君子固窮。小人窮斯濫矣。
+  (no dictionary region found)
+
+=== [2921] 己欲達而達人  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]聖乎。堯舜其猶病諸。夫仁者己欲立而立人、己欲達而達人。能近取譬。可謂仁之方也已。; [hb]乎。堯舜其猶病諸。夫仁者、己欲立而立人、己欲達而達人。能近取譬。可謂仁之方也已。
+  (no dictionary region found)
+
+=== [2922] 從我於陳蔡者  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]子曰、從我於陳蔡者、皆不及門也。德行顏淵閔子騫冉伯牛仲弓。言語宰我子貢。政事冉有; [hb]子曰、從我於陳蔡者、皆不及門也。
+  (no dictionary region found)
+
+=== [2923] 必也使無訟乎  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]子曰、聽訟、吾猶人也。必也使無訟乎。; [hb]子曰、聽訟、吾猶人也。必也使無訟乎。
+  (no dictionary region found)
+
+=== [2924] 必也臨事而懼  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]。子曰、暴虎馮河、死而無悔者、吾不與也。必也臨事而懼、好謀而成者也。; [hb]子曰、暴虎馮河、死而無悔者、吾不與也。必也臨事而懼、好謀而成者也。
+  (no dictionary region found)
+
+=== [2925] 必以告新令尹  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]爲令尹無喜色。三已之無慍色。舊令尹之政、必以告新令尹。何如。子曰、忠矣。曰、仁矣; [hb]爲令尹無喜色。三已之無慍色。舊令尹之政、必以告新令尹。何如。子曰、忠矣。曰、仁矣
+  (no dictionary region found)
+
+=== [2926] 必正席先嘗之  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]君賜食、必正席先嘗之。君賜腥、必熟而薦之。君賜生、必畜之。侍食於君、君祭先飯。; [hb]君賜食、必正席先嘗之。君賜腥、必熟而薦之。君賜生、必畜之。侍食於君、君祭先飯。疾
+  (no dictionary region found)
+
+=== [2927] 惠則足以使人  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]則不侮、寛則得衆、信則人任焉、敏則有功、惠則足以使人。; [hb]則不侮、寛則得衆、信則人任焉、敏則有功、惠則足以使人。
+  (no dictionary region found)
+
+=== [2928] 所謂誠其意者  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]所謂誠其意者、毋自欺也。如惡惡臭、如好好色。此之謂自謙。故君子必愼其獨也。; [hb]所謂誠其意者、毋自欺也。
+  (no dictionary region found)
+
+=== [2929] 撃其首則尾至  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]撃其首則尾至、撃其尾、則首至、撃其中、則首尾倶至。; [hb]撃其首則尾至、撃其尾則首至、撃其中則首尾倶至。
+  (no dictionary region found)
+
+=== [2930] 故有道者不處  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]其於道也、曰餘食贅行。物或惡之。故有道者不處。; [hb]偃武第三十一夫佳兵者不祥之器。物或惡之。故有道者不處。君子居則貴左、用兵則貴右。
+  (no dictionary region found)
+
+=== [2931] 敬鬼神而遠之  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]樊遲問知。子曰、務民之義、敬鬼神而遠之。可謂知矣。問仁。曰、仁者先難而後獲。可謂; [hb]樊遲問知。子曰、務民之義、敬鬼神而遠之。可謂知矣。
+  (no dictionary region found)
+
+=== [2932] 斯可以從政矣  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]子張問於孔子曰、何如斯可以從政矣。子曰、尊五美、屛四惡、斯可以從政矣。子張曰、何; [hb]子張問於孔子曰、何如斯可以從政矣。子曰、尊五美、屛四惡、斯可以從政矣。子張曰、何
+  (no dictionary region found)
+
+=== [2933] 於從政乎何有  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]子曰、苟正其身矣、於從政乎何有。不能正其身、如正人何。; [hb]康子問、仲由可使從政也與。子曰、由也果。於從政乎何有。曰、賜也可使從政也與。曰、
+  (no dictionary region found)
+
+=== [2934] 是人之所惡也  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]之所欲也。不以其道、得之不處也。貧與賤、是人之所惡也。不以其道、得之不去也。君子; [hb]子曰、富與貴、是人之所欲也。不以其道、得之不處也。貧與賤、是人之所惡也。不以其道
+  (no dictionary region found)
+
+=== [2935] 是人之所欲也  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]子曰、富與貴、是人之所欲也。不以其道、得之不處也。貧與賤、是人之所惡也。不以其道; [hb]子曰、富與貴、是人之所欲也。不以其道、得之不處也。貧與賤、是人之所惡也。不以其道
+  (no dictionary region found)
+
+=== [2936] 曾由與求之問  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]由冉求可謂大臣與。子曰、吾以子爲異之問。曾由與求之問。所謂大臣者、以道事君、不可; [hb]由冉求可謂大臣與。子曰、吾以子爲異之問。曾由與求之問。所謂大臣者、以道事君、不可
+  (no dictionary region found)
+
+=== [2937] 有朋自遠方來  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]子曰、學而時習之、不亦說乎。有朋自遠方來、不亦樂乎。人不知而不慍、不亦君子乎。; [hb]子曰、學而時習之、不亦説乎。有朋自遠方來、不亦樂乎。人不知而不慍、不亦君子乎。
+  (no dictionary region found)
+
+=== [2938] 有澹臺滅明者  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]子游爲武城宰。子曰、女得人焉耳乎。曰、有澹臺滅明者。行不由徑。非公事、未嘗至於偃; [hb]有澹臺滅明者。行不由徑。非公事、未嘗至於偃之室也。
+  (no dictionary region found)
+
+=== [2939] 朽木不可雕也  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]宰予晝寝。子曰、朽木不可雕也。糞土之牆。不可杇也。於予與何誅。; [hb]宰予晝寢。子曰、朽木不可雕也。糞土之牆、不可杇也。於予與何誅。子曰、始吾於人也、
+  (no dictionary region found)
+
+=== [2940] 柄長七尺以上  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]芟草木大鎌、柄長七尺以上、三百枚。大櫓刀、重八斤、柄長六尺、三百枚。委環鐵杙、長; [hb]爲垂、長五尺以上、三百枚。鷹爪方胷鐵杷、柄長七尺以上、三百枚。方胷鐵叉、柄長七尺
+  (no dictionary region found)
+
+=== [2941] 柄長五尺以上  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]方首鐵棓維朌、重十二斤、柄長五尺以上、千二百枚、一名天棓。大柯斧、刃長八寸、重八; [hb]斤、柄長三尺以上、三百枚。棨钁刃廣六寸、柄長五尺以上、三百枚。銅築固爲垂、長五尺
+  (no dictionary region found)
+
+=== [2942] 桓公九合諸侯  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]子路曰、桓公殺公子糾。召忽死之、管仲不死。曰、未仁乎。子曰、桓公九合諸侯、不以兵; [hb]仲曰、生我者父母、知我者鮑子也。桓公九合諸侯、一匡天下、皆仲之謀。一則仲父、二則
+  (no dictionary region found)
+
+=== [2943] 桓公殺公子糾  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]子貢曰、管仲非仁者與。桓公殺公子糾、不能死。又相之。子曰、管仲相桓公、霸諸侯、一; [hb]子路曰、桓公殺公子糾。召忽死之、管仲不死。曰、未仁乎。子曰、桓公九合諸侯、不以兵
+  (no dictionary region found)
+
+=== [2944] 此天子之事也  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]成有岐陽之蒐。康有酆宮之朝。穆有塗山之會。此天子之事也。; [hb]明。二曰、垂光。三曰、洪叙。四曰、無敵。此天子之事也。蒼蒼（そうそう）の天（てん
+  (no dictionary region found)
+
+=== [2945] 此謂知之至也  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]此謂知本。此謂知之至也。; [hb]此謂物格、此謂知之至也。
+  (no dictionary region found)
+
+=== [2946] 求善賈而沽諸  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]子貢曰、有美玉於斯。韞匵而藏諸。求善賈而沽諸。子曰、沽之哉、沽之哉。我待賈者也。; [hb]子貢曰、有美玉於斯。韞匵而藏諸。求善賈而沽諸。子曰、沽之哉、沽之哉。我待賈者也
+  (no dictionary region found)
+
+=== [2947] 汎愛衆而親仁  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]子曰、弟子入則孝、出則弟、謹而信、汎愛衆而親仁、行有餘力、則以學文。; [hb]子曰、弟子入則孝、出則弟、謹而信、汎愛衆而親仁、行有餘力、則以學文。
+  (no dictionary region found)
+
+=== [2948] 沽酒市脯不食  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]。肉雖多、不使勝食氣。唯酒無量、不及亂。沽酒市脯不食。不撤薑食、不多食。祭於公不; [hb]唯酒無量、不及亂。沽酒市脯不食。
+  (no dictionary region found)
+
+=== [2949] 焉能繫而不食  freq=2 h=2 k=0 len=6 status=HTTP404 bytes=0
+hbcorpus: [hb]不磷。不曰白乎、涅而不緇。吾豈匏瓜也哉。焉能繫而不食。; [hb]子曰、然。有是言也。不曰堅乎、磨而不磷。不曰白乎、涅而不緇。吾豈匏瓜也哉。焉能繫
+  (no dictionary region found)
