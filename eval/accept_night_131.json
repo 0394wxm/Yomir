@@ -1,23 +1,22 @@
 {
   "night": 131,
-  "verdict": "FAIL",
-  "checked_at": "2026-12-01T19:24:01",
-  "elapsed_sec": 47.3,
+  "verdict": "PASS",
+  "checked_at": "2026-12-01T19:35:43",
+  "elapsed_sec": 51.8,
   "n_checks": 7,
-  "n_fail": 1,
+  "n_fail": 0,
   "n_skip": 0,
   "checks": [
     {
       "name": "repo_clean",
       "title": "git 工作区干净",
-      "status": "fail",
+      "status": "pass",
       "notes": [
-        "已跟踪文件有未提交改动：1 个",
+        "已跟踪文件无改动",
         "未跟踪：eval/merge61_pytest_start.txt, eval/merge62_facts.txt, eval/merge62_pytest_master.txt, eval/merge64_pytest_master.txt, eval/night113_pytest_start.txt, eval/night114_accept_final.txt, eval/night114_accept_trial.txt, eval/night114_eval_4000.txt, eval/night114_eval_8165.txt, eval/night114_merge_run.txt"
       ],
       "detail": {
         "changed": [
-          " M tools/accept_night.py",
           "?? eval/merge61_pytest_start.txt",
           "?? eval/merge62_facts.txt",
           "?? eval/merge62_pytest_master.txt",
@@ -521,6 +520,7 @@
           "?? eval/night130_tool_backup/",
           "?? eval/night130_wrapup_commit.txt",
           "?? eval/night130_wrapup_msg.txt",
+          "?? eval/night131_accept_final.txt",
           "?? eval/night131_hb_msg.txt",
           "?? eval/night131_read_n129.txt",
           "?? eval/night131_read_n130.txt",
@@ -1078,9 +1078,7 @@
           "?? eval/ocr_samples/gt36_view/",
           "?? eval/ocr_samples/hr_test.jpg"
         ],
-        "tracked_changes": [
-          " M tools/accept_night.py"
-        ],
+        "tracked_changes": [],
         "untracked": [
           "?? eval/merge61_pytest_start.txt",
           "?? eval/merge62_facts.txt",
@@ -1585,6 +1583,7 @@
           "?? eval/night130_tool_backup/",
           "?? eval/night130_wrapup_commit.txt",
           "?? eval/night130_wrapup_msg.txt",
+          "?? eval/night131_accept_final.txt",
           "?? eval/night131_hb_msg.txt",
           "?? eval/night131_read_n129.txt",
           "?? eval/night131_read_n130.txt",
@@ -2141,9 +2140,6 @@
           "?? eval/ocr_samples/gt36_probe.png",
           "?? eval/ocr_samples/gt36_view/",
           "?? eval/ocr_samples/hr_test.jpg"
-        ],
-        "files": [
-          " M tools/accept_night.py"
         ]
       }
     },
@@ -2152,16 +2148,16 @@
       "title": "tests 全量通过",
       "status": "pass",
       "notes": [
-        "589 passed = 589 collected（24.6s，收集 10.3s）"
+        "589 passed = 589 collected（26.3s，收集 10.8s）"
       ],
       "detail": {
         "collected": 589,
-        "collect_sec": 10.3,
-        "elapsed_sec": 24.6,
+        "collect_sec": 10.8,
+        "elapsed_sec": 26.3,
         "tail": [
           "........................................................................ [ 97%]",
           ".............                                                            [100%]",
-          "589 passed in 21.52s"
+          "589 passed in 23.12s"
         ],
         "passed": 589
       }
@@ -5746,15 +5742,15 @@
       "title": "单句训读耗时在包络内",
       "status": "pass",
       "notes": [
-        "短句中位 10ms（包络 3000ms）"
+        "短句中位 11ms（包络 3000ms）"
       ],
       "detail": {
         "ms": [
-          15.0,
-          7.0,
-          10.0
+          11.0,
+          18.0,
+          6.0
         ],
-        "median_ms": 10.0,
+        "median_ms": 11.0,
         "limit_ms": 3000.0
       }
     },
