@@ -1,0 +1,360 @@
+{
+ "start": 2200,
+ "note": "N129 batch rank 2200-2249: 1 in (noun 1/proper 0/verb 0/modifier 0/function 0) / 49 out",
+ "decisions": [
+  {
+   "word": "故無敗",
+   "rank": 2200,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "故退之",
+   "rank": 2201,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "故進之",
+   "rank": 2202,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "敗歩騎",
+   "rank": 2203,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "敢問死",
+   "rank": 2204,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "斯可矣",
+   "rank": 2205,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "斯爲美",
+   "rank": 2206,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "方亦勝",
+   "rank": 2207,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "既來之",
+   "rank": 2208,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "既得之",
+   "rank": 2209,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "明賞罰",
+   "rank": 2210,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "有以也",
+   "rank": 2211,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "未可也",
+   "rank": 2212,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "未知生",
+   "rank": 2213,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "東郷坐",
+   "rank": 2214,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "此三者",
+   "rank": 2215,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "此四者",
+   "rank": 2216,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "武経本",
+   "rank": 2217,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "毎事問",
+   "rank": 2218,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "求也問",
+   "rank": 2219,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "求也退",
+   "rank": 2220,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "沽之哉",
+   "rank": 2221,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "浴乎沂",
+   "rank": 2222,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "漁雷澤",
+   "rank": 2223,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "焉得仁",
+   "rank": 2224,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "焉用殺",
+   "rank": 2225,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "焉知死",
+   "rank": 2226,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "無小大",
+   "rank": 2227,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "無敢慢",
+   "rank": 2228,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "無施勞",
+   "rank": 2229,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "爲孔丘",
+   "rank": 2230,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "狡兔死",
+   "rank": 2231,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "由也問",
+   "rank": 2232,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "畜馬乘",
+   "rank": 2233,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "異体字",
+   "rank": 2234,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "いたいじ",
+   "meaning": "標準の字体と異なるが意味・発音が同じで通用する漢字。",
+   "dict_evidence": "weblio デジタル大辞泉；いたい‐じ【異体字】；読み方：いたいじ（cand_2234_異体字.txt）",
+   "corpus_evidence": "golden_8165 2行（白文）。例 shiba03-6「、『直解』に従い改めた。「凢」は「凡」の異体字。凡戰間遠觀邇、因時因財。貴信惡疑。凡（およ）そ戦（たたか）いは遠（とお）」"
+  },
+  {
+   "word": "當其無",
+   "rank": 2235,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（X+有/無 構文断片）"
+  },
+  {
+   "word": "當是時",
+   "rank": 2236,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "穰苴曰",
+   "rank": 2237,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "繼絶世",
+   "rank": 2238,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "而令行",
+   "rank": 2239,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "膏之下",
+   "rank": 2240,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "臣愚謂",
+   "rank": 2241,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "與之庾",
+   "rank": 2242,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "與之釜",
+   "rank": 2243,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "與若芧",
+   "rank": 2244,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "興滅國",
+   "rank": 2245,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "苟有過",
+   "rank": 2246,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "莫春者",
+   "rank": 2247,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "莫能興",
+   "rank": 2248,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "莫能行",
+   "rank": 2249,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  }
+ ]
+}

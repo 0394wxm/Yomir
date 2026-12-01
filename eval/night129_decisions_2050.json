@@ -1,0 +1,392 @@
+{
+ "start": 2050,
+ "note": "N129 batch rank 2050-2099: 9 in (noun 8/proper 1/verb 0/modifier 0/function 0) / 41 out",
+ "decisions": [
+  {
+   "word": "什長",
+   "rank": 2050,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "信乎",
+   "rank": 2051,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "入曰",
+   "rank": 2052,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "八曰",
+   "rank": 2053,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "兵革",
+   "rank": 2054,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "へいかく",
+   "meaning": "戦争のための武器と甲冑。戦争。たたかい。",
+   "dict_evidence": "weblio デジタル大辞泉；へい‐かく【兵革】；読み方：へいかく（cand_2054_兵革.txt）",
+   "corpus_evidence": "golden_8165 2行（白文）。例 rikutou18-8「奮威四人、主擇才力、論兵革、風馳電掣、不知所由。奮（ふん）威（い）四（よ）人（にん）、才力（さいりき）を択（えら）び、兵」"
+  },
+  {
+   "word": "出曰",
+   "rank": 2055,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "勢也",
+   "rank": 2056,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "十曰",
+   "rank": 2057,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "命也",
+   "rank": 2058,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "問政",
+   "rank": 2059,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "問知",
+   "rank": 2060,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "回也",
+   "rank": 2061,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "国内",
+   "rank": 2062,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "こくない",
+   "meaning": "国の中。その国の内側。",
+   "dict_evidence": "weblio weblio デジタル大辞泉 くぬち【▽国▽内】＝国の内・こくない。こくだい【国内】⇒こくない（cand_2062_国内.txt）（cand_2062_国内.txt）",
+   "corpus_evidence": "golden_8165 2行（白文）。例 utsuryo03-8「令（れい）を出（いだ）して、信（しん）、国内（こくない）に行（おこな）わる、と。民（たみ）、以（もっ）て敵（てき）に勝（」"
+  },
+  {
+   "word": "国容",
+   "rank": 2063,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "外内",
+   "rank": 2064,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "未許可専門辞典のみ（隠語大辞典＝建具义）＋名字辞典＝语料「外と内」义で対位せず"
+  },
+  {
+   "word": "大哉",
+   "rank": 2065,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "威武",
+   "rank": 2066,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "いぶ",
+   "meaning": "威力と武力。勢いが盛んで強く勇ましいこと。",
+   "dict_evidence": "weblio デジタル大辞泉；い‐ぶ〔ヰ‐〕【威武】；読み方：いぶ（cand_2066_威武.txt）",
+   "corpus_evidence": "golden_8165 2行（白文）。例 rikutou18-11「み）るを主（つかさど）る。爪牙五人、主揚威武、激勵三軍、使冒難攻鋭、無所疑慮。爪（そう）牙（が）五（ご）人（にん）、威武」"
+  },
+  {
+   "word": "安平",
+   "rank": 2067,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "sense-mismatch（dict あんぺい＝安らかで穏やか义・语料＝斉の城名安平义で対位せず）"
+  },
+  {
+   "word": "將者",
+   "rank": 2068,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "嶽曰",
+   "rank": 2069,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "已而",
+   "rank": 2070,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "底本",
+   "rank": 2071,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "ていほん",
+   "meaning": "校訂・翻訳などのよりどころとする本。原本。",
+   "dict_evidence": "weblio デジタル大辞泉；そこ‐ほん【底本】；読み方：そこほん（cand_2071_底本.txt）",
+   "corpus_evidence": "golden_8165 2行（白文）。例 shiba03-6「）れを戦権（せんけん）と謂（い）う。凡…底本および『武経本』では「凢」に作るが、『直解』に従い改めた。「凢」は「凡」の異」"
+  },
+  {
+   "word": "必偃",
+   "rank": 2072,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "忠矣",
+   "rank": 2073,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "怨乎",
+   "rank": 2074,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "悲夫",
+   "rank": 2075,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "愛人",
+   "rank": 2076,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "sense-mismatch（dict あいじん＝情交の関係にある人义・语料＝論語「樊遲問仁。子曰、愛人」义で対位せず）"
+  },
+  {
+   "word": "拖紳",
+   "rank": 2077,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "故藝",
+   "rank": 2078,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "易曰",
+   "rank": 2079,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "書云",
+   "rank": 2080,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "有罪",
+   "rank": 2081,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "ゆうざい",
+   "meaning": "罪のあること。（⇔無罪）",
+   "dict_evidence": "weblio デジタル大辞泉；ゆう‐ざい〔イウ‐〕【有罪】；読み方：ゆうざい（cand_2081_有罪.txt）",
+   "corpus_evidence": "golden_8165 2行（白文）。例 shiba01-11「彰明有罪、乃告于皇天上帝、日月星辰、禱于后土、四海神祇、山川冢社、乃造于先王。有罪（ゆうざい）を彰（しょう）明（めい）し」"
+  },
+  {
+   "word": "未知",
+   "rank": 2082,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "みち",
+   "meaning": "まだ知らないこと。まだ知られていないこと。",
+   "dict_evidence": "weblio デジタル大辞泉；み‐ち【未知】；読み方：みち（cand_2082_未知.txt）",
+   "corpus_evidence": "golden_8165 2行（白文）。例 rongo0518-1「令尹。何如。子曰、忠矣。曰、仁矣乎。曰、未知。焉得仁。崔子弑齊君。陳文子有馬十乘。棄而違之、至於他邦。則曰、猶吾大夫崔子」"
+  },
+  {
+   "word": "歴山",
+   "rank": 2083,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "proper",
+   "reading": "れきざん",
+   "meaning": "中国山東省済南の南方の山。舜が耕作したと伝える。千仏山。",
+   "dict_evidence": "weblio デジタル大辞泉；れき‐ざん【歴山】；読み方：れきざん（cand_2083_歴山.txt）",
+   "corpus_evidence": "golden_8165 2行（白文）。例 shiki001e-4「しゅう）の人（ひと）なり。舜（しゅん）、歴山（れきざん）に耕（たがや）し、雷沢（らいたく）に漁（ぎょ）し、河（か）浜（ひ」"
+  },
+  {
+   "word": "毋固",
+   "rank": 2084,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X+毋 構文断片）"
+  },
+  {
+   "word": "毋必",
+   "rank": 2085,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X+毋 構文断片）"
+  },
+  {
+   "word": "毋意",
+   "rank": 2086,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X+毋 構文断片）"
+  },
+  {
+   "word": "毋我",
+   "rank": 2087,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X+毋 構文断片）"
+  },
+  {
+   "word": "母嚚",
+   "rank": 2088,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "無執",
+   "rank": 2089,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "むしゅう",
+   "meaning": "「無着」に同じ。執着しないこと。",
+   "dict_evidence": "weblio デジタル大辞泉；む‐しゅう〔‐シフ〕【無執】；読み方：むしゅう（cand_2089_無執.txt）",
+   "corpus_evidence": "golden_8165 2行（白文）。例 owariwotsu-1「是以聖人、無□、故無敗。無執、故無失。」（□＝U+7232 哨兵置换・U+7232 字形防护）双読み確認済・CE 自動（kkd/hb サンプル）"
+  },
+  {
+   "word": "無爲",
+   "rank": 2090,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "U+7232 字形防护（生成文非含有＝blob 4 字守恒）＝大辞泉 ぶい【無為】条目実在も语料字形に U+7232 を含むため収録不可（将来拍板項：爲 エスケープ収録の可否）双読み確認済・CE 自動（kkd/hb サンプル）"
+  },
+  {
+   "word": "甚矣",
+   "rank": 2091,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "田氏",
+   "rank": 2092,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "Wikipedia のみ（田姓义・国語辞書条目なし）"
+  },
+  {
+   "word": "由也",
+   "rank": 2093,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "當斬",
+   "rank": 2094,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "白刃",
+   "rank": 2095,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "はくじん",
+   "meaning": "鞘から抜いた刀。抜き身。",
+   "dict_evidence": "weblio デジタル大辞泉；しら‐は【白刃】；読み方：しらは（cand_2095_白刃.txt）",
+   "corpus_evidence": "golden_8165 2行（白文）。例 rikutou26-5「上戰無與戰。故爭勝於白刃之前者、非良將也。設備於已失之後者、非上聖也。智與衆同、非國師也、技與衆同、非國工也。上（じょう」"
+  },
+  {
+   "word": "皆曰",
+   "rank": 2096,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "直解",
+   "rank": 2097,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "機械区のみ（Weblio日本語例文用例辞書・武経直解の书名义）"
+  },
+  {
+   "word": "知人",
+   "rank": 2098,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "sense-mismatch（dict しりゅうと＝知り合い义・语料＝論語「子曰、知人」＝人を知る义で対位せず）"
+  },
+  {
+   "word": "答曰",
+   "rank": 2099,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  }
+ ]
+}

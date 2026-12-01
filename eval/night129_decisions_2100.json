@@ -1,0 +1,364 @@
+{
+ "start": 2100,
+ "note": "N129 batch rank 2100-2149: 2 in (noun 2/proper 0/verb 0/modifier 0/function 0) / 48 out",
+ "decisions": [
+  {
+   "word": "累世",
+   "rank": 2100,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "るいせい",
+   "meaning": "世を重ねること。累代。",
+   "dict_evidence": "weblio デジタル大辞泉；るい‐せい【累世】；読み方：るいせい（cand_2100_累世.txt）",
+   "corpus_evidence": "golden_8165 2行（白文）。例 rikutou14-3「其（そ）の生（せい）を安（やす）んぜず、累世（るいせい）休（やす）まず。之（これ）を命（なづ）けて大失（たいしつ）と曰（」"
+  },
+  {
+   "word": "聞禮",
+   "rank": 2101,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "聞詩",
+   "rank": 2102,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "聽訟",
+   "rank": 2103,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "足乎",
+   "rank": 2104,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "軽足",
+   "rank": 2105,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "険難",
+   "rank": 2106,
+   "freq": 2,
+   "verdict": "include",
+   "cat": "noun",
+   "reading": "けんなん",
+   "meaning": "険しく難しいこと。危険で困難な所。",
+   "dict_evidence": "weblio デジタル大辞泉；けん‐のん【剣×呑／険▽難】；読み方：けんのん（cand_2106_険難.txt）",
+   "corpus_evidence": "golden_8165 2行（白文）。例 sanryaku01-16「川（さんせん）を図（はか）り、能（よ）く険難（けんなん）を表（あらわ）し、能（よ）く軍権（ぐんけん）を制（せい）す、と。」"
+  },
+  {
+   "word": "隘塞",
+   "rank": 2107,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "雷沢",
+   "rank": 2108,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "Wikipedia のみ（雷沢の神义・国語辞書条目なし）"
+  },
+  {
+   "word": "非彲",
+   "rank": 2109,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "非羆",
+   "rank": 2110,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "非虎",
+   "rank": 2111,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "馳騖",
+   "rank": 2112,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "一曰仁",
+   "rank": 2113,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "一瓢飮",
+   "rank": 2114,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "一簞食",
+   "rank": 2115,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（数え構文）"
+  },
+  {
+   "word": "上好禮",
+   "rank": 2116,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不及亂",
+   "rank": 2117,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不多也",
+   "rank": 2118,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不知也",
+   "rank": 2119,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不貳過",
+   "rank": 2120,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "不遷怒",
+   "rank": 2121,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "丘也幸",
+   "rank": 2122,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "丘也聞",
+   "rank": 2123,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "乗肥馬",
+   "rank": 2124,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "仁矣乎",
+   "rank": 2125,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "今女畫",
+   "rank": 2126,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "以奇勝",
+   "rank": 2127,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "何傷乎",
+   "rank": 2128,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "佞人殆",
+   "rank": 2129,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "便便言",
+   "rank": 2130,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "先人至",
+   "rank": 2131,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "入太廟",
+   "rank": 2132,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "公則説",
+   "rank": 2133,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "兵法曰",
+   "rank": 2134,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "其人曰",
+   "rank": 2135,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "其嚴乎",
+   "rank": 2136,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "其父曰",
+   "rank": 2137,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "出則弟",
+   "rank": 2138,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "則安之",
+   "rank": 2139,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "十一曰",
+   "rank": 2140,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "十二曰",
+   "rank": 2141,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（N79 型 X曰 呼称部）"
+  },
+  {
+   "word": "卑宮室",
+   "rank": 2142,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "又何怨",
+   "rank": 2143,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "叔齊與",
+   "rank": 2144,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "可妻也",
+   "rank": 2145,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "名不正",
+   "rank": 2146,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "君命召",
+   "rank": 2147,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "君視之",
+   "rank": 2148,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  },
+  {
+   "word": "君賜生",
+   "rank": 2149,
+   "freq": 2,
+   "verdict": "exclude",
+   "exclude_reason": "404（構文断片・辞書不載）"
+  }
+ ]
+}
