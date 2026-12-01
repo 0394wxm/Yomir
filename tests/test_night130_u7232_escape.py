@@ -172,3 +172,22 @@ def test_n132_mui_u7232_registered():
     assert raw.count(G_BYTES) == 0
     hits = find_in_lexicon2("是以聖人、無" + G + "、故無敗。", max_hits=5)
     assert any(h["word"] == word for h in hits)
+
+
+def test_n132_intermediate_tools_u7232_escape():
+    """N132 Step ④: 中間文件工具（night129_weblio / compact / digest / night130_judge_gen）转义化验证。
+    工具源码无 U+7232 实字形字节，输出替换规则保证落盘转义。"""
+    tools = [
+        "tools/night129_weblio.py",
+        "tools/night129_compact.py",
+        "tools/night129_digest.py",
+        "tools/night130_judge_gen.py",
+    ]
+    for rel in tools:
+        path = os.path.join(ROOT, rel)
+        raw = open(path, "rb").read()
+        assert raw.count(G_BYTES) == 0, f"{rel} contains raw U+7232 UTF-8 bytes"
+        m = _load(os.path.basename(rel).replace(".py", "_mod"), path)
+        assert hasattr(m, "U7232") and hasattr(m, "U7232_ESC")
+        assert m.U7232 == G and m.U7232_ESC == ESC
+

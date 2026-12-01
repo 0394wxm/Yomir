@@ -44,6 +44,8 @@ UA = {
 }
 
 MAXTEXT = 4000  # 条目区截断（N74/N80/N89 と同じ）
+U7232 = "\u7232"
+U7232_ESC = chr(92) + "u7232"
 
 
 class Visible(HTMLParser):
@@ -156,10 +158,12 @@ def main():
                 n_skip += 1
                 continue
         status, final_url, nbytes, region = fetch_one(w)
+        content = ("# URL %s\n# rank %d word %s freq %d\n# status %s bytes=%d\n\n"
+                   % (final_url, rank, w, c.get("freq", 0), status, nbytes))
+        content += (region[:MAXTEXT] if region else "(no region)")
+        content = content.replace(U7232, U7232_ESC)
         with open(path, "w", encoding="utf-8") as f:
-            f.write("# URL %s\n# rank %d word %s freq %d\n# status %s bytes=%d\n\n"
-                    % (final_url, rank, w, c.get("freq", 0), status, nbytes))
-            f.write(region[:MAXTEXT] if region else "(no region)")
+            f.write(content)
         n_done += 1
         if n_done % 10 == 0:
             print("fetched %d (rank %d, ok=%s, status=%s)" % (n_done, rank, status == "OK", status),

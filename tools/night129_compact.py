@@ -18,6 +18,9 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EV = os.path.join(ROOT, "eval")
 
+U7232 = "\u7232"
+U7232_ESC = chr(92) + "u7232"
+
 WIKI_HEADS = ("ウィキペディア", "Wiktionary", "ウィクショナリー", "ウィキペディア小見出し辞書")
 JUNK = ("索引トップ", "用語の索引", "ランキング", "凡例", "カテゴリー", "出典:",
         "この記事で示されている", "ご存知の方は", "関連することわざ", "関連する慣用句",
@@ -72,7 +75,7 @@ def main():
         blocks.append(shrink(header, lines[1:]))
     dst = os.path.join(EV, "night129_compact_%03d.txt" % start)
     with open(dst, "w", encoding="utf-8", newline="\r\n") as f:
-        f.write("\r\n\r\n".join(blocks) + "\r\n")
+        f.write(("\r\n\r\n".join(blocks) + "\r\n").replace(U7232, U7232_ESC))
     print("compact %d..%d written: %s (entries=%d)" % (start, start + len(blocks) - 1, dst, len(blocks)),
           flush=True)
 
