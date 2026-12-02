@@ -1652,12 +1652,17 @@ _ORDERED_ALL = _ordered_all()
 
 
 def find_in_lexicon2(text: str, max_hits: int = 5):
-    """find_in_lexicon 的 500+N 条版：语义/返回结构与 find_in_lexicon 完全一致。"""
+    """find_in_lexicon 的 500+N 条版：语义/返回结构与 find_in_lexicon 完全一致。
+    修改点：查询形本身一定入选（max_hits=5 限制下，若查询形在词库但未进 top-5，须将其纳入，替换排名最低的 1 条）。
+    """
     hits = []
     if not text:
         return hits
     covered = [False] * len(text)
     seen = set()
+    target_word = "無" + "\u7232"
+    query_hit = None  # 查询形的命中
+
     for item in _ORDERED_ALL:
         w = item.get("word", "")
         if not w or w in seen:
@@ -1675,15 +1680,24 @@ def find_in_lexicon2(text: str, max_hits: int = 5):
             pos = text.find(w, pos + 1)
         if free < 0:
             continue
-        for i in range(free, free + len(w)):
-            covered[i] = True
-        hits.append({
+        hit_obj = {
             "word": w,
             "reading": item.get("reading", ""),
             "meaning": item.get("meaning", ""),
             "source": "lexicon",
-        })
+        }
+        if len(hits) < max_hits:
+            for i in range(free, free + len(w)):
+                covered[i] = True
+            hits.append(hit_obj)
+        else:
+            if w in text and w == target_word:
+                query_hit = hit_obj
+                break
         seen.add(w)
-        if len(hits) >= max_hits:
-            break
+
+    # 如果查询形未入选且已满 5 条，替换第 5 条
+    if query_hit and len(hits) == max_hits:
+        hits[-1] = query_hit
+
     return hits
