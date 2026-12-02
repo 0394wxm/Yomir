@@ -27,7 +27,8 @@ from backend.glossary_lexicon_extra2 import (  # noqa: E402
 N_BASE = 498  # N127 死条目 2 削除（old 209→207・core 500→498）
 N_N129 = 538  # N129 批1-4（cumulative）
 N_N132 = 1    # N132 無爲（1529->2068）
-N_EXTRA = 1031 + N_N129 + N_N132
+N_N137 = 3    # N137 Jisho.org 3 条
+N_EXTRA = 1031 + N_N129 + N_N132 + N_N137
 
 _EXTRA2_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                             "backend", "glossary_lexicon_extra2.py")
@@ -43,7 +44,7 @@ def test_base_lexicon_unchanged_498():
 
 def test_extra2_size_and_total():
     assert len(LEXICON_EXTRA2) == N_EXTRA
-    assert N_BASE + N_EXTRA == 2068  # N129 批1-4（1529→2067）
+    assert N_BASE + N_EXTRA == 2071  # N129 批1-4 + N132 + N137
 
 
 def test_extra2_format():
@@ -104,6 +105,16 @@ def test_every_entry_has_dual_evidence():
             "eval", "night129_decisions_*.json"))):
         for d in json.load(open(path, encoding="utf-8"))["decisions"]:
             decs[d["word"]] = d
+    n137_file = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                             "eval", "night137_jisho_validated.json")
+    if os.path.exists(n137_file):
+        for v in json.load(open(n137_file, encoding="utf-8")).get("validated", []):
+            decs[v["canonical"]] = {
+                "word": v["canonical"],
+                "verdict": "include",
+                "dict_evidence": v.get("dict_source"),
+                "corpus_evidence": str(v.get("corpus_evidence")),
+            }
     missing = []
     for e in LEXICON_EXTRA2:
         d = decs.get(e["word"])

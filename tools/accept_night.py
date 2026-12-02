@@ -101,6 +101,7 @@ NIGHT_ARTIFACTS = {
     134: ["night122_results_4000.json"],   # N134 合并夜：N132 無爲・U+7232 follow-up＋N133 README 余項を --no-ff 順次合流（归档源维持 night122・golden 4000/8165 diff 0・pytest 591）
     135: ["night122_results_4000.json"],   # N135 README ルールチェーン行：N129/N130 二区 burn 与 U+7232 机制、N132 三项展开（归档源 night122）
     136: ["night122_results_4000.json"],   # N136 合并夜：night135-rule-chain-expand（README ルールチェーン行 N129/N130/N132 展開）を --no-ff 合流（归档源维持 night122・golden 4000/8165 diff 0・pytest 591・verify 28/28・词库 2068）
+    137: ["night122_results_4000.json"],   # N137 辞書源扩展 (Jisho.org) 集成与双证据成语注册（归档源维持 night122・golden 4000/8165 diff 0・pytest 596・verify 28/28・词库 2071）
     22: ["night22_results_full.json"],
     23: ["night23_results_rongo.json"],
     26: ["night26_results_full.json"],
