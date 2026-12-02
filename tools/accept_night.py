@@ -99,6 +99,7 @@ NIGHT_ARTIFACTS = {
     132: ["night122_results_4000.json"],   # N132 実施夜：無爲登録（rank 2090・U+7232 转义登记・词库 2068）＋無執哨兵復原（rank 2089・□→\u7232转义）＋中間文件转义化（tools/night129_weblio/compact/digest）＋README 更新（591 passed/2068 語/verify 28/28・归档源维持 night122＝N112/N114/N117/N120/N123/N125/N127/N128/N130/N131 先例）
     133: ["night122_results_4000.json"],   # N133 実施夜：README 余項（数字見出し 2026-12-02・ルールチェーン N129/N130/N132 補完・既知 2067→2068）验收
     134: ["night122_results_4000.json"],   # N134 合并夜：N132 無爲・U+7232 follow-up＋N133 README 余項を --no-ff 順次合流（归档源维持 night122・golden 4000/8165 diff 0・pytest 591）
+    135: ["night122_results_4000.json"],   # N135 README ルールチェーン行：N129/N130 二区 burn 与 U+7232 机制、N132 三项展开（归档源 night122）
     22: ["night22_results_full.json"],
     23: ["night23_results_rongo.json"],
     26: ["night26_results_full.json"],
