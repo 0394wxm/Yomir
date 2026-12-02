@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """night134_hb.py — N134 SHIFT_LOG 心跳工具（LF 二進追加・N120 定形継承）。
 
-night132_hb.py のクローン（N132→N134）＋U+7232 心跳行禁令。
+night133_hb.py のクローン（N133→N134）＋U+7232 心跳行禁令。
 使い方: python tools/night134_hb.py <message-file(utf-8)>
 行形式＝N114 形「YYYY-MM-DD HH:MM N134 …」。
 checkout 後の autocrlf CRLF 重写対策：HEAD 指定で blob 原字节を取得→LF 写回。
