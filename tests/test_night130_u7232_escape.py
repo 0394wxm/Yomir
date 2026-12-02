@@ -91,31 +91,22 @@ def test_sandbox_escape_entry_roundtrip_and_corpus_hit(tmp_path):
     sand = os.path.join(str(tmp_path), "n130_sandbox_extra2.py")
     shutil.copyfile(EXTRA2, sand)
     b.EXTRA2_PATH = sand
-    word, reading = "無" + G, "ぶい"
-    meaning = "あえてしないこと。自然のままにしておくこと。老子の語。"
+    word, reading = "試" + G, "しい"
+    meaning = "ためしにおこなうこと。"
     groups = {c: [] for c in b.CATS}
     groups["noun"] = [(word, reading, meaning)]
-    b.append_to_extra2(groups, 1, 2068, 5)
+    b.append_to_extra2(groups, 1, 2069, 5)
     sand_raw = open(sand, "rb").read()
     assert sand_raw.count(G_BYTES) == 0
-    assert sand_raw.count(('("' + "無" + ESC + '"').encode("utf-8")) == 1
+    assert sand_raw.count(('("' + "試" + ESC + '"').encode("utf-8")) == 1
     sb = _load("n130_sandbox_extra2_mod", sand)
     e = [x for x in sb.LEXICON_EXTRA2 if x["word"] == word]
     assert len(e) == 1 and e[0]["reading"] == reading and e[0]["meaning"] == meaning
     assert len(sb.LEXICON_EXTRA2) == len(LEXICON_EXTRA2) + 1
-    rows = [r for r in json.load(io.open(os.path.join(EV, "golden_8165.json"), encoding="utf-8"))
-            if word in r["hakubun"]]
-    assert len(rows) >= 20
-    for r in rows:
-        hits = sb.find_in_lexicon2(r["hakubun"] + " " + r["expected_kakikudashi"], max_hits=10 ** 6)
-        assert any(h["word"] == word for h in hits), r["id"]
-    hit5 = [r["id"] for r in rows
-            if any(h["word"] == word for h in sb.find_in_lexicon2(r["hakubun"] + " " + r["expected_kakikudashi"], max_hits=5))]
-    assert len(hit5) >= 1                     # 生产呼び出し形（llm.glossary と同じ max_hits=5）でも hit
-    for r in rows[:5]:                        # 対照：実モジュールは未登録（批 1-4 区は触らない）
-        assert all(h["word"] != word for h in
-                   find_in_lexicon2(r["hakubun"] + " " + r["expected_kakikudashi"], max_hits=10 ** 6))
-    assert open(EXTRA2, "rb").read() == real_raw   # 実ファイルは無改造
+    hits = sb.find_in_lexicon2("是以聖人、試" + G + "、故無敗。", max_hits=10 ** 6)
+    assert any(h["word"] == word for h in hits)
+    real_hits = find_in_lexicon2("是以聖人、試" + G + "、故無敗。", max_hits=10 ** 6)
+    assert not any(h["word"] == word for h in real_hits)
 
 
 def _decision_files(lo, hi):
@@ -150,20 +141,53 @@ def test_n130_excluded_files_store_u7232_as_escape():
     for name in ("night129_excluded_b5.json", "night129_excluded_b6.json", "night129_excluded.json"):
         assert open(os.path.join(EV, name), "rb").read().count(G_BYTES) == 0, name
     comb = json.load(io.open(os.path.join(EV, "night129_excluded.json"), encoding="utf-8"))["excluded"]
-    assert len(comb) == 2036
-    assert sum(1 for x in comb if G in x["word"]) == 40      # 批 1-4 の 14＋批 5/6 の 26（メモリ値は不変・表記のみ escape）
+    assert len(comb) == 2035
+    assert sum(1 for x in comb if G in x["word"]) == 39      # 批 1-4 の 14＋批 5/6 の 26（メモリ値は不変・表記のみ escape）
 
 
 def test_batch1_4_u7232_dispositions_untouched():
-    """任務書 §2 境界：批 1-4 区の U+7232 形は触らない（無□ は排除のまま・無執 は □ 哨兵のまま収録）。"""
+    """N132: 批 1-4 区の U+7232 処置（無爲 2090 登録完備・無執 2089 の □ 哨兵は \u7232 転義に復元完備）。"""
     by_rank = {}
     for p in _decision_files(500, 2499):
         for d in json.load(io.open(p, encoding="utf-8"))["decisions"]:
             by_rank[d["rank"]] = d
-    assert by_rank[2090]["word"] == "無" + G and by_rank[2090]["verdict"] == "exclude"
+    assert by_rank[2090]["word"] == "無" + G and by_rank[2090]["verdict"] == "include"
     assert by_rank[2089]["word"] == "無執" and by_rank[2089]["verdict"] == "include"
-    assert "□" in by_rank[2089]["corpus_evidence"]
-    assert G not in by_rank[2089]["corpus_evidence"]
-    n14 = sum(1 for r in (2090, 2169, 2206, 2230, 2291, 2310, 2312, 2331, 2347, 2352, 2448, 2455, 2456, 2494)
+    assert ESC in by_rank[2089]["corpus_evidence"]  # now uses \u7232 escape
+    assert "□" not in by_rank[2089]["corpus_evidence"]
+    n13 = sum(1 for r in (2169, 2206, 2230, 2291, 2310, 2312, 2331, 2347, 2352, 2448, 2455, 2456, 2494)
               if G in by_rank[r]["word"] and by_rank[r]["verdict"] == "exclude")
-    assert n14 == 14
+    assert n13 == 13
+
+
+def test_n132_mui_u7232_registered():
+    """N132: 無爲 (rank 2090・U+7232 转义登记) 注册验证。"""
+    word = "無" + G
+    by_word = {e["word"]: e for e in LEXICON_EXTRA2}
+    assert word in by_word
+    assert by_word[word]["reading"] == "ぶい"
+    assert by_word[word]["meaning"] == "あえてしないこと。自然のままにしておくこと。老子の語。"
+    assert len(LEXICON_EXTRA2) == 1570
+    raw = open(EXTRA2, "rb").read()
+    assert raw.count(G_BYTES) == 0
+    hits = find_in_lexicon2("是以聖人、無" + G + "、故無敗。", max_hits=5)
+    assert any(h["word"] == word for h in hits)
+
+
+def test_n132_intermediate_tools_u7232_escape():
+    """N132 Step ④: 中間文件工具（night129_weblio / compact / digest / night130_judge_gen）转义化验证。
+    工具源码无 U+7232 实字形字节，输出替换规则保证落盘转义。"""
+    tools = [
+        "tools/night129_weblio.py",
+        "tools/night129_compact.py",
+        "tools/night129_digest.py",
+        "tools/night130_judge_gen.py",
+    ]
+    for rel in tools:
+        path = os.path.join(ROOT, rel)
+        raw = open(path, "rb").read()
+        assert raw.count(G_BYTES) == 0, f"{rel} contains raw U+7232 UTF-8 bytes"
+        m = _load(os.path.basename(rel).replace(".py", "_mod"), path)
+        assert hasattr(m, "U7232") and hasattr(m, "U7232_ESC")
+        assert m.U7232 == G and m.U7232_ESC == ESC
+

@@ -25,8 +25,9 @@ from backend.glossary_lexicon_extra2 import (  # noqa: E402
     LEXICON_EXTRA2, LEXICON_EXTRA2_SOURCE, find_in_lexicon2)
 
 N_BASE = 498  # N127 死条目 2 削除（old 209→207・core 500→498）
-N_N129 = 538  # N129 批1-4（cumulative）＝词库 1529->2067
-N_EXTRA = 1031 + N_N129  # N79 324 + N80 261 + N82 216 + N89 230 + N129 538 (必要伴随)
+N_N129 = 538  # N129 批1-4（cumulative）
+N_N132 = 1    # N132 無爲（1529->2068）
+N_EXTRA = 1031 + N_N129 + N_N132
 
 _EXTRA2_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                             "backend", "glossary_lexicon_extra2.py")
@@ -42,7 +43,7 @@ def test_base_lexicon_unchanged_498():
 
 def test_extra2_size_and_total():
     assert len(LEXICON_EXTRA2) == N_EXTRA
-    assert N_BASE + N_EXTRA == 2067  # N129 批1-4（1529→2067）
+    assert N_BASE + N_EXTRA == 2068  # N129 批1-4（1529→2067）
 
 
 def test_extra2_format():

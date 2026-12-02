@@ -22,6 +22,9 @@ EV = os.path.join(ROOT, "eval")
 CACHE = os.path.join(EV, "night129_dict_cache")
 BASE_RANK = 500
 
+U7232 = "\u7232"
+U7232_ESC = chr(92) + "u7232"
+
 MAX_LINES = 40
 MAX_CHARS = 1400
 
@@ -107,7 +110,7 @@ def main():
             out.append("  (no dictionary region found)")
     path = os.path.join(EV, "night129_digest_%03d.txt" % start)
     with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(out) + "\n")
+        f.write(("\n".join(out) + "\n").replace(U7232, U7232_ESC))
     print("digest %d..%d written: %s (cached=%d)" % (start, start + len(batch) - 1, path, n_cached),
           flush=True)
 

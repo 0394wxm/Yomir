@@ -3,7 +3,7 @@
 
 批 6＝全 74 形が k=0（白文のみ）・freq 2・長 5-8 字の引用句断片。weblio 実測 73 形 HTTP404・
 1 形 OK だが短編小説作品名辞典のみ → dual-evidence gate 不成立＝収録 0／排除 74（词库 2067 維持）。
-批 6 の完了により 2 区（rank 500-3073・2574 形）は全判定済＝収録 538／排除 2036。
+批 6 の完了により 2 区（rank 500-3073・2574 形）は全判定済＝収録 539／排除 2035（N132 無爲 収録）。
 U+7232 実字形は本ソースに書かない（"\u7232" は転義写源）。
 """
 import glob
@@ -63,8 +63,8 @@ def test_b6_nothing_added_to_lexicon():
     by_word = {e["word"] for e in LEXICON_EXTRA2}
     for d in _b6_decisions():
         assert d["word"] not in by_word, d["word"]
-    assert len(LEXICON_EXTRA2) == 1569
-    assert len(_ORDERED_ALL) == 2067
+    assert len(LEXICON_EXTRA2) == 1570
+    assert len(_ORDERED_ALL) == 2068
 
 
 def test_b6_excluded_file():
@@ -120,16 +120,16 @@ def test_b6_judge_input_file():
 
 
 def test_zone2_all_2574_decided():
-    """2 区収尾：rank 500-3073・2574 形の全判定（N129 批 1-4＋N130 批 5/6）＝収録 538／排除 2036・重複 0。"""
+    """2 区収尾：rank 500-3073・2574 形の全判定（N129 批 1-4＋N130 批 5/6）＝収録 539／排除 2035・重複 0。"""
     dec = _decisions(500, 3073)
     words = [d["word"] for d in dec]
     assert len(words) == 2574 and len(set(words)) == 2574
     assert set(words) == {c["word"] for c in _all_cands}
-    assert sum(1 for d in dec if d["verdict"] == "include") == 538
-    assert sum(1 for d in dec if d["verdict"] == "exclude") == 2036
+    assert sum(1 for d in dec if d["verdict"] == "include") == 539
+    assert sum(1 for d in dec if d["verdict"] == "exclude") == 2035
     by_word = {e["word"] for e in LEXICON_EXTRA2}
     assert all(d["word"] in by_word for d in dec if d["verdict"] == "include")
     assert all(d["word"] not in by_word for d in dec if d["verdict"] == "exclude")
     exc = json.load(io.open(os.path.join(EV, "night129_excluded.json"), encoding="utf-8"))["excluded"]
-    assert len(exc) == 2036
+    assert len(exc) == 2035
     assert {x["word"] for x in exc} == {d["word"] for d in dec if d["verdict"] == "exclude"}

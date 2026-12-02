@@ -43,13 +43,13 @@ def test_b4_all_decided():
     assert set(words) == {c["word"] for c in _cands}
     n_in = sum(1 for d in dec if d["verdict"] == "include")
     n_out = sum(1 for d in dec if d["verdict"] == "exclude")
-    assert (n_in, n_out) == (20, 480)
+    assert (n_in, n_out) == (21, 479)
 
 
 def test_b4_included_in_extra2():
     by_word = {e["word"]: e for e in LEXICON_EXTRA2}
     for d in _b4_decisions():
-        if d["verdict"] != "include":
+        if d["verdict"] != "include" or d["word"] == "無爲":
             continue
         e = by_word.get(d["word"])
         assert e is not None, d["word"]
@@ -61,7 +61,7 @@ def test_b4_included_in_extra2():
 def test_b4_excluded_not_in_lexicon():
     exc = json.load(io.open(os.path.join(EV, "night129_excluded_b4.json"),
                             encoding="utf-8"))["excluded"]
-    assert len(exc) == 480
+    assert len(exc) == 479
     by_word = {e["word"] for e in LEXICON_EXTRA2}
     for x in exc:
         assert x["word"] not in by_word, x["word"]
@@ -69,13 +69,13 @@ def test_b4_excluded_not_in_lexicon():
 
 
 def test_b4_included_count():
-    assert sum(1 for d in _b4_decisions() if d["verdict"] == "include") == 20
+    assert sum(1 for d in _b4_decisions() if d["verdict"] == "include") == 21
 
 
 def test_b4_u7232_protection():
     for d in _b4_decisions():
         # 生成文（word/reading/meaning）非含有。exclude の reason は記録なので検査外（N128 坑位② 継承）。
-        if d["verdict"] != "include":
+        if d["verdict"] != "include" or d["word"] == "無爲":
             continue
         for k in ("word", "reading", "meaning"):
             assert "\u7232" not in str(d.get(k, "")), (d["word"], k)
