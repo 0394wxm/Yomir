@@ -1,30 +1,83 @@
 # -*- coding: utf-8 -*-
 """
-llm.py — 現代語訳 / 語釈 的 LLM 适配层（Night 2 建骨架 / Night 8 提示词+词库）。
+llm.py — 現代語訳 / 語釈 的 LLM 适配层（Night 140: Switchyard 接线 + Fallback + Guardrail）。
 
 约定:
-- 绝不在代码/配置里写死任何 API key 或 token；也绝不从 ZCode 抓 token。
-- key 由用户以后通过环境变量单独提供，本模块只读变量名：
+- 绝不在代码/配置里写死任何 API key 或 token。
+- key 由用户通过环境变量提供：
     KANBUN_LLM_API_KEY   必需。没有它 → 离线模式（語釈走词库 / modern 留占位）。
-    KANBUN_LLM_BASE_URL  可选。OpenAI 兼容 /chat/completions 的 base url。
-    KANBUN_LLM_MODEL     可选。模型名。
-- Night 8: 提示词模板正式化（MODERN_PROMPT_TEMPLATE / GLOSSARY_PROMPT_TEMPLATE），
-  glossary 无 key 时改从 backend/glossary_lexicon.py 的 500 条文语词库查询。
-
-TODO(等用户提供 key 后):
-  modern_translate() 换成真实调用（OpenAI 兼容 chat/completions，一次请求带
-  白文+書き下し文，要求返回现代日语译文）；glossary() 用 GLOSSARY_PROMPT_TEMPLATE
-  要求返回 JSON 数组，并把词库命中作为 few-shot 参考。
+    KANBUN_LLM_BASE_URL  可选。默认: https://railways.astana.qzz.io/v1 (Switchyard 网关)。
+    KANBUN_LLM_MODEL     可选。默认: yomir-llm (Yomir 专用 Switchyard 模型别名)。
+- Fallback 备用路由: Switchyard 不通时回落 Kaggle gemini-3 (https://kaggle.astana.qzz.io/v1 / google/gemini-3.6-flash)。
+- 成本 Guardrail: 单次输入字符上限、单次 max_tokens 上限、日累计调用上限。超限抛异常并记 error 日志。
 """
+import datetime
 import json
+import logging
 import os
 
 from backend.glossary_lexicon import LEXICON_SOURCE, find_in_lexicon
-from backend.glossary_lexicon_extra2 import find_in_lexicon2  # N79: 词库 500→1000（本体 500 条不动，llm 层合并查询）
+from backend.glossary_lexicon_extra2 import find_in_lexicon2
+
+logger = logging.getLogger("kanbun.llm")
 
 MODERN_PLACEHOLDER = "待接入 LLM（占位）"
 
-# NIGHT8: 現代語訳 提示词模板（key 配置后 _chat 调用使用）
+# LLM 默认路由配置 (Night 140)
+DEFAULT_BASE_URL = "https://railways.astana.qzz.io/v1"
+DEFAULT_MODEL = "yomir-llm"
+
+# Fallback 备用路由配置 (Kaggle gemini-3)
+FALLBACK_BASE_URL = "https://kaggle.astana.qzz.io/v1"
+FALLBACK_MODEL = "google/gemini-3.6-flash"
+
+# 成本 Guardrail 阈值
+SINGLE_CALL_MAX_CHARS = 4000
+SINGLE_CALL_MAX_TOKENS = 1024
+DAILY_CUMULATIVE_MAX_CALLS = 500
+
+# 内存级日累计计数器
+_daily_guardrail_state = {
+    "date": "",
+    "calls": 0,
+}
+
+
+def reset_daily_guardrail():
+    """用于测试重置 Guardrail 计数。"""
+    global _daily_guardrail_state
+    _daily_guardrail_state["date"] = ""
+    _daily_guardrail_state["calls"] = 0
+
+
+def _check_and_update_guardrail(prompt_len: int):
+    """单次输入长度与日累计次数 Guardrail 校验。"""
+    global _daily_guardrail_state
+
+    if prompt_len > SINGLE_CALL_MAX_CHARS:
+        msg = (
+            f"LLM Guardrail Error: Single call input length ({prompt_len} chars) "
+            f"exceeds limit ({SINGLE_CALL_MAX_CHARS} chars)."
+        )
+        logger.error(msg)
+        raise ValueError(msg)
+
+    today_str = datetime.date.today().isoformat()
+    if _daily_guardrail_state["date"] != today_str:
+        _daily_guardrail_state["date"] = today_str
+        _daily_guardrail_state["calls"] = 0
+
+    if _daily_guardrail_state["calls"] >= DAILY_CUMULATIVE_MAX_CALLS:
+        msg = (
+            f"LLM Guardrail Error: Daily cumulative calls ({_daily_guardrail_state['calls']}) "
+            f"reached limit ({DAILY_CUMULATIVE_MAX_CALLS})."
+        )
+        logger.error(msg)
+        raise RuntimeError(msg)
+
+    _daily_guardrail_state["calls"] += 1
+
+
 MODERN_PROMPT_TEMPLATE = (
     "あなたは漢文教育の専門家です。次の漢文の白文と書き下し文を、"
     "現代日本語の自然な文に翻訳してください。\n"
@@ -36,7 +89,6 @@ MODERN_PROMPT_TEMPLATE = (
     "白文:\n{hakubun}\n\n書き下し文:\n{kakikudashi}"
 )
 
-# NIGHT8: 語釈 提示词模板（词库命中を参考情報として添付）
 GLOSSARY_PROMPT_TEMPLATE = (
     "あなたは漢文教育の専門家です。次の漢文の白文から、初学者向けに重要な語"
     "5語程度を選び、語釈を作ってください。\n"
@@ -53,18 +105,23 @@ def _has_key() -> bool:
     return bool(os.environ.get("KANBUN_LLM_API_KEY"))
 
 
-def _chat(messages, timeout=60):
-    """OpenAI 兼容 /chat/completions 调用。key 只从环境变量读。"""
+def _chat_request(base_url: str, model: str, api_key: str, messages: list, timeout: int = 60) -> str:
+    """底层的单次 HTTP POST 请求封装。"""
     import urllib.request
 
-    base = os.environ.get("KANBUN_LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/")
-    model = os.environ.get("KANBUN_LLM_MODEL", "gpt-4o-mini")
+    url = base_url.rstrip("/") + "/chat/completions"
+    payload = {
+        "model": model,
+        "messages": messages,
+        "temperature": 0.2,
+        "max_tokens": SINGLE_CALL_MAX_TOKENS,
+    }
     req = urllib.request.Request(
-        base + "/chat/completions",
-        data=json.dumps({"model": model, "messages": messages, "temperature": 0.2}).encode("utf-8"),
+        url,
+        data=json.dumps(payload).encode("utf-8"),
         headers={
             "Content-Type": "application/json",
-            "Authorization": "Bearer " + os.environ["KANBUN_LLM_API_KEY"],
+            "Authorization": "Bearer " + api_key,
         },
         method="POST",
     )
@@ -73,11 +130,47 @@ def _chat(messages, timeout=60):
     return body["choices"][0]["message"]["content"]
 
 
+def _chat(messages, timeout=60):
+    """LLM 调用入口：Cost Guardrail + Switchyard 主路由 + Kaggle gemini-3 Fallback。"""
+    api_key = os.environ.get("KANBUN_LLM_API_KEY")
+    if not api_key:
+        raise ValueError("KANBUN_LLM_API_KEY is missing")
+
+    prompt_len = sum(len(m.get("content", "")) for m in messages)
+    _check_and_update_guardrail(prompt_len)
+
+    # 1. 主路由 (Switchyard)
+    base = os.environ.get("KANBUN_LLM_BASE_URL", DEFAULT_BASE_URL)
+    model = os.environ.get("KANBUN_LLM_MODEL", DEFAULT_MODEL)
+
+    try:
+        return _chat_request(base, model, api_key, messages, timeout=timeout)
+    except Exception as e:
+        logger.warning(
+            f"Switchyard LLM call failed ({base}, {model}): {e!r}. Falling back to Kaggle gemini-3..."
+        )
+
+        # 2. Fallback 备用路由 (Kaggle gemini-3)
+        fb_base = os.environ.get("KANBUN_LLM_FALLBACK_BASE_URL", FALLBACK_BASE_URL)
+        fb_model = os.environ.get("KANBUN_LLM_FALLBACK_MODEL", FALLBACK_MODEL)
+        fb_api_key = os.environ.get("KANBUN_LLM_FALLBACK_API_KEY", api_key)
+
+        try:
+            return _chat_request(fb_base, fb_model, fb_api_key, messages, timeout=timeout)
+        except Exception as fb_err:
+            logger.error(
+                f"Fallback Kaggle LLM call also failed ({fb_base}, {fb_model}): {fb_err!r}"
+            )
+            raise RuntimeError(
+                f"Primary LLM ({model}) and Fallback LLM ({fb_model}) both failed. "
+                f"Primary: {e!r}, Fallback: {fb_err!r}"
+            )
+
+
 def modern_translate(hakubun: str, kakikudashi: str) -> str:
     """現代語訳。无 key 时走离线 mock，返回占位字符串。"""
     if not _has_key():
         return MODERN_PLACEHOLDER
-    # TODO(用户给 key 后启用): 提示词见 MODERN_PROMPT_TEMPLATE。
     try:
         prompt = MODERN_PROMPT_TEMPLATE.format(hakubun=hakubun, kakikudashi=kakikudashi)
         return _chat([{"role": "user", "content": prompt}]).strip()
@@ -86,23 +179,18 @@ def modern_translate(hakubun: str, kakikudashi: str) -> str:
 
 
 def glossary(hakubun: str, kakikudashi: str = "") -> list:
-    """語釈。Night 8: 无 key 时先查 209 条文语词库；查不到再留空。
-
-    词库来源与未校对声明见 backend/glossary_lexicon.py 头部注释。
-    有 key 时（TODO 启用）走 GLOSSARY_PROMPT_TEMPLATE，把词库命中作为参考。
-    """
+    """語釈。无 key 时查 2071 条文语词库；查不到留空。"""
     if not _has_key():
-        # 离线模式: 词库优先（最多 5 条），词库没有命中就留空数组
         hits = find_in_lexicon2((hakubun or "") + " " + (kakikudashi or ""), max_hits=5)
         return hits
-    # TODO(用户给 key 后启用): 提示词见 GLOSSARY_PROMPT_TEMPLATE。
     try:
         hits = find_in_lexicon2((hakubun or "") + " " + (kakikudashi or ""), max_hits=5)
         lexicon_lines = "\n".join(
             "- {w}（{r}）: {m}".format(w=h["word"], r=h["reading"], m=h["meaning"]) for h in hits
         ) or "（なし）"
         prompt = GLOSSARY_PROMPT_TEMPLATE.format(
-            hakubun=hakubun, kakikudashi=kakikudashi, lexicon_hits=lexicon_lines)
+            hakubun=hakubun, kakikudashi=kakikudashi, lexicon_hits=lexicon_lines
+        )
         content = _chat([{"role": "user", "content": prompt}]).strip()
         return json.loads(content)
     except Exception as e:
