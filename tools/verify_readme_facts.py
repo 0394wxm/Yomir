@@ -69,6 +69,8 @@ _L_GATAME = [e for e in L_KANA_TO_KANJI if e[0] == "がため"][0]
 _M_GOTOKU = [e for e in M_KANA_TO_KANJI if e[0] == "何のごとく"][0]
 _GUARD_NEEDLE = ("N107 で guard 変体字拡張（Rule L がため guard %s・Rule M 何のごとく guard %s・規則数不変）"
                  % ("/".join(_L_GATAME[2]), "/".join(_M_GOTOKU[2])))
+# README records U+7232 as a literal escape so the document contains no real glyph.
+_GUARD_NEEDLE = _GUARD_NEEDLE.replace(chr(0x7232), r"\u7232")
 
 # N111 新增：守り字後继字機構断言（実施夜・N106 §1 設計の実装——1 entry 4 元組）
 _GUARD_FOLLOWUP = GUARD_FOLLOWUP_RULES[0]
