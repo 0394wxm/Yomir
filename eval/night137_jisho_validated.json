@@ -1,0 +1,86 @@
+{
+  "timestamp": "2026-12-02T17:36",
+  "source": "Jisho.org API + golden_8165 corpus",
+  "validated": [
+    {
+      "canonical": "既往不咎",
+      "jisho_word": "既往は咎めず",
+      "reading": "きおうはとがめず",
+      "meaning": "Expressions (phrases, clauses, etc.); don't dwell on the past; let bygones be bygones",
+      "dict_source": "Jisho.org (JMdict/KANJIDIC)",
+      "corpus_variants": [
+        "既往不咎",
+        "既往は咎めず"
+      ],
+      "corpus_evidence": [
+        {
+          "id": "kio-1",
+          "forms": [
+            "既往不咎",
+            "既往は咎めず"
+          ]
+        },
+        {
+          "id": "rongo0321-1",
+          "forms": [
+            "既往不咎",
+            "既往は咎めず"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical": "駟不及舌",
+      "jisho_word": "駟も舌に及ばず",
+      "reading": "しもしたにおよばず",
+      "meaning": "Expressions (phrases, clauses, etc.); rumors travel faster than a four-horse carriage; a word once uttered cannot be recalled",
+      "dict_source": "Jisho.org (JMdict/KANJIDIC)",
+      "corpus_variants": [
+        "駟不及舌",
+        "駟も舌に及ばず"
+      ],
+      "corpus_evidence": [
+        {
+          "id": "rongo1208-1",
+          "forms": [
+            "駟不及舌",
+            "駟も舌に及ばず"
+          ]
+        },
+        {
+          "id": "kunshitsu-1",
+          "forms": [
+            "駟不及舌",
+            "駟も舌に及ばず"
+          ]
+        }
+      ]
+    },
+    {
+      "canonical": "粒粒皆辛苦",
+      "jisho_word": "粒々辛苦",
+      "reading": "りゅうりゅうしんく",
+      "meaning": "Noun; Suru verb; Intransitive verb; toil and moil; working assiduously for; tireless hard work; painstaking labor (labour)",
+      "dict_source": "Jisho.org (JMdict/KANJIDIC)",
+      "corpus_variants": [
+        "粒粒皆辛苦",
+        "粒々皆辛苦"
+      ],
+      "corpus_evidence": [
+        {
+          "id": "noawaremu-4",
+          "forms": [
+            "粒粒皆辛苦"
+          ]
+        },
+        {
+          "id": "ryuryu-1",
+          "forms": [
+            "粒粒皆辛苦"
+          ]
+        }
+      ]
+    }
+  ],
+  "count": 3
+}

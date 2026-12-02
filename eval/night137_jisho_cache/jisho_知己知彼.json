@@ -1,0 +1,7 @@
+{
+  "word": "知己知彼",
+  "canonical": "知己知彼",
+  "status": 200,
+  "has_dict_entry": false,
+  "raw_response": "{\"meta\":{\"status\":200},\"data\":[{\"slug\":\"知己\",\"is_common\":false,\"tags\":[],\"jlpt\":[],\"japanese\":[{\"word\":\"知己\",\"reading\":\"ちき\"}],\"senses\":[{\"english_definitions\":[\"acquaintance\"],\"parts_of_speech\":[\"Noun\"],\"links\":[],\"tags\":[],\"restrictions\":[],\"see_also\":[],\"antonyms\":[],\"source\":[],\"info\":[]},{\"english_definitions\":[\"close friend\"],\"parts_of_speech\":[\"Noun\"],\"links\":[],\"tags\":[],\"restrictions\":[],\"see_also\":[],\"antonyms\":[],\"source\":[],\"info\":[]}],\"attribution\":{\"jmdict\":true,\"jmnedict\":false,\"dbpedia\":false}},{\"slug\":\"知己朋友\",\"is_common\":false,\"tags\":[],\"jlpt\":[],\"japanese\":[{\"word\":\"知己朋友\",\"reading\":\"ちきほうゆう\"}],\"senses\":[{\"english_definitions\":[\"intimate friends and acquaintances\"],\"parts_of_speech\":[\"Noun\"],\"links\":[],\"tags\":[\"Yojijukugo (four character compound)\"],\"restrictions\":[],\"see_also\":[],\"antonyms\":[],\"source\":[],\"info\":[]}],\"attribution\":{\"jmdict\":true,\"jmnedict\":false,\"dbpedia\":false}}]}"
+}

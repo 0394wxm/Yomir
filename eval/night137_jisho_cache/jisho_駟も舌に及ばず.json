@@ -1,0 +1,29 @@
+{
+  "status": 200,
+  "canonical": "駟不及舌",
+  "jisho_word": "駟も舌に及ばず",
+  "reading": "しもしたにおよばず",
+  "meaning": "Expressions (phrases, clauses, etc.); rumors travel faster than a four-horse carriage; a word once uttered cannot be recalled",
+  "dict_source": "Jisho.org (JMdict/KANJIDIC)",
+  "corpus_variants": [
+    "駟不及舌",
+    "駟も舌に及ばず"
+  ],
+  "corpus_evidence": [
+    {
+      "id": "rongo1208-1",
+      "forms": [
+        "駟不及舌",
+        "駟も舌に及ばず"
+      ]
+    },
+    {
+      "id": "kunshitsu-1",
+      "forms": [
+        "駟不及舌",
+        "駟も舌に及ばず"
+      ]
+    }
+  ],
+  "raw_response": "{\"meta\":{\"status\":200},\"data\":[{\"slug\":\"駟も舌に及ばず\",\"is_common\":false,\"tags\":[],\"jlpt\":[],\"japanese\":[{\"word\":\"駟も舌に及ばず\",\"reading\":\"しもしたにおよばず\"}],\"senses\":[{\"english_definitions\":[\"rumors travel faster than a four-horse carriage\",\"a word once uttered cannot be recalled\"],\"parts_of_speech\":[\"Expressions (phrases, clauses, etc.)\"],\"links\":[],\"tags\":[\"Proverb\"],\"restrictions\":[],\"see_also\":[],\"antonyms\":[],\"source\":[],\"info\":[]}],\"attribution\":{\"jmdict\":true,\"jmnedict\":false,\"dbpedia\":false}}]}"
+}
