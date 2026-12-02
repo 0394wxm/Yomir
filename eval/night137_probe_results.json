@@ -1,0 +1,82 @@
+{
+  "Weblio": {
+    "acc": true,
+    "hits": 0,
+    "details": [
+      "既往不咎->既往不咎:404",
+      "欲罷不能->欲罷不能:404/欲罷不能:404",
+      "駟不及舌->駟不及舌:404/駟不及舌:404",
+      "一言以蔽之->一言以蔽之:404",
+      "百戰不殆->百戰不殆:404/百戦不殆:404",
+      "金玉滿堂->金玉滿堂:404/金玉満堂:404",
+      "割鶏焉用牛刀->割鶏焉用牛刀:404/割鶏焉用牛刀:404",
+      "粒粒皆辛苦->粒粒皆辛苦:404",
+      "怒髪上衝冠->怒髪上衝冠:404/怒髪上衝冠:404",
+      "知己知彼->知己知彼:404"
+    ]
+  },
+  "Wiktionary (ja)": {
+    "acc": true,
+    "hits": 0,
+    "details": [
+      "既往不咎->既往不咎:ERR:URLError",
+      "欲罷不能->欲罷不能:ERR:URLError/欲罷不能:ERR:URLError",
+      "駟不及舌->駟不及舌:ERR:URLError/駟不及舌:ERR:URLError",
+      "一言以蔽之->一言以蔽之:ERR:URLError",
+      "百戰不殆->百戰不殆:ERR:URLError/百戦不殆:ERR:URLError",
+      "金玉滿堂->金玉滿堂:ERR:URLError/金玉満堂:ERR:URLError",
+      "割鶏焉用牛刀->割鶏焉用牛刀:ERR:URLError/割鶏焉用牛刀:ERR:URLError",
+      "粒粒皆辛苦->粒粒皆辛苦:ERR:URLError",
+      "怒髪上衝冠->怒髪上衝冠:ERR:URLError/怒髪上衝冠:ERR:URLError",
+      "知己知彼->知己知彼:ERR:URLError"
+    ]
+  },
+  "Jisho.org": {
+    "acc": true,
+    "hits": 8,
+    "details": [
+      "既往不咎->既往不咎:200(partial:4)",
+      "欲罷不能->欲罷不能:200(partial:20)/欲罷不能:200(partial:20)",
+      "駟不及舌->駟不及舌:200(partial:3)/駟不及舌:200(partial:3)",
+      "一言以蔽之->一言以蔽之:200(partial:12)",
+      "百戰不殆->百戰不殆:empty/百戦不殆:empty",
+      "金玉滿堂->金玉滿堂:200(partial:8)/金玉満堂:200(partial:8)",
+      "割鶏焉用牛刀->割鶏焉用牛刀:200(partial:20)/割鶏焉用牛刀:200(partial:20)",
+      "粒粒皆辛苦->粒粒皆辛苦:200(partial:4)",
+      "怒髪上衝冠->怒髪上衝冠:empty/怒髪上衝冠:empty",
+      "知己知彼->知己知彼:200(partial:2)"
+    ]
+  },
+  "Kotobank": {
+    "acc": true,
+    "hits": 0,
+    "details": [
+      "既往不咎->既往不咎:403",
+      "欲罷不能->欲罷不能:403/欲罷不能:403",
+      "駟不及舌->駟不及舌:403/駟不及舌:403",
+      "一言以蔽之->一言以蔽之:403",
+      "百戰不殆->百戰不殆:403/百戦不殆:403",
+      "金玉滿堂->金玉滿堂:403/金玉満堂:403",
+      "割鶏焉用牛刀->割鶏焉用牛刀:403/割鶏焉用牛刀:403",
+      "粒粒皆辛苦->粒粒皆辛苦:403",
+      "怒髪上衝冠->怒髪上衝冠:403/怒髪上衝冠:403",
+      "知己知彼->知己知彼:403"
+    ]
+  },
+  "Goo": {
+    "acc": true,
+    "hits": 0,
+    "details": [
+      "既往不咎->既往不咎:ERR:URLError",
+      "欲罷不能->欲罷不能:ERR:URLError/欲罷不能:ERR:URLError",
+      "駟不及舌->駟不及舌:ERR:URLError/駟不及舌:ERR:URLError",
+      "一言以蔽之->一言以蔽之:ERR:URLError",
+      "百戰不殆->百戰不殆:ERR:URLError/百戦不殆:ERR:URLError",
+      "金玉滿堂->金玉滿堂:ERR:URLError/金玉満堂:ERR:URLError",
+      "割鶏焉用牛刀->割鶏焉用牛刀:ERR:URLError/割鶏焉用牛刀:ERR:URLError",
+      "粒粒皆辛苦->粒粒皆辛苦:ERR:URLError",
+      "怒髪上衝冠->怒髪上衝冠:ERR:URLError/怒髪上衝冠:ERR:URLError",
+      "知己知彼->知己知彼:ERR:URLError"
+    ]
+  }
+}
