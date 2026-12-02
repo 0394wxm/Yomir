@@ -1148,3 +1148,4 @@ Night 110 heartbeat: 2026-11-27T10:06:44Z merge night done: one --no-ff merge 7b
 2026-12-02 12:31 N135 Night 135 收工：README 规则链行展开完成，accept 135 PASS fail=0 skip=0 58.7s
 2026-12-02 12:45 N136 开工＋合并前核验完毕：master 8e0069d（pytest 591/词库 2068/verify 28/28/ahead 15 vs b449df5）；分支 night135-rule-chain-expand 3d71b70（pytest 591/词库 2068/4 提交）；N135 README 实字形 0（动态 0xE7 0x88 0xB2）；verify 针型严格适配
 2026-12-02 13:20 N136 收工：night135-rule-chain-expand --no-ff 合流完成，accept 136 PASS fail=0 skip=0 124.0s
+2026-12-02 20:30 N138 max_hits 查询形必入选开工：核验 master 27c10a5，测试基线 無\u7232 20/22
