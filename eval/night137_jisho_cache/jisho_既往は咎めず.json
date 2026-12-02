@@ -1,0 +1,29 @@
+{
+  "status": 200,
+  "canonical": "既往不咎",
+  "jisho_word": "既往は咎めず",
+  "reading": "きおうはとがめず",
+  "meaning": "Expressions (phrases, clauses, etc.); don't dwell on the past; let bygones be bygones",
+  "dict_source": "Jisho.org (JMdict/KANJIDIC)",
+  "corpus_variants": [
+    "既往不咎",
+    "既往は咎めず"
+  ],
+  "corpus_evidence": [
+    {
+      "id": "kio-1",
+      "forms": [
+        "既往不咎",
+        "既往は咎めず"
+      ]
+    },
+    {
+      "id": "rongo0321-1",
+      "forms": [
+        "既往不咎",
+        "既往は咎めず"
+      ]
+    }
+  ],
+  "raw_response": "{\"meta\":{\"status\":200},\"data\":[{\"slug\":\"既往は咎めず\",\"is_common\":false,\"tags\":[],\"jlpt\":[],\"japanese\":[{\"word\":\"既往は咎めず\",\"reading\":\"きおうはとがめず\"}],\"senses\":[{\"english_definitions\":[\"don't dwell on the past\",\"let bygones be bygones\"],\"parts_of_speech\":[\"Expressions (phrases, clauses, etc.)\"],\"links\":[],\"tags\":[\"Proverb\"],\"restrictions\":[],\"see_also\":[],\"antonyms\":[],\"source\":[],\"info\":[]}],\"attribution\":{\"jmdict\":true,\"jmnedict\":false,\"dbpedia\":false}}]}"
+}

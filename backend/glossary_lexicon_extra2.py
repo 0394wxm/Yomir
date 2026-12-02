@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""glossary_lexicon_extra2.py — 词库扩充第二波（N79：500 → 824；N80 追加 261 条 → 1085；N82 追加 216 条 → 1301；N89 追加 230 条 → 1531；N129 追加 538 条 → 2067）；N132 追加 1 条 → 2068）。自动生成，请勿手改。
+"""glossary_lexicon_extra2.py — 词库扩充第二波（N79：500 → 824；N80 追加 261 条 → 1085；N82 追加 216 条 → 1301；N89 追加 230 条 → 1531；N129 追加 538 条 → 2067）；N132 追加 1 条 → 2068；N137 追加 3 条 → 2071）。自动生成，请勿手改。
 
 生成源：eval/night79_candidates.json（golden_8165 汉字复合词频次挖矿）
 ＋ eval/night79_decisions_*.json（逐条人工判定）＋ tools/night79_build.py（装配）。
@@ -24,7 +24,8 @@ LEXICON_EXTRA2_SOURCE = ("agent 整理（N79 频次挖矿 golden_8165，逐条 w
                          "＋N82 追加 216 条（频次 3-4 区剩余 rank500-965，weblio＋语料双证据同款）"
                          "＋N89 追加 230 条（频次 2 区 top500，weblio＋语料双证据同款）"
                          "＋N129 追加 538 条（频次 2 区残余 rank500-3073・批6，weblio＋语料双证据同款）"
-                         "＋N132 追加 1 条（無\u7232 U+7232 エスケープ収録初実用）")
+                         "＋N132 追加 1 条（無\u7232 U+7232 エスケープ収録初実用）"
+"＋N137 追加 3 条（Jisho.org 双证据：既往不咎・駟不及舌・粒粒皆辛苦）")
 
 
 # ---- 分组（extra.py 同款顺序；组内为频次降序）----
@@ -1466,6 +1467,9 @@ NOUNS = [
     ("君子豹變", "くんしひょうへん", "君子が身を慎んで文采を備えるように変わること。転じて、急に態度が変わること。"),
     ("大器晩成", "たいきばんせい", "大物は遅れて頭角を現すものだということ（老子）。"),
     ("無\u7232", "ぶい", "あえてしないこと。自然のままにしておくこと。老子の語。"),
+    ("既往不咎", "きおうはとがめず", "Expressions (phrases, clauses, etc.); don't dwell on the past; let bygones be bygones"),
+    ("駟不及舌", "しもしたにおよばず", "Expressions (phrases, clauses, etc.); rumors travel faster than a four-horse carriage; a word once uttered cannot be recalled"),
+    ("粒粒皆辛苦", "りゅうりゅうしんく", "Noun; Suru verb; Intransitive verb; toil and moil; working assiduously for; tireless hard work; painstaking labor (labour)"),
 ]
 
 VERBS = [
