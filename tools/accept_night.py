@@ -97,6 +97,7 @@ NIGHT_ARTIFACTS = {
     130: ["night122_results_4000.json"],   # N130 実施夜：词库 2 区 burn chain 批 5/6（N89 方法论续跑・rank 2500-3073・574 形全判定＝収録 0／排除 574＝weblio 実測 572 形 HTTP404＋2 形作品名辞典のみ → 2 区 2574 形全判定完了＝収録 538／排除 2036・词库 2067 維持）＋U+7232 コードポイントエスケープ収録機構（ユーザー拍板済・build/judge 工具改修＝6 文字エスケープで書く／include 拒否廃止／事後 gate＝ファイル字节＋ラウンドトリップ・基線转义化 1 条＝好學 meaning の旧 1 箇所・メモリ等価・語形級エスケープ収録 0 条＝U+7232 含有 26 形は全て排除・沙箱端緒間検証 PASS 19/19）・归档源维持 night122＝N112/N114/N117/N120/N123/N125/N127/N129 先例・出力零影響＝4000 13.453/24/0 sum 53813・8165 13.453/30/0 sum 109843 両口径 diff 0 行を各批で実測
     131: ["night122_results_4000.json"],   # N131 合并夜：night129-lexicon-zone2-burn（词库 2 区 burn chain 批 1-4 収録 538）＋night130-lexicon-zone2-rest（批 5-6 完走 574 形全判定 収録 0＋U+7232 エスケープ機構）を --no-ff 順次合流＝N108/N120/N123/N128 先例（归档源维持 night122＝N112/N114/N117/N120/N123/N125/N127/N128/N130 先例・backend/engine 零改动・4000 13.453/24/0 sum 53813・8165 13.453/30/0 sum 109843 与 night122 归档全行 byte-identical）
     132: ["night122_results_4000.json"],   # N132 実施夜：無爲登録（rank 2090・U+7232 转义登记・词库 2068）＋無執哨兵復原（rank 2089・□→\u7232转义）＋中間文件转义化（tools/night129_weblio/compact/digest）＋README 更新（591 passed/2068 語/verify 28/28・归档源维持 night122＝N112/N114/N117/N120/N123/N125/N127/N128/N130/N131 先例）
+    133: ["night122_results_4000.json"],   # N133 実施夜：README 余項（数字見出し 2026-12-02・ルールチェーン N129/N130/N132 補完・既知 2067→2068）验收
     22: ["night22_results_full.json"],
     23: ["night23_results_rongo.json"],
     26: ["night26_results_full.json"],
