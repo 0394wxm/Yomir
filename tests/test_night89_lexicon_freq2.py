@@ -28,9 +28,10 @@ N_N80 = 261
 N_N82 = 216
 N_N89 = 230
 N_N129 = 538
-N_N132 = 1  # N129 批1-4（cumulative）
-N_EXTRA = N_N79 + N_N80 + N_N82 + N_N89 + N_N129 + N_N132  # 1272
-N_TOTAL = 498 + N_EXTRA  # 1770（N129 批1・N127 死条目 2 削除済み）
+N_N132 = 1
+N_N137 = 3
+N_EXTRA = N_N79 + N_N80 + N_N82 + N_N89 + N_N129 + N_N132 + N_N137  # 1573
+N_TOTAL = 498 + N_EXTRA  # 2071
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _EXTRA2_PATH = os.path.join(ROOT, "backend", "glossary_lexicon_extra2.py")
@@ -45,8 +46,8 @@ def test_base_lexicon_unchanged_498():
 
 
 def test_extra2_size_and_total():
-    assert len(LEXICON_EXTRA2) == 1570
-    assert N_TOTAL == 2068
+    assert len(LEXICON_EXTRA2) == 1573
+    assert N_TOTAL == 2071
 
 
 def test_source_string_mentions_all_waves():
