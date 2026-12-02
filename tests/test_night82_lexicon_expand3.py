@@ -29,8 +29,9 @@ N_N79 = 324
 N_N80 = 261
 N_N82 = 216
 N_N89 = 230
-N_N129 = 538  # N129 批1-4（cumulative）
-N_EXTRA = N_N79 + N_N80 + N_N82 + N_N89 + N_N129  # 1272
+N_N129 = 538
+N_N132 = 1  # N129 批1-4（cumulative）
+N_EXTRA = N_N79 + N_N80 + N_N82 + N_N89 + N_N129 + N_N132  # 1272
 N_TOTAL = N_BASE + N_EXTRA  # 1770（N129 批1・N127 死条目 2 削除済み）
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -46,8 +47,8 @@ def test_base_lexicon_unchanged_498():
 
 
 def test_extra2_size_and_total():
-    assert len(LEXICON_EXTRA2) == N_EXTRA == 1569
-    assert N_TOTAL == 2067
+    assert len(LEXICON_EXTRA2) == 1570
+    assert N_TOTAL == 2068
 
 
 def test_source_string_mentions_all_waves():

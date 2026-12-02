@@ -1133,3 +1133,8 @@ Night 110 heartbeat: 2026-11-27T10:06:44Z merge night done: one --no-ff merge 7b
 2026-12-01 17:21 N130 收工：REPORT_NIGHT130 完稿＋ROADMAP 追記＋accept 130 终跑 PASS(fail=0 skip=0 48.8s)＝七门全绿・NIGHT_ARTIFACTS 130 登记済・词库 2067 維持・2 区 2574 形全判定完了(収録 538/排除 2036)・U+7232 機構 PASS 19/19・pytest 589 passed・verify 28/28・golden 双口径 byte-identical diff 0 行・分支 4 提交(批5/批6/登记/wrap-up)未合 master・未推远程(origin/master=007ff81・rev-list 超前 19=N128链9+N129 6+本夜4=等你手推)
 2026-12-01 18:54 N131 Night 131 merge-night 开工核验完成：master 228a481・pytest 533 passed・目标 N130 tip bfdc33b・未跟踪 eval 保持原样
 2026-12-01 20:52 N131 收工：N129→N130 顺序合并完成（2969bdd/f52f1ae）・SHIFT_LOG 两次冲突按 bytes 并集且日志顺序正确・N131 验收终跑 PASS 七门全绿 589/589・golden 两口径 byte-identical diff 0・REPORT_NIGHT131 落盘・未推远程
+2026-12-01 21:57 N132 master b449df5 pytest 589/lexicon 2067/ahead 0 全綠，branch night132-u7232-followup 切出。N130 待辦 4 項開工
+2026-12-01 23:49 N132 Step ③：無執 (rank 2089・□ 哨兵復原 \u7232 转义) 完备
+2026-12-02 00:00 N132 Step ④：中間文件转义化（tools/night129_weblio/compact/digest）完备
+2026-12-02 00:02 N132 Step ⑤：README更新（数字节+规则链+verify 28/28）完备
+2026-12-02 00:06 N132 wrap-up：REPORT／SHIFT_LOG 收圪心跳＋accept PASS artifact

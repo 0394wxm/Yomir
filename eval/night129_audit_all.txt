@@ -1,1 +1,1 @@
-window=ALL(500..3073) candidates=2574 decided=2574 (include=538 exclude=2036) dup=0 missing=0
+window=ALL(500..3073) candidates=2574 decided=2574 (include=539 exclude=2035) dup=0 missing=0

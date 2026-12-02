@@ -60,8 +60,8 @@ def test_b5_nothing_added_to_lexicon():
     by_word = {e["word"] for e in LEXICON_EXTRA2}
     for d in _b5_decisions():
         assert d["word"] not in by_word, d["word"]
-    assert len(LEXICON_EXTRA2) == 1569
-    assert len(_ORDERED_ALL) == 2067
+    assert len(LEXICON_EXTRA2) == 1570
+    assert len(_ORDERED_ALL) == 2068
 
 
 def test_b5_excluded_file():
