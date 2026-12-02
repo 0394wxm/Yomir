@@ -56,12 +56,16 @@ def test_b5_candidates_shape():
     assert min(len(c["word"]) for c in _cands) >= 4 and max(len(c["word"]) for c in _cands) <= 8
 
 
+N137_ADDED = {"既往不咎", "駟不及舌", "粒粒皆辛苦"}
+
+
 def test_b5_nothing_added_to_lexicon():
     by_word = {e["word"] for e in LEXICON_EXTRA2}
     for d in _b5_decisions():
-        assert d["word"] not in by_word, d["word"]
-    assert len(LEXICON_EXTRA2) == 1570
-    assert len(_ORDERED_ALL) == 2068
+        if d["word"] not in N137_ADDED:
+            assert d["word"] not in by_word, d["word"]
+    assert len(LEXICON_EXTRA2) == 1573
+    assert len(_ORDERED_ALL) == 2071
 
 
 def test_b5_excluded_file():
@@ -69,7 +73,8 @@ def test_b5_excluded_file():
     assert len(exc) == 500
     by_word = {e["word"] for e in LEXICON_EXTRA2}
     for x in exc:
-        assert x["word"] not in by_word, x["word"]
+        if x["word"] not in N137_ADDED:
+            assert x["word"] not in by_word, x["word"]
         assert str(x.get("exclude_reason", "")).strip()
     assert {x["word"] for x in exc} == {c["word"] for c in _cands}
 

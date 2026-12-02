@@ -21,8 +21,9 @@ N_BASE = 498          # N127 死条目 2 削除（old 207＋extra 291）
 N_EXTRA2_PRE = 1031   # N79〜N89 追加済み
 N_N129 = 538          # N129 批 1-4 累計収録
 N_N132 = 1            # N132 無爲 1 条
-N_EXTRA2 = N_EXTRA2_PRE + N_N129 + N_N132   # 1570
-N_TOTAL = 1529 + N_N129 + N_N132            # 2068
+N_N137 = 3            # N137 Jisho.org 3 条
+N_EXTRA2 = N_EXTRA2_PRE + N_N129 + N_N132 + N_N137   # 1573
+N_TOTAL = 1529 + N_N129 + N_N132 + N_N137            # 2071
 
 
 def test_n129_lexicon_totals():

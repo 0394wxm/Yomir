@@ -167,7 +167,7 @@ def test_n132_mui_u7232_registered():
     assert word in by_word
     assert by_word[word]["reading"] == "ぶい"
     assert by_word[word]["meaning"] == "あえてしないこと。自然のままにしておくこと。老子の語。"
-    assert len(LEXICON_EXTRA2) == 1570
+    assert len(LEXICON_EXTRA2) == 1573
     raw = open(EXTRA2, "rb").read()
     assert raw.count(G_BYTES) == 0
     hits = find_in_lexicon2("是以聖人、無" + G + "、故無敗。", max_hits=5)

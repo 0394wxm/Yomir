@@ -1,0 +1,27 @@
+{
+  "status": 200,
+  "canonical": "粒粒皆辛苦",
+  "jisho_word": "粒々辛苦",
+  "reading": "りゅうりゅうしんく",
+  "meaning": "Noun; Suru verb; Intransitive verb; toil and moil; working assiduously for; tireless hard work; painstaking labor (labour)",
+  "dict_source": "Jisho.org (JMdict/KANJIDIC)",
+  "corpus_variants": [
+    "粒粒皆辛苦",
+    "粒々皆辛苦"
+  ],
+  "corpus_evidence": [
+    {
+      "id": "noawaremu-4",
+      "forms": [
+        "粒粒皆辛苦"
+      ]
+    },
+    {
+      "id": "ryuryu-1",
+      "forms": [
+        "粒粒皆辛苦"
+      ]
+    }
+  ],
+  "raw_response": "{\"meta\":{\"status\":200},\"data\":[{\"slug\":\"粒々辛苦\",\"is_common\":false,\"tags\":[],\"jlpt\":[],\"japanese\":[{\"word\":\"粒々辛苦\",\"reading\":\"りゅうりゅうしんく\"},{\"word\":\"粒粒辛苦\",\"reading\":\"りゅうりゅうしんく\"}],\"senses\":[{\"english_definitions\":[\"toil and moil\",\"working assiduously for\",\"tireless hard work\",\"painstaking labor (labour)\"],\"parts_of_speech\":[\"Noun\",\"Suru verb\",\"Intransitive verb\"],\"links\":[],\"tags\":[\"Yojijukugo (four character compound)\"],\"restrictions\":[],\"see_also\":[],\"antonyms\":[],\"source\":[],\"info\":[]}],\"attribution\":{\"jmdict\":true,\"jmnedict\":false,\"dbpedia\":false}}]}"
+}
