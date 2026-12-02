@@ -63,8 +63,8 @@ def test_b6_nothing_added_to_lexicon():
     by_word = {e["word"] for e in LEXICON_EXTRA2}
     for d in _b6_decisions():
         assert d["word"] not in by_word, d["word"]
-    assert len(LEXICON_EXTRA2) == 1570
-    assert len(_ORDERED_ALL) == 2068
+    assert len(LEXICON_EXTRA2) == 1573
+    assert len(_ORDERED_ALL) == 2071
 
 
 def test_b6_excluded_file():
@@ -120,16 +120,22 @@ def test_b6_judge_input_file():
 
 
 def test_zone2_all_2574_decided():
-    """2 区収尾：rank 500-3073・2574 形の全判定（N129 批 1-4＋N130 批 5/6）＝収録 539／排除 2035・重複 0。"""
+    """2 区収尾：rank 500-3073・2574 形の全判定（N129 批 1-4＋N130 批 5/6）＝収録 539／排除 2035・重複 0。
+
+    N137 で Jisho.org 辞書源を追加し、批 5 の排除 3 形（既往不咎・駟不及舌・粒粒皆辛苦）が
+    双证据を満たして収録された——N129 判定時点の exclude 記録は不変（歴史的真実）。
+    """
     dec = _decisions(500, 3073)
     words = [d["word"] for d in dec]
     assert len(words) == 2574 and len(set(words)) == 2574
     assert set(words) == {c["word"] for c in _all_cands}
     assert sum(1 for d in dec if d["verdict"] == "include") == 539
     assert sum(1 for d in dec if d["verdict"] == "exclude") == 2035
+    n137_added = {"既往不咎", "駟不及舌", "粒粒皆辛苦"}
     by_word = {e["word"] for e in LEXICON_EXTRA2}
     assert all(d["word"] in by_word for d in dec if d["verdict"] == "include")
-    assert all(d["word"] not in by_word for d in dec if d["verdict"] == "exclude")
+    assert all(d["word"] not in by_word for d in dec
+               if d["verdict"] == "exclude" and d["word"] not in n137_added)
     exc = json.load(io.open(os.path.join(EV, "night129_excluded.json"), encoding="utf-8"))["excluded"]
     assert len(exc) == 2035
     assert {x["word"] for x in exc} == {d["word"] for d in dec if d["verdict"] == "exclude"}

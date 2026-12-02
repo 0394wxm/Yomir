@@ -1,0 +1,7 @@
+{
+  "word": "駟不及舌",
+  "canonical": "駟不及舌",
+  "status": 200,
+  "has_dict_entry": false,
+  "raw_response": "{\"meta\":{\"status\":200},\"data\":[{\"slug\":\"駟\",\"is_common\":false,\"tags\":[],\"jlpt\":[],\"japanese\":[{\"word\":\"駟\",\"reading\":\"し\"}],\"senses\":[{\"english_definitions\":[\"four-horse carriage\",\"team of four horses\"],\"parts_of_speech\":[\"Noun\"],\"links\":[],\"tags\":[],\"restrictions\":[],\"see_also\":[],\"antonyms\":[],\"source\":[],\"info\":[]}],\"attribution\":{\"jmdict\":true,\"jmnedict\":false,\"dbpedia\":false}},{\"slug\":\"駟馬\",\"is_common\":false,\"tags\":[],\"jlpt\":[],\"japanese\":[{\"word\":\"駟馬\",\"reading\":\"しば\"},{\"word\":\"駟馬\",\"reading\":\"しめ\"},{\"word\":\"四馬\",\"reading\":\"しば\"},{\"word\":\"四馬\",\"reading\":\"しめ\"}],\"senses\":[{\"english_definitions\":[\"four-horse carriage\"],\"parts_of_speech\":[\"Noun\"],\"links\":[],\"tags\":[],\"restrictions\":[],\"see_also\":[],\"antonyms\":[],\"source\":[],\"info\":[]}],\"attribution\":{\"jmdict\":true,\"jmnedict\":false,\"dbpedia\":false}},{\"slug\":\"駟も舌に及ばず\",\"is_common\":false,\"tags\":[],\"jlpt\":[],\"japanese\":[{\"word\":\"駟も舌に及ばず\",\"reading\":\"しもしたにおよばず\"}],\"senses\":[{\"english_definitions\":[\"rumors travel faster than a four-horse carriage\",\"a word once uttered cannot be recalled\"],\"parts_of_speech\":[\"Expressions (phrases, clauses, etc.)\"],\"links\":[],\"tags\":[\"Proverb\"],\"restrictions\":[],\"see_also\":[],\"antonyms\":[],\"source\":[],\"info\":[]}],\"attribution\":{\"jmdict\":true,\"jmnedict\":false,\"dbpedia\":false}}]}"
+}
