@@ -1,0 +1,6 @@
+N140 Route Verification Fact:
+- KANBUN_LLM_API_KEY: Unset in environment
+- KANBUN_LLM_BASE_URL: Unset (Default: https://railways.astana.qzz.io/v1)
+- KANBUN_LLM_MODEL: Unset (Default: yomir-llm)
+- Fallback route: https://kaggle.astana.qzz.io/v1 (google/gemini-3.6-flash)
+- Offline mock mode active: modern_translate returns '待接入 LLM（占位）', glossary queries 2071 lexicon.
