@@ -107,6 +107,7 @@ NIGHT_ARTIFACTS = {
     140: ["night122_results_4000.json"],   # N140 实施夜：Switchyard LLM 默认接线 + Kaggle gemini-3 Fallback + Cost Guardrail (归档源维持 night122)
     143: ["night122_results_4000.json"],   # N143 合并夜：night140-switchyard-wiring 合流（归档源维持 night122）
     144: ["night122_results_4000.json"],   # N144 OCR 假「成候」精确纠错（归档源维持 night122）
+    145: ["night122_results_4000.json"],   # N145 实施夜：前端白文可编辑流程（归档源维持 night122）
     22: ["night22_results_full.json"],
     23: ["night23_results_rongo.json"],
     26: ["night26_results_full.json"],
