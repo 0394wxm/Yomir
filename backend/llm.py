@@ -93,10 +93,12 @@ GLOSSARY_PROMPT_TEMPLATE = (
     "あなたは漢文教育の専門家です。次の漢文の白文から、初学者向けに重要な語"
     "5語程度を選び、語釈を作ってください。\n"
     "要件:\n"
-    "1. 出力は JSON 配列のみ: [{{\"word\":\"…\",\"reading\":\"…\",\"meaning\":\"…\"}}]\n"
-    "2. reading は現代仮名遣い。\n"
-    "3. meaning は50字以内の簡明な説明（出典の故事成語の場合は故事名を添える）。\n"
-    "4. 次の词库ヒットは参考にできる（そのまま採用してもよい）:\n{lexicon_hits}\n\n"
+    "1. 出力は JSON 配列のみとする。前書き・説明・コメント・markdown fence"
+    "（```json など）を一切含めず、最初の文字は [、最後の文字は ] にすること。\n"
+    "2. JSON 形式: [{{\"word\":\"…\",\"reading\":\"…\",\"meaning\":\"…\"}}]\n"
+    "3. reading は現代仮名遣い。\n"
+    "4. meaning は50字以内の簡明な説明（出典の故事成語の場合は故事名を添える）。\n"
+    "5. 次の词库ヒットは参考にできる（そのまま採用してもよい）:\n{lexicon_hits}\n\n"
     "白文:\n{hakubun}\n\n書き下し文:\n{kakikudashi}"
 )
 
@@ -179,6 +181,41 @@ def modern_translate(hakubun: str, kakikudashi: str) -> str:
         return "LLM 调用失败: %r" % (e,)
 
 
+def _extract_json(content: str):
+    """LLM 返回文本を洗浄して JSON として parse する。
+
+    LLM が前置説明・markdown fence・末尾追記を混入することがあるため、
+    以下の順で洗浄してから json.loads を試みる:
+    1. ```json … ``` / ``` … ``` fence を剥ぐ
+    2. 最初の [ または { から最後の ] または } までの部分文字列を抽出
+    3. json.loads — 失敗時は ValueError を送出（呼び出し元で catch）
+    """
+    import re as _re
+    s = content.strip()
+
+    # 1. markdown fence 剥離（```json\n...\n``` or ```\n...\n```）
+    fence = _re.match(r"^```(?:json)?\s*\n?(.*?)\n?```\s*$", s, _re.DOTALL)
+    if fence:
+        s = fence.group(1).strip()
+
+    # 2. JSON 本体抽出：最初の [/{ から最後の ]/}
+    start = -1
+    end = -1
+    for i, c in enumerate(s):
+        if c in "[{":
+            start = i
+            break
+    for i in range(len(s) - 1, -1, -1):
+        if s[i] in "]}":
+            end = i + 1
+            break
+    if start >= 0 and end > start:
+        s = s[start:end]
+
+    # 3. parse
+    return json.loads(s)
+
+
 def glossary(hakubun: str, kakikudashi: str = "") -> list:
     """語釈。无 key 时查 2071 条文语词库；查不到留空。"""
     if not _has_key():
@@ -193,6 +230,6 @@ def glossary(hakubun: str, kakikudashi: str = "") -> list:
             hakubun=hakubun, kakikudashi=kakikudashi, lexicon_hits=lexicon_lines
         )
         content = _chat([{"role": "user", "content": prompt}]).strip()
-        return json.loads(content)
+        return _extract_json(content)
     except Exception as e:
-        return [{"word": "(LLM 调用失败)", "reading": "", "meaning": repr(e), "source": "llm-error"}]
+        return [{"word": "(LLM 調用失敗)", "reading": "", "meaning": repr(e), "source": "llm-error"}]
