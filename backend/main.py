@@ -38,7 +38,7 @@ from pydantic import BaseModel
 
 from backend import db, llm
 from backend.kundoku_rules import merge_proper_nouns, normalize_shinjitai, style_fix_with_hakubun
-from backend.ocr_postfix import fix_kanji_confusions
+from backend.ocr_postfix import fix_kanji_confusions, postprocess_line
 from backend.ocr_engine import get_engine, is_available
 
 logger = logging.getLogger("kanbun")
@@ -839,7 +839,7 @@ async def ocr(file: UploadFile):
         logger.exception("ocr failed")
         return {"hakubun": "", "status": "ocr_error", "note": "OCR 处理失败: %r" % (e,)}
     return {
-        "hakubun": fix_kanji_confusions(result["text"]),
+        "hakubun": postprocess_line(result["text"]),
         "status": "ok",
         "line_count": result["line_count"],
         "elapsed_sec": result["elapsed_sec"],

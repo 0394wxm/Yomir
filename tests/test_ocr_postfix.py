@@ -36,9 +36,21 @@ def test_correct_text_untouched():
 
 
 def test_idempotent():
-    for s in ["遽伯玉佛胖以一難欲殺公巳卒而再求舟求。孔子如禁及然嘗終濁郷家見嬉戯陳組豆誅文正卯適齋爲公感之不紐以隨成圍名鮮字事塞基久間万教自刊"]:
+    for s in ["遽伯玉佛胖以一難欲殺公巳卒而再求舟求。孔子如禁及然嘗終濁郷家見嬉戯陳組豆誅文正卯適齋爲公感之不紐以隨成圍名鮮字事塞基久間万教自刊", "不審成候物買集候者"]:
         once = fix_kanji_confusions(s)
         assert fix_kanji_confusions(once) == once
+
+
+def test_false_kou_insertion_correction():
+    text = "不審成候物買集候者"
+    corrected = "不審成物買集候者"
+    assert fix_kanji_confusions(text) == corrected
+    assert fix_kanji_confusions(fix_kanji_confusions(text)) == corrected
+
+
+def test_false_kou_correction_leaves_correct_text_untouched():
+    for text in ["不審成物買集候者", "成物", "買集候"]:
+        assert fix_kanji_confusions(text) == text
 
 
 def test_fixes_shape():
