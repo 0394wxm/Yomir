@@ -212,7 +212,7 @@ export default function App() {
         setOcrHakubun(data.hakubun)                     // 纠错基线
         setOcrImgUrl(URL.createObjectURL(file))         // 行对照用原图
         setOcrNote(
-          `OCR 完成（${data.line_count ?? '?'} 行）。白文已填入下方，可用「行別対照」逐行校改。${DISCLAIMER}`,
+          `OCR 完成（${data.line_count ?? '?'} 行）。白文已填入下方，可修改后点击「訓読}。${DISCLAIMER}`,
         )
       } else {
         setOcrNote(data.note || data.status)
@@ -311,7 +311,7 @@ export default function App() {
               setOcrHakubun(text)
               setOcrImgUrl('')
             }
-            setOcrNote(`批量 OCR 完成：${ok}/${s.total} 张成功，用时 ${s.elapsed_sec}s。白文已填入下方。${DISCLAIMER}`)
+            setOcrNote(`批量 OCR 完成：${ok}/${s.total} 张成功，用时 ${s.elapsed_sec}s。白文已填入下方，可修改后点击「訓読}。${DISCLAIMER}`)
           } else if (s.status === 'error') {
             setBatchErr(s.error || '批量 OCR 失败')
           }
@@ -547,12 +547,12 @@ export default function App() {
           <textarea
             value={hakubun}
             onChange={(e) => setHakubun(e.target.value)}
-            placeholder={'OCR / 粘贴得到的白文会显示在这里，可直接修改后重新訓読。'}
+            placeholder={'OCR / 粘贴得到的白文会显示在这里，可直接修改后点击「訓読}。'}
             rows={6}
           />
           <div className="row">
             <button onClick={runKundoku} disabled={busy || !hakubun.trim()}>
-              {busy ? '訓読中…' : '重新訓読'}
+              {busy ? '訓読中…' : '訓読'}
             </button>
             <button className="ghost" onClick={loadHistory}>履歴（翻回上一条）</button>
           </div>
@@ -562,7 +562,7 @@ export default function App() {
         {/* NIGHT7: 行別対照（OCR ↔ 手改） */}
         {ocrLines.length > 0 && (
           <section className="card">
-            <h2>行別対照（改过的行会高亮，重新訓読只重算提交的文本）</h2>
+            <h2>行別対照（改过的行会高亮，訓読只重算提交的文本）</h2>
             <div className="linecompare">
               <div className="imgcol">
                 {ocrImgUrl && <img src={ocrImgUrl} alt="原图" />}
