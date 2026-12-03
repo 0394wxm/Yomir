@@ -1155,3 +1155,4 @@ Night 110 heartbeat: 2026-11-27T10:06:44Z merge night done: one --no-ff merge 7b
 2026-12-02 21:45 N139 收工：night137-dict-source-expand ＋ night138-maxhits-guarantee --no-ff 顺次合流完成，accept 139 PASS (fail=0 skip=0 55.3s)，pytest 599/2071/verify 28
 2026-12-03 01:00 N140 Switchyard LLM 接线开工：master HEAD=3d271f9、pytest 599 passed、词库 2071、origin/master=3d271f9
 2026-12-03 01:25 N140 Switchyard LLM 接线与 Guardrail 结案：Switchyard yomir-llm 默认、Kaggle gemini-3 fallback、Guardrail 4000 字符/1024 max_tokens/500 次日限、pytest 605 passed、facts 28/28 OK、golden diff 0 vs night122、accept 140 PASS (fail=0 skip=0)、本地 5 次提交、未推远程
+2026-12-03 02:15 N141-fix 收工：backend/llm.py _chat_request headers +1 User-Agent（Mozilla/5.0 Win64 Yomir/1.0）＝主/Fallback 共用 helper 一处覆盖・pytest 605 passed（0 退化）・live /api/kundoku 白文「学而時習之」③現代語訳「学んで、時々それを復習する」(13字 非占位非报错 403 消除)・glossary 既存 JSONDecodeError（非 403 関連 不改）・commit 8a0fc18 1 文件 1 行追加・未合 master 未推远程

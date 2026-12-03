@@ -122,6 +122,7 @@ def _chat_request(base_url: str, model: str, api_key: str, messages: list, timeo
         headers={
             "Content-Type": "application/json",
             "Authorization": "Bearer " + api_key,
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Yomir/1.0",
         },
         method="POST",
     )
