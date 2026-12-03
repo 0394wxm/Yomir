@@ -106,6 +106,7 @@ NIGHT_ARTIFACTS = {
     139: ["night122_results_4000.json"],   # N139 合并夜：N137 辞書源扩展＋N138 max_hits 保证机制を --no-ff 順次合流（归档源维持 night122・golden 4000/8165 diff 0・pytest 599・verify 28/28・词库 2071）
     140: ["night122_results_4000.json"],   # N140 实施夜：Switchyard LLM 默认接线 + Kaggle gemini-3 Fallback + Cost Guardrail (归档源维持 night122)
     143: ["night122_results_4000.json"],   # N143 合并夜：night140-switchyard-wiring 合流（归档源维持 night122）
+    144: ["night122_results_4000.json"],   # N144 OCR 假「成候」精确纠错（归档源维持 night122）
     22: ["night22_results_full.json"],
     23: ["night23_results_rongo.json"],
     26: ["night26_results_full.json"],
