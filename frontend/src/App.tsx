@@ -64,7 +64,7 @@ function KaeritenLine({ line }: { line: string }) {
 }
 
 const VERTICAL_COLUMN_SIZE = 14
-const VERTICAL_BLOCK_COLUMNS = 8
+const VERTICAL_BLOCK_COLUMNS = 5
 
 function verticalBlocks(text: string): string[][] {
   const columns = text.replace(/\r/g, '').split('\n').filter((line) => line.trim() !== '')
@@ -365,6 +365,15 @@ export default function App() {
   // NIGHT7: 行別対照——OCR 行与当前白文行并排，改过的行高亮
   const ocrLines = ocrHakubun ? ocrHakubun.replace(/\r/g, '').split('\n').filter((l) => l.trim() !== '') : []
   const curLines = hakubun ? hakubun.replace(/\r/g, '').split('\n').filter((l) => l.trim() !== '') : []
+
+  // NIGHT151: 白文/OCR文本变化后，对全部 .lineinput 重跑自增高
+  useEffect(() => {
+    const lineInputs = document.querySelectorAll<HTMLTextAreaElement>('.lineinput')
+    lineInputs.forEach((el) => {
+      el.style.height = 'auto'
+      el.style.height = `${el.scrollHeight}px`
+    })
+  }, [hakubun, ocrHakubun])
 
   // NIGHT10: 导出三件套（复制 / txt 下载 / 打印）
   function resultAsText(): string {

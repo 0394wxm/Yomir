@@ -113,6 +113,7 @@ NIGHT_ARTIFACTS = {
     148: ["night122_results_4000.json"],   # N148 合并夜：night147-ui-overflow 入 master（归档源维持 night122）
     149: ["night122_results_4000.json"],   # N149 返り点付き原文排版＋書き下し文断裂修复＋行別対照自增行（归档源维持 night122）
     150: ["night122_results_4000.json"],   # N150 合并夜：night149-ui-fixes 入 master（归档源维持 night122）
+    151: ["night122_results_4000.json"],   # N151 UI 复查夜：N150 两处 UI 修复实测复查与精细化调整（归档源维持 night122）
     22: ["night22_results_full.json"],
     23: ["night23_results_rongo.json"],
     26: ["night26_results_full.json"],
