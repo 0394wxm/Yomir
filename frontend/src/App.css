@@ -167,12 +167,18 @@ button.ghost.small {
 
 .linecompare {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
   gap: 12px;
+  min-width: 0;
+}
+
+.imgcol {
+  min-width: 0;
 }
 
 .imgcol img {
   width: 100%;
+  max-width: 100%;
   border: 1px solid #ccc;
   border-radius: 4px;
 }
