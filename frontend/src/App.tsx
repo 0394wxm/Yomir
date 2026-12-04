@@ -64,10 +64,9 @@ function KaeritenLine({ line }: { line: string }) {
 }
 
 const VERTICAL_COLUMN_SIZE = 14
-const VERTICAL_BLOCK_COLUMNS = 4
 
-function verticalBlocks(text: string): string[][] {
-  const columns = text.replace(/\r/g, '').split('\n').filter((line) => line.trim() !== '')
+function verticalColumns(text: string): string[] {
+  return text.replace(/\r/g, '').split('\n').filter((line) => line.trim() !== '')
     .flatMap((line) => {
       const chars = Array.from(line)
       const tokens: string[] = []
@@ -84,35 +83,22 @@ function verticalBlocks(text: string): string[][] {
       }
       return parts
     })
-  const blocks: string[][] = []
-  for (let i = 0; i < columns.length; i += VERTICAL_BLOCK_COLUMNS) {
-    blocks.push(columns.slice(i, i + VERTICAL_BLOCK_COLUMNS))
-  }
-  return blocks
 }
 
 function VerticalKaeriten({ raw }: { raw: string }) {
-  const blocks = verticalBlocks(raw)
+  const columns = verticalColumns(raw)
   return (
-    <div className="vertical-stack">
-      {blocks.map((columns, blockIdx) => (
-        <div className="vertical" key={blockIdx}>
-          {columns.map((line, i) => <KaeritenLine key={i} line={line} />)}
-        </div>
-      ))}
+    <div className="vertical">
+      {columns.map((line, i) => <KaeritenLine key={i} line={line} />)}
     </div>
   )
 }
 
 function VerticalPlain({ text }: { text: string }) {
-  const blocks = verticalBlocks(text)
+  const columns = verticalColumns(text)
   return (
-    <div className="vertical-stack">
-      {blocks.map((columns, blockIdx) => (
-        <div className="vertical" key={blockIdx}>
-          {columns.map((line, i) => <div key={i} className="vcol">{line}</div>)}
-        </div>
-      ))}
+    <div className="vertical">
+      {columns.map((line, i) => <div key={i} className="vcol">{line}</div>)}
     </div>
   )
 }
@@ -611,9 +597,22 @@ export default function App() {
                     <div key={idx} className={'linerow' + (changed ? ' changed' : '')}>
                       <span className="lineno">{idx + 1}</span>
                       <span className="origline">{orig || '（新行）'}</span>
-                      <input
+                      <textarea
+                        className="lineinput"
+                        rows={1}
                         value={line}
                         onChange={(e) => editLine(idx, e.target.value)}
+                        onInput={(e) => {
+                          const target = e.currentTarget
+                          target.style.height = 'auto'
+                          target.style.height = target.scrollHeight + 'px'
+                        }}
+                        ref={(el) => {
+                          if (el) {
+                            el.style.height = 'auto'
+                            el.style.height = el.scrollHeight + 'px'
+                          }
+                        }}
                       />
                     </div>
                   )
