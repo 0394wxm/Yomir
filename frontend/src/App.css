@@ -221,7 +221,6 @@ button.ghost.small {
   border-radius: 4px;
   resize: none;
   overflow: hidden;
-  field-sizing: content;
   box-sizing: border-box;
   min-height: 28px;
   line-height: 1.4;
