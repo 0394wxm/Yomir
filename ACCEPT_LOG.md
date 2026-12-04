@@ -237,3 +237,5 @@
 | 2026-12-04T22:16:31 | - | FAIL | fail=1 skip=1 | 112.3s | accept_night_x.json |
 | 2026-12-04T22:19:04 | 151 | FAIL | fail=1 skip=0 | 116.2s | accept_night_151.json |
 | 2026-12-05T02:28:58 | 152 | FAIL | fail=1 skip=0 | 189.7s | accept_night_152.json |
+| 2026-12-05T03:50:35 | 153 | FAIL | fail=1 skip=1 | 198.1s | accept_night_153.json |
+| 2026-12-05T03:52:40 | 153 | FAIL | fail=1 skip=1 | 112.2s | accept_night_153.json |
