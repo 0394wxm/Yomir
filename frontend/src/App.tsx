@@ -64,9 +64,10 @@ function KaeritenLine({ line }: { line: string }) {
 }
 
 const VERTICAL_COLUMN_SIZE = 14
+const VERTICAL_BLOCK_COLUMNS = 8
 
-function verticalColumns(text: string): string[] {
-  return text.replace(/\r/g, '').split('\n').filter((line) => line.trim() !== '')
+function verticalBlocks(text: string): string[][] {
+  const columns = text.replace(/\r/g, '').split('\n').filter((line) => line.trim() !== '')
     .flatMap((line) => {
       const chars = Array.from(line)
       const tokens: string[] = []
@@ -83,22 +84,35 @@ function verticalColumns(text: string): string[] {
       }
       return parts
     })
+  const blocks: string[][] = []
+  for (let i = 0; i < columns.length; i += VERTICAL_BLOCK_COLUMNS) {
+    blocks.push(columns.slice(i, i + VERTICAL_BLOCK_COLUMNS))
+  }
+  return blocks
 }
 
 function VerticalKaeriten({ raw }: { raw: string }) {
-  const columns = verticalColumns(raw)
+  const blocks = verticalBlocks(raw)
   return (
-    <div className="vertical">
-      {columns.map((line, i) => <KaeritenLine key={i} line={line} />)}
+    <div className="vertical-stack">
+      {blocks.map((cols, blockIdx) => (
+        <div className="vertical" key={blockIdx}>
+          {cols.map((line, i) => <KaeritenLine key={i} line={line} />)}
+        </div>
+      ))}
     </div>
   )
 }
 
 function VerticalPlain({ text }: { text: string }) {
-  const columns = verticalColumns(text)
+  const blocks = verticalBlocks(text)
   return (
-    <div className="vertical">
-      {columns.map((line, i) => <div key={i} className="vcol">{line}</div>)}
+    <div className="vertical-stack">
+      {blocks.map((cols, blockIdx) => (
+        <div className="vertical" key={blockIdx}>
+          {cols.map((line, i) => <div key={i} className="vcol">{line}</div>)}
+        </div>
+      ))}
     </div>
   )
 }
