@@ -95,6 +95,7 @@ button:disabled {
   padding: 10px;
   min-height: 140px;
   min-width: 0;
+  overflow-x: auto;
 }
 
 .out h3 {
@@ -125,8 +126,8 @@ button:disabled {
   writing-mode: vertical-rl;
   text-orientation: upright;
   max-width: 100%;
-  font-size: 1.15rem;
-  line-height: 2;
+  font-size: 1.32rem;
+  line-height: 2.2;
   padding-right: 8px;
 }
 
@@ -135,8 +136,14 @@ button:disabled {
 }
 
 .vertical ruby rt {
-  font-size: 0.6rem;
-  color: #8a6d3b;
+  font-size: 0.69rem;
+  color: #2c1e0a;
+  font-weight: bold;
+  ruby-position: over;
+  ruby-align: start;
+  vertical-align: top;
+  line-height: 1;
+  margin: 0;
 }
 
 .glossary {
@@ -179,7 +186,7 @@ button.ghost.small {
   display: grid;
   grid-template-columns: 28px 1fr 1fr;
   gap: 6px;
-  align-items: center;
+  align-items: start;
   margin-bottom: 4px;
   padding: 2px 4px;
   border-radius: 3px;
@@ -193,6 +200,7 @@ button.ghost.small {
   color: #999;
   font-size: 0.8rem;
   text-align: right;
+  padding-top: 4px;
 }
 
 .linerow .origline {
@@ -201,6 +209,22 @@ button.ghost.small {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  padding-top: 4px;
+}
+
+.linerow .lineinput {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 2px 6px;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  resize: none;
+  overflow: hidden;
+  field-sizing: content;
+  box-sizing: border-box;
+  min-height: 28px;
+  line-height: 1.4;
 }
 
 .linerow input {

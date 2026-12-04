@@ -111,6 +111,7 @@ NIGHT_ARTIFACTS = {
     146: ["night122_results_4000.json"],   # N146 合并夜：night144-ocr-false-kan + night145-editable-hakubun（归档源维持 night122）
     147: ["night122_results_4000.json"],   # N147 前端纵书输出防溢出（归档源维持 night122）
     148: ["night122_results_4000.json"],   # N148 合并夜：night147-ui-overflow 入 master（归档源维持 night122）
+    149: ["night122_results_4000.json"],   # N149 返り点付き原文排版＋書き下し文断裂修复＋行別対照自增行（归档源维持 night122）
     22: ["night22_results_full.json"],
     23: ["night23_results_rongo.json"],
     26: ["night26_results_full.json"],
