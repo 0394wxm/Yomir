@@ -41,6 +41,7 @@ from backend.kundoku_rules import merge_proper_nouns, normalize_shinjitai, style
 from backend.ocr_postfix import fix_kanji_confusions, postprocess_line
 from backend.ocr_engine import get_engine, is_available
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 logger = logging.getLogger("kanbun")
 logging.basicConfig(level=logging.INFO)
 
@@ -810,6 +811,272 @@ def ocr_batch_cancel(job_id: str):
     """D7: 请求取消作业。当前这张图跑完后停止，已在跑的推理不打断。"""
     with _JOBS_LOCK:
         job = _JOBS.get(job_id)
+        if job is None:
+            raise HTTPException(status_code=404, detail="job 不存在")
+        if job["status"] in ("done", "error"):
+            return {"job_id": job_id, "status": job["status"], "note": "已结束，无需取消"}
+        job["status"] = "cancelled"
+    return {"job_id": job_id, "status": "cancelled"}
+
+
+# ---------------------------------------------------------------------------
+# NIGHT153: 整本导入后端 API（NDL PID -> 异步任务）
+# ---------------------------------------------------------------------------
+class BookImportRequest(BaseModel):
+    pid: str
+    limit: Optional[int] = 0
+    start: Optional[int] = 0
+
+
+_BOOK_JOBS = {}
+_BOOK_JOBS_LOCK = threading.Lock()
+_BOOK_JOB_KEEP = 20
+_BOOK_JOB_TTL_SEC = 3600
+
+
+def _run_book_import_job(job_id: str):
+    with _BOOK_JOBS_LOCK:
+        job = _BOOK_JOBS.get(job_id)
+        if not job:
+            return
+        job["status"] = "running"
+
+    pid = job["pid"]
+    limit = job["limit"]
+    start = job["start"]
+    out_dir = os.path.join(ROOT, "eval/import_pid_%s" % pid)
+    pages_dir = os.path.join(out_dir, "pages")
+
+    try:
+        import tools.import_pid as import_pid_tool
+
+        manifest = import_pid_tool.fetch_manifest(pid)
+        title = manifest.get("label", str(pid))
+        with _BOOK_JOBS_LOCK:
+            job["title"] = title
+
+        img_urls = import_pid_tool.extract_image_urls(manifest)
+        if start:
+            img_urls = img_urls[start:]
+        if limit:
+            img_urls = img_urls[:limit]
+
+        with _BOOK_JOBS_LOCK:
+            job["total"] = len(img_urls)
+            if job["status"] == "cancelled":
+                return
+
+        paths = import_pid_tool.download_pages(img_urls, pages_dir, start)
+
+        ocr = get_engine()
+        _load_engine()
+
+        doc = ["# 批量导入：%s（NDL %s）" % (title, pid), ""]
+        total_ocr = 0.0
+        total_kun = 0.0
+        n_ok = 0
+        n_skip = 0
+
+        for idx, path in enumerate(paths):
+            page_num = start + idx + 1
+            with _BOOK_JOBS_LOCK:
+                if job["status"] == "cancelled":
+                    return
+                job["current_page"] = page_num
+
+            with open(path, "rb") as f:
+                data = f.read()
+
+            t1 = time.time()
+            try:
+                r = ocr.recognize_bytes(data)
+            except Exception as e:
+                n_skip += 1
+                doc += ["## p%03d" % page_num, "", "(OCR 失败: %r)" % (e,), ""]
+                page_info = {
+                    "page": page_num,
+                    "status": "ocr_error",
+                    "line_count": 0,
+                    "hakubun": "",
+                    "kaeriten_text": "",
+                    "kakikudashi": "",
+                    "error": str(e),
+                }
+                with _BOOK_JOBS_LOCK:
+                    job["pages"].append(page_info)
+                    job["done"] = idx + 1
+                continue
+
+            ocr_sec = time.time() - t1
+            total_ocr += ocr_sec
+            hakubun = r["text"]
+
+            if not hakubun.strip():
+                n_skip += 1
+                doc += ["## p%03d" % page_num, "", "(0 行)", ""]
+                page_info = {
+                    "page": page_num,
+                    "status": "empty",
+                    "line_count": 0,
+                    "hakubun": "",
+                    "kaeriten_text": "",
+                    "kakikudashi": "",
+                }
+                with _BOOK_JOBS_LOCK:
+                    job["pages"].append(page_info)
+                    job["done"] = idx + 1
+                continue
+
+            t2 = time.time()
+            kaeriten, _raw, kakikudashi = _kundoku_result_for(
+                hakubun, merge=True, ortho=True, use_cache=True
+            )
+            kun_sec = time.time() - t2
+            total_kun += kun_sec
+            n_ok += 1
+
+            doc += [
+                "## p%03d" % page_num,
+                "",
+                "**白文**",
+                "", "```", hakubun, "```", "",
+                "**書き下し文（merge+ortho）**",
+                "", "```", kakikudashi, "```", "",
+            ]
+            page_info = {
+                "page": page_num,
+                "status": "ok",
+                "line_count": r["line_count"],
+                "hakubun": hakubun,
+                "kaeriten_text": kaeriten,
+                "kakikudashi": kakikudashi,
+            }
+            with _BOOK_JOBS_LOCK:
+                job["pages"].append(page_info)
+                job["done"] = idx + 1
+
+        doc += ["---", "", "耗时：OCR %.1fs / 训读 %.1fs；成功 %d 页，跳过/失败 %d 页（共 %d 页）"
+                % (total_ocr, total_kun, n_ok, n_skip, len(paths)), ""]
+        import_pid_tool.write_book_md(doc, out_dir)
+
+        with _BOOK_JOBS_LOCK:
+            if job["status"] != "cancelled":
+                job["status"] = "done"
+            job["summary"] = {
+                "ok": n_ok,
+                "skip": n_skip,
+                "total": len(paths),
+                "ocr_sec": round(total_ocr, 1),
+                "kun_sec": round(total_kun, 1),
+            }
+    except Exception as e:
+        logger.exception("book import job %s failed", job_id)
+        with _BOOK_JOBS_LOCK:
+            job["status"] = "error"
+            job["error"] = str(e)
+
+
+@app.post("/api/books/import", status_code=202)
+def book_import(req: BookImportRequest):
+    pid = (req.pid or "").strip()
+    if not pid or not pid.isdigit():
+        raise HTTPException(status_code=400, detail="pid 必须为纯数字字符串")
+    if req.limit is None or req.limit < 0:
+        raise HTTPException(status_code=400, detail="limit 必须是非负整数")
+    if req.start is None or req.start < 0:
+        raise HTTPException(status_code=400, detail="start 必须是非负整数")
+
+    job_id = uuid.uuid4().hex[:12]
+    job = {
+        "job_id": job_id,
+        "pid": pid,
+        "limit": req.limit,
+        "start": req.start,
+        "status": "queued",
+        "total": 0,
+        "done": 0,
+        "current_page": 0,
+        "pages": [],
+        "error": "",
+        "title": "",
+        "t0": time.time(),
+        "summary": None,
+    }
+
+    with _BOOK_JOBS_LOCK:
+        now = time.time()
+        for k in [k for k, v in _BOOK_JOBS.items()
+                  if v["status"] in ("done", "error", "cancelled")
+                  and now - v["t0"] > _BOOK_JOB_TTL_SEC]:
+            _BOOK_JOBS.pop(k, None)
+        while len(_BOOK_JOBS) >= _BOOK_JOB_KEEP:
+            oldest = min(_BOOK_JOBS.values(), key=lambda v: v["t0"])
+            _BOOK_JOBS.pop(oldest["job_id"], None)
+        _BOOK_JOBS[job_id] = job
+
+    threading.Thread(target=_run_book_import_job, args=(job_id,),
+                     name="book-import-%s" % job_id, daemon=True).start()
+    return {"job_id": job_id}
+
+
+@app.get("/api/books/import/{job_id}")
+def book_import_progress(job_id: str):
+    with _BOOK_JOBS_LOCK:
+        job = _BOOK_JOBS.get(job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail="job 不存在")
+
+    percent = round(100.0 * job["done"] / job["total"], 1) if job["total"] > 0 else 0.0
+    pages_progress = [
+        {"page": p["page"], "status": p["status"], "line_count": p["line_count"]}
+        for p in job["pages"]
+    ]
+    return {
+        "status": job["status"],
+        "total": job["total"],
+        "done": job["done"],
+        "percent": percent,
+        "current_page": job["current_page"],
+        "pages": pages_progress,
+        "error": job["error"],
+    }
+
+
+@app.get("/api/books/import/{job_id}/result")
+def book_import_result(job_id: str):
+    with _BOOK_JOBS_LOCK:
+        job = _BOOK_JOBS.get(job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail="job 不存在")
+
+    result_pages = [
+        {
+            "page": p["page"],
+            "hakubun": p.get("hakubun", ""),
+            "kaeriten_text": p.get("kaeriten_text", ""),
+            "kakikudashi": p.get("kakikudashi", ""),
+        }
+        for p in job["pages"]
+    ]
+    summary = job["summary"] or {
+        "ok": sum(1 for p in job["pages"] if p["status"] == "ok"),
+        "skip": sum(1 for p in job["pages"] if p["status"] != "ok"),
+        "total": job["total"],
+        "ocr_sec": 0.0,
+        "kun_sec": 0.0,
+    }
+    return {
+        "title": job["title"],
+        "pid": job["pid"],
+        "pages": result_pages,
+        "summary": summary,
+    }
+
+
+@app.post("/api/books/import/{job_id}/cancel")
+def book_import_cancel(job_id: str):
+    with _BOOK_JOBS_LOCK:
+        job = _BOOK_JOBS.get(job_id)
         if job is None:
             raise HTTPException(status_code=404, detail="job 不存在")
         if job["status"] in ("done", "error"):
