@@ -63,20 +63,56 @@ function KaeritenLine({ line }: { line: string }) {
   )
 }
 
+const VERTICAL_COLUMN_SIZE = 14
+const VERTICAL_BLOCK_COLUMNS = 4
+
+function verticalBlocks(text: string): string[][] {
+  const columns = text.replace(/\r/g, '').split('\n').filter((line) => line.trim() !== '')
+    .flatMap((line) => {
+      const chars = Array.from(line)
+      const tokens: string[] = []
+      for (const ch of chars) {
+        if (KAERITEN_MAP[ch] !== undefined && tokens.length > 0) {
+          tokens[tokens.length - 1] += ch
+        } else {
+          tokens.push(ch)
+        }
+      }
+      const parts: string[] = []
+      for (let i = 0; i < tokens.length; i += VERTICAL_COLUMN_SIZE) {
+        parts.push(tokens.slice(i, i + VERTICAL_COLUMN_SIZE).join(''))
+      }
+      return parts
+    })
+  const blocks: string[][] = []
+  for (let i = 0; i < columns.length; i += VERTICAL_BLOCK_COLUMNS) {
+    blocks.push(columns.slice(i, i + VERTICAL_BLOCK_COLUMNS))
+  }
+  return blocks
+}
+
 function VerticalKaeriten({ raw }: { raw: string }) {
-  const lines = raw.replace(/\r/g, '').split('\n').filter((l) => l.trim() !== '')
+  const blocks = verticalBlocks(raw)
   return (
-    <div className="vertical">
-      {lines.map((l, i) => <KaeritenLine key={i} line={l} />)}
+    <div className="vertical-stack">
+      {blocks.map((columns, blockIdx) => (
+        <div className="vertical" key={blockIdx}>
+          {columns.map((line, i) => <KaeritenLine key={i} line={line} />)}
+        </div>
+      ))}
     </div>
   )
 }
 
 function VerticalPlain({ text }: { text: string }) {
-  const lines = text.replace(/\r/g, '').split('\n').filter((l) => l.trim() !== '')
+  const blocks = verticalBlocks(text)
   return (
-    <div className="vertical">
-      {lines.map((l, i) => <div key={i} className="vcol">{l}</div>)}
+    <div className="vertical-stack">
+      {blocks.map((columns, blockIdx) => (
+        <div className="vertical" key={blockIdx}>
+          {columns.map((line, i) => <div key={i} className="vcol">{line}</div>)}
+        </div>
+      ))}
     </div>
   )
 }

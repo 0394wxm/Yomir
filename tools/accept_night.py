@@ -109,6 +109,7 @@ NIGHT_ARTIFACTS = {
     144: ["night122_results_4000.json"],   # N144 OCR 假「成候」精确纠错（归档源维持 night122）
     145: ["night122_results_4000.json"],   # N145 实施夜：前端白文可编辑流程（归档源维持 night122）
     146: ["night122_results_4000.json"],   # N146 合并夜：night144-ocr-false-kan + night145-editable-hakubun（归档源维持 night122）
+    147: ["night122_results_4000.json"],   # N147 前端纵书输出防溢出（归档源维持 night122）
     22: ["night22_results_full.json"],
     23: ["night23_results_rongo.json"],
     26: ["night26_results_full.json"],

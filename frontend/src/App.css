@@ -1,6 +1,6 @@
 .layout {
   display: grid;
-  grid-template-columns: minmax(340px, 1fr) minmax(560px, 1.4fr);
+  grid-template-columns: minmax(340px, 1fr) minmax(0, 1.4fr);
   gap: 16px;
   align-items: start;
 }
@@ -78,10 +78,15 @@ button:disabled {
   gap: 8px;
 }
 
+.output-pane {
+  min-width: 0;
+}
+
 .outputs {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+  min-width: 0;
 }
 
 .out {
@@ -89,6 +94,7 @@ button:disabled {
   border-radius: 6px;
   padding: 10px;
   min-height: 140px;
+  min-width: 0;
 }
 
 .out h3 {
@@ -109,14 +115,16 @@ button:disabled {
   color: #999;
 }
 
-/* 縦書き（Night 2）：返り点付き原文・書き下し文 */
+.vertical-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .vertical {
   writing-mode: vertical-rl;
   text-orientation: upright;
-  height: 260px;
   max-width: 100%;
-  overflow-x: auto;
-  overflow-y: auto;
   font-size: 1.15rem;
   line-height: 2;
   padding-right: 8px;
