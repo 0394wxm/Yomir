@@ -280,6 +280,38 @@ button.ghost.small {
   }
 }
 
+/* N154: 整本導入结果分页样式 */
+.importpages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.importpage-card {
+  border: 1px dashed #ccc2ad;
+  border-radius: 6px;
+  padding: 10px;
+  min-height: 140px;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.importpage-card .out {
+  min-height: 140px;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.pagenav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
 /* NIGHT10: 打印友好（只打印输出区，隐藏交互件） */
 @media print {
   body {

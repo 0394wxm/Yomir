@@ -168,6 +168,43 @@ const STATUS_LABEL: Record<string, string> = {
   cancelled: '已取消',
 }
 
+// N154: 整本導入（NDL PID → 進度 → 按頁結果 → 整本 EPUB）
+// 輪詢形態完全照抄入口 C（runBatchOcr/pollBatch）：同一 1s 間隔、同一取消語義。
+interface BookImportProgress {
+  job_id: string
+  status: 'queued' | 'running' | 'done' | 'error' | 'cancelled'
+  total: number
+  done: number
+  percent: number
+  current_page: number
+  pages: { page: number; status: string; line_count?: number }[]
+  error: string
+}
+
+interface BookImportResultPage {
+  page: number
+  hakubun: string
+  kaeriten_text: string
+  kakikudashi: string
+}
+
+interface BookImportResult {
+  title: string
+  pid: string
+  pages: BookImportResultPage[]
+  summary: { ok: number; skip: number; total: number; ocr_sec: number; kun_sec: number }
+}
+
+const BOOK_IMPORT_STATUS_LABEL: Record<string, string> = {
+  queued: '排队中',
+  running: '导入中',
+  done: '已完成',
+  error: '失败',
+  cancelled: '已取消',
+}
+
+const BOOK_PAGES_PER_SCREEN = 5
+
 interface HistoryItem {
   id: number
   hakubun: string
@@ -197,6 +234,14 @@ export default function App() {
   const [batch, setBatch] = useState<BatchProgress | null>(null)
   const [batchFiles, setBatchFiles] = useState<File[]>([])
   const [batchErr, setBatchErr] = useState('')
+  // N154: 入口 D 整本導入（NDL PID）
+  const [importPid, setImportPid] = useState('')
+  const [importLimit, setImportLimit] = useState('')
+  const [importStart, setImportStart] = useState('')
+  const [importJob, setImportJob] = useState<BookImportProgress | null>(null)
+  const [importErr, setImportErr] = useState('')
+  const [importResult, setImportResult] = useState<BookImportResult | null>(null)
+  const [importScreen, setImportScreen] = useState(0)
 
   function sendToHakubun() {
     setErrMsg('')
@@ -360,6 +405,128 @@ export default function App() {
       await new Promise((r) => setTimeout(r, 1000))
     }
     setBatchErr('轮询超时（15 分钟），作业可能仍在后台跑。')
+  }
+
+  // N154: 入口 D——整本導入。提交 NDL PID，后台 OCR+訓読，轮询进度（形態照入口 C）。
+  async function runBookImport() {
+    const pid = importPid.trim()
+    if (!pid || !/^\d+$/.test(pid)) {
+      setImportErr('PID 必须为纯数字。')
+      return
+    }
+    setImportErr('')
+    setImportJob(null)
+    setImportResult(null)
+    setImportScreen(0)
+    const limit = importLimit.trim() === '' ? 0 : Number(importLimit)
+    const start = importStart.trim() === '' ? 0 : Number(importStart)
+    if (!Number.isInteger(limit) || limit < 0 || !Number.isInteger(start) || start < 0) {
+      setImportErr('limit / start 必须是非负整数（留空 = 全本 / 从头）。')
+      return
+    }
+    try {
+      const res = await fetch(`${API}/api/books/import`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pid, limit, start }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (res.status !== 202 && !res.ok) {
+        setImportErr(typeof data.detail === 'string' ? data.detail : `提交失败（HTTP ${res.status}）`)
+        return
+      }
+      if (!data.job_id) {
+        setImportErr('提交失败：未返回 job_id。')
+        return
+      }
+      await pollBookImport(data.job_id)
+    } catch {
+      setImportErr('整本導入提交失败（后端未启动？）')
+    }
+  }
+
+  async function pollBookImport(jobId: string) {
+    const started = Date.now()
+    // 整本页数多（OCR+訓読逐页），轮询上限放到 30 分钟
+    while (Date.now() - started < 30 * 60 * 1000) {
+      try {
+        const r = await fetch(`${API}/api/books/import/${jobId}`)
+        if (!r.ok) {
+          const e = await r.json().catch(() => ({}))
+          setImportErr(typeof e.detail === 'string' ? e.detail : `进度查询失败 ${r.status}`)
+          return
+        }
+        const s: BookImportProgress = await r.json()
+        setImportJob(s)
+        if (s.status === 'done') {
+          await loadBookImportResult(jobId)
+          return
+        }
+        if (s.status === 'error') {
+          setImportErr(s.error || '整本導入失败')
+          return
+        }
+        if (s.status === 'cancelled') {
+          return
+        }
+      } catch {
+        setImportErr('进度查询中断（后端断开？）')
+        return
+      }
+      await new Promise((r) => setTimeout(r, 1000))
+    }
+    setImportErr('轮询超时（30 分钟），作业可能仍在后台跑。')
+  }
+
+  async function loadBookImportResult(jobId: string) {
+    try {
+      const r = await fetch(`${API}/api/books/import/${jobId}/result`)
+      if (!r.ok) {
+        const e = await r.json().catch(() => ({}))
+        setImportErr(typeof e.detail === 'string' ? e.detail : `结果获取失败 ${r.status}`)
+        return
+      }
+      const data: BookImportResult = await r.json()
+      setImportResult(data)
+      setImportScreen(0)
+    } catch {
+      setImportErr('结果获取中断（后端断开？）')
+    }
+  }
+
+  async function cancelBookImport() {
+    const jobId = importJob?.job_id
+    if (!jobId) return
+    try {
+      await fetch(`${API}/api/books/import/${jobId}/cancel`, { method: 'POST' })
+    } catch {
+      setImportErr('取消失败（后端断开？）')
+    }
+  }
+
+  // N154: 整本 EPUB——全本書き下し文を POST 直渡（形態照「白文 EPUB」按钮）。
+  async function downloadBookEpub() {
+    if (!importResult || importResult.pages.length === 0) return
+    const chapters = importResult.pages.map((p) => ({
+      hakubun: p.hakubun,
+      kakikudashi: p.kakikudashi,
+      kaeriten_text: p.kaeriten_text,
+    }))
+    try {
+      const res = await fetch(`${API}/api/export/epub`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: importResult.title || '漢文 書き下し', chapters }),
+      })
+      if (!res.ok) {
+        const e = await res.json().catch(() => ({}))
+        setImportErr(typeof e.detail === 'string' ? e.detail : '整本 EPUB 出力に失敗しました (HTTP ' + res.status + ')。')
+        return
+      }
+      saveBlob(await res.blob(), 'kundoku_book_' + (importResult.pid || 'book') + '_' + new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-') + '.epub')
+    } catch {
+      setImportErr('整本 EPUB 出力に失敗しました（ネットワーク？）。')
+    }
   }
 
   // NIGHT7: 行別対照——OCR 行与当前白文行并排，改过的行高亮
@@ -584,6 +751,87 @@ export default function App() {
               )}
               {batchErr && <p className="error">{batchErr}</p>}
             </div>
+            {/* 入口 D：整本导入（NDL PID） */}
+            <div className="entry">
+              <h3>入口 D：整本導入（NDL PID）</h3>
+              <div className="row" style={{ gap: '8px', flexWrap: 'wrap', alignItems: 'flex-end' }}>
+                <div style={{ flex: '1 1 200px', minWidth: '180px' }}>
+                  <label style={{ display: 'block', fontSize: '0.8rem', color: '#666', marginBottom: '2px' }}>NDL 图书 PID（纯数字）</label>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    pattern="[0-9]*"
+                    value={importPid}
+                    onChange={(e) => setImportPid(e.target.value)}
+                    placeholder="例：9973821"
+                    style={{ width: '100%', padding: '8px', fontSize: '1rem', border: '1px solid #bbb', borderRadius: '4px', boxSizing: 'border-box' }}
+                  />
+                </div>
+                <div style={{ flex: '0 0 100px', minWidth: '90px' }}>
+                  <label style={{ display: 'block', fontSize: '0.8rem', color: '#666', marginBottom: '2px' }}>limit（可选）</label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    value={importLimit}
+                    onChange={(e) => setImportLimit(e.target.value)}
+                    placeholder="留空=全本"
+                    style={{ width: '100%', padding: '8px', fontSize: '1rem', border: '1px solid #bbb', borderRadius: '4px', boxSizing: 'border-box' }}
+                  />
+                </div>
+                <div style={{ flex: '0 0 100px', minWidth: '90px' }}>
+                  <label style={{ display: 'block', fontSize: '0.8rem', color: '#666', marginBottom: '2px' }}>start（可选）</label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    value={importStart}
+                    onChange={(e) => setImportStart(e.target.value)}
+                    placeholder="留空=从头"
+                    style={{ width: '100%', padding: '8px', fontSize: '1rem', border: '1px solid #bbb', borderRadius: '4px', boxSizing: 'border-box' }}
+                  />
+                </div>
+              </div>
+              <div className="row">
+                <button
+                  onClick={runBookImport}
+                  disabled={!importPid.trim() || !/^\d+$/.test(importPid.trim()) || importJob !== null && (importJob.status === 'running' || importJob.status === 'queued')}
+                >
+                  {importJob && (importJob.status === 'running' || importJob.status === 'queued')
+                    ? '整本導入中…'
+                    : '整本導入'}
+                </button>
+                {importJob && importJob.status === 'running' && (
+                  <button className="ghost" onClick={cancelBookImport}>
+                    取消
+                  </button>
+                )}
+              </div>
+
+              {importJob && (
+                <div className="progressbox">
+                  <div className="progressbar" role="progressbar"
+                       aria-valuenow={importJob.percent} aria-valuemin={0} aria-valuemax={100}>
+                    <div className="progressfill" style={{ width: `${importJob.percent}%` }} />
+                  </div>
+                  <p className="muted small progressline">
+                    {BOOK_IMPORT_STATUS_LABEL[importJob.status] ?? importJob.status}　
+                    {importJob.done}/{importJob.total} 页（{importJob.percent}%）
+                    {importJob.current_page > 0 ? `　·　当前页：${importJob.current_page}` : ''}
+                  </p>
+                  {importJob.pages.length > 0 && (
+                    <ul className="batchresults">
+                      {importJob.pages.map((x, i) => (
+                        <li key={i} className={x.status === 'ok' ? '' : 'warn'}>
+                          第 {x.page} 页 — {x.status === 'ok' ? `${x.line_count ?? '?'} 行` : x.status}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+              {importErr && <p className="error">{importErr}</p>}
+            </div>
           </div>
         </section>
 
@@ -711,6 +959,55 @@ export default function App() {
           </div>
         </div>
       </section>
+
+      {/* N154: 整本導入结果——分页显示（每屏 5 页） */}
+      {importResult && importResult.pages.length > 0 && (
+        <section className="card import-result-section">
+          <h2>整本結果：{importResult.title || '未知书名'} (PID: {importResult.pid})</h2>
+          <div className="row export-row" style={{ marginBottom: '10px' }}>
+            <button className="ghost" onClick={downloadBookEpub} disabled={!importResult.pages.length}>
+              整本 EPUB
+            </button>
+            <span className="muted small" style={{ alignSelf: 'center', marginLeft: '12px' }}>
+              共 {importResult.pages.length} 页 / {importResult.summary.ok} 成功 / {importResult.summary.skip} 跳过
+            </span>
+          </div>
+          <div className="importpages" style={{ minWidth: 0 }}>
+            {importResult.pages.slice(importScreen * BOOK_PAGES_PER_SCREEN, (importScreen + 1) * BOOK_PAGES_PER_SCREEN).map((page) => (
+              <div key={page.page} className="importpage-card" style={{ minWidth: 0, overflowX: 'hidden' }}>
+                <div className="out">
+                  <h3>第 {page.page} 页</h3>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0 }}>
+                    <div>
+                      <h4 style={{ margin: '0 0 6px', fontSize: '0.9rem', color: '#5c4a2a' }}>返り点付き原文</h4>
+                      <VerticalKaeriten raw={page.kaeriten_text} />
+                    </div>
+                    <div>
+                      <h4 style={{ margin: '0 0 6px', fontSize: '0.9rem', color: '#5c4a2a' }}>書き下し文</h4>
+                      <VerticalPlain text={page.kakikudashi} />
+                    </div>
+                  </div>
+                  <p className="muted small">{DISCLAIMER}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          {Math.ceil(importResult.pages.length / BOOK_PAGES_PER_SCREEN) > 1 && (
+            <div className="pagenav" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '12px', marginTop: '12px', flexWrap: 'wrap' }}>
+              <button className="ghost" onClick={() => setImportScreen(s => Math.max(0, s - 1))} disabled={importScreen === 0}>
+                上一頁
+              </button>
+              <span className="muted" style={{ fontSize: '0.9rem' }}>
+                第 {importScreen + 1} / {Math.ceil(importResult.pages.length / BOOK_PAGES_PER_SCREEN)} 屏
+              </span>
+              <button className="ghost" onClick={() => setImportScreen(s => Math.min(Math.ceil(importResult.pages.length / BOOK_PAGES_PER_SCREEN) - 1, s + 1))} disabled={importScreen >= Math.ceil(importResult.pages.length / BOOK_PAGES_PER_SCREEN) - 1}>
+                下一頁
+              </button>
+            </div>
+          )}
+          {importErr && <p className="error">{importErr}</p>}
+        </section>
+      )}
     </div>
   )
 }
