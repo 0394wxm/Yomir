@@ -115,6 +115,7 @@ NIGHT_ARTIFACTS = {
     150: ["night122_results_4000.json"],   # N150 合并夜：night149-ui-fixes 入 master（归档源维持 night122）
     151: ["night122_results_4000.json"],   # N151 UI 复查夜：N150 两处 UI 修复实测复查与精细化调整（归档源维持 night122）
     152: ["night122_results_4000.json"],   # N152 合并夜：night151-ui-recheck 入 master（归档源维持 night122）
+    155: ["night122_results_4000.json"],   # N155 EPUB 真机验证夜（报告-only・不改引擎/规则/词库/golden・EPUB 结构验证 tools/night155_epub_check.py＋Edge 打开实测 tools/night155_reader_probe.py・归档源维持 night122＝N133〜N152 先例）
     22: ["night22_results_full.json"],
     23: ["night23_results_rongo.json"],
     26: ["night26_results_full.json"],
