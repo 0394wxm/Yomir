@@ -89,11 +89,14 @@
 - **试跑** 2026-12-06T02:57:34：**FAIL（fail=1 skip=0，45.9s）**。
   - `repo_clean` FAIL：已跟踪文件 2 处未提交改动——`tools/accept_night.py`（本夜登记 155，提交前属设计行为）与 `eval/import_pid_9973821/book.md`（上夜遗留的工作区改动：耗时行被导入工具重跑覆盖，**非本夜所改，本夜未触碰**）。
   - `pytest` PASS（611 passed = 611 collected）；`eval_integrity` PASS（登记后实查 `night122_results_4000.json`，id 唯一、自报数一致、expected 未改）；`rule_regression`／`engine_smoke`／`perf_envelope`（短句中位 8ms）／`order_rate`（off 98.57%／on 98.63%，退化页 0）均 PASS。
-- **终跑**（主提交后）：见 §7 补记（wrap-up 时填写）。
+- **终跑**（主提交 `a5d4397` 后）2026-12-06T03:00:20：**FAIL（fail=1 skip=0，47.6s）**。
+  - `repo_clean` FAIL：已跟踪文件仅剩 **1 处**未提交改动——`eval/import_pid_9973821/book.md`（上夜遗留，非本夜所改，本夜未触碰；还原与否由用户定，见 §9）。本夜自身的登记已在主提交内。
+  - 其余 6 门 PASS：`pytest` 611 passed = 611 collected（27.0s）；`eval_integrity` PASS（实查 `night122_results_4000.json`）；`rule_regression`／`engine_smoke`／`perf_envelope`（短句中位 13ms）／`order_rate`（off 98.57%／on 98.63%，退化页 0）。
+  - 两次运行（FAIL／FAIL）均留在 `ACCEPT_LOG.md`；正式结果记为 **FAIL（1 fail / 0 skip）**，不表述为全项通过。
 
 ## 8. 提交链与超前数
 
-- 主提交：报告＋`NIGHT_ARTIFACTS[155]` 登记（`night122_results_4000.json`，沿用 N133–N152 口径）＋`tools/night155_epub_check.py`＋`tools/night155_reader_probe.py`＋`eval/night155_epub_check.json`＋`eval/night155_reader_probe.json`＋`eval/accept_night_155.json`＋`ACCEPT_LOG.md`。
+- 主提交 `a5d4397`：报告＋`NIGHT_ARTIFACTS[155]` 登记（`night122_results_4000.json`，沿用 N133–N152 口径）＋`tools/night155_epub_check.py`＋`tools/night155_reader_probe.py`＋`eval/night155_epub_check.json`＋`eval/night155_reader_probe.json`＋`eval/accept_night_155.json`（试跑）＋`ACCEPT_LOG.md`。
 - wrap-up（本提交）：`SHIFT_LOG.md` 收工心跳＋终跑的 `ACCEPT_LOG.md`／`eval/accept_night_155.json`＋本报告补记。
 - 不提交：`eval/n155_test.epub`、`eval/n155_reader_*.png`（3 张）。
 - 超前数（`git rev-list --count origin/master..master`，实测）：主提交后 **1**，wrap-up 后 **2**；未推送，等用户手推。
