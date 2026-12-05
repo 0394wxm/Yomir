@@ -240,3 +240,8 @@
 | 2026-12-05T03:50:35 | 153 | FAIL | fail=1 skip=1 | 198.1s | accept_night_153.json |
 | 2026-12-05T03:52:40 | 153 | FAIL | fail=1 skip=1 | 112.2s | accept_night_153.json |
 | 2026-12-05T03:59:49 | 153 | FAIL | fail=1 skip=1 | 121.3s | accept_night_153.json |
+| 2026-12-05T04:03:26 | 153 | FAIL | fail=1 skip=1 | 115.3s | accept_night_153.json |
+| 2026-12-05T04:06:09 | 153 | PASS | fail=0 skip=1 | 117.3s | accept_night_153.json |
+| 2026-12-05T04:13:24 | 153 | PASS | fail=0 skip=1 | 120.4s | accept_night_153.json |
+| 2026-12-05T11:00:26 | 154 | FAIL | fail=1 skip=1 | 145.5s | accept_night_154.json |
+| 2026-12-05T11:31:31 | 154 | FAIL | fail=1 skip=1 | 330.8s | accept_night_154.json |
