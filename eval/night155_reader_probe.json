@@ -1,0 +1,59 @@
+{
+  "night": 155,
+  "epub": "eval\\n155_test.epub",
+  "inventory": {
+    "found": [
+      {
+        "name": "Microsoft Edge（Chromium，非专用阅读器）",
+        "path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+      }
+    ],
+    "epub_association": {
+      "HKCR (.epub)": "无（2）",
+      "HKCU (.epub)": "无（2）"
+    }
+  },
+  "edge_open": {
+    "url": "file:///D:/kanbun-kakikudashi/eval/n155_test.epub",
+    "events": [
+      [
+        "download",
+        {
+          "suggested_filename": "n155_test.epub",
+          "saved_size": 16327
+        }
+      ]
+    ],
+    "browser_version": "158.0.4370.61",
+    "goto_error": "Page.goto: Download is starting",
+    "final_url": "about:blank",
+    "body_text_len": "n/a (TypeError(\"object of type 'int' has no len()\"))",
+    "screenshot": "eval\\n155_reader_edge_epub_open.png",
+    "rendered": false,
+    "verdict": "Edge 未渲染 EPUB：触发下载事件 1 次（Chromium Edge 无 EPUB 支持）"
+  },
+  "render_diag": {
+    "fixed_href_occurrences": 1,
+    "browser_version": "158.0.4370.61",
+    "asis": {
+      "writingMode": "horizontal-tb",
+      "styleSheets": 1,
+      "sheetRules": "n/a",
+      "hakubunColor": "rgb(0, 0, 0)",
+      "bodyScrollW": 1264,
+      "bodyScrollH": 745,
+      "textLen": 1944,
+      "screenshot": "eval\\n155_reader_edge_chapter01_asis.png"
+    },
+    "fixed_href": {
+      "writingMode": "vertical-rl",
+      "styleSheets": 1,
+      "sheetRules": "n/a",
+      "hakubunColor": "rgb(51, 51, 51)",
+      "bodyScrollW": 1344,
+      "bodyScrollH": 868,
+      "textLen": 1944,
+      "screenshot": "eval\\n155_reader_edge_chapter01_fixedhref.png"
+    }
+  }
+}
