@@ -147,6 +147,76 @@ def test_created_at_missing_falls_back():
 
 
 # --------------------------------------------------------------------------
+# N156: 章节样式表断链修复（href="../style.css"）
+# --------------------------------------------------------------------------
+def test_chapter_stylesheet_href_resolves_in_package():
+    """N156: 章节在 OEBPS/text/，href=../style.css 解析到 OEBPS/style.css（可达）。"""
+    import posixpath
+    data = epub_export.build_epub(_ROWS)
+    z = zipfile.ZipFile(io.BytesIO(data))
+    infos = {i.filename for i in z.infolist()}
+    for name in z.namelist():
+        if not name.startswith("OEBPS/text/") or not name.endswith(".xhtml"):
+            continue
+        root = _parse_xml(z.read(name))
+        links = [l for l in root.iter("{%s}link" % _NS_XHTML)
+                 if (l.get("rel") or "").lower() == "stylesheet"]
+        assert len(links) == 1, "%s: expected 1 stylesheet link" % name
+        href = links[0].get("href")
+        assert href == "../style.css", "%s: href=%r (expected ../style.css)" % (name, href)
+        resolved = posixpath.normpath(posixpath.join(posixpath.dirname(name), href))
+        assert resolved in infos, "%s: resolved %r not in package" % (name, resolved)
+
+
+def test_nav_stylesheet_href_resolves_in_package():
+    """N156: nav 在 OEBPS/，href=style.css 解析到 OEBPS/style.css（仍可达、不变）。"""
+    import posixpath
+    data = epub_export.build_epub(_ROWS)
+    z = zipfile.ZipFile(io.BytesIO(data))
+    infos = {i.filename for i in z.infolist()}
+    root = _parse_xml(z.read("OEBPS/nav.xhtml"))
+    links = [l for l in root.iter("{%s}link" % _NS_XHTML)
+             if (l.get("rel") or "").lower() == "stylesheet"]
+    assert len(links) == 1
+    href = links[0].get("href")
+    assert href == "style.css", "nav href=%r (expected style.css)" % href
+    resolved = posixpath.normpath(posixpath.join("OEBPS", href))
+    assert resolved in infos, "nav resolved %r not in package" % resolved
+
+
+def test_all_xhtml_stylesheets_reachable():
+    """N156: 复用 C8 逻辑——全部 XHTML 的样式表 href 解析后在包内可达。"""
+    import posixpath
+    data = epub_export.build_epub(_ROWS)
+    z = zipfile.ZipFile(io.BytesIO(data))
+    infos = {i.filename for i in z.infolist()}
+    xhtmls = [n for n in z.namelist() if n.endswith(".xhtml")]
+    assert len(xhtmls) == 3  # nav + 2 chapters
+    for name in xhtmls:
+        root = _parse_xml(z.read(name))
+        for l in root.iter("{%s}link" % _NS_XHTML):
+            if (l.get("rel") or "").lower() != "stylesheet":
+                continue
+            href = l.get("href")
+            resolved = posixpath.normpath(posixpath.join(posixpath.dirname(name), href))
+            assert resolved in infos, "%s: href=%r -> %r (not in package)" % (name, href, resolved)
+
+
+def test_epub_zip_entries_n156():
+    """N156: 用 zipfile 逐项核对——mimetype/content.opf/nav.xhtml/style.css/章节齐全。"""
+    data = epub_export.build_epub(_ROWS)
+    z = zipfile.ZipFile(io.BytesIO(data))
+    names = z.namelist()
+    required = {"mimetype", "META-INF/container.xml",
+                "OEBPS/content.opf", "OEBPS/nav.xhtml", "OEBPS/style.css",
+                "OEBPS/text/chapter-01.xhtml", "OEBPS/text/chapter-02.xhtml"}
+    assert required <= set(names), "missing: %s" % (required - set(names))
+    # style.css 内容不变
+    css = z.read("OEBPS/style.css").decode("utf-8")
+    assert "writing-mode: vertical-rl" in css
+
+
+# --------------------------------------------------------------------------
 # 端点级（TestClient + 临时 DB）
 # --------------------------------------------------------------------------
 def test_export_endpoint_roundtrip(client):
