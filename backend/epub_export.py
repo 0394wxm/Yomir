@@ -20,6 +20,7 @@ epub_export.py — 訓読結果の EPUB 3 書き出し（NIGHT52，ROADMAP 产�
 import io
 import uuid
 import zipfile
+from difflib import SequenceMatcher
 from datetime import datetime
 from xml.sax.saxutils import escape
 
@@ -84,6 +85,71 @@ def _modified_and_dt(rows):
              newest.hour, newest.minute, newest.second))
 
 
+_KAERITEN_MARKERS = set(u"レ一二三四上下中甲乙丙丁天地人\u3191\u3192\u3193\u3194\u3195\u3196\u3197\u3198\u3199\u319a\u319b\u319c\u319d\u319e\u319f")
+_BOUNDARY_CHARS = set(u"\n\r\t 、。，．・「」『』（）！？―ー<>&")
+
+
+def _kaeriten_marker_positions(kaeriten_text, hakubun):
+    """Return marker positions, using hakubun alignment to disambiguate normalized kanji."""
+    positions = {i for i, char in enumerate(kaeriten_text)
+                 if char == u"レ" or u"\u3191" <= char <= u"\u319f"}
+    if not hakubun:
+        return positions
+
+    target = [(i, c) for i, c in enumerate(kaeriten_text) if not c.isspace()]
+    source = u"".join(c for c in hakubun if not c.isspace())
+    target_text = u"".join(c for _, c in target)
+    matcher = SequenceMatcher(None, source, target_text, autojunk=False)
+    for tag, _i1, _i2, j1, j2 in matcher.get_opcodes():
+        if tag == "insert":
+            positions.update(target[i][0] for i in range(j1, j2)
+                             if target[i][1] in _KAERITEN_MARKERS)
+    return positions
+
+
+def _kaeriten_to_ruby_xhtml(kaeriten_text: str, hakubun: str = "") -> str:
+    """N157 P2: render confirmed kaeriten markers as standard HTML5/EPUB3 ruby.
+
+    Normalized marker glyphs overlap ordinary kanji, so only characters inserted
+    relative to hakubun (or raw Unicode kaeriten ligatures) are treated as markers.
+    Markers attach to the preceding host; unhosted markers remain inline.
+    """
+    if not kaeriten_text:
+        return ""
+    marker_positions = _kaeriten_marker_positions(kaeriten_text, hakubun)
+    out = []
+    current_host = None
+    current_markers = []
+
+    def flush_host():
+        nonlocal current_host, current_markers
+        if current_host is not None:
+            escaped_host = escape(current_host)
+            if current_markers:
+                escaped_rt = escape(u"".join(current_markers))
+                out.append(u"<ruby>%s<rt>%s</rt></ruby>" % (escaped_host, escaped_rt))
+            else:
+                out.append(escaped_host)
+            current_host = None
+            current_markers = []
+
+    for i, char in enumerate(kaeriten_text):
+        if i in marker_positions:
+            if current_host is not None:
+                current_markers.append(char)
+            else:
+                out.append(escape(char))
+        elif char in _BOUNDARY_CHARS:
+            flush_host()
+            out.append(escape(char))
+        else:
+            flush_host()
+            current_host = char
+
+    flush_host()
+    return u"".join(out)
+
+
 def _build_opf(rows, title, uuid_str, modified):
     opf_items = [u'    <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
                  u'    <item id="css" href="style.css" media-type="text/css"/>']
@@ -103,7 +169,7 @@ def _build_opf(rows, title, uuid_str, modified):
 %s
   </manifest>
   <spine>
-    <itemref idref="nav"/>
+    <itemref idref="nav" linear="no"/>
 %s
   </spine>
 </package>
@@ -131,7 +197,7 @@ def _chapter_xhtml(idx, row):
                  % escape(row.get("hakubun", "") or ""))
     if row.get("kaeriten_text"):
         parts.append(u'  <h3>返り点付き</h3>\n  <div class="kaeriten">%s</div>\n'
-                     % escape(row["kaeriten_text"]))
+                     % _kaeriten_to_ruby_xhtml(row["kaeriten_text"], row.get("hakubun", "")))
     # N53: kakikudashi 为空 = 纯白文章节（POST 原始文本导出），不渲染空训读段
     if row.get("kakikudashi"):
         parts.append(u'  <h3>書き下し文</h3>\n  <div class="kakikudashi">%s</div>\n'
