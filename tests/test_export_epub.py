@@ -314,3 +314,61 @@ def test_export_raw_post_deterministic(client):
     a = client.post("/api/export/epub", json=body).content
     b = client.post("/api/export/epub", json=body).content
     assert a == b
+
+
+# --------------------------------------------------------------------------
+# NIGHT157: P2 返り点 → <ruby><rt> 附着 + P3 OPF nav linear="no"
+# --------------------------------------------------------------------------
+def test_chapter_ruby_markers_attach_to_preceding_kanji():
+    """N157 P2: marker 字符应仅在紧邻前字为宿主汉字时转为 <ruby><rt>；
+    行首标记、无宿主的连续标记保持内嵌（原样转义）。"""
+    from backend.epub_export import _kaeriten_to_ruby_xhtml as f
+    # 单标记附着（レ 绝无歧义，无需白文对齐即可识别）
+    assert f("為レ残") == "<ruby>為<rt>レ</rt></ruby>残"
+    # 连续标记附着在同一宿主（一 和 レ 相对于白文「不堪」为插入标记）
+    assert f("不一レ堪", "不堪") == "<ruby>不<rt>一レ</rt></ruby>堪"
+    # 行首标记无宿主 -> 保持内嵌
+    assert f("レ行首") == "レ行首"
+    # 连续标记首个无宿主 -> 全部内嵌
+    assert f("一一共") == "一一共"
+    # 标点/换行后无宿主 -> 内嵌
+    assert f("句。レ次") == "句。レ次"
+    assert f("行\nレ次") == "行\nレ次"
+
+
+def test_chapter_ruby_with_real_sample():
+    """N157 P2: 真实 n156 样本按白文对齐只转确定的返り点。"""
+    from backend.epub_export import _kaeriten_to_ruby_xhtml as f
+    # n156_chapters.json 第1章片段 + 对应白文
+    s = "詮地聖上益御暇袴為レ残恐二悦至極ニ奉存候一"
+    h = "詮地聖上益御暇袴被為残恐悦至極ニ奉存候"
+    out = f(s, h)
+    # 為レ -> ruby（对应「為」后插入），恐二 -> ruby（对应「恐」后插入），候一 -> ruby（对应「候」后插入）
+    assert "<ruby>為<rt>レ</rt></ruby>" in out
+    assert "<ruby>恐<rt>二</rt></ruby>" in out
+    assert "<ruby>候<rt>一</rt></ruby>" in out
+    # 詮地、聖上 在白文里本来就有「地」「上」 -> 不应变 ruby（对齐消歧）
+    assert "<ruby>詮<rt>地</rt></ruby>" not in out
+    assert "<ruby>聖<rt>上</rt></ruby>" not in out
+    # 但它们仍被正常转义输出
+    assert "詮地" in out and "聖上" in out
+
+
+def test_opf_nav_linear_no():
+    """N157 P3: content.opf spine 中 nav itemref 必须带 linear="no"；
+    章节 itemref 不应带 linear 属性。"""
+    from backend.epub_export import build_epub
+    rows = [
+        {"id": 1, "hakubun": "王顧左右而言他", "kaeriten_text": "王は左右を顧みてレ",
+         "kakikudashi": "王は左右を顧みて", "created_at": "2026-11-20T23:00:00"},
+    ]
+    data = build_epub(rows)
+    z = zipfile.ZipFile(io.BytesIO(data))
+    opf = z.read("OEBPS/content.opf").decode("utf-8")
+    # nav itemref 必须带 linear="no"
+    assert 'idref="nav" linear="no"' in opf
+    # 章节 itemref 不应带 linear
+    assert 'idref="ch1"' in opf
+    # 章节 itemref 中无 linear="no"（或 linear="yes"）
+    ch1_ref = [line for line in opf.splitlines() if 'idref="ch1"' in line][0]
+    assert "linear" not in ch1_ref
