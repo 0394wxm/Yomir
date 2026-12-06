@@ -51,7 +51,7 @@ h1, h2, h3 { margin: 0 0 0.5em 0; }
 _XHTML_HEAD = u"""<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
-<head><title>%s</title><link rel="stylesheet" type="text/css" href="style.css"/></head>
+<head><title>%s</title><link rel="stylesheet" type="text/css" href="%s"/></head>
 <body>
 """
 
@@ -114,7 +114,7 @@ def _build_nav(rows, title):
     nav_lis = [u'    <li><a href="text/chapter-%02d.xhtml">%s</a></li>' % (i, escape(u"第%d条" % i))
                for i in range(1, len(rows) + 1)]
     return u"".join([
-        _XHTML_HEAD % u"目次",
+        _XHTML_HEAD % (u"目次", u"style.css"),
         u'<nav epub:type="toc">\n  <h1>%s</h1>\n  <ol>\n' % escape(title),
         u"\n".join(nav_lis) if nav_lis else u"    <li>（无条目）</li>",
         u"\n  </ol>\n</nav>\n</body>\n</html>\n",
@@ -123,7 +123,9 @@ def _build_nav(rows, title):
 
 def _chapter_xhtml(idx, row):
     title = u"第%d条" % idx
-    parts = [_XHTML_HEAD % title, u'<section epub:type="chapter">\n']
+    # N156: 章节文件位于 OEBPS/text/ 子目录，样式表在 OEBPS/，href 必须写 ../style.css
+    # （N155 写死 style.css → 解析到不存在的 OEBPS/text/style.css → Calibre 回退横排，P1）
+    parts = [_XHTML_HEAD % (title, u"../style.css"), u'<section epub:type="chapter">\n']
     parts.append(u"  <h2>%s</h2>\n" % title)
     parts.append(u'  <h3>原文（白文）</h3>\n  <div class="hakubun">%s</div>\n'
                  % escape(row.get("hakubun", "") or ""))
