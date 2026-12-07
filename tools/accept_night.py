@@ -640,6 +640,8 @@ def main():
     arg = ap.parse_args()
 
     night = arg.night or 0
+    if night <= 0:
+        ap.error("夜号必须指定（正整数）：python tools/accept_night.py <night>")
     t0 = time.time()
     checks = [
         check_repo_clean(night),
