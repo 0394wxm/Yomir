@@ -8,13 +8,15 @@ test_export_epub.py — EPUB 导出的离线验证（NIGHT52）。
 EPUB 3 关键不变式：
   * mimetype 是第一个 zip 条目、ZIP_STORED、内容逐字节 == "application/epub+zip"；
   * container.xml / content.opf / nav.xhtml / chapter-*.xhtml 全部是 well-formed XML；
-  * 同一输入逐字节确定（uuid5 + created_at 派生时间戳）；
+  * 同一输入除 dcterms:modified（N159 P5=导出当刻 UTC）外逐字节确定（uuid5 + created_at 派生 zip 时间戳）；
   * 文本经 XML 转义（OCR 噪音含 < > & 不会破坏 xhtml）。
 """
 import io
 import os
+import re
 import sys
 import zipfile
+from datetime import datetime, timezone
 from xml.etree import ElementTree
 
 # 临时 DB 由根 conftest.py 统一分配（NIGHT54，先于任何测试模块导入生效）；
@@ -43,6 +45,29 @@ _ROWS = [
 
 def _parse_xml(data):
     return ElementTree.parse(io.BytesIO(data)).getroot()
+
+
+def _assert_modified_recent(text, t0, t1):
+    """N159 P5: dcterms:modified 可解析为 UTC 秒级 ISO 8601，且落在导出前后时刻之间。"""
+    mod = datetime.strptime(text, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    assert t0.replace(microsecond=0) <= mod <= t1, "modified=%r 不在 [%r, %r]" % (text, t0, t1)
+
+
+def _assert_epub_equal_except_modified(a, b):
+    """N159 P5: 同输入两次导出——除 content.opf 的 dcterms:modified 行外逐字节一致。"""
+    za, zb = zipfile.ZipFile(io.BytesIO(a)), zipfile.ZipFile(io.BytesIO(b))
+    assert za.namelist() == zb.namelist()
+    for name in za.namelist():
+        assert za.getinfo(name).date_time == zb.getinfo(name).date_time, "zip 时间戳不一致: %s" % name
+        if name == "OEBPS/content.opf":
+            continue
+        assert za.read(name) == zb.read(name), "非 OPF 条目不一致: %s" % name
+    oa = za.read("OEBPS/content.opf").decode("utf-8").splitlines()
+    ob = zb.read("OEBPS/content.opf").decode("utf-8").splitlines()
+    assert len(oa) == len(ob)
+    diff = [(x, y) for x, y in zip(oa, ob) if x != y]
+    assert all("dcterms:modified" in x and "dcterms:modified" in y for x, y in diff), \
+        "OPF 出现 modified 以外的差异行: %r" % (diff,)
 
 
 @pytest.fixture(scope="module")
@@ -89,7 +114,9 @@ def test_opf_metadata_manifest_spine():
     ident = root.find(".//{%s}identifier" % _NS_DC)
     assert ident is not None and ident.text.startswith("urn:uuid:")
     modified = root.find('.//{%s}meta[@property="dcterms:modified"]' % _NS_OPF)
-    assert modified is not None and modified.text == "2026-11-20T23:30:00Z"
+    assert modified is not None
+    # N159 P5: modified = 导出当刻 UTC（不再固定 1980）；此处仅验证格式可解析
+    assert re.match(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$", modified.text)
     nav = root.find('.//{%s}item[@id="nav"]' % _NS_OPF)
     assert nav is not None and nav.get("properties") == "nav"
     hrefs = {i.get("href") for i in root.findall(".//{%s}item" % _NS_OPF)}
@@ -116,9 +143,19 @@ def test_nav_and_chapter_content():
 
 
 def test_determinism_byte_identical_and_uuid_sensitive():
+    """N159 P5: 同一输入除 dcterms:modified 外逐字节一致。"""
+    t0 = datetime.now(timezone.utc).replace(microsecond=0)
     a = epub_export.build_epub(_ROWS)
+    t1 = datetime.now(timezone.utc).replace(microsecond=0)
     b = epub_export.build_epub(_ROWS)
-    assert a == b
+    _assert_epub_equal_except_modified(a, b)
+    # modified 落在导出前后
+    za, zb = zipfile.ZipFile(io.BytesIO(a)), zipfile.ZipFile(io.BytesIO(b))
+    for z in (za, zb):
+        root = _parse_xml(z.read("OEBPS/content.opf"))
+        modified = root.find('.//{%s}meta[@property="dcterms:modified"]' % _NS_OPF).text
+        _assert_modified_recent(modified, t0, t1)
+    # 内容变更 → uuid5 变、非 modified 字节也变
     changed = [dict(_ROWS[0], kakikudashi="王は左右を顧みて他を言う")]
     c = epub_export.build_epub(changed + _ROWS[1:])
     assert a != c
@@ -136,14 +173,50 @@ def test_empty_rows_still_builds():
     assert root.find(".//{%s}itemref" % _NS_OPF) is not None
 
 
-def test_created_at_missing_falls_back():
+def test_created_at_missing_zip_falls_back_modified_real():
+    """N159 P5: created_at 坏/缺 → zip 时间戳仍回退 1980 下限；
+    但 dcterms:modified 不再回退，恒为导出当刻 UTC。"""
     rows = [{"id": 9, "hakubun": "x", "kaeriten_text": "", "kakikudashi": "y",
              "created_at": "not-a-date"}]
+    t0 = datetime.now(timezone.utc).replace(microsecond=0)
     data = epub_export.build_epub(rows)
+    t1 = datetime.now(timezone.utc).replace(microsecond=0)
     z = zipfile.ZipFile(io.BytesIO(data))
+    # zip 条目时间戳回退 DOS 下限（确定性部分不变）
+    assert z.getinfo("mimetype").date_time == (1980, 1, 1, 0, 0, 0)
     root = _parse_xml(z.read("OEBPS/content.opf"))
     modified = root.find('.//{%s}meta[@property="dcterms:modified"]' % _NS_OPF)
-    assert modified.text == "1980-01-01T00:00:00Z"
+    assert modified.text != "1980-01-01T00:00:00Z"
+    _assert_modified_recent(modified.text, t0, t1)
+
+
+# --------------------------------------------------------------------------
+# N159 P4: 白文行末 CRLF 不得折成空格（.hakubun white-space: pre-line）
+# --------------------------------------------------------------------------
+def test_hakubun_css_pre_line():
+    """N159 P4: .hakubun 必须 white-space: pre-line——OCR 行末换行保留（纵排=换列）、
+    多余空格折叠；不能是 normal（会把 CRLF 折成空格、挤成一列）。"""
+    data = epub_export.build_epub(_ROWS)
+    z = zipfile.ZipFile(io.BytesIO(data))
+    css = z.read("OEBPS/style.css").decode("utf-8")
+    m = re.search(r"\.hakubun\s*\{[^}]*\}", css)
+    assert m, "style.css 缺少 .hakubun 规则"
+    assert "white-space: pre-line" in m.group(0), ".hakubun 未设 pre-line: %r" % m.group(0)
+
+
+def test_hakubun_crlf_preserved_not_folded():
+    """N159 P4: 白文里的 CRLF 经 escape 后原样进入 XHTML 文本层（不被换成空格）；
+    配合 pre-line，阅读器把每行排成一列而非挤成一行。"""
+    hakubun = "学而時習之\r\n不亦說乎\r\n有朋自遠方来"
+    rows = [{"id": 1, "hakubun": hakubun, "kaeriten_text": "", "kakikudashi": "",
+             "created_at": "2026-11-20T23:00:00"}]
+    data = epub_export.build_epub(rows)
+    z = zipfile.ZipFile(io.BytesIO(data))
+    ch = z.read("OEBPS/text/chapter-01.xhtml").decode("utf-8")
+    div = ch.split('<div class="hakubun">')[1].split("</div>")[0]
+    # 无 < > & 时 escape 为恒等——文本层逐字保留 CRLF，未折成空格
+    assert div == hakubun
+    assert "学而時習之 不亦說乎" not in div
 
 
 # --------------------------------------------------------------------------
@@ -310,10 +383,11 @@ def test_export_raw_post_title_fallback(client):
 
 
 def test_export_raw_post_deterministic(client):
+    """N159 P5: 直渡し导出同输入——除 dcterms:modified 外逐字节一致。"""
     body = {"title": "t", "chapters": [{"hakubun": "王顧左右而言他", "kakikudashi": "王は左右を顧みて"}]}
     a = client.post("/api/export/epub", json=body).content
     b = client.post("/api/export/epub", json=body).content
-    assert a == b
+    _assert_epub_equal_except_modified(a, b)
 
 
 # --------------------------------------------------------------------------
