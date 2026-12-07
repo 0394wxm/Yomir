@@ -5,9 +5,9 @@ epub_export.py — 訓読結果の EPUB 3 書き出し（NIGHT52，ROADMAP 产�
 设计要点：
   * **纯标准库**（zipfile + xml.sax.saxutils），不加依赖、全离线、全内存（BytesIO，
     不落临时文件）。
-  * **逐字节确定性**：同一输入 → 同一字节串。UUID 用 uuid5（内容哈希派生），
-    zip 条目时间戳 / dcterms:modified 都从条目 created_at 派生（无则取固定下限）。
-    这让「导出产物可 diff」成为可能，测试可以做逐字节断言。
+  * **准逐字节确定性**（N159 P5 起）：UUID 用 uuid5（内容哈希派生），zip 条目时间戳
+    从条目 created_at 派生（无则取固定下限）；dcterms:modified 改为导出当刻 UTC。
+    同一输入两次导出仅 dcterms:modified 一字段（及其压缩字节）不同，其余逐字节一致。
   * 縦書き：style.css 用 writing-mode: vertical-rl（EPUB3 标准做法，日文书阅读器
     都走这条）；不用图片、不用 JS。阅读器不支持时回退横排，内容仍可读。
   * 条目名全部是常量/编号派生，无用户输入进文件名，无路径穿越面。
@@ -21,7 +21,7 @@ import io
 import uuid
 import zipfile
 from difflib import SequenceMatcher
-from datetime import datetime
+from datetime import datetime, timezone
 from xml.sax.saxutils import escape
 
 # EPUB 3.3 要求的 mimetype（必须第一个条目、ZIP_STORED、无额外字节）
@@ -31,8 +31,6 @@ DEFAULT_TITLE = "漢文 書き下し文"
 
 # zip 时间戳下限（DOS 纪元从 1980 起）
 _ZIP_MIN = (1980, 1, 1, 0, 0, 0)
-# dcterms:modified 下限（xsd dateTime，合法即可；确定性优先于真实性，见上）
-_MODIFIED_MIN = "1980-01-01T00:00:00Z"
 
 _CONTAINER = u"""<?xml version="1.0" encoding="UTF-8"?>
 <container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
@@ -45,7 +43,9 @@ _CONTAINER = u"""<?xml version="1.0" encoding="UTF-8"?>
 _CSS = u"""/* NIGHT52: 縦書き（EPUB3 writing-mode）。阅读器不支持时自动回退横排。 */
 body { writing-mode: vertical-rl; line-height: 2; margin: 1em; }
 h1, h2, h3 { margin: 0 0 0.5em 0; }
-.hakubun { color: #333; margin-bottom: 1em; }
+/* N159 P4: OCR 行末 CRLF 不得折成空格——pre-line 保留换行（纵排=换列）、折叠多余空格。
+   HTML 解析器先把 CRLF 归一为 LF；XHTML 文本层不动，ruby/書き下し文渲染不变。 */
+.hakubun { color: #333; margin-bottom: 1em; white-space: pre-line; }
 .kakikudashi { font-weight: normal; }
 """
 
@@ -75,12 +75,13 @@ def _book_uuid(rows, title):
 
 
 def _modified_and_dt(rows):
-    """从条目 created_at 派生 dcterms:modified 与 zip 时间戳（确定性）。"""
+    """N159 P5: dcterms:modified = 导出当刻 UTC；zip 时间戳仍从 created_at 派生（确定性）。"""
+    modified = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     dts = [d for d in (_parse_ts(r.get("created_at")) for r in rows) if d]
     if not dts:
-        return _MODIFIED_MIN, _ZIP_MIN
+        return modified, _ZIP_MIN
     newest = max(dts)
-    return (newest.strftime("%Y-%m-%dT%H:%M:%SZ"),
+    return (modified,
             (max(newest.year, 1980), newest.month, newest.day,
              newest.hour, newest.minute, newest.second))
 

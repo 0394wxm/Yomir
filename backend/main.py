@@ -584,7 +584,7 @@ def export_epub_raw(req: ExportRequest):
         "hakubun": ch.hakubun,
         "kakikudashi": ch.kakikudashi,
         "kaeriten_text": ch.kaeriten_text,
-        "created_at": None,   # 客户端文本无落库时间 → dcterms:modified 走下限（确定性）
+        "created_at": None,   # 客户端文本无落库时间 → zip 时间戳走 1980 下限（N159 P5 后 modified=导出当刻 UTC）
     } for i, ch in enumerate(req.chapters)]
     data = epub_export.build_epub(rows, title=req.title.strip() or epub_export.DEFAULT_TITLE)
     return _epub_response(data, prefix="kanbun_hakubun")
