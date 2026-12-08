@@ -32,11 +32,12 @@ import uuid
 from contextlib import asynccontextmanager
 from typing import Optional
 
-from fastapi import FastAPI, HTTPException, Query, UploadFile
+from datetime import datetime, timedelta, timezone
+from fastapi import FastAPI, HTTPException, Query, UploadFile, Request, Response
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel
 
-from backend import db, llm
+from backend import db, llm, auth
 from backend.kundoku_rules import merge_proper_nouns, normalize_shinjitai, style_fix_with_hakubun
 from backend.ocr_postfix import fix_kanji_confusions, postprocess_line
 from backend.ocr_engine import get_engine, is_available
@@ -112,6 +113,34 @@ class KundokuResponse(BaseModel):
     note: str = ""
     request_id: int = None      # NIGHT7: 落库后的请求 id（前端翻回链用）
     error: str = ""
+
+
+# N161: Auth API 请求/响应 Pydantic 模型
+class RegisterRequest(BaseModel):
+    email: str
+    password: str
+
+
+class LoginRequest(BaseModel):
+    email: str
+    password: str
+
+
+class VerifyRequest(BaseModel):
+    token: str
+
+
+class ResendRequest(BaseModel):
+    email: str
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: str
+
+
+class ResetPasswordRequest(BaseModel):
+    token: str
+    password: str
 
 
 def detect_text_type(text: str) -> str:
@@ -502,6 +531,246 @@ def history(limit: int = Query(default=20, description="返回最近 N 条（1~1
     """NIGHT7: 历史记录——翻回上一条訓読请求。"""
     limit = max(1, min(limit, 100))
     return {"items": db.get_history(limit)}
+
+
+# ---------------------------------------------------------------------------
+# N161: Auth API 端点（注册、验证、重发、登录、登出、找回、重置密码、Me）
+# ---------------------------------------------------------------------------
+
+@app.post("/api/auth/register")
+def auth_register(req: RegisterRequest, request: Request):
+    auth.verify_csrf_and_origin(request)
+    client_ip = auth.get_client_ip(request)
+    email_norm = auth.normalize_email(req.email)
+    auth.validate_password_policy(req.password)
+
+    ip_key = f"reg_ip:{client_ip}"
+    email_key = f"reg_email:{email_norm}"
+    if auth.RATE_LIMITER.is_rate_limited(ip_key, max_attempts=10, window_seconds=600) or \
+       auth.RATE_LIMITER.is_rate_limited(email_key, max_attempts=5, window_seconds=600):
+        raise HTTPException(status_code=429, detail="请求过于频繁，请稍后再试")
+
+    auth.RATE_LIMITER.record_attempt(ip_key)
+    auth.RATE_LIMITER.record_attempt(email_key)
+
+    generic_msg = "如果该邮箱尚未注册，验证邮件已发送到您的邮箱，请检查收件箱。"
+    user = db.get_user_by_email(email_norm)
+    if user:
+        return {"ok": True, "message": generic_msg}
+
+    pwd_hash = auth.hash_password(req.password)
+    user_id = db.create_user(email_norm, pwd_hash)
+
+    raw_token, token_hash = auth.generate_cprng_token()
+    expires_at = (datetime.now(timezone.utc) + timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    db.create_email_token(user_id, "verify", token_hash, expires_at)
+
+    link = f"{auth.get_public_base_url()}/verify?token={raw_token}"
+    body = f"欢迎注册汉文训读！请点击以下链接完成邮箱验证：\n{link}\n链接有效期 24 小时。如非本人操作请忽略。"
+    try:
+        auth.send_auth_email(email_norm, "汉文训读 - 邮箱验证", body)
+    except Exception as e:
+        logger.warning("注册验证邮件发送失败: %r", e)
+        raise HTTPException(status_code=503, detail="邮件服务暂不可送达，请稍后重试")
+
+    return {"ok": True, "message": generic_msg}
+
+
+@app.post("/api/auth/verify")
+def auth_verify(req: VerifyRequest, request: Request, response: Response):
+    token_hash = auth.hash_token(req.token)
+    now_iso = db.utc_now_iso()
+    consumed = db.consume_email_token(token_hash, now_iso)
+    if not consumed or consumed["purpose"] != "verify":
+        raise HTTPException(status_code=400, detail="验证链接无效或已过期")
+
+    user_id = consumed["user_id"]
+    db.activate_user(user_id)
+    user = db.get_user(user_id)
+
+    raw_session, session_hash = auth.generate_cprng_token()
+    now_dt = datetime.now(timezone.utc)
+    idle_expires = (now_dt + timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    absolute_expires = (now_dt + timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    db.create_session(user_id, session_hash, idle_expires, absolute_expires)
+    auth.set_auth_cookies(response, raw_session, request)
+
+    return {
+        "ok": True,
+        "message": "邮箱验证成功！",
+        "user": {
+            "id": user["id"],
+            "email": user["email_normalized"],
+            "status": user["status"],
+        }
+    }
+
+
+@app.post("/api/auth/verification/resend")
+def auth_verification_resend(req: ResendRequest, request: Request):
+    auth.verify_csrf_and_origin(request)
+    client_ip = auth.get_client_ip(request)
+    email_norm = auth.normalize_email(req.email)
+
+    ip_key = f"resend_ip:{client_ip}"
+    email_key = f"resend_email:{email_norm}"
+    if auth.RATE_LIMITER.is_rate_limited(ip_key, max_attempts=5, window_seconds=600) or \
+       auth.RATE_LIMITER.is_rate_limited(email_key, max_attempts=3, window_seconds=600):
+        raise HTTPException(status_code=429, detail="请求过于频繁，请稍后再试")
+
+    auth.RATE_LIMITER.record_attempt(ip_key)
+    auth.RATE_LIMITER.record_attempt(email_key)
+
+    generic_msg = "如果该账号未激活，验证邮件已发送到您的邮箱。"
+    user = db.get_user_by_email(email_norm)
+    if not user or user["status"] != "unverified":
+        return {"ok": True, "message": generic_msg}
+
+    db.revoke_unused_email_tokens(user["id"], "verify")
+    raw_token, token_hash = auth.generate_cprng_token()
+    expires_at = (datetime.now(timezone.utc) + timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    db.create_email_token(user["id"], "verify", token_hash, expires_at)
+
+    link = f"{auth.get_public_base_url()}/verify?token={raw_token}"
+    body = f"请点击以下链接完成邮箱验证：\n{link}\n链接有效期 24 小时。"
+    try:
+        auth.send_auth_email(email_norm, "汉文训读 - 重新发送邮箱验证", body)
+    except Exception as e:
+        logger.warning("重发验证邮件失败: %r", e)
+        raise HTTPException(status_code=503, detail="邮件服务暂不可送达，请稍后重试")
+
+    return {"ok": True, "message": generic_msg}
+
+
+@app.post("/api/auth/login")
+def auth_login(req: LoginRequest, request: Request, response: Response):
+    auth.verify_csrf_and_origin(request)
+    client_ip = auth.get_client_ip(request)
+    email_norm = auth.normalize_email(req.email)
+
+    ip_key = f"login_ip:{client_ip}"
+    email_key = f"login_email:{email_norm}"
+
+    if auth.RATE_LIMITER.is_rate_limited(ip_key, max_attempts=20, window_seconds=900) or \
+       auth.RATE_LIMITER.is_rate_limited(email_key, max_attempts=5, window_seconds=900):
+        raise HTTPException(status_code=429, detail="登录尝试次数过多，请 15 分钟后再试")
+
+    user = db.get_user_by_email(email_norm)
+    if not user or not auth.verify_password(req.password, user["password_hash"]) or user["status"] == "disabled":
+        auth.RATE_LIMITER.record_attempt(ip_key)
+        auth.RATE_LIMITER.record_attempt(email_key)
+        raise HTTPException(status_code=401, detail="邮箱或密码不正确")
+
+    if user["status"] == "unverified":
+        raise HTTPException(status_code=403, detail="账号尚未验证，请检查您的验证邮件或申请重新发送")
+
+    auth.RATE_LIMITER.clear(ip_key)
+    auth.RATE_LIMITER.clear(email_key)
+
+    raw_session, session_hash = auth.generate_cprng_token()
+    now_dt = datetime.now(timezone.utc)
+    idle_expires = (now_dt + timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    absolute_expires = (now_dt + timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    db.create_session(user["id"], session_hash, idle_expires, absolute_expires)
+    auth.set_auth_cookies(response, raw_session, request)
+
+    return {
+        "ok": True,
+        "message": "登录成功",
+        "user": {
+            "id": user["id"],
+            "email": user["email_normalized"],
+            "status": user["status"],
+        }
+    }
+
+
+@app.post("/api/auth/logout")
+def auth_logout(request: Request, response: Response):
+    auth.verify_csrf_and_origin(request)
+    raw_token = request.cookies.get("session_id")
+    if raw_token:
+        token_hash = auth.hash_token(raw_token)
+        now_iso = db.utc_now_iso()
+        session = db.consume_session(token_hash, now_iso)
+        if session:
+            db.revoke_session(session["id"])
+    auth.clear_auth_cookies(response)
+    return {"ok": True, "message": "已成功登出"}
+
+
+@app.post("/api/auth/password/forgot")
+def auth_password_forgot(req: ForgotPasswordRequest, request: Request):
+    auth.verify_csrf_and_origin(request)
+    client_ip = auth.get_client_ip(request)
+    email_norm = auth.normalize_email(req.email)
+
+    ip_key = f"forgot_ip:{client_ip}"
+    email_key = f"forgot_email:{email_norm}"
+    if auth.RATE_LIMITER.is_rate_limited(ip_key, max_attempts=5, window_seconds=600) or \
+       auth.RATE_LIMITER.is_rate_limited(email_key, max_attempts=3, window_seconds=600):
+        raise HTTPException(status_code=429, detail="请求过于频繁，请稍后再试")
+
+    auth.RATE_LIMITER.record_attempt(ip_key)
+    auth.RATE_LIMITER.record_attempt(email_key)
+
+    generic_msg = "如果该邮箱存在并已激活，重置密码链接已发送到您的邮箱。"
+    user = db.get_user_by_email(email_norm)
+    if not user or user["status"] != "active":
+        return {"ok": True, "message": generic_msg}
+
+    db.revoke_unused_email_tokens(user["id"], "password_reset")
+    raw_token, token_hash = auth.generate_cprng_token()
+    expires_at = (datetime.now(timezone.utc) + timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    db.create_email_token(user["id"], "password_reset", token_hash, expires_at)
+
+    link = f"{auth.get_public_base_url()}/reset-password?token={raw_token}"
+    body = f"您正在申请重置汉文训读账号密码。请点击以下链接：\n{link}\n链接有效期 30 分钟。如非本人操作请及时检查账号安全。"
+    try:
+        auth.send_auth_email(email_norm, "汉文训读 - 密码重置", body)
+    except Exception as e:
+        logger.warning("密码重置邮件发送失败: %r", e)
+        raise HTTPException(status_code=503, detail="邮件服务暂不可送达，请稍后重试")
+
+    return {"ok": True, "message": generic_msg}
+
+
+@app.post("/api/auth/password/reset")
+def auth_password_reset(req: ResetPasswordRequest, request: Request, response: Response):
+    auth.verify_csrf_and_origin(request)
+    auth.validate_password_policy(req.password)
+
+    token_hash = auth.hash_token(req.token)
+    now_iso = db.utc_now_iso()
+    consumed = db.consume_email_token(token_hash, now_iso)
+    if not consumed or consumed["purpose"] != "password_reset":
+        raise HTTPException(status_code=400, detail="重置令牌无效或已过期")
+
+    user_id = consumed["user_id"]
+    new_hash = auth.hash_password(req.password)
+    db.update_user_password(user_id, new_hash)
+
+    db.revoke_all_sessions(user_id)
+    auth.clear_auth_cookies(response)
+
+    return {"ok": True, "message": "密码已成功重置，请使用新密码重新登录。"}
+
+
+@app.get("/api/auth/me")
+def auth_me(request: Request):
+    user = auth.get_current_user_from_request(request)
+    if not user:
+        return {"authenticated": False, "user": None}
+    return {
+        "authenticated": True,
+        "user": {
+            "id": user["id"],
+            "email": user["email_normalized"],
+            "status": user["status"],
+            "email_verified_at": user["email_verified_at"],
+            "created_at_utc": user["created_at_utc"],
+        }
+    }
 
 
 def _epub_response(data, prefix="kanbun"):
