@@ -45,17 +45,31 @@ Acceptance breakdown:
 - C1–C10 confirmed ZIP CRC/readability, stored-first `mimetype`, container/OPF linkage, six-chapter manifest/spine and navigation, nonempty chapter text, vertical-writing CSS, reachable stylesheets, UTF-8 integrity, and exact hakubun/kakikudashi agreement with the six imported pages.
 - Evidence also records `dcterms:modified=2026-12-07T13:29:07Z`, a ZIP `mimetype` timestamp at the 1980 floor for the `created_at=None` case, `.hakubun` `pre-line`, 20 LF and 0 CR in the inspected chapter text, 440 `<ruby>` elements, and nav `linear="no"` (`eval/n159_p4p5_evidence.txt`).
 
-### Calibre screenshots — evidence limitation
+### Calibre reader — visual verification (closed)
 
-The Pillow-based script `eval/n159_calibre_test.py` launched Calibre ebook-viewer against the exported EPUB and saved these nonempty PNG captures (all 1366×768):
+A GLM-5.4 vision-capable model reviewed the captured ebook-viewer window screenshots and confirmed all four target properties in the rendered reader.
 
-| File | Bytes | SHA-256 |
-|---|---:|---|
-| `eval/n159_reader_01_initial.png` | 127,261 | `68B8EB85C05B448DD219D6C361598334D856BACD6D15F7BE3580B96CB11A0C75` |
-| `eval/n159_reader_02_loaded.png` | 127,257 | `8521DE846BB865B55A56DDB9197CA36983AA4D620162129696487065D8E957DB` |
-| `eval/n159_reader_03_toc.png` | 127,144 | `D6EF1544659C7EA5E1CEAFEC85F5E99E3EC303E3EDB22D0A02FC66EE6A50E379` |
+**Valid evidence (v4, window-level captures via HWND bbox, 733×551):**
 
-The screenshot files were captured, but their rendered contents were **not visually reviewed in this session**; they are not evidence of a visual PASS for vertical layout, ruby appearance, TOC interaction, or P4 line rendering. A separate PowerShell capture is invalid: `eval/n159_calibre_screenshot.ps1` passed an integer where `CopyFromScreen` requires a `System.Drawing.Size`; its 4,196-byte PNG has an empty image bounding box and is excluded from evidence.
+| File | Bytes | SHA-256 | Shows |
+|---|---:|---|---|
+| `eval/n159_v4_00_nav.png` | 29,032 | `3A42CDD975C7C9FABB3CE0714F837C1A9B4A461CBC3D51B9234111CFBEE2867C` | Built-in vertical-rl nav page, 6 TOC links |
+| `eval/n159_v4_01_chapter1.png` | 79,678 | `E441F5C7E2C323B3C59DA94EB5F12AD44EC3B8505352EDC923E879E1A716D3C7` | Ch.4 body: vertical-rl, hakubun breaks 「行政ヲ」/「措ス」 |
+| `eval/n159_v4_02_chapter1b.png` | 80,886 | `CB77E8C8DF4E12FC6EC57131F79F58983CC2834B4A653E433A4C1A1F108D00CB` | Ch.5 body: vertical-rl, hakubun break 「候得ニ御座候」 |
+| `eval/n159_v4_03_pagedown.png` | 84,664 | `F76AB906D35ABC9578B0F42617F2ACC292D154C35C26CC23EBBEFD7AC37A3260` | Ch.5 paged: 返り点 ruby (`レ`/`一`/`ニ`) on kanji right side; hakubun breaks 「寺専所へ出候間拝」/「八月九日」/「廿一日」 |
+
+**Visual verdict (GLM-5.4, images actually seen):**
+
+- **A. vertical-rl — OK.** Chapter body text in figures 2/3/4 is strictly vertical, columns flow right-to-left.
+- **B. ruby — OK.** Figure 4 「返り点付き」 section shows small kana/kaeriten ruby (`レ`, `一`, `ニ`) rendered beside host kanji. (The 書き下し文 section was not paged to; only kaeriten ruby was visually confirmed.)
+- **C. TOC — OK.** Left panel lists 「第1条」–「第6条」 in all four figures; click navigation and selection highlight work; figure 1 also shows the built-in vertical nav page.
+- **D. P4 hakubun line breaks — OK.** Retained line breaks visible as separate columns (「行政ヲ」/「措ス」, 「候得ニ御座候」, 「寺専所へ出候間拝」/「八月九日」/「廿一日」), not collapsed into one block.
+
+Minor non-blocking note: in figures 2/3 the numeral `4`/`5` in the chapter title sits slightly tight against 「第」 with minor overlap — a typographic detail, not a functional defect.
+
+**Excluded captures:** the earlier `eval/n159_reader_01/02/03.png` (127 KB, 1366×768) were full-screen `ImageGrab.grab()` shots that caught the ZCode window, not ebook-viewer — the GLM-5.4 review confirmed no Calibre window was present, so they are excluded as evidence. The PowerShell `eval/n159_calibre_screenshot.ps1` capture (4,196-byte empty PNG) remains invalid and excluded.
+
+Capture method: `eval/n159_calibre_recapture_v4.py` launches ebook-viewer, waits 30 s for rendering, locates the viewer HWND by window title, raises it to foreground, captures the window bbox, and sends a mouse click to the left TOC panel to enter chapter body.
 
 ## Deliverables and scope control
 
