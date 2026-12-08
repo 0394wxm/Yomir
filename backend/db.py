@@ -1,21 +1,33 @@
 # -*- coding: utf-8 -*-
 """
-db.py — SQLite 持久化（Night 2 建表 / Night 7 历史记录扩展）。
+db.py — SQLite 持久化（Night 2 建表 / Night 7 历史记录扩展 / Night 161 认证数据层）。
 
 requests : id, hakubun(提交白文), ocr_hakubun(OCR 原始白文，纠错基线，可为 NULL),
            prev_request_id(上一条请求，用于翻回), created_at
 results  : id, request_id, kaeriten_text, kakikudashi, created_at
 
 历史翻回：GET /api/history（main.py）按 id 倒序返回 requests⋈results。
+
+N161 认证表（幂等迁移，只加表不删旧数据）：
+users        : id, email_normalized(UNIQUE), password_hash, status, email_verified_at, created_at_utc, updated_at_utc
+auth_sessions: id, user_id(FK), token_hash(UNIQUE), created_at_utc, last_seen_at_utc,
+               idle_expires_at_utc, absolute_expires_at_utc, revoked_at_utc
+email_tokens : id, user_id(FK), purpose(verify|password_reset), token_hash(UNIQUE),
+               created_at_utc, expires_at_utc, consumed_at_utc
 """
 import os
 import sqlite3
 import threading
-from datetime import datetime
+from datetime import datetime, timezone
 
 DB_PATH = os.environ.get("KANBUN_DB", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "kanbun.db"))
 
 _LOCK = threading.Lock()
+
+
+def utc_now_iso():
+    """N161: 所有新时间字段统一用 UTC ISO-8601 结尾带 Z。"""
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def get_conn():
@@ -50,6 +62,40 @@ def init_db():
                 conn.execute("ALTER TABLE requests ADD COLUMN ocr_hakubun TEXT")
             if not _column_exists(conn, "requests", "prev_request_id"):
                 conn.execute("ALTER TABLE requests ADD COLUMN prev_request_id INTEGER")
+            # Night 161 认证表（幂等：全部 CREATE TABLE IF NOT EXISTS，旧数据不动）
+            conn.execute(
+                "CREATE TABLE IF NOT EXISTS users ("
+                " id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                " email_normalized TEXT NOT NULL UNIQUE,"
+                " password_hash TEXT NOT NULL,"
+                " status TEXT NOT NULL DEFAULT 'unverified',"
+                " email_verified_at TEXT,"
+                " created_at_utc TEXT NOT NULL,"
+                " updated_at_utc TEXT NOT NULL)")
+            conn.execute(
+                "CREATE TABLE IF NOT EXISTS auth_sessions ("
+                " id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                " user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,"
+                " token_hash TEXT NOT NULL UNIQUE,"
+                " created_at_utc TEXT NOT NULL,"
+                " last_seen_at_utc TEXT NOT NULL,"
+                " idle_expires_at_utc TEXT NOT NULL,"
+                " absolute_expires_at_utc TEXT NOT NULL,"
+                " revoked_at_utc TEXT)")
+            conn.execute(
+                "CREATE TABLE IF NOT EXISTS email_tokens ("
+                " id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                " user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,"
+                " purpose TEXT NOT NULL CHECK (purpose IN ('verify', 'password_reset')),"
+                " token_hash TEXT NOT NULL UNIQUE,"
+                " created_at_utc TEXT NOT NULL,"
+                " expires_at_utc TEXT NOT NULL,"
+                " consumed_at_utc TEXT)")
+            # 索引按设计稿 §5：会话按用户与有效期，邮件令牌按用户/purpose/过期时间
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_auth_sessions_user ON auth_sessions(user_id)")
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_auth_sessions_expiry ON auth_sessions(idle_expires_at_utc)")
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_email_tokens_user ON email_tokens(user_id, purpose)")
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_email_tokens_expiry ON email_tokens(expires_at_utc)")
             conn.commit()
         finally:
             conn.close()
@@ -71,6 +117,233 @@ def save_kundoku(hakubun: str, kaeriten_text: str, kakikudashi: str,
                 (rid, kaeriten_text, kakikudashi, now))
             conn.commit()
             return rid
+        finally:
+            conn.close()
+
+
+# ---------------------------------------------------------------------------
+# N161 认证 helper：用户 / 会话 / 邮件令牌。保持短事务，昂贵处理不占锁。
+# ---------------------------------------------------------------------------
+
+
+def create_user(email_normalized: str, password_hash: str) -> int:
+    """注册新用户（status=unverified）。返回 user id。"""
+    now = utc_now_iso()
+    with _LOCK:
+        conn = get_conn()
+        try:
+            cur = conn.execute(
+                "INSERT INTO users (email_normalized, password_hash, status, created_at_utc, updated_at_utc)"
+                " VALUES (?, ?, 'unverified', ?, ?)",
+                (email_normalized, password_hash, now, now))
+            conn.commit()
+            return cur.lastrowid
+        finally:
+            conn.close()
+
+
+def get_user_by_email(email_normalized: str):
+    """按规范化邮箱取用户（未找到返回 None）。"""
+    with _LOCK:
+        conn = get_conn()
+        try:
+            cur = conn.execute(
+                "SELECT id, email_normalized, password_hash, status, email_verified_at,"
+                " created_at_utc, updated_at_utc FROM users WHERE email_normalized = ?",
+                (email_normalized,))
+            row = cur.fetchone()
+        finally:
+            conn.close()
+    if not row:
+        return None
+    return {
+        "id": row[0], "email_normalized": row[1], "password_hash": row[2],
+        "status": row[3], "email_verified_at": row[4],
+        "created_at_utc": row[5], "updated_at_utc": row[6],
+    }
+
+
+def get_user(user_id: int):
+    """按 id 取用户（未找到返回 None）。"""
+    with _LOCK:
+        conn = get_conn()
+        try:
+            cur = conn.execute(
+                "SELECT id, email_normalized, password_hash, status, email_verified_at,"
+                " created_at_utc, updated_at_utc FROM users WHERE id = ?",
+                (int(user_id),))
+            row = cur.fetchone()
+        finally:
+            conn.close()
+    if not row:
+        return None
+    return {
+        "id": row[0], "email_normalized": row[1], "password_hash": row[2],
+        "status": row[3], "email_verified_at": row[4],
+        "created_at_utc": row[5], "updated_at_utc": row[6],
+    }
+
+
+def activate_user(user_id: int):
+    """验证通过：status -> active，email_verified_at = now。"""
+    now = utc_now_iso()
+    with _LOCK:
+        conn = get_conn()
+        try:
+            conn.execute(
+                "UPDATE users SET status = 'active', email_verified_at = ?, updated_at_utc = ?"
+                " WHERE id = ?", (now, now, int(user_id)))
+            conn.commit()
+        finally:
+            conn.close()
+
+
+def update_user_password(user_id: int, password_hash: str):
+    """改密：只换哈希与 updated_at（不在此撤销会话，调用方负责）。"""
+    now = utc_now_iso()
+    with _LOCK:
+        conn = get_conn()
+        try:
+            conn.execute(
+                "UPDATE users SET password_hash = ?, updated_at_utc = ? WHERE id = ?",
+                (password_hash, now, int(user_id)))
+            conn.commit()
+        finally:
+            conn.close()
+
+
+def list_active_sessions(user_id: int):
+    """未撤销且未绝对过期的会话（供重置密码后统一撤销）。"""
+    now = utc_now_iso()
+    with _LOCK:
+        conn = get_conn()
+        try:
+            cur = conn.execute(
+                "SELECT id FROM auth_sessions WHERE user_id = ? AND revoked_at_utc IS NULL"
+                " AND absolute_expires_at_utc > ?", (int(user_id), now))
+            rows = cur.fetchall()
+        finally:
+            conn.close()
+    return [r[0] for r in rows]
+
+
+def revoke_session(session_id: int):
+    """登出：撤销单个会话。"""
+    now = utc_now_iso()
+    with _LOCK:
+        conn = get_conn()
+        try:
+            conn.execute(
+                "UPDATE auth_sessions SET revoked_at_utc = ? WHERE id = ? AND revoked_at_utc IS NULL",
+                (now, int(session_id)))
+            conn.commit()
+        finally:
+            conn.close()
+
+
+def revoke_all_sessions(user_id: int):
+    """改密/重置后撤销该用户全部现存会话（保留已撤销行不动）。"""
+    now = utc_now_iso()
+    with _LOCK:
+        conn = get_conn()
+        try:
+            conn.execute(
+                "UPDATE auth_sessions SET revoked_at_utc = ?"
+                " WHERE user_id = ? AND revoked_at_utc IS NULL",
+                (now, int(user_id)))
+            conn.commit()
+        finally:
+            conn.close()
+
+
+def create_session(user_id: int, token_hash: str, idle_expires_at: str, absolute_expires_at: str):
+    """签发会话，返回 session id。"""
+    now = utc_now_iso()
+    with _LOCK:
+        conn = get_conn()
+        try:
+            cur = conn.execute(
+                "INSERT INTO auth_sessions (user_id, token_hash, created_at_utc, last_seen_at_utc,"
+                " idle_expires_at_utc, absolute_expires_at_utc) VALUES (?, ?, ?, ?, ?, ?)",
+                (int(user_id), token_hash, now, now, idle_expires_at, absolute_expires_at))
+            conn.commit()
+            return cur.lastrowid
+        finally:
+            conn.close()
+
+
+def consume_session(token_hash: str, now_iso: str):
+    """校验会话：未撤销、未绝对过期、未空闲过期则返回 session dict；否则 None。
+    成功时顺带刷新 last_seen（不延长绝对上限）。"""
+    with _LOCK:
+        conn = get_conn()
+        try:
+            cur = conn.execute(
+                "SELECT id, user_id, revoked_at_utc, idle_expires_at_utc, absolute_expires_at_utc"
+                " FROM auth_sessions WHERE token_hash = ?", (token_hash,))
+            row = cur.fetchone()
+            if row is None:
+                return None
+            sid, user_id, revoked_at, idle_expires, absolute_expires = row
+            if revoked_at is not None:
+                return None
+            if idle_expires <= now_iso or absolute_expires <= now_iso:
+                return None
+            conn.execute(
+                "UPDATE auth_sessions SET last_seen_at_utc = ? WHERE id = ?", (now_iso, sid))
+            conn.commit()
+        finally:
+            conn.close()
+    return {"id": sid, "user_id": user_id}
+
+
+def create_email_token(user_id: int, purpose: str, token_hash: str, expires_at: str) -> int:
+    """签发邮件令牌（verify / password_reset）。"""
+    now = utc_now_iso()
+    with _LOCK:
+        conn = get_conn()
+        try:
+            cur = conn.execute(
+                "INSERT INTO email_tokens (user_id, purpose, token_hash, created_at_utc, expires_at_utc)"
+                " VALUES (?, ?, ?, ?, ?)", (int(user_id), purpose, token_hash, now, expires_at))
+            conn.commit()
+            return cur.lastrowid
+        finally:
+            conn.close()
+
+
+def consume_email_token(token_hash: str, now_iso: str):
+    """消费邮件令牌：一次性。未消费、未过期则标记 consumed 并返回 user_id；否则 None。
+    用 UPDATE ... WHERE consumed_at_utc IS NULL 保证原子一次性（并发只有一个请求成功）。"""
+    with _LOCK:
+        conn = get_conn()
+        try:
+            cur = conn.execute(
+                "UPDATE email_tokens SET consumed_at_utc = ?"
+                " WHERE token_hash = ? AND consumed_at_utc IS NULL AND expires_at_utc > ?",
+                (now_iso, token_hash, now_iso))
+            conn.commit()
+            if cur.rowcount != 1:
+                return None
+            row = conn.execute(
+                "SELECT user_id, purpose FROM email_tokens WHERE token_hash = ?",
+                (token_hash,)).fetchone()
+        finally:
+            conn.close()
+    return {"user_id": row[0], "purpose": row[1]}
+
+
+def revoke_unused_email_tokens(user_id: int, purpose: str):
+    """新建重置令牌时，撤销该邮箱之前未使用的同 purpose 令牌（防旧链接重放）。"""
+    now = utc_now_iso()
+    with _LOCK:
+        conn = get_conn()
+        try:
+            conn.execute(
+                "UPDATE email_tokens SET consumed_at_utc = ?"
+                " WHERE user_id = ? AND purpose = ? AND consumed_at_utc IS NULL",
+                (now, int(user_id), purpose))
+            conn.commit()
         finally:
             conn.close()
 

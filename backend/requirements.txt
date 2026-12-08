@@ -3,6 +3,7 @@
 fastapi>=0.115
 uvicorn>=0.30
 python-multipart>=0.0.9
+pwdlib[argon2]>=0.4.0
 udkundoku==2.3.0
 # udkundoku 会自动带上: udkanbun, unidic2ud, ufal.udpipe, mecab-python3, deplacy
 # 词典修复: python -I tools/make_qkana_shim.py （用已装的 unidic_lite 生成 qkana shim）
