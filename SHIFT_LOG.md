@@ -1189,3 +1189,13 @@ Night 110 heartbeat: 2026-11-27T10:06:44Z merge night done: one --no-ff merge 7b
 
 2026-12-08 | Night 161 | Closing heartbeat: 数据层与认证基础（注册/验证/登录/找回＋服务端会话）实施完成。backend/requirements.txt 新增 pwdlib[argon2]>=0.4.0；backend/db.py 幂等迁移 users、auth_sessions、email_tokens 表与 DB helpers；backend/auth.py 实现邮箱规范化、密码策略、Argon2id 哈希 (406.96ms/op)、CSPRNG Token SHA-256 存储、Double-submit Cookie CSRF/Origin 校验、内存双维度限速、SMTP 邮件通道；backend/main.py 挂载 8 个 /api/auth/* 端点与 Pydantic 校验模型；tests/test_auth.py 新增 12 项单元/集成测试（包含 Dummy SMTP Sink 捕获测试）；pytest 632 passed (620+12)；README facts 28/28 PASS；REPORT_NIGHT161.md 落盘；accept 161 FAIL（repo_clean 1 项为提交前设计行为，其余 6 门 PASS / 1 SKIP）。起点锚 a21d618（ahead 0），提交后 ahead 1。NIGHT_ARTIFACTS 不登记・不写自夜 ROADMAP 行・不切分支・不推远程。
 
+2026-12-09 | Night 162 | Closing heartbeat: 配额与资源授权（UTC 日配额原子扣费＋owner 隔离）完成。auth.py＝访客 IP HMAC/IPv6 /64/受信代理解析与 NFC 有效字符统计；db.py＝quota_usage/quota_events 幂等迁移、requests.user_id/guest_subject_id、BEGIN IMMEDIATE reserve/commit/release、过期 lease 回收、幂等转换、主体过滤及跨主体 prev_request_id 校验；main.py＝/api/kundoku 引擎前预占与异常释放、/api/quota、history/EPUB owner 过滤、OCR batch/book job owner 404 隔离、整本导入 quota_exceeded、OCR 单文件 20MB/批次 20 张限制；tests/test_night162_quota.py＝15 个测试函数（并发预占、429 结构、lease、job/history/EPUB 隔离、跨主体 prev、OCR 上传限制等）。pytest 647 passed（直接跑 54.64s；最终验收门重跑 647/647 passed/67.2s，收集 16.8s）；README facts 28/28 PASS；accept 162 FAIL fail=1 skip=1（repo_clean＝提交前设计行为・eval_integrity＝未登记评测归档 SKIP・其余5门PASS）。报告如实标注未覆盖计划项：恰好到上限通过、UTC 跨日额度归零、整本导入 quota_exceeded API 流程、完整 OCR 频率限制均未实测。起点锚 2a2890e（N161）。不提交、不推远程；保留既有 eval/import_pid_9973821/book.md、eval/night130_mech_verify.txt、tests/test_export_epub.py 等工作区改动；不登记 NIGHT_ARTIFACTS、不写自夜 ROADMAP 行。
+
+
+## Night 162 follow-up（2026-12-10）：补齐三项配额测试再提交
+- 任务：补恰好到上限通过、UTC 午夜跨期额度归零、整本导入 quota_exceeded API 流程三项测试；仅加测试不改配额逻辑（发现缺陷先报告）。
+- 成果：tests/test_night162_quota.py 由 15→18 个测试函数，三项分别 3 passed（离线 11.97s）；全量 pytest 650 passed（直接跑 37.89s；验收门复跑 650/650 passed/37.9s，收集 8.1s）。
+- 核对：tests/test_export_epub.py diff 全部为 N162 owner 隔离内容，按路径纳入提交；README 三处计数同步 650；verify_readme_facts 28/28 PASS。
+- accept 162：FAIL fail=1 skip=1（repo_clean＝提交前设计行为・eval_integrity＝未登记评测归档 SKIP・其余5门PASS；记录 2026-12-10T01:08:04，58.9s）。
+- 提交：N162 全部改动（backend/auth.py・db.py・main.py・tests/test_night162_quota.py・tests/test_export_epub.py・README.md・ACCEPT_LOG.md・SHIFT_LOG.md・REPORT_NIGHT162.md・eval/accept_night_162.json）提交至 master，不推远程。
+- 不登记 NIGHT_ARTIFACTS、不写自夜 ROADMAP 行；不触碰词库/rules/golden/eval 既有改动；AutoClaw 积分未动。

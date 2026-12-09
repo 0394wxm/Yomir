@@ -33,7 +33,7 @@ from contextlib import asynccontextmanager
 from typing import Optional
 
 from datetime import datetime, timedelta, timezone
-from fastapi import FastAPI, HTTPException, Query, UploadFile, Request, Response
+from fastapi import FastAPI, HTTPException, Query, UploadFile, Request, Response, Depends
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel
 
@@ -41,6 +41,7 @@ from backend import db, llm, auth
 from backend.kundoku_rules import merge_proper_nouns, normalize_shinjitai, style_fix_with_hakubun
 from backend.ocr_postfix import fix_kanji_confusions, postprocess_line
 from backend.ocr_engine import get_engine, is_available
+from backend.auth import get_client_subject, count_effective_chars
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 logger = logging.getLogger("kanbun")
@@ -389,6 +390,7 @@ def _kundoku_result_for(text: str, merge: bool, ortho: bool, use_cache: bool, se
 @app.post("/api/kundoku", response_model=KundokuResponse)
 def kundoku(
     req: KundokuRequest,
+    request: Request,
     merge: bool = Query(default=True, description="是否启用专名合并等后处理规则"),
     ortho: bool = Query(default=True, description="是否对書き下し文做旧字体→新字体显示转换"),
     cache: bool = Query(default=True, description="NIGHT7: 行级缓存（改过的行才重算）；false 走整段路径"),
@@ -396,6 +398,12 @@ def kundoku(
     text = (req.text or "").strip()
     if not text:
         raise HTTPException(status_code=400, detail="text 为空，请先输入白文")
+
+    # N162: 解析主体——已登录会员按账号、未登录访客按 IP HMAC
+    subject = get_client_subject(request)
+    if subject is None:
+        raise HTTPException(status_code=401, detail="无法判定主体身份")
+    subject_type, subject_id, limit_chars = subject
 
     t_req = _now_ms()
     seg = collections.defaultdict(float)
@@ -410,8 +418,24 @@ def kundoku(
         tail = _ruby_tail_kanbun(text)
         if tail:
             if len(tail) > _RUBY_TAIL_ECHO_MAX:
-                kaeriten_text, kaeriten_raw, kakikudashi = _kundoku_result_for(
-                    tail, merge, ortho, use_cache=cache, seg=seg)
+                # N162: 配额预占——尾段进引擎前
+                effective_chars = count_effective_chars(tail)
+                if effective_chars == 0:
+                    raise HTTPException(status_code=400, detail="text 有效字符为空（仅含空白），请先输入白文")
+                event_key, q_limit, q_used, q_reset = db.reserve_quota(subject_type, subject_id, effective_chars)
+                if event_key is None:
+                    raise HTTPException(status_code=429, detail={
+                        "message": "本日额度已用尽",
+                        "limit": q_limit, "used": q_used,
+                        "requested": effective_chars, "reset_at": q_reset})
+                try:
+                    kaeriten_text, kaeriten_raw, kakikudashi = _kundoku_result_for(
+                        tail, merge, ortho, use_cache=cache, seg=seg)
+                except Exception as e:
+                    db.release_quota(event_key)
+                    logger.exception("kundoku failed on tail %r", tail[:50])
+                    raise HTTPException(status_code=500, detail="訓読処理失敗: %r" % (e,))
+                db.commit_quota(event_key)
                 if not kakikudashi:
                     # 引擎对尾段返空（249 行实测未出现）：退回白文直出兜底
                     kaeriten_text = kaeriten_raw = ""
@@ -430,6 +454,8 @@ def kundoku(
                     text, kaeriten_text, kakikudashi,
                     ocr_hakubun=(req.ocr_hakubun or None),
                     prev_request_id=req.prev_request_id,
+                    user_id=(int(subject_id) if subject_type == "user" else None),
+                    guest_subject_id=(subject_id if subject_type == "guest_ip" else None),
                 )
             except Exception:
                 logger.exception("db save failed (API 照常返回)")
@@ -479,12 +505,25 @@ def kundoku(
         text = strip_annotation(text)
         strip_note = "白文含全角括号 ruby 夹注（N116）：已剥离夹注，对剥后白文重新訓読。"
 
+    # N162: 配额预占必须在引擎调用前完成
+    effective_chars = count_effective_chars(text)
+    if effective_chars == 0:
+        raise HTTPException(status_code=400, detail="text 有效字符为空（仅含空白），请先输入白文")
+    event_key, q_limit, q_used, q_reset = db.reserve_quota(subject_type, subject_id, effective_chars)
+    if event_key is None:
+        raise HTTPException(status_code=429, detail={
+            "message": "本日额度已用尽",
+            "limit": q_limit, "used": q_used,
+            "requested": effective_chars, "reset_at": q_reset})
+
     try:
         kaeriten_text, kaeriten_raw, kakikudashi = _kundoku_result_for(
             text, merge, ortho, use_cache=cache, seg=seg)
     except Exception as e:
+        db.release_quota(event_key)
         logger.exception("kundoku failed on %r", text[:50])
         raise HTTPException(status_code=500, detail="訓読処理失敗: %r" % (e,))
+    db.commit_quota(event_key)
 
     # 現代語訳 / 語釈：适配层在 backend/llm.py。
     # 无 KANBUN_LLM_API_KEY 时：語釈先查 500 条文语词库（NIGHT8/D3）、modern 留占位。
@@ -500,7 +539,11 @@ def kundoku(
             text, kaeriten_text, kakikudashi,
             ocr_hakubun=(req.ocr_hakubun or None),
             prev_request_id=req.prev_request_id,
+            user_id=(int(subject_id) if subject_type == "user" else None),
+            guest_subject_id=(subject_id if subject_type == "guest_ip" else None),
         )
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
     except Exception:
         logger.exception("db save failed (API 照常返回)")
     seg["db"] = _now_ms() - t
@@ -527,10 +570,27 @@ def kundoku(
 
 
 @app.get("/api/history")
-def history(limit: int = Query(default=20, description="返回最近 N 条（1~100）")):
-    """NIGHT7: 历史记录——翻回上一条訓読请求。"""
+def history(
+    request: Request,
+    limit: int = Query(default=20, description="返回最近 N 条（1~100）"),
+):
+    """NIGHT7: 历史记录——翻回上一条訓读请求。N162: 按主体隔离。"""
     limit = max(1, min(limit, 100))
-    return {"items": db.get_history(limit)}
+    subject = auth.get_client_subject(request)
+    if subject is not None:
+        stype, sid, _ = subject
+        return {"items": db.get_history(limit, subject_type=stype, subject_id=sid)}
+    raise HTTPException(status_code=401, detail="无法判定主体身份")
+
+
+@app.get("/api/quota")
+def quota_status(request: Request):
+    """N162: 返回当前主体今日 UTC 配额状态。"""
+    subject = auth.get_client_subject(request)
+    if subject is None:
+        raise HTTPException(status_code=401, detail="无法判定主体身份")
+    stype, sid, _ = subject
+    return db.get_quota_status(stype, sid)
 
 
 # ---------------------------------------------------------------------------
@@ -786,16 +846,23 @@ def _epub_response(data, prefix="kanbun"):
 
 @app.get("/api/export/epub")
 def export_epub(
+    request: Request,
     ids: str = Query(default="", description="逗号分隔的 request id；空 = 最近 limit 条"),
     limit: int = Query(default=20, ge=1, le=100, description="ids 为空时导出最近 N 条"),
 ):
-    """NIGHT52: 把訓読结果导出为 EPUB 3（縦書き）。见 backend/epub_export.py。
+    """NIGHT52: 把训读结果导出为 EPUB 3（縦書き）。见 backend/epub_export.py。
 
     * ids=1,2,3 → 按指定 id 升序导出；有不存在的 id → 404；
     * ids 缺省 → 最近 limit 条（与 /api/history 同源），按 id 升序进 EPUB；
     * 条目缺 kakikudashi（无结果的请求）跳过；全跳完 → 404。
+    * N162: 有主体时仅导出属于该主体的记录（owner 隔离）。
     """
-    from backend import epub_export
+    from backend import auth, db
+
+    subject = auth.get_client_subject(request)
+    if subject is None:
+        raise HTTPException(status_code=401, detail="无法判定主体身份")
+    stype, sid = subject[0], subject[1]
 
     if ids.strip():
         try:
@@ -804,17 +871,17 @@ def export_epub(
             raise HTTPException(status_code=400, detail="ids 必须是逗号分隔的整数")
         if not id_list:
             raise HTTPException(status_code=400, detail="ids 不能为空串")
-        rows = db.get_requests_by_ids(id_list)
+        rows = db.get_requests_by_ids(id_list, subject_type=stype, subject_id=sid)
         missing = sorted(set(id_list) - {r["id"] for r in rows})
         if missing:
             raise HTTPException(status_code=404,
-                                detail="request id 不存在: %s" % missing[:10])
+                                detail="request id 不存在或不属于当前主体: %s" % missing[:10])
     else:
-        rows = list(reversed(db.get_history(limit)))   # get_history 倒序 → 导出按 id 升序
+        rows = list(reversed(db.get_history(limit, subject_type=stype, subject_id=sid)))
 
     rows = [r for r in rows if r.get("kakikudashi")]
     if not rows:
-        raise HTTPException(status_code=404, detail="没有可导出的訓読结果")
+        raise HTTPException(status_code=404, detail="没有可导出的训读结果")
 
     from backend import epub_export
     data = epub_export.build_epub(rows, title=epub_export.DEFAULT_TITLE)
@@ -861,15 +928,24 @@ def export_epub_raw(req: ExportRequest):
 
 @app.post("/api/ocr/batch")
 async def ocr_batch(files: list[UploadFile]):
-    """NIGHT11: OCR 批量端点——多张图按顺序串行识别（不并行压 Celeron）。"""
+    """NIGHT11: OCR 批量端点——多张图按顺序串行识别（不并行压 Celeron）。
+
+    N162: 限制最多 20 张、单张 20MB。
+    """
     if not files:
         raise HTTPException(status_code=400, detail="files 为空")
+    if len(files) > 20:
+        raise HTTPException(status_code=400, detail="批量 OCR 最多 20 张图片")
     results = []
     t0 = time.time()
     for f in files:
         data = await f.read()
         if not data:
             results.append({"file": f.filename or "", "status": "empty"})
+            continue
+        if len(data) > 20 * 1024 * 1024:
+            results.append({"file": f.filename or "", "status": "too_large",
+                            "note": "单文件超过 20MB 限制"})
             continue
         if not is_available():
             results.append({"file": f.filename or "", "hakubun": "", "status": "not_implemented_yet",
@@ -1026,13 +1102,25 @@ def _run_batch_job(job_id, files):
 
 
 @app.post("/api/ocr/batch/async")
-async def ocr_batch_async(files: list[UploadFile]):
-    """D7: 提交批量 OCR 作业，立即返回 job_id；进度查 GET /api/ocr/batch/<id>。"""
+async def ocr_batch_async(request: Request, files: list[UploadFile]):
+    """D7: 提交批量 OCR 作业，立即返回 job_id；进度查 GET /api/ocr/batch/<id>。
+
+    N162: 限制最多 20 张、单张 20MB。
+    """
     if not files:
         raise HTTPException(status_code=400, detail="files 为空")
+    if len(files) > 20:
+        raise HTTPException(status_code=400, detail="批量 OCR 最多 20 张图片")
     payload = []
     for f in files:
-        payload.append((f.filename or "", await f.read()))
+        data = await f.read()
+        if len(data) > 20 * 1024 * 1024:
+            raise HTTPException(status_code=413, detail="文件 %s 超过 20MB 限制" % (f.filename or ""))
+        payload.append((f.filename or "", data))
+
+    # N162: 记录创建者主体
+    subject = auth.get_client_subject(request)
+    owner_type, owner_id = (subject[0], subject[1]) if subject else (None, None)
 
     job_id = uuid.uuid4().hex[:12]
     job = {
@@ -1047,6 +1135,8 @@ async def ocr_batch_async(files: list[UploadFile]):
         "results": [],
         "error": "",
         "t0": time.time(),
+        "owner_type": owner_type,
+        "owner_id": owner_id,
     }
     with _JOBS_LOCK:
         # 顺手清理：超 TTL 的、或超出保留条数的旧作业
@@ -1065,24 +1155,41 @@ async def ocr_batch_async(files: list[UploadFile]):
     return {"job_id": job_id, "total": len(payload), "status": "queued"}
 
 
+def _request_owner(request: Request):
+    subject = auth.get_client_subject(request)
+    return (subject[0], subject[1]) if subject else (None, None)
+
+
+def _check_job_owner(job, request: Request):
+    """Return 404 for missing ownership metadata or a non-owner.
+
+    Keep existence and ownership indistinguishable to callers.
+    """
+    owner = (job.get("owner_type"), job.get("owner_id"))
+    if owner != _request_owner(request):
+        raise HTTPException(status_code=404, detail="job 不存在")
+
+
 @app.get("/api/ocr/batch/{job_id}")
-def ocr_batch_progress(job_id: str):
+def ocr_batch_progress(job_id: str, request: Request):
     """D7: 查询批量 OCR 进度。完成前 done 单调递增；done==total 且 status=done 即结束。"""
     with _JOBS_LOCK:
         job = _JOBS.get(job_id)
     if job is None:
         raise HTTPException(status_code=404, detail="job 不存在（进程重启会清空作业表）")
+    _check_job_owner(job, request)
     return _job_snapshot(job)
 
 
 @app.post("/api/ocr/batch/{job_id}/cancel")
-def ocr_batch_cancel(job_id: str):
+def ocr_batch_cancel(job_id: str, request: Request):
     """D7: 请求取消作业。当前这张图跑完后停止，已在跑的推理不打断。"""
     with _JOBS_LOCK:
         job = _JOBS.get(job_id)
         if job is None:
             raise HTTPException(status_code=404, detail="job 不存在")
-        if job["status"] in ("done", "error"):
+        _check_job_owner(job, request)
+        if job["status"] in ("done", "error", "quota_exceeded"):
             return {"job_id": job_id, "status": job["status"], "note": "已结束，无需取消"}
         job["status"] = "cancelled"
     return {"job_id": job_id, "status": "cancelled"}
@@ -1180,14 +1287,14 @@ def _run_book_import_job(job_id: str):
             total_ocr += ocr_sec
             hakubun = r["text"]
 
-            if not hakubun.strip():
+            effective_chars = count_effective_chars(hakubun)
+            if effective_chars == 0:
                 n_skip += 1
-                doc += ["## p%03d" % page_num, "", "(0 行)", ""]
                 page_info = {
                     "page": page_num,
                     "status": "empty",
-                    "line_count": 0,
-                    "hakubun": "",
+                    "line_count": r["line_count"],
+                    "hakubun": hakubun,
                     "kaeriten_text": "",
                     "kakikudashi": "",
                 }
@@ -1196,10 +1303,29 @@ def _run_book_import_job(job_id: str):
                     job["done"] = idx + 1
                 continue
 
+            owner_type, owner_id = job["owner_type"], job["owner_id"]
+            event_key, q_limit, q_used, q_reset = db.reserve_quota(
+                owner_type, owner_id, effective_chars)
+            if event_key is None:
+                with _BOOK_JOBS_LOCK:
+                    job["status"] = "quota_exceeded"
+                    job["quota_exceeded"] = {
+                        "limit": q_limit, "used": q_used,
+                        "requested": effective_chars, "reset_at": q_reset,
+                        "page": page_num,
+                    }
+                    job["error"] = "每日训读额度不足，已保留此前完成的页面"
+                break
+
             t2 = time.time()
-            kaeriten, _raw, kakikudashi = _kundoku_result_for(
-                hakubun, merge=True, ortho=True, use_cache=True
-            )
+            try:
+                kaeriten, _raw, kakikudashi = _kundoku_result_for(
+                    hakubun, merge=True, ortho=True, use_cache=True
+                )
+            except Exception:
+                db.release_quota(event_key)
+                raise
+            db.commit_quota(event_key)
             kun_sec = time.time() - t2
             total_kun += kun_sec
             n_ok += 1
@@ -1229,7 +1355,7 @@ def _run_book_import_job(job_id: str):
         import_pid_tool.write_book_md(doc, out_dir)
 
         with _BOOK_JOBS_LOCK:
-            if job["status"] != "cancelled":
+            if job["status"] not in ("cancelled", "quota_exceeded"):
                 job["status"] = "done"
             job["summary"] = {
                 "ok": n_ok,
@@ -1246,7 +1372,7 @@ def _run_book_import_job(job_id: str):
 
 
 @app.post("/api/books/import", status_code=202)
-def book_import(req: BookImportRequest):
+def book_import(req: BookImportRequest, request: Request):
     pid = (req.pid or "").strip()
     if not pid or not pid.isdigit():
         raise HTTPException(status_code=400, detail="pid 必须为纯数字字符串")
@@ -1254,6 +1380,10 @@ def book_import(req: BookImportRequest):
         raise HTTPException(status_code=400, detail="limit 必须是非负整数")
     if req.start is None or req.start < 0:
         raise HTTPException(status_code=400, detail="start 必须是非负整数")
+
+    # N162: 记录创建者主体
+    subject = auth.get_client_subject(request)
+    owner_type, owner_id = (subject[0], subject[1]) if subject else (None, None)
 
     job_id = uuid.uuid4().hex[:12]
     job = {
@@ -1270,6 +1400,9 @@ def book_import(req: BookImportRequest):
         "title": "",
         "t0": time.time(),
         "summary": None,
+        "owner_type": owner_type,
+        "owner_id": owner_id,
+        "quota_exceeded": False,
     }
 
     with _BOOK_JOBS_LOCK:
@@ -1289,12 +1422,12 @@ def book_import(req: BookImportRequest):
 
 
 @app.get("/api/books/import/{job_id}")
-def book_import_progress(job_id: str):
+def book_import_progress(job_id: str, request: Request):
     with _BOOK_JOBS_LOCK:
         job = _BOOK_JOBS.get(job_id)
     if job is None:
         raise HTTPException(status_code=404, detail="job 不存在")
-
+    _check_job_owner(job, request)
     percent = round(100.0 * job["done"] / job["total"], 1) if job["total"] > 0 else 0.0
     pages_progress = [
         {"page": p["page"], "status": p["status"], "line_count": p["line_count"]}
@@ -1312,11 +1445,12 @@ def book_import_progress(job_id: str):
 
 
 @app.get("/api/books/import/{job_id}/result")
-def book_import_result(job_id: str):
+def book_import_result(job_id: str, request: Request):
     with _BOOK_JOBS_LOCK:
         job = _BOOK_JOBS.get(job_id)
     if job is None:
         raise HTTPException(status_code=404, detail="job 不存在")
+    _check_job_owner(job, request)
 
     result_pages = [
         {
@@ -1343,23 +1477,39 @@ def book_import_result(job_id: str):
 
 
 @app.post("/api/books/import/{job_id}/cancel")
-def book_import_cancel(job_id: str):
+def book_import_cancel(job_id: str, request: Request):
     with _BOOK_JOBS_LOCK:
         job = _BOOK_JOBS.get(job_id)
         if job is None:
             raise HTTPException(status_code=404, detail="job 不存在")
-        if job["status"] in ("done", "error"):
+        _check_job_owner(job, request)
+        if job["status"] in ("done", "error", "quota_exceeded"):
             return {"job_id": job_id, "status": job["status"], "note": "已结束，无需取消"}
         job["status"] = "cancelled"
     return {"job_id": job_id, "status": "cancelled"}
 
 
 @app.post("/api/ocr")
-async def ocr(file: UploadFile):
-    """图片 -> 白文。Night 2 接通 NDL 古典籍 OCR-Lite（进程内，首调用加载模型约 10~30 秒）。"""
+async def ocr(file: UploadFile, request: Request = None):
+    """图片 -> 白文。Night 2 接通 NDL 古典籍 OCR-Lite（进程内，首调用加载模型约 10~30 秒）。
+
+    N162: 增加上传大小限制（20MB）和 IP 请求频率限制。
+    """
+    # N162: 频率限制（每 IP 每分钟最多 10 次 OCR 请求）
+    if request:
+        client_ip = auth.get_client_ip(request)
+        if client_ip:
+            rate_key = f"ocr_ip:{client_ip}"
+            if auth.RATE_LIMITER.is_rate_limited(rate_key, max_attempts=10, window_seconds=60):
+                raise HTTPException(status_code=429, detail="OCR 请求过于频繁，请稍后再试")
+            auth.RATE_LIMITER.record_attempt(rate_key)
+
     data = await file.read()
     if not data:
         raise HTTPException(status_code=400, detail="上传内容为空")
+    # N162: 单文件大小限制 20MB
+    if len(data) > 20 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="上传文件过大（限制 20MB）")
     if not is_available():
         return {
             "hakubun": "",
