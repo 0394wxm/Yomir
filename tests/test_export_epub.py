@@ -16,6 +16,7 @@ import os
 import re
 import sys
 import zipfile
+from unittest import mock
 from datetime import datetime, timezone
 from xml.etree import ElementTree
 
@@ -292,9 +293,24 @@ def test_epub_zip_entries_n156():
 # --------------------------------------------------------------------------
 # 端点级（TestClient + 临时 DB）
 # --------------------------------------------------------------------------
+def _testclient_guest_subject_id():
+    """TestClient 请求的 peer host 为 "testclient"；按 auth 同算法算出
+    与 endpoint 主体解析一致的 guest_subject_id，用于 save_kundoku 主体的显式赋值
+    （N162 owner 隔离：落库记录必须带主体，否则导出端点会因 owner 过滤而 404）。"""
+    from backend import auth
+    req = mock.Mock()
+    req.cookies = {}
+    req.client = mock.Mock()
+    req.client.host = "testclient"
+    req.headers = {}
+    stype, sid, _limit = auth.get_client_subject(req)
+    return sid
+
+
 def test_export_endpoint_roundtrip(client):
     rid = db.save_kundoku("王顧左右而言他", "王は左右を顧みて而して他を言う",
-                          "王は左右を顧みて而して他を言う")
+                          "王は左右を顧みて而して他を言う",
+                          guest_subject_id=_testclient_guest_subject_id())
     r = client.get("/api/export/epub?ids=%d" % rid)
     assert r.status_code == 200
     assert r.headers["content-type"] == "application/epub+zip"
@@ -307,7 +323,8 @@ def test_export_endpoint_roundtrip(client):
 
 
 def test_export_endpoint_default_limit_and_order(client):
-    rid2 = db.save_kundoku("梁惠王曰", "梁恵王曰く", "梁恵王曰く")
+    rid2 = db.save_kundoku("梁惠王曰", "梁恵王曰く", "梁恵王曰く",
+                           guest_subject_id=_testclient_guest_subject_id())
     r = client.get("/api/export/epub?limit=1")
     assert r.status_code == 200
     z = zipfile.ZipFile(io.BytesIO(r.content))
@@ -325,15 +342,18 @@ def test_export_endpoint_missing_id_404_and_bad_ids_400(client):
 
 def test_export_endpoint_skips_resultless_requests(client):
     """无 results 的 request（理论上不该有，防御性）被跳过，不进 EPUB。"""
+    sid = _testclient_guest_subject_id()
     conn = db.get_conn()
     try:
         cur = conn.execute(
-            "INSERT INTO requests (hakubun, created_at) VALUES ('孤儿请求', '2026-11-20T23:59:00')")
+            "INSERT INTO requests (hakubun, guest_subject_id, created_at)"
+            " VALUES ('孤儿请求', ?, '2026-11-20T23:59:00')", (sid,))
         orphan_id = cur.lastrowid
         conn.commit()
     finally:
         conn.close()
-    rid = db.save_kundoku("有結果", "ある", "ある")
+    rid = db.save_kundoku("有結果", "ある", "ある",
+                          guest_subject_id=_testclient_guest_subject_id())
     r = client.get("/api/export/epub?ids=%d,%d" % (orphan_id, rid))
     assert r.status_code == 200
     z = zipfile.ZipFile(io.BytesIO(r.content))

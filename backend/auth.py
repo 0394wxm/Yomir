@@ -110,13 +110,6 @@ class RateLimiter:
 RATE_LIMITER = RateLimiter()
 
 
-def get_client_ip(request: Request) -> str:
-    """获取客户端 IP（开发/部署默认信任 peer；未配置反代时优先 peer）。"""
-    if request.client:
-        return request.client.host
-    return "127.0.0.1"
-
-
 # ---------------------------------------------------------------------------
 # CSRF / Origin 校验
 # ---------------------------------------------------------------------------
@@ -247,3 +240,133 @@ def clear_auth_cookies(response: Response):
     """清除登录与 CSRF Cookie。"""
     response.delete_cookie(key="session_id", path="/")
     response.delete_cookie(key="csrf_token", path="/")
+
+
+# ---------------------------------------------------------------------------
+# N162：IP 主体解析、客户端主体判定与有效字符统计
+# ---------------------------------------------------------------------------
+
+
+def get_client_subject(request: Request) -> Optional[Tuple[str, str, int]]:
+    """获取客户端主体身份，供配额使用。
+
+    返回 (主体类型, 主体标识, 当日上限)
+    - 已登录会员：("user", str(user["id"]), 70000)
+    - 未登录访客：("guest_ip", hmac_hex_digest, 5000)
+    - 无法判定时返回 None（调用方应返回 401）
+    """
+    # 先尝试从请求中解析已登录会员
+    user_info = get_current_user_from_request(request)
+    if user_info is not None:
+        return ("user", str(user_info["id"]), 70000)
+
+    # 未登录：基于 IP 计算访客主体
+    client_ip = get_client_ip(request)
+    if client_ip:
+        ip_bytes = client_ip.encode("utf-8")
+        secret = _hmac_secret()
+        hmac_digest = hmac.new(secret.encode("utf-8"), ip_bytes, hashlib.sha256).hexdigest()
+        return ("guest_ip", hmac_digest, 5000)
+
+    return None
+
+
+def count_effective_chars(text: str) -> int:
+    """统计有效字符数：Unicode NFC 规范化后，剔除所有 Unicode 空白字符。
+
+    空白判定：Unicode Category 以 Z 开头（Zs/Zl/Zp），或字符属于
+    Cc 类且 Python str.isspace() 为 True（覆盖 \\t \\n \\r 等）。
+    返回码点计数；若结果为 0（全为空白）仍按现有规则返回 400。
+    """
+    import unicodedata
+    normalized = unicodedata.normalize("NFC", text)
+    chars = [
+        c for c in normalized
+        if not unicodedata.category(c).startswith("Z")
+        and not (c.isspace() and unicodedata.category(c) == "Cc")
+    ]
+    return len(chars)
+
+
+def _ipv6_prefix64(addr: str) -> str:
+    """将 IPv6 地址归一化为 /64 网段前缀（如 2001:db8::1 -> 2001:db8::/64）。"""
+    import ipaddress
+    try:
+        net = ipaddress.ip_network("%s/64" % addr, strict=False)
+    except ValueError:
+        return addr
+    return "%s/64" % net.network_address
+
+
+def _hmac_secret() -> str:
+    """从环境变量读取 IP HMAC 密钥；无配置时返回测试默认值（带注明仅限测试）。"""
+    import os
+    val = os.environ.get("KANBUN_IP_SECRET", "").strip()
+    if val:
+        return val
+    # 仅作开发/测试使用，生产必须部署注入环境变量，严禁写入仓库
+    return "test-secret-key-only-for-development-do-not-use-in-production"
+
+
+def get_client_ip(request: Request) -> str:
+    """获取客户端 IP，仅信任显式配置的反向代理网段的转发头，否则用 TCP peer 地址。
+
+    返回结果：
+    - IPv4：单纯的地址字符串
+    - IPv6：归一化为 /64 网段前缀
+
+    优先级：
+    1. 若 peer IP 位于 KANBUN_TRUSTED_PROXIES 网段，则使用 X-Forwarded-For 中右侧第一个非代理 IP
+    2. 否则使用 request.client.host (TCP peer 地址)，IPv6 归一化为 /64
+    """
+    import os
+    from ipaddress import ip_address, ip_network, ip_interface
+
+    peer = request.client.host if request.client else None
+    if not peer:
+        return None
+
+    trusted = os.environ.get("KANBUN_TRUSTED_PROXIES", "").strip()
+    if trusted:
+        trusted_nets = []
+        for part in trusted.split(","):
+            part = part.strip()
+            if "/" in part:
+                trusted_nets.append(ip_network(part, strict=False))
+            else:
+                # 单个 IP 也视为 /32 网段
+                trusted_nets.append(ip_network(f"{part}/32", strict=False))
+
+        # X-Forwarded-For 格式: client, proxy1, proxy2
+        forwarded_for = request.headers.get("x-forwarded-for")
+        if forwarded_for:
+            # 取右侧第一个可能是真实客户端 IP
+            ips = [ip.strip() for ip in forwarded_for.split(",")]
+            # 从右向左逐个检查是否为可信代理
+            for candidate in reversed(ips):
+                try:
+                    cand_ip = ip_address(candidate)
+                    # 检查是否在受信任网段（作为转发者）
+                    is_trusted = False
+                    for net in trusted_nets:
+                        if cand_ip in net:
+                            is_trusted = True
+                            break
+                    if is_trusted:
+                        continue  # 该 IP 可能是代理，继续检查下一个
+                    else:
+                        # 不在受信任网段，作为真实客户端返回
+                        # IPv6 归一化为 /64
+                        if ":" in candidate:
+                            return _ipv6_prefix64(candidate)
+                        return candidate
+                except ValueError:
+                    continue
+            # 如果全部是可信代理 IP，则回退到 peer
+            return peer if peer else None
+
+    # 无信任代理配置，直接返回 peer 地址
+    # IPv6 归一化为 /64
+    if ":" in peer:
+        return _ipv6_prefix64(peer)
+    return peer
