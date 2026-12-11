@@ -1,0 +1,4 @@
+compile ok
+timing start 02:28:32
+done
+timing exit=0 02:31:32

@@ -1,0 +1,12 @@
+glossary_lexicon.py:183:     {"word": " 得べからず", "reading": "うべからず", "meaning": "得ることができない（「兎は復た得べからず」）。"},
+glossary_lexicon_extra2.py:1470:     ("既往不咎", "きおうはとがめず", "Expressions (phrases, clauses, etc.); don't dwell on the past; let bygones be bygones"),
+glossary_lexicon_extra2.py:1471:     ("駟不及舌", "しもしたにおよばず", "Expressions (phrases, clauses, etc.); rumors travel faster than a four-horse carriage; a word once uttered cannot be recall
+glossary_lexicon_extra2.py:1472:     ("粒粒皆辛苦", "りゅうりゅうしんく", "Noun; Suru verb; Intransitive verb; toil and moil; working assiduously for; tireless hard work; painstaking labor (labour)
+glossary_lexicon_extra2.py:1674:         start = text.find(w)
+glossary_lexicon_extra2.py:1675:         if start < 0:
+glossary_lexicon_extra2.py:1676:             continue
+glossary_lexicon.py:183 repr: '    {"word": " 得べからず", "reading": "うべからず", "meaning": "得ることが'
+大列表（名: 长度）: [('glossary_lexicon.GLOSSARY_LEXICON', 498), ('glossary_lexicon_extra.NOUNS', 112), ('glossary_lexicon_extra2.LEXICON_EXTRA2', 1573), ('glossary_lexicon_extra2.MODIFIERS', 102), ('glossary_lexicon_extra2.NOUNS', 1290), ('glossary_lexicon_extra2.PROPER', 146), ('glossary_lexicon_extra2._BASE_LEXICON', 498), ('glossary_lexicon_extra2._ORDERED_ALL', 2071)]
+_ORDERED_ALL 长度: 2071
+n166_debt2_dead_entries.txt 字节 43235，行数 243
+smoke probe 行数 35；RESULT/S11a 行: ['S11a GET /api/export/epub?limit=5 (owner G1, history incl. 467-line result): {"result": "TIMEOUT", "waited_sec": 120, "n']

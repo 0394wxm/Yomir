@@ -1,0 +1,14 @@
+# Night166 EPUB export timing (read-only probe)
+# start: 2026-12-12 02:28:37 +0800
+# engine: real (offline); DB: temp; quota accounting stubbed; build_epub timed separately
+# case | status | lines | hakubun_nonspace | kaeriten_nonspace | distinct_chars | kundoku_sec | epub_sec | epub_bytes
+real_1 | 200 | 1 | 9 | 14 | 9 | 12.94 | 0.008 | 2431   (wall 30.1s)
+real_500 | 200 | 45 | 510 | 630 | 220 | 6.34 | 0.018 | 5373   (wall 43.4s)
+real_1000 | 200 | 65 | 1016 | 1268 | 386 | 7.31 | 0.071 | 8236   (wall 12.6s)
+real_2000 | 200 | 99 | 2033 | 2530 | 579 | 9.48 | 0.458 | 13401   (wall 15.8s)
+real_4000 | 200 | 170 | 4017 | 4990 | 857 | 11.69 | 1.8 | 23444   (wall 19.0s)
+rep_10 | 200 | 10 | 90 | 130 | 9 | 7.21 | 0.013 | 2474   (wall 13.2s)
+rep_20 | 200 | 20 | 180 | 260 | 9 | 6.57 | 0.027 | 2493   (wall 12.4s)
+rep_40 | 200 | 40 | 360 | 520 | 9 | 7.06 | 0.225 | 2518   (wall 12.8s)
+rep_80 | 200 | 80 | 720 | 1040 | 9 | 6.76 | 1.847 | 2564   (wall 15.1s)
+# end: 2026-12-12 02:31:31 +0800

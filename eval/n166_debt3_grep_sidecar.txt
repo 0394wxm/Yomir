@@ -1,0 +1,105 @@
+.gitignore:15:# D6: 暂存给 Tauri resources 的 sidecar（PyInstaller 产物 ~500MB，只在本机）
+.gitignore:16:# 由 tools/day6_stage_sidecar.py 从 dist/kanbun-sidecar 复制而来
+.gitignore:17:frontend/src-tauri/sidecar/
+README.md:97:`start_backend.bat` ／ `start_frontend.bat` でワンクリック起動もできます。ビルド済みフロントを同一アプリから配信するデスクトップシェルモード（Tauri sidecar）もあります（`KANBUN_SERVE_WEB`／`KANBUN_SIDECAR`）。
+README.md:115:| `KANBUN_SIDECAR` | `1` で `KANBUN_SERVE_WEB` と同義（Tauri sidecar 用） | 無効 |
+ROADMAP.md:57:状态: Night 13 DONE-范围限定（REPORT_NIGHT13.md §3 更新：Rust 1.100.0 via rsproxy、MSVC 14.44、WebView2 157 全装；cargo build --release 完成，**exe 7.4MB**（目标 10-50MB 达标）；「本地能跑起来」限定为 devUrl 模式——需前后端同时开着，Night 14 sidecar 顺延）。Night 14 **DONE**（白天 D6 完成，提交 899894b：sidecar 随壳打包 493.4MB、断网訓読+OCR 实测通过——断网审计 12/12、e2e 6/6，见 REPORT_DAY6.md；无独立 REPORT_NIGHT14.md，去向登记在 REPORT_DAY8.md）。Night 15 **延期（TODO）**：壳已验证（cargo build --release 成功）、只缺 NSIS 封装——① tauri CLI 传参报错 unexpected argument ';'、② 需联网下载 NSIS 插件而本机是孤立沙盒；恢复需能联网的机器 + 用户拍板（REPORT_DAY6.md §7.1/§9、REPORT_DAY8.md §2）。
+ROADMAP.md:96:4. 环境变量表补全：KANBUN_OCR_LAYOUT_FILTER / KANBUN_OCR_WARICHU / KANBUN_OCR_MAINCOL / KANBUN_SERVE_WEB / KANBUN_SIDECAR / KANBUN_LAZY_ENGINE / KANBUN_TIMING / KANBUN_DB 等（从 backend/ 代码里 grep 实际读的变量，不要凭记忆）；
+ROADMAP.md:146:- 状態: DONE - Night 115（2026-11-28, 剥夹注管線設計夜・項 9・報告-only・night115-annotation-design 两提交未合未推）: 現状重测＋夹注形態分類＋管線 Stage 0–3 設計＋sim 验证（backend 零改動・真跑不実施・NIGHT_ARTIFACTS 不登記;基线 night111 归档 4000 13.455/24/0・8165 13.464/30/0 归档再計算＝禁抄旧数・行分类 7916/30/218/1・reachable 8134）＝(i) 現状重测漂移 0：残渣 2 行 B9 逐位一致（rikutou59-2 d0=224 d1白文182・soji07-6 d0=36 d1白文31・白文（位置 14/3・got span 13/3）・sonshi09-38 no_tail d0=13・echo 30＝直出 14＋新字体化 16・逐行分類 含注记 30／無關 0・census 白文含（ 251 行（echo30/rerun218/engine2/no_tail1）・4000 内 0 行＝注记面は golden_4000 外整体存在・got 含（…仮名…） 2 行＝恰 B9 残渣; (ii) 形態分類実測 3 形態のみ：①ruby 夹注（漢字（読み仮名）交织）251 行＝唯一括号内注记（span 13419・99.8% 直前漢字・span 長 1–6・語注級 1164）→剥（engine 分支行のみ）②rongo「N）」编号 dangling 6 行（rongo1125 系）＝非注记→留（strip regex 対要求で自然保存）③括号外混在 sonshi09-38 型 1 行（漢文＋書き下し＋現代語注记三重混在・剥夹注で救えない）→管線外; got 側＝引擎加工残渣型（送り仮名/助词括号内插入・（いわ）→（いわを曰いて）・（奈何）→（如何）＝rikutou59-2 13 span 中原样 5 加工 8・soji07-6 3 中 1/2）＝「残渣=echo」直感は誤; 未実測 0＝割注・傍注・無仮名（…）・空（）・不釣合・ASCII・嵌套・整行＝設計に書かない; (iii) 管線設計 Stage 0–3：Stage 0＝detect_text_type 本体不改・新信号 has_ruby_annotation（B9 証拠式同 regex（[^（）]*[ぁ-ゖー][^（）]*））・管線 scope＝engine 分支注记行恰 2 行のみ・kana 分支（echo30/rerun218/no_tail1）＝N84 尾段路径維持（ratio 改訂案＝echo/rerun が kanbun 再分類で全文経路に流れるため採用しない）; Stage 1＝strip_annotation 仮名含 （…） span 全剥（剥下物捨て＝拍板三选一既定・冪等 8165/8165・非注记行 identity 7914/7914 byte-identical・剥後無括号 251/251）; Stage 2＝现行鏈零改動（_kundoku_result_for→style_fix_with_hakubun→GUARD_FOLLOWUP→response 層 normalize_shinjitai）; Stage 3＝got 無注记 span（I6 2/2）・text_type 字段不変; (iv) sim＝tools/night115_sim.py 183s verdict PASS design_ok：設計 scope 2 行 現行 got 再現 byte-identical＋rikutou59-2 224→155（Δ−69）・soji07-6 36→23（Δ−13）＝残渣行改善 2・変差 0・same 0・I1–I6 全 PASS＝設計成立; 被否替代案（kana 248 行全剥→引擎 reroute）＝変差 247（echo30＋rerun217）・例外 1（utsuryo08-2 IndexError）・改善 0・same 0＝reroute 封印実測（機構的理由＝echo/rerun の exp は尾段対齐・全文経路は出力長大化で必败）; (v) 实施夜移交＝allowlist backend/main.py のみ（142–166 N84 ruby ブロック直後に RUBY_SPAN_RE/has_ruby_annotation/strip_annotation 追加・kundoku() 423 行直前 1 か所挿入 strip＋note）・kundoku_rules.py/detect_text_type 本体/kana 分支不触・回帰门＝pytest 503＋双口径（4000 13.455/24/0 全行 byte-identical・8165 sum 109934→109852 avg 13.454 Δ−82＝diff 恰 2 行・其余 byte-identical・exact 24/30 不変）＋verify 26/26; 拍板表正文未動（項 9 在庫のまま＝更新は实施夜 wrap-up）; 待拍板＝①剥下注记去向三选一（丢弃〔sim 既定〕/sidecar/输出重贴）②新信号命名（helper has_ruby_annotation 推荐〔text_type 契約不変〕/第三 type 值 kanbun_ruby）; tools/night115_recheck.py（4s 漂移 0）＋night115_forms.py（3s）＋night115_sim.py（183s）＋eval/night115_* 12 個; backend/词库/golden/README/verify/tests/accept_night/REPORT_NIGHT98/109/113 一字未改・pytest 503・accept 115 PASS fail=0 skip=1（skip=eval_integrity）; rikutou59-2/soji07-6 の残差は内容対齐ずれ（exp は白文第 2 段/尾段のみ）＝语料整形別課題
+ROADMAP.md:147:- 状態: DONE - Night 116(2026-11-28,分支 night116-annotation-impl 自 master 4e335ac 分出):剥夹注管線実施夜（項 9・N115 Stage 0/1 設計の実装・用户 2026-11-28 拍板 3 点＝剥下注记丢弃＋信号命名 has_ruby_annotation helper（API text_type 契約不変・kanbun_ruby 第三 type 値不採用）＋hakubun 返原文（N84 先例）;実施=backend/main.py 两处のみ（+32−1）＝①N84 ruby 块（実測 142–158）直後に RUBY_SPAN_RE（（[^（）]*[ぁ-ゖー][^（）]*）＝N98 B9 証拠式同口径）＋has_ruby_annotation＋strip_annotation（剥下物捨て・冪等・非注记行恒等・rongo 编号/dangling ）/空 （）/無仮名 （） 天然不触发）②kundoku() engine 分支 _kundoku_result_for 呼び出し直前に hakubun_orig 退避＋if has_ruby_annotation(text): text = strip_annotation(text)＋strip_note（N84 fallback_note 同款文面）・response 挂钩＝hakubun=hakubun_orig（拍板③ 返原文・text 再代入対策）＋note=(strip_note+DISCLAIMER) if strip_note else ""（非注记行 note=""＝default 不変・modern/glossary/db は剥後 text＝N115 Stage 3・行级缓存键自然分離）;detect_text_type 本体・kana 分支（N84 尾段路径）・tail rerun・echo/no_tail・规则链・词库・golden expected 一字未改;scope 実証＝engine 分支 ∧ has_ruby_annotation 恰 2 行（rikutou59-2/soji07-6・golden_4000 内 0 行）;tests/test_night115_strip.py 8 条（has_ruby 真/假＋rongo 编号 6 行归档実測 False・strip 冪等＋剥後形状・非注记恒等・dangling ）/空 （）/無仮名 （） 保留＋dangling 6 行 identity・detect_text_type 不変・残渣 2 行端到端 got 無 span＋hakubun 返原文＋note N116＋d 224→155/36→23・scope 外 engine 行 rongo1442-1/rikutou26-5(4000 外＝8165 から) got byte-identical・kana echo 行 toushisen006-10 不変・真·假名空串）=pytest 511 passed(503+8・18.62s);双口径真跑（tools/night116_eval_4000/8165.py・TestClient 完整链・写新归档・night111 归档不触碰）＝golden_4000 13.455/24/0 vs night111 全行 byte-identical diff 0 行（scope 4000 内 0 行・140s exit 0）・golden_8165 13.464→13.454/30/0 sum 109934→109852（Δ−82）diff 恰残渣 2 行 rikutou59-2 224→155・soji07-6 36→23 其余 8163 行 byte-identical exact 30 不変（約340s exit 0）＝N115 sim 予測逐位命中・設計→実装検証完結;冒烟＝I1 7914/7914・I2 冪等 8165/8165・I3 251/251・I4 sonshi09-38 剥後 kana・剥後首尾空白 0/251・词库 1531 不変;verify 26/26 exit 0（归档源 night111→night116 切换・N107/N111 先例）;NIGHT_ARTIFACTS 116 登记（归档源切 night116_results_4000.json・115 不登记＝設計夜 N98/N102/N103/N106/N109/N113 先例）;accept 116 试跑 FAIL=repo_clean 1 項設計行為＋终跑 PASS fail=0 skip=0 七门全绿（両行 ACCEPT_LOG 残置＝N100/N104/N109/N113/N114 先例）;README header（実施链・起点 4e335ac・未合 master）＋数字行（511 passed・13.455/24 維持・13.454/30・N116 口径）同提交;項 9 状態＝在庫→已実施（N116・実現値 Δ−82/8165）・拍板表正文未動（更新归在庫夜）;坑位＝①N115 ROADMAP 行は N115 分支側のみ（合并时接缝）②response hakubun=text は剥後文になる回帰を hakubun_orig 退避で回避③JSON dump に set 禁（N115 坑位 5 値版）④sonshi09-38 は剥非恒等（I4 正断言＝剥後 kana）⑤CJK 落盘・exit code 判定継承;sidecar/输出重贴（拍板① 他選択肢）不実施・rikutou59-2/soji07-6 対齐ずれ残差＝语料整形別工程;未合 master・未推远程（合并夜で N115・N116 順次合流＝N108 先例）,REPORT_NIGHT116 参照）
+ROADMAP.md:153:- 状態: DONE - Night 124(2026-11-29,分支 night124-inventory 自 master 18b5a10 分出):在庫夜（報告-only・N113 先例・NIGHT_ARTIFACTS 不登記・拍板表以外の報告一字未動・backend/词库/golden expected/tests 一字未改）＝拍板表折叠＋ROADMAP 格式统一＋全在庫重测＝(i) 拍板表折叠（REPORT_NIGHT113 §3・恰 3 行 diff・U+7232 字形守恒 blob=4 実測・其余一字不動）:項 7→已実施（N119 Rule V・master 自 N120・数値＝N119 原文 pytest 519/golden 两口径 13.454/diff 恰 3 行 enjaku-3 12→11・shiwaonore-2 51→50・shika-1 77→76・verify 27/27）・項 9→已実施（N116 剥夹注・master 自 N117・Δ−82／8165＝rikutou59-2 224→155・soji07-6 36→23・4000 diff 0・pytest 511・verify 26/26）・毋系（項 6 在庫残①）→已実施（N122 follow entry・master 自 N123・Δ−6／8165 −0.000735・Δ−4／4000・diff 4 行＝ichijicho-1 15→13・rongo1125-1 33→31・shindoku-1 32→31・daigaku06-1 12→11・pytest 526・verify 28/28）・項 6 状態核对＝N111 原文通り不動・項 8 combo 仍在庫（3 改善 Δ−0.000367 線未達）・判错 3 行 在庫残維持; (ii) ROADMAP 格式统一＝Night 115 行に前缀「- 状態: DONE - 」補完（N116 合并で原样带入・本夜初触碰・其余行 byte 不動・恰 1 行 diff 実測）＋Night 124 行追加; (iii) 全在庫重测（tools/night124_sim.py＝night121_sim 方法论克隆・文件名 token 交換・基线 night122・assert-only・202s verdict PASS）: TestClient 全链 8165 真跑→vs night122_results_8165.json 全行 byte-identical diff 0 行・基线再計算＝禁抄旧数（8165 13.453/30/0 sum 109843・4000 13.453/24/0 sum 53813）・词库 gate 209+291+1031=1531（night102_sim S3 同式）・census＝got 残 ことなき 0 行（N122 実施済）・ことなく 残 5 行 白文守り字構成 毋1勿4・勿かれ 42・莫かれ 88（post-N111 口径維持）・got 毋 14（10+4）・item 8 combo 重測＝b1 こと勿く 4 発火 2 改善 0 変差 −0.000245・b2 こと毋く 1/1/0 −0.000122・combo 5 発火 3 改善 0 変差 Δ−0.000367 Δ4000 −0.001・構造行 rikutou21-2 122→122・koshi19_01-8 22→22 維持・幂等 bad 0・pred_exact 30/24・収録線 N69 Δ≤−0.001 未達のまま在庫・drift 0 項 vs N121（b1/b2/combo 全項一致）・判错 3 行 d0＝rongo1442-1 54・tonan-1 28・utsuryo03-7 63（機構外・文法構造差・不入捆綁数学＝N113 §2(d) 一致）・已実施行現値 17 行 gate 全对（項 7 11/50/76・項 9 155/23・毋系 13/31/31/11・combo 58/12/45/122/22・night122 归档実測取得）・零触碰链延長＝combo 5 行 got night111↔night119↔night122↔live byte 同一・毋系 4 行 night119 15/33/32/12→night122/live 13/31/31/11＋変体文本（吾→こと毋かれ・自→こと毋き）実在＝N122 実施証拠; (iv) 旧账 12 項定状態（只读已存報告・不新掘不実施）: N79 同語彙 3＋Wikipedia 8＝已按現状入库・拍板待ち（N82 §0/N89 §0 で一字未動確認）・N80 Wikipedia-only 4（令尹・元王・宰我・大象）＝保守排除・翻案可拍板待ち・N82 Wikipedia-only 20＝同款・N89 Wikipedia-only 10＋未許可専門辞典 9＝同款・死条目 5（鼓腹撃壌・三人虎・㡯・食ぶ・孟母断機＝N76 §3.3）＝削除/保持拍板待ち・玷く（N75 idx135）＝证据不足不動・古語辞典级来源待ち・活用形展开（N75 §3）＝find_in_lexicon 子串匹配限界・ユーザー拍板待ち・N77 §5 六处差异処理＝執行方向通り処理済・定案拍板待ち・flaky test_ocr_batch_progress（N74/N77）＝非同期时序 flaky・現行 526 全緑＝在庫（対策は須另夜）・评测偏科（N72 ⑯）＝観測記録（分桶・文体別）＝在庫（別工程）・D6 sidecar 去向＝已記録（REPORT_DAY6 完成・去向登記 REPORT_DAY8・onedir 493.4MB・N115/N116 拍板①で注记 sidecar 不実施確定）＝已閉鎖・N84 夹注残渣＝已閉鎖（N116 剥夹注実施・残差＝内容対齐ずれ语料整形別課題）; (v) 验证全绿＝pytest 526 passed（0 新增・19.46s）・golden_4000 13.453/24/0 sum 53813 diff 0 行 exit 0（tools/night123_eval_4000.py assert-only 复用・基线 night122）・golden_8165 13.453/30/0 sum 109843 diff 0 行 exit 0（同款）・verify 28/28 exit 0（归档源 night122）・词库 1531 不動・長跑 exit code 判定・pytest と真跑 serial; (vi) accept 124＝试跑 FAIL（repo_clean 1 項設計行為）→终跑 PASS fail=0 skip=1（skip=eval_integrity＝報告-only・NIGHT_ARTIFACTS 不登記＝N113/N118/N121 先例）・両行 ACCEPT_LOG 残置・分支两提交（主＋wrap-up）未合 master・未推远程
+backend/main.py:241:      * KANBUN_LAZY_ENGINE=1（sidecar 模式）时先让出端口、后台线程加载引擎，
+backend/main.py:246:    # D6: sidecar 模式下先把端口让出来、再后台加载引擎。
+backend/main.py:1577:# 只在 KANBUN_SERVE_WEB=1 或 sidecar 模式（KANBUN_SIDECAR=1）下挂载，
+backend/main.py:1620:        or os.environ.get("KANBUN_SIDECAR", "") == "1":
+frontend/src-tauri/src/main.rs:1:// kanbun-kakikudashi 桌面壳（D6: Night 14 sidecar 随壳启动）
+frontend/src-tauri/src/main.rs:5://      或上次 sidecar 没退干净）——有就复用，不重复起。
+frontend/src-tauri/src/main.rs:6://   2. 没有就启动随包的 kanbun-sidecar.exe，从 stdout 读 `KANBUN_PORT=<n>`。
+frontend/src-tauri/src/main.rs:12:// 找不到 sidecar 也不崩：开发机上常只有 python 没有打包产物，这时回退到
+frontend/src-tauri/src/main.rs:41:/// sidecar 可执行文件的候选位置，按「最可能是真的」排序。
+frontend/src-tauri/src/main.rs:44:///   - 打包后：<install_dir>/kanbun-sidecar/kanbun-sidecar.exe
+frontend/src-tauri/src/main.rs:45:///     （tauri.conf.json 的 resources 把 sidecar/ 原样拷进安装目录）
+frontend/src-tauri/src/main.rs:46:///   - 开发：target/release -> ../../../dist/kanbun-sidecar/kanbun-sidecar.exe
+frontend/src-tauri/src/main.rs:47:fn sidecar_candidates(resource_dir: Option<PathBuf>) -> Vec<PathBuf> {
+frontend/src-tauri/src/main.rs:50:        // resources 里是 sidecar/kanbun-sidecar.exe
+frontend/src-tauri/src/main.rs:51:        out.push(res.join("sidecar").join("kanbun-sidecar.exe"));
+frontend/src-tauri/src/main.rs:52:        out.push(res.join("kanbun-sidecar").join("kanbun-sidecar.exe"));
+frontend/src-tauri/src/main.rs:53:        out.push(res.join("kanbun-sidecar.exe"));
+frontend/src-tauri/src/main.rs:57:            out.push(dir.join("kanbun-sidecar").join("kanbun-sidecar.exe"));
+frontend/src-tauri/src/main.rs:58:            out.push(dir.join("sidecar").join("kanbun-sidecar.exe"));
+frontend/src-tauri/src/main.rs:59:            out.push(dir.join("kanbun-sidecar.exe"));
+frontend/src-tauri/src/main.rs:60:            // 开发：target/release -> 项目根/dist/kanbun-sidecar/
+frontend/src-tauri/src/main.rs:67:                    .join("kanbun-sidecar")
+frontend/src-tauri/src/main.rs:68:                    .join("kanbun-sidecar.exe"),
+frontend/src-tauri/src/main.rs:75:fn spawn_sidecar(resource_dir: Option<PathBuf>) -> Option<Child> {
+frontend/src-tauri/src/main.rs:76:    for path in sidecar_candidates(resource_dir) {
+frontend/src-tauri/src/main.rs:84:            .env("KANBUN_SIDECAR", "1");
+frontend/src-tauri/src/main.rs:87:                eprintln!("[kanbun] sidecar 已启动: {}", path.display());
+frontend/src-tauri/src/main.rs:93:    eprintln!("[kanbun] 未找到 kanbun-sidecar.exe（开发环境请自行启动后端）");
+frontend/src-tauri/src/main.rs:97:/// 从 sidecar stdout 读第一行 `KANBUN_PORT=<n>`。超时返回 None。
+frontend/src-tauri/src/main.rs:98:fn read_sidecar_port(child: &mut Child, timeout: Duration) -> Option<u16> {
+frontend/src-tauri/src/main.rs:138:            // 到这里才有 resource_dir()，所以 sidecar 的启动放在 setup 里。
+frontend/src-tauri/src/main.rs:146:                None => match spawn_sidecar(resource_dir) {
+frontend/src-tauri/src/main.rs:148:                        let p = read_sidecar_port(&mut child, Duration::from_secs(60))
+frontend/src-tauri/src/main.rs:150:                        eprintln!("[kanbun] sidecar 端口 {}", p);
+frontend/src-tauri/src/main.rs:177:                            eprintln!("[kanbun] 结束 sidecar (pid {})", child.id());
+frontend/src-tauri/tauri.conf.json:22:    "resources": ["sidecar/**/*"]
+frontend/src/App.tsx:571:  // D6: 引擎就绪探测。sidecar 模式下后端先响应 /health（engine_loaded=false），
+kanbun_sidecar.spec:2:"""kanbun_sidecar.spec — D6: 把 Python 后端打成 Tauri sidecar。
+kanbun_sidecar.spec:7:第一版 946.8MB，体积分析（tools/day6_sidecar_size.py）发现两处不该有的：
+kanbun_sidecar.spec:15:  sidecar_entry.py    入口（自选空闲端口，打印 KANBUN_PORT=<n>）
+kanbun_sidecar.spec:24:（那是官方 GUI 的依赖，sidecar 不需要）。
+kanbun_sidecar.spec:137:    [os.path.join(ROOT, "sidecar_entry.py")],
+kanbun_sidecar.spec:156:    name="kanbun-sidecar",
+kanbun_sidecar.spec:176:    name="kanbun-sidecar",
+sidecar_entry.py:2:"""sidecar_entry.py — D6: 桌面壳随附的后端进程入口（PyInstaller 打包目标）。
+sidecar_entry.py:69:    os.environ.setdefault("KANBUN_SIDECAR", "1")
+tests/test_lifespan_migration.py:9:  2. KANBUN_LAZY_ENGINE=1（桌面壳 sidecar）时后台线程加载引擎，不占端口；
+tests/test_lifespan_migration.py:84:    """sidecar 模式：lifespan 立刻 yield，引擎在后台线程里加载。"""
+tests/test_web_mount.py:35:    """默认（未设置 KANBUN_SIDECAR）不挂前端，/ 还是 JSON。"""
+tools/day12_append_shift.py:49:2. `frontend/src-tauri/{sidecar,target}/_internal/` 是旧拷贝（含旧 on_event 与旧 dist JS），未跟踪；是否清理/重建
+tools/day13_purge_old_copies.py:2:"""day13_purge_old_copies.py — D13 拍板项 2：删除两个未跟踪的旧 sidecar 拷贝。
+tools/day13_purge_old_copies.py:5:  frontend/src-tauri/sidecar/_internal/
+tools/day13_purge_old_copies.py:6:  frontend/src-tauri/target/release/sidecar/_internal/
+tools/day13_purge_old_copies.py:10:`tools/day6_stage_sidecar.py` / `cargo build` 会重新生成。
+tools/day13_purge_old_copies.py:29:    "frontend/src-tauri/sidecar/_internal",
+tools/day13_purge_old_copies.py:30:    "frontend/src-tauri/target/release/sidecar/_internal",
+tools/day13_purge_old_copies.py:77:              "gitignore": ["frontend/src-tauri/target/", "frontend/src-tauri/sidecar/"],
+tools/day14_append_shift.py:23:- 2026-11-19 18:30 | D13 拍板落地（三条全做） | ①验收门 pytest 口径 `tests/test_api.py`（15 例）→ **全量 `tests`（50 例）**，基线 `MIN_PASSED` 14 → 50（防「删测试换绿灯」）；Night 22 回测 **PASS 6/6**、Night 35 **PASS 5/6+1 skip**，门耗时 24s→26s ②删两个未跟踪旧拷贝 `frontend/src-tauri/sidecar/_internal/`（732 文件/479.3MB）与 `target/release/sidecar/_internal/`（839 文件/496.7MB），共 **1,571 文件 / 976.0MB**；删前取证两者 `main.py` 仍带 `on_event`、无 `lifespan`、dist JS 仍带死全局，证据存 `eval/day13_old_copies.json`，脚本 `tools/day13_purge_old_copies.py`（默认 dry-run）③`VITE_API_BASE` 尾斜杠归一化**保留不回退**（唯一生效路径是空串默认，对空串是恒等） | 报告 REPORT_DAY13.md，提交 573709a + 2a5091b
+tools/day14_append_shift.py:35:| 旧 sidecar 拷贝 | 1,571 文件 / 976MB | 0 | 已删 |
+tools/day14_append_shift.py:42:3. 两个 `kanbun-sidecar.exe` 仍留着（删了会让 Tauri resources 引用悬空，下次打包重建更安全）
+tools/day6_import_audit.py:4:D6 打包发现 sidecar 946.8MB，其中 torch_cpu.dll 295MB。
+tools/day6_import_audit.py:5:sidecar 只需要 udkundoku + MeCab + FastAPI，本不该有 torch。
+tools/day6_import_audit.py:9:networkx 写进了 .spec 的 excludes —— 结果打包出来的 sidecar 可以訓読、一调
+tools/day6_import_audit.py:42:    # 再看源码里 import 了什么（backend + OCR 运行时，两个都会在 sidecar 里跑）
+tools/day6_import_audit2.py:6:引擎包，没扫 ocr_runtime/。结果打包出来的 sidecar 能起、能訓読，一调 OCR 就
+tools/day6_import_audit2.py:25:# 真正会在 sidecar 里执行的源码目录
+tools/day6_ocr_probe.py:2:"""day6_ocr_probe.py — 用真实样本图验证打包版 sidecar 的 OCR 仍可用。
+tools/day6_offline_audit.py:11:  5. sidecar 里 qkana 数据是否真的在（在 => 不触发 download）
+tools/day6_offline_audit.py:13:用法：python tools/day6_offline_audit.py [dist/kanbun-sidecar]
+tools/day6_offline_audit.py:23:BUNDLE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "dist", "kanbun-sidecar")
+tools/day6_pyz_audit.py:13:用法：python tools/day6_pyz_audit.py [dist/kanbun-sidecar]
+tools/day6_pyz_audit.py:66:    bundle = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "dist", "kanbun-sidecar")
+tools/day6_pyz_audit.py:68:    pyz = os.path.join(ROOT, "build", "kanbun_sidecar", "PYZ-00.pyz")
+tools/day6_pyz_audit.py:87:        # ocr_site/ 是「随包的另一套 site-packages」，sidecar_entry 会把它
+tools/day6_sidecar_e2e.py:2:"""day6_sidecar_e2e.py — 对已启动的 sidecar 做端到端验收（不启动任何进程）。
+tools/day6_sidecar_e2e.py:12:用法：python tools/day6_sidecar_e2e.py [port]
+tools/day6_sidecar_e2e.py:130:    print("PASS: 6/6 sidecar 端到端项通过")
+tools/day6_sidecar_size.py:2:"""day6_sidecar_size.py — 统计 PyInstaller 产物体积与头部大文件（找误收集的 torch 等）。"""
+tools/day6_sidecar_size.py:9:def main(root="dist/kanbun-sidecar"):
+tools/day6_sizes.py:39:b = os.path.join(ROOT, "dist", "kanbun-sidecar")
+tools/day6_sizes.py:53:s = os.path.join(ROOT, "frontend", "src-tauri", "sidecar")
+tools/day6_stage_sidecar.py:2:"""day6_stage_sidecar.py — 把 PyInstaller 的 onedir 产物搬到 Tauri 的 resources 目录。
+tools/day6_stage_sidecar.py:5:  tauri.conf.json 里 `bundle.resources: ["sidecar/**/*"]` 是相对 src-tauri/ 的
+tools/day6_stage_sidecar.py:7:  产物在项目根的 dist/kanbun-sidecar/。两者不能混（dist/ 是整个项目的构建输出，
+tools/day6_stage_sidecar.py:11:  python tools/day6_stage_sidecar.py            # 复制
+tools/day6_stage_sidecar.py:12:  python tools/day6_stage_sidecar.py --check    # 只检查是否已就位
+tools/day6_stage_sidecar.py:13:  python tools/day6_stage_sidecar.py --clean    # 删掉暂存目录
+tools/day6_stage_sidecar.py:22:SRC = os.path.join(ROOT, "dist", "kanbun-sidecar")
+tools/day6_stage_sidecar.py:23:DST = os.path.join(ROOT, "frontend", "src-tauri", "sidecar")
+tools/day6_stage_sidecar.py:49:        print("先运行: python -m PyInstaller --noconfirm kanbun_sidecar.spec")
+tools/day6_stage_sidecar.py:52:    exe_src = os.path.join(SRC, "kanbun-sidecar.exe")
+tools/day6_stage_sidecar.py:54:        print("产物不完整，缺 kanbun-sidecar.exe:", SRC)
+tools/day6_startup_time.py:2:"""day6_startup_time.py — 测打包版 sidecar 的冷启动时间（写报告用）。
+tools/day6_startup_time.py:25:        ROOT, "dist", "kanbun-sidecar", "kanbun-sidecar.exe")
+tools/scan_roadmap.py:13:    if any(k in ln for k in ("2.4", "缓存", "cached", "progress", "進捗", "sidecar", "Tauri")):

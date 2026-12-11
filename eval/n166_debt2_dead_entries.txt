@@ -1,0 +1,243 @@
+# N166 debt2 死条目全量清单（只读调查产物，未删除/修改任何条目）
+# 扫描时间 2026-12-12 02:13:51 +0800 / HEAD dcfa415 / 运行时入口 llm.glossary
+# 语料: 19 个文件, 159526 单位, 白文 2485672 字
+# 共 235 条至少命中一层（L1 白文零命中 203 / L2 不可达·被遮蔽 0 / L3 数据可疑 43）
+# 列: layer source group kind location col ord_idx word reading meaning word_len hit_units_hakubun hit_units_golden hit_units_night122 hit_units_book hit_units_pair cand_units runtime_tested runtime_surfaced runtime_state flags shadowed_by
+# hit_units_* = 去重单位数；cand_units = 「白文+訓読」含词头的候选单位数；runtime_tested/surfaced = R2 实测候选单位数/其中露出的次数；runtime_state = surfaced|never|n/a|untested
+# flags: L2a=不在运行时结构 L2b=被同词头遮蔽(见 shadowed_by) H1-H6 硬信号 S1-S7 软信号
+layer	source	group	kind	location	col	ord_idx	word	reading	meaning	word_len	hit_units_hakubun	hit_units_golden	hit_units_night122	hit_units_book	hit_units_pair	surfaced_units_runtime	flags	shadowed_by
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:136	4	0	苛政は虎よりも猛し	かせいはとらよりもたけし	悪政は虎より恐ろしい（礼記・檀弓）。	9	0	0	0	0	0	0	0	0	n/a		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:211	4	1	敢えて死を問う	あえてしをとう	あえて死について問う（季路の問）。	7	0	0	0	0	1	1	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:126	4	2	管鮑の交わり	かんぼうのまじわり	理解し合う親友の交わり（管仲と鮑叔）。	6	0	0	0	0	0	0	0	0	n/a		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:127	4	3	刎頸の交わり	ふんけいのまじわり	首を切られても惜しまない深い友情（史記・廉頗藺相如）。	6	0	0	0	0	2	2	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:202	4	4	孰か学を好む	いずれかがくをこのむ	「孰か…」＝どちらが…か（弟子孰か学を好むと為す）。	6	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1452	4	5	一挙手一投足	いっきょしゅいっとうそく	ひとつひとつの動作。ほんの些細な労力。	6	0	0	0	0	2	2	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:133	4	6	梁上の君子	りょうじょうのくんじ	盗人の婉曲表現（後漢書・陳寔）。	5	0	0	0	0	1	1	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:232	4	7	五十歩百歩	ごじゅっぽひゃっぽ	程度の差はあれ本質は同じ（孟子）。	5	0	0	0	0	0	0	0	0	n/a		
+L3	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1472	4	8	粒粒皆辛苦	りゅうりゅうしんく	Noun; Suru verb; Intransitive verb; toil and moil; working assiduously for; tireless hard work; painstaking labor (labour)	5	4	2	2	0	4	4	1	1	surfaced	H7	
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:103	4	9	策うちて	むちうちて	「策う」＝むち打つ（「馬に策うちて」）。	4	0	0	0	0	1	1	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:114	4	10	相謂いて	あいいいて	「相謂ふ」＝互いに言い合う。	4	0	0	0	0	2	2	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:124	4	11	臥薪嘗胆	がしんしょうたん	薪の上に臥し薪を嘗めて復讐を志す（史記・越王勾践）。	4	0	0	0	0	0	0	0	0	n/a		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:128	4	12	蟷螂の斧	とうろうのおの	力をわきまえない無謀な抵抗（荘子）。	4	0	0	0	0	0	0	0	0	n/a		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:129	4	13	晏子の御	あんしのぎょ	御者が傲慢を恥じて謙虚になった故事（晏子の御者）。	4	0	0	0	0	0	0	0	0	n/a		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:130	4	14	糟糠の妻	そうこうのつま	貧しい時代から連れ添った妻（後漢書・宋弘）。	4	0	0	0	0	2	2	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:131	4	15	鼓腹撃壌	こふくげきじょう	腹を鼓り土を打って歌う、太平の様子（荘子）。	4	0	0	0	0	0	0	0	0	n/a		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:134	4	16	朝三暮四	ちょうさんぼし	目先の違いで本質は同じ（列子・狙公の故事）。	4	0	0	0	0	0	0	0	0	n/a		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:135	4	17	漁父の利	ぎょふのり	漁夫の利。第三方が得をする（戦国策）。	4	0	0	0	0	0	0	0	0	n/a		
+L3	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:216	4	21	うつくし	うつくし	（古語）いとしい・可爱い。	4	15	0	0	15	15	15	1	1	surfaced	S5a	
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:230	4	22	塞翁が馬	さいおうがうま	人事の禍福は予測できない（淮南子）。	4	0	0	0	0	0	0	0	0	n/a		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:231	4	23	四面楚歌	しめんそか	四方から敵に囲まれ孤立すること（史記・項羽）。	4	0	0	0	0	0	0	0	0	n/a		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:233	4	24	鶏口牛後	けいこうぎゅうご	小さくても主になりたい心意（戦国策）。	4	0	0	0	0	0	0	0	0	n/a		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:235	4	25	画竜点睛	がりょうてんせい	最後の仕上げの大事な一手（歴代名画記）。	4	0	0	0	0	0	0	0	0	n/a		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:236	4	26	呉越同舟	ごえつどうしゅう	敵同士が同じ船上で協力すること（孫子）。	4	0	0	0	0	0	0	0	0	n/a		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:237	4	27	孟母断機	もうぼだんき	孟子の母が機を断って学業の大切さを諭した故事。	4	0	0	0	0	0	0	0	0	n/a		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:238	4	28	酔生夢死	すいせいむし	むなしく生きむなしく死ぬ。	4	0	0	0	0	0	0	0	0	n/a		
+L3	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1470	4	44	既往不咎	きおうはとがめず	Expressions (phrases, clauses, etc.); don't dwell on the past; let bygones be bygones	4	4	2	2	0	4	4	1	1	surfaced	H7	
+L3	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1471	4	45	駟不及舌	しもしたにおよばず	Expressions (phrases, clauses, etc.); rumors travel faster than a four-horse carriage; a word once uttered cannot be recalled	4	4	2	2	0	4	4	1	1	surfaced	H7	
+L1	extra2	MODIFIERS	content	backend/glossary_lexicon_extra2.py:1611	4	50	戦戦兢兢	せんせんきょうきょう	びくびくと恐れおののくさま。（詩経：戦戦兢兢として深淵に臨むが如し）	4	0	0	0	0	2	2	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:113	4	54	画きて	えがきて	「画く」＝描く・区画する（「地に画きて蛇を為る」）。	3	0	0	0	0	3	3	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:132	4	56	病膏肓	やまいこうこう	膏肓に入る＝到底治らない・解決不可能（左伝）。	3	0	0	0	0	0	0	0	0	n/a		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:143	4	57	三人虎	さんにんとら	三人が虎を言えば虎と信じる＝流言の恐ろしさ（戦国策）。	3	0	0	0	0	0	0	0	0	n/a		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:155	4	58	食らう	くらう	食べる（「子は敢えて我を食らうこと無かれ」）。	3	0	0	0	0	5	5	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:157	4	60	弐びす	ふたたびす	ふたごする・重ねて過ちを犯す（「過ちを弐びせず」）。	3	0	0	0	0	0	0	0	0	n/a		
+L3	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:158	4	61	御する	ぎょする	統治する・驭する（「御馬」）。	3	10	0	0	10	13	13	1	1	surfaced	S5a	
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:159	4	62	統理す	とうりす	統べて治める（「聖人之を統理す」）。	3	0	0	0	0	2	2	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:160	4	63	崇飾す	すうしょくす	崇め飾りたてる（「武帝仏寺を崇飾する」）。	3	0	0	0	0	2	2	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:163	4	65	収拾す	しゅうしゅうす	拾い集める（「収拾し焚毀するに暇あらず」）。	3	0	0	0	0	0	0	0	0	n/a		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:164	4	66	焚毀す	ふんきす	焼き捨てる（「焚毀するに暇あらず」）。	3	0	0	0	0	1	1	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:193	4	70	応うる	こたうる	「応ふ」＝答える・応じるの連体形。	3	0	0	0	0	2	2	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:197	4	71	愈れる	まされる	勝れる（「女と回と孰れか愈れたり」）。	3	0	0	0	0	2	2	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:199	4	73	喪ぼす	もうぼす	「喪す」＝失う（「天予を喪ぼせり」＝天が我を失わせた）。	3	0	0	0	0	2	2	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:215	4	74	甚だし	はなはだし	程度がひどい。	3	0	0	0	0	15	15	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:220	4	76	危うし	あやうし	危ない。「危うきこと累卵のごとし」。	3	0	0	0	0	3	3	1	1	surfaced		
+L1	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:78	4	82	柳下恵	りゅうかけい	周代魯の賢者。本名展禽、字は季。柳下に住み、恵と諡された名。直道を守って君に仕えた。	3	0	0	0	0	8	8	1	1	surfaced		
+L1	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:166	4	86	上将軍	じょうしょうぐん	軍の最高位の将軍。諸将の上に立つ将。	3	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:168	4	88	函谷関	かんこくかん	秦の関中を守る要塞の関。今の河南省霊宝県の地。	3	0	0	0	0	2	2	1	1	surfaced		
+L3	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:171	4	91	張僧繇	ちょうそうよう	南朝梁の画家。没骨画法を创始したと伝わる。	3	2	1	1	0	2	2	1	1	surfaced	S5a	
+L1	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:172	4	92	玉門関	ぎょくもんかん	前漢以降の西域への要路の関。敦煌の西北。	3	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:175	4	95	黄鶴楼	こうかくろう	中国湖北省武昌の名楼。黄鶴山に臨む。	3	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	MODIFIERS	content	backend/glossary_lexicon_extra2.py:1512	4	104	而る後	しかるのち	そうしてから。そのあとに（しかるのちに）。	3	0	0	0	0	9	9	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:90	4	106	鬻ぐ	ひさぐ	売る。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:92	4	108	誉む	ほめる	褒める。「誉めて曰く」＝褒めて言うには。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:101	4	116	冀う	こいねが	望む。期待する。	2	0	0	0	0	1	1	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:102	4	117	釈て	すて	「釈つ」＝捨てる・置く（「耒を釈てて」＝すきを捨てて）。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:108	4	122	壁す	へきす	塁壁を築く（「垓下に壁す」）。	2	0	0	0	0	1	1	1	1	surfaced		
+L1;L3	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:111	4	125	闚う	うかがう	のぞき見る（「門間より其の夫を闚う」）。	2	0	0	0	0	1	1	1	1	surfaced	S5b	
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:117	4	128	屠る	ほうる	切り裂く。いけにえをさばく（文語ほふる／現代仮名遣いほうる）。	2	0	0	0	0	3	3	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:137	4	134	井蛙	せいあ	井の中の蛙。視野が狭い者（荘子）。	2	0	0	0	0	1	1	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:138	4	135	夏虫	かちゅう	夏の虫には氷を語れぬ＝短見（荘子）。	2	0	0	0	0	1	1	1	1	surfaced		
+L1;L3	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:161	4	144	玷く	おかす	瑕をつける・傷つける（「之を玷く」）。	2	0	0	0	0	2	2	1	1	surfaced	S5b	
+L1;L3	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:165	4	145	洎び	および	「洎ぶ」＝及ぶ（「相たるに洎び」）。	2	0	0	0	0	1	1	1	1	surfaced	S5b	
+L1;L3	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:203	4	150	顔回	がんかい	孔子の弟子・颜回（「顔回なる者有り、学を好む」）。	2	0	0	0	0	6	6	2	1	surfaced	S5a	
+L3	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:208	4	155	廃す	はいす	やめる・中绝する（「力足らざる者は中道にして廃す」）。	2	6	0	0	6	33	33	1	1	surfaced	S5a	
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:224	4	165	忿戻	ふんれい	腹を立てて道理に反すること。	2	0	0	0	0	1	1	1	1	surfaced		
+L1	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:228	4	166	矛盾	むじゅん	ほこ（矛）とたて（盾）。つじつまの合わないこと（韓非子）。	2	0	0	0	0	0	0	0	0	n/a		
+L3	extra	PROPER	content	backend/glossary_lexicon_extra.py:18	4	170	子張	しちょう	孔子の弟子。顓孫師。	2	50	21	21	8	50	50	1	1	surfaced	S5b	
+L1	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:51	4	202	叔斉	しゅくせい	殷末の伝説的人物。伯夷の弟。首陽山に餓死した。	2	0	0	0	0	14	14	1	1	surfaced		
+L3	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:52	4	203	高陽	こうよう	中国の地名（県名）。上古帝王高陽氏＝顓頊の称。	2	16	8	8	0	16	16	1	1	surfaced	S5b	
+L1	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:64	4	214	玉関	ぎょっかん	玉門関の略。	2	0	0	0	0	6	6	1	1	surfaced		
+L1	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:64	60	215	剣閣	けんかく	剣門関のある中国四川省の地（剣閣県）。	2	0	0	0	0	4	4	1	1	surfaced		
+L3	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:71	4	222	苻堅	ふけん	五胡十六国時代、前秦第3代の皇帝。淝水の戦いで東晋に大敗。	2	8	4	4	0	8	8	1	1	surfaced	S5b	
+L1	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:79	4	227	三峡	さんきょう	三峡。長江（揚子江）上流の瞿塘峡・巫峡・西陵峡の総称。	2	0	0	0	0	6	6	1	1	surfaced		
+L1	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:96	4	244	楼蘭	ろうらん	西域の古国。王昌齢「楼蘭を破らずんば終に還らじ」。	2	0	0	0	0	3	3	1	1	surfaced		
+L3	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:100	4	248	漢武	かんぶ	前漢の武帝の略称。李嶠「汾歌漢武の才」。	2	8	4	4	0	8	8	1	1	surfaced	S5b	
+L1	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:106	4	254	関雎	かんしょ	詩経周南の第一篇。論語「関雎は楽しみて淫せず」。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:107	4	255	陽関	ようかん	漢の関名。敦煌の西南。王維「西のかた陽関を出づれば故人無からん」。	2	0	0	0	0	3	3	1	1	surfaced		
+L3	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:110	4	258	屈原	くつげん	戦国楚の詩人。楚辞の作者。「屈原旣放三年、不得復見」。	2	10	5	5	0	10	10	1	1	surfaced	S5b	
+L1	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:116	4	260	六国	ろっこく	戦国時代の楚・斉・燕・韓・魏・趙の六国。	2	0	0	0	0	6	6	1	1	surfaced		
+L1	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:120	4	264	単于	ぜんう	匈奴の君主の称号。	2	0	0	0	0	8	8	1	1	surfaced		
+L1	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:122	4	266	四岳	しがく	四方の高山・官名（太岳）。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:127	4	271	小学	しょうがく	朱熹の門人劉子澄が編んだ初学の教科書『小学』。	2	0	0	0	0	8	8	1	1	surfaced		
+L3	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:128	4	272	幽王	ゆうおう	周王朝第12代の王（姫涅・在位前782〜前771・褒姒に溺れて驪山で殺された）。また、諡号「幽」を贈られた王の称。	2	4	2	2	0	4	4	1	1	surfaced	S5b	
+L3	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:144	4	288	程子	ていし	宋の儒者程顥・程頤兄弟の称。程朱理学の祖。	2	20	3	3	14	20	20	1	1	surfaced	S5b	
+L1	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:145	4	289	章台	しょうだい	秦の宮殿の台。長安の章台街。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:147	4	291	臥竜	がりょう	隠れて世に知られない英雄。諸葛亮の号。	2	0	0	0	0	4	4	1	1	surfaced		
+L3	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:149	4	293	虞舜	ぐしゅん	五帝の一。尧に仕えて天下を治めた聖天子。名は重華。	2	8	3	3	2	8	8	1	1	surfaced	S5a	
+L3	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:154	4	298	謝玄	しゃげん	東晋の将軍。淝水の戦いで苻堅を破った。	2	4	2	2	0	4	4	1	1	surfaced	S5b	
+L1;L3	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:160	4	304	長楽	ちょうらく	汉の長楽宮の称。長き楽しみの义もある。	2	0	0	0	0	4	4	1	1	surfaced	S5a	
+L1	extra2	PROPER	content	backend/glossary_lexicon_extra2.py:164	4	308	麦秀	ばくしゅう	麦が秀でること。箕子の麦秀の詩（亡国の嘆きのたとえ）。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:268	4	396	険阻	けんそ	地勢のけわしいこと。また、その所。	2	0	0	0	0	20	20	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:286	4	414	断腸	だんちょう	はらわたがちぎれるほど悲しくつらいこと。	2	0	0	0	0	8	8	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:289	4	417	楼台	ろうだい	高い建物。屋根のある建物。	2	0	0	0	0	11	11	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:308	4	436	処処	しょしょ	あちらこちら。ここかしこ。	2	0	0	0	0	11	11	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:375	4	502	礼楽	れいがく	礼節と音楽。社会秩序を定める礼と、人心を感化する楽。	2	0	0	0	0	19	19	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:394	4	521	両者	りょうしゃ	両方の者。双方。	2	0	0	0	0	5	5	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:407	4	534	四悪	しあく	《論語・尭曰》国を治めるうえでの四つの悪。	2	0	0	0	0	8	8	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:452	4	580	万戸	ばんこ	多くの家。万戸。	2	0	0	0	0	12	12	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:496	4	624	夜来	やらい	昨夜来。数夜このかた。	2	0	0	0	0	7	7	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:502	4	630	嬰児	えいじ	生まれたばかりの赤ん坊。乳児。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:509	4	637	帰路	きろ	帰り道。帰途。	2	0	0	0	0	6	6	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:535	4	663	玄徳	げんとく	深遠な徳。天地の玄妙の理。	2	0	0	0	0	9	9	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:553	4	681	賢将	けんしょう	かしこく、すぐれた将軍。	2	0	0	0	0	5	5	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:555	4	683	辺城	へんじょう	辺境を守る城。	2	0	0	0	0	5	5	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:558	4	686	鄭声	ていせい	みだらな俗曲。野卑な音楽（鄭の国の歌謡）。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:564	4	692	駅路	えきろ	宿駅から宿駅へ通じる道。官道。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:580	4	705	万乗	ばんじょう	万乗。天子の位・天子の国（万乗の主・万乗の卿）。	2	0	0	0	0	10	10	2	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:581	4	706	万仞	ばんじん	万仞。非常に高いことのたとえ。	2	0	0	0	0	6	6	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:582	4	707	万古	ばんこ	万古。永遠の昔から後まで。長い年月。	2	0	0	0	0	12	12	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:611	4	736	児女	じじょ	乳飲み子・幼い子。また若い男女。	2	0	0	0	0	8	8	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:613	4	738	八陣	はちじん	古代兵法の八つの陣形（八陣図＝諸葛亮に結びつく）。	2	0	0	0	0	3	3	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:639	4	764	変動	へんどう	変わり動くこと。情勢の変化。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:644	4	769	大数	たいすう	おおまかな数。全体の数。	2	0	0	0	0	6	6	2	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:675	4	800	帰雁	きがん	帰りゆく雁。春、北へ帰る雁。	2	0	0	0	0	3	3	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:690	4	815	戦闘	せんとう	戦い。たたかうこと。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:705	4	830	旧国	きゅうこく	歴史の古い国。ふるさと（故国）。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:706	4	831	旧時	きゅうじ	昔。以前の時。	2	0	0	0	0	3	3	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:718	4	843	楼船	ろうせん	船上に楼を構えた軍船。漢の楼船将軍の典。	2	0	0	0	0	3	3	1	1	surfaced		
+L3	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:725	4	850	江河	こうが	長江と黄河。広大な川。淮南子「江河を決して爝火に漑ぐ」。	2	16	6	6	4	16	16	1	1	surfaced	S5b	
+L3	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:726	4	851	河漢	かかん	天の川。銀河。古诗十九首「皎皎たる河漢の女」。	2	11	3	3	5	11	11	1	1	surfaced	S5a	
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:732	4	857	満堂	まんどう	堂中。座敷中の人々。「満堂尽く是れ忠義の士」。	2	0	0	0	0	5	5	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:747	4	872	百獣	ひゃくじゅう	あらゆる獣。戦国策「天帝、我をして百獣に長たらしむ」。	2	0	0	0	0	6	6	1	1	surfaced		
+L3	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:764	4	889	緑樹	りょくじゅ	緑の樹。高騈「緑樹陰濃やかにして夏日長し」。	2	13	0	0	13	16	16	1	1	surfaced	S5b	
+L3	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:770	4	895	胡馬	こば	胡の馬。古诗十九首「胡馬は北風に依り、越鳥は南枝に巣くう」。	2	6	3	3	0	6	6	1	1	surfaced	S5a	
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:773	4	898	良薬	りょうやく	良い薬。転じて有益な忠告。「良薬は口に苦し」。	2	0	0	0	0	5	5	1	1	surfaced		
+L3	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:776	4	901	荇菜	あさざ	アサザ。水草。詩経「参差たる荇菜は左右に之を流む」。	2	6	3	3	0	6	6	1	1	surfaced	S5b	
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:779	4	904	行楽	こうらく	遊興。遊びに出て楽しむこと。	2	0	0	0	0	6	6	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:780	4	905	衣帯	いたい	衣服と帯。一衣帯水の典。	2	0	0	0	0	6	6	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:786	4	911	諸将	しょしょう	諸軍の将たち。史記淮陰侯伝「諸将、首虜を効し」。	2	0	0	0	0	8	8	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:796	4	921	郷党	きょうとう	郷里。自分の住む郷。論語「孔子、郷党に於いては恂恂如たり」。	2	0	0	0	0	3	3	1	1	surfaced		
+L3	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:814	4	939	顚沛	てんぱい	つまずき倒れること。困窮。論語「顚沛にも必ず是に於いてす」。	2	8	3	3	2	8	8	1	1	surfaced	S5b	
+L3	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:818	4	943	駑馬	どば	足の遅い馬。劣った馬。「駑馬の鬐興して角逐する」。	2	6	3	3	0	6	6	1	1	surfaced	S5b	
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:824	4	949	黄雀	こうじゃく	シメ。黄雀。曹植野田黄雀行の語。	2	0	0	0	0	4	4	1	1	surfaced		
+L3	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:825	4	950	黄雲	こううん	黄土色の雲。塵雲。高適「十里の黄雲白日曛し」。	2	12	0	0	12	15	15	1	1	surfaced	S5b	
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:833	4	955	一将	いっしょう	一人の将軍。	2	0	0	0	0	7	7	1	1	surfaced		
+L3	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:839	4	961	一瓢	いっぴょう	一つの瓢簞（ひさご）。	2	30	2	2	26	30	30	1	1	surfaced	S5b	
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:845	4	967	万死	ばんし	幾たびもの死に瀕すること。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:846	4	968	万籟	ばんらい	天地間のあらゆる物音。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:868	4	990	両岸	りょうがん	川の両側の岸。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:877	4	999	主将	しゅしょう	軍を率いる大将。	2	0	0	0	0	3	3	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:883	4	1005	乱山	らんざん	いくつも重なり合う山々。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:884	4	1006	乱臣	らんしん	乱す臣・逆臣。	2	0	0	0	0	7	7	3	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:900	4	1022	会同	かいどう	諸侯が会合すること。	2	0	0	0	0	4	4	2	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:901	4	1023	会計	かいけい	勘定・計算して合せること。	2	0	0	0	0	2	2	1	1	surfaced		
+L1;L3	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:903	4	1025	何処	いずこ	どこ・どちら（疑问の代名詞）。	2	0	0	0	0	4	4	1	1	surfaced	S5a	
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:905	4	1027	傾国	けいこく	国を傾けるほどの美女。	2	0	0	0	0	3	3	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:908	4	1030	児童	じどう	児童・子供。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:924	4	1046	利剣	りけん	鋭利な剣。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:929	4	1051	労苦	ろうく	労して苦しむこと。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:955	4	1077	合歓	ごうかん	仲睦まじく楽しむこと・合歓扇。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:958	4	1080	哭声	こくせい	泣き叫ぶ声。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:962	4	1084	国士	こくし	国中の傑出した人物。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1006	4	1128	威霊	いれい	威厳と霊威。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1013	4	1135	宝剣	ほうけん	宝の剣。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1014	4	1136	宝蓋	ほうがい	宝の幡蓋・装飾した傘。	2	0	0	0	0	3	3	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1015	4	1137	客舎	かくしゃ	旅宿・宿屋。	2	0	0	0	0	3	3	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1027	4	1149	帰帆	きはん	港に帰る船。また、船で帰途につくこと。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1028	4	1150	帰心	きしん	故郷や家に帰りたいと願う心。また、心から尊敬すること。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1055	4	1177	応対	おうたい	相手になって受け答えすること。客の応接。	2	0	0	0	0	4	4	2	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1057	4	1179	悪臭	あくしゅう	悪いにおい。いやなにおい。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1060	4	1182	意気	いき	気概。気性。また、こころざし。	2	0	0	0	0	9	9	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1067	4	1189	戦場	せんじょう	戦いの場所。戦地。	2	0	0	0	0	6	6	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1068	4	1190	戦士	せんし	戦いをする兵士。	2	0	0	0	0	6	6	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1069	4	1191	戦法	せんぽう	戦い方。戦闘の方法。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1074	4	1196	擾乱	じょうらん	わずらわしく乱れること。かき乱すこと。	2	0	0	0	0	7	7	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1081	4	1203	断絶	だんぜつ	途切れてつながらなくなること。縁が切れること。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1095	4	1217	昼寝	ひるね	昼間眠ること。午睡。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1097	4	1219	暦数	れきすう	暦の数理。年月日の数。また、天が定める運命の次第。	2	0	0	0	0	3	3	2	1	surfaced		
+L3	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1113	4	1235	東夷	とうい	東方の異民族の称。（あずまえびす＝日本义は语料义と別）	2	4	2	2	0	4	4	1	1	surfaced	S5a	
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1129	4	1251	権変	けんぺん	臨機応変に処置すること。	2	0	0	0	0	2	2	2	0	never		
+L1;L3	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1142	4	1264	残年	ざんねん	残りの年月。余生。晚年。	2	0	0	0	0	4	4	2	1	surfaced	S5b	
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1144	4	1266	残灯	ざんとう	燃え残った灯。ほの暗い灯。	2	0	0	0	0	3	3	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1145	4	1267	殺気	さっき	人を殺そうとする気配。戦場の殺意の気配。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1157	4	1279	治乱	ちらん	太平と乱れ。天下の安と乱。	2	0	0	0	0	3	3	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1176	4	1298	灯前	とうぜん	灯のそば。灯のかげ。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1194	4	1316	独往	どくおう	独り思いのままに行くこと。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1196	4	1318	猛獣	もうじゅう	凶猛な獣。獅子虎豹など。	2	0	0	0	0	4	4	2	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1211	4	1333	画楼	がろう	絵図を施した楼。美しく飾った楼閣。	2	0	0	0	0	3	3	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1212	4	1334	留滞	りゅうたい	留まって動かないこと。滞ること。	2	0	0	0	0	3	3	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1237	4	1359	礼節	れいせつ	礼と節度。礼儀を守ること。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1274	4	1396	絃歌	げんか	絃と歌。琴瑟を弾いて歌うこと。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1276	4	1398	絵事	かいじ	絵を描くこと。絵画のわざ。	2	0	0	0	0	2	2	1	1	surfaced		
+L3	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1277	4	1399	緑陰	りょくいん	木の緑の荫。青葉の荫。	2	13	0	0	13	16	16	1	1	surfaced	S5a	
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1283	4	1405	群羊	ぐんよう	羊の群れ。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1291	4	1413	聖徳	せいとく	聖人の徳。天子の徳。	2	0	0	0	0	3	3	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1299	4	1421	腰間	ようかん	腰のあたり。腰の側。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1303	4	1425	良医	りょうい	すぐれた医者。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1321	4	1443	虚実	きょじつ	嘘と真実。虚と実。	2	0	0	0	0	6	6	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1330	4	1452	覇者	はしゃ	天下を覇する者。諸侯の盟主。	2	0	0	0	0	2	2	2	0	never		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1336	4	1458	詩巻	しかん	詩を書きつづった巻物。詩集。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1342	4	1464	豹変	ひょうへん	君子が身を慎んで文采を備えるように変わること。転じて、急に態度が変わること。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1357	4	1479	軽舟	けいしゅう	はしけの小舟。かかるい舟。	2	0	0	0	0	7	7	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1358	4	1480	軽裘	けいきゅう	軽い毛皮の着物。（肥馬軽裘＝豪奢な身仕着）	2	0	0	0	0	8	8	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1360	4	1482	軽風	けいふう	かすかに吹く風。そよ風。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1365	4	1487	辺地	へんじ	はずれの土地。僻地。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1371	4	1493	遅日	ちじつ・おそひ	春の日永が長いこと。伸びやかな春の日ざし。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1373	4	1495	遊糸	ゆうし・あそぶいと	風に舞う柳の絮のような糸。空に浮かぶ繊維。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1379	4	1501	郷関	きょうかん	郷の門。故郷。	2	0	0	0	0	2	2	1	1	surfaced		
+L3	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1383	4	1505	酴醿	ドビ	蔷薇の類の花（ツルバラの類）。また、その花で醸す酒。	2	4	2	2	0	4	4	1	1	surfaced	S5a	
+L1;L3	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1388	4	1510	金声	きんせい	銅锣の音。進退の号令の音。	2	0	0	0	0	2	2	1	1	surfaced	S5a	
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1390	4	1512	鉄騎	てっき	鎧で武装した騎兵。	2	0	0	0	0	3	3	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1392	4	1514	鐘声	しょうせい	鐘の音。	2	0	0	0	0	3	3	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1402	4	1524	関門	かんもん	関所の門。また、関所。	2	0	0	0	0	2	2	1	1	surfaced		
+L3	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1406	4	1528	陽春	ようしゅん	暖かな春。二月の异称。	2	19	3	3	13	19	19	1	1	surfaced	S5b	
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1418	4	1540	青糸	せいし	青い糸。柳の新芽のたとえ。また、黒く美しい髪のたとえ。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1430	4	1552	高台	こうだい	高い台。高み。	2	0	0	0	0	6	6	1	1	surfaced		
+L1	extra2	NOUNS	content	backend/glossary_lexicon_extra2.py:1432	4	1554	魚竜	ぎょりゅう	魚と龍。（魚竜曼衍＝変化の多いこと）	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	VERBS	content	backend/glossary_lexicon_extra2.py:1481	4	1583	復帰	ふっき	もとの位置・状態に戻ること。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	VERBS	content	backend/glossary_lexicon_extra2.py:1493	4	1595	長駆	ちょうく	遠くまっすぐに駆け進むこと。六韜「敵人深く入りて長駆し」。	2	0	0	0	0	3	3	3	0	never		
+L1	extra2	VERBS	content	backend/glossary_lexicon_extra2.py:1504	4	1605	哀号	あいごう	悲しみて号くこと。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	VERBS	content	backend/glossary_lexicon_extra2.py:1505	4	1606	左袒	さたん	味方すること。一方に与すること（前漢周勃の左袒の故事による）。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	MODIFIERS	content	backend/glossary_lexicon_extra2.py:1513	4	1610	而ち	すなわち	すなわち。つまり。	2	0	0	0	0	5	5	1	1	surfaced		
+L1	extra2	MODIFIERS	content	backend/glossary_lexicon_extra2.py:1523	4	1620	参差	しんし	互いに入りまじるさま。長短などがあってふぞろいなさま。	2	0	0	0	0	18	18	1	1	surfaced		
+L1	extra2	MODIFIERS	content	backend/glossary_lexicon_extra2.py:1529	4	1626	蕭条	しょうじょう	ひっそりともの寂しいさま。	2	0	0	0	0	12	12	1	1	surfaced		
+L1;L3	extra2	MODIFIERS	content	backend/glossary_lexicon_extra2.py:1560	4	1657	繊繊	せんせん	繊細なさま。細くかよわいさま。古诗「繊繊として素手を出だす」。	2	0	0	0	0	3	3	1	1	surfaced	S5a	
+L1	extra2	MODIFIERS	content	backend/glossary_lexicon_extra2.py:1561	4	1658	遥遥	はるばる・はろばろ	遠く隔たったさま。はるかに。	2	0	0	0	0	3	3	1	1	surfaced		
+L3	extra2	MODIFIERS	content	backend/glossary_lexicon_extra2.py:1567	4	1663	剛強	ごうきょう	刚强で屈しないさま。	2	12	2	2	8	12	12	1	1	surfaced	S5a	
+L1	extra2	MODIFIERS	content	backend/glossary_lexicon_extra2.py:1568	4	1664	卑湿	ひしつ	土地が低く湿っていること。	2	0	0	0	0	3	3	1	1	surfaced		
+L1	extra2	MODIFIERS	content	backend/glossary_lexicon_extra2.py:1570	4	1666	堂々	どうどう	堂々たるさま・威厳のあるさま。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	MODIFIERS	content	backend/glossary_lexicon_extra2.py:1572	4	1668	壮麗	そうれい	壮麗なさま。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	MODIFIERS	content	backend/glossary_lexicon_extra2.py:1585	4	1681	揺落	ようらく	木の葉が落ち散るさま。ものさびたさま。	2	0	0	0	0	4	4	1	1	surfaced		
+L1	extra2	MODIFIERS	content	backend/glossary_lexicon_extra2.py:1587	4	1683	正々	せいせい	堂々と整然としているさま。	2	0	0	0	0	2	2	1	1	surfaced		
+L1	extra2	MODIFIERS	content	backend/glossary_lexicon_extra2.py:1605	4	1701	遅遅	ちち	のろのろと進むさま。ゆったりとしてゆかしいさま。	2	0	0	0	0	2	2	1	1	surfaced		
+L3	core_old	LEXICON	(无 kind→按内容词)	backend/glossary_lexicon.py:149	4	1706	簞	たん	竹の飯器（「一簞の食、一瓢の飲」）。	1	6	3	3	0	6	6	1	1	surfaced	S5b	
+L3	extra	VERBS	content	backend/glossary_lexicon_extra.py:197	4	1868	居	ゐ	居る。いる。	1	2781	124	123	2534	2781	2781	1	1	surfaced	S2	
+L1;L3	core_old	LEXICON	function	backend/glossary_lexicon.py:183	4	1959	 得べからず	うべからず	得ることができない（「兎は復た得べからず」）。	6	0	0	0	0	0	0	0	0	n/a	H4	
+L1	core_old	LEXICON	function	backend/glossary_lexicon.py:25	4	1961	然れども	しかれども	しかし。とはいえ。逆接の接続詞。	4	0	0	0	0	22	22	3	1	surfaced		
+L1	core_old	LEXICON	function	backend/glossary_lexicon.py:54	4	1962	果たして	はたして	はたして本当に…か（疑問・反語）。	4	0	0	0	0	9	9	2	1	surfaced		
+L1	core_old	LEXICON	function	backend/glossary_lexicon.py:32	4	1968	或いは	あるいは	あるいは。または。時に「ある人は」。	3	0	0	0	0	60	60	6	1	surfaced		
+L1	core_old	LEXICON	function	backend/glossary_lexicon.py:39	4	1970	何遽ぞ	なんぞ	どうして…か。反語の疑問。	3	0	0	0	0	2	2	1	1	surfaced		
+L1	core_old	LEXICON	function	backend/glossary_lexicon.py:51	4	1972	直ちに	ただちに	ただちに。すぐさま。	3	0	0	0	0	4	4	2	1	surfaced		
+L1	core_old	LEXICON	function	backend/glossary_lexicon.py:185	4	1977	而るに	しかるに	しかし（「而るに」）。	3	0	0	0	0	12	12	6	0	never		
+L1;L3	core_old	LEXICON	function	backend/glossary_lexicon.py:37	4	1988	屢〻	しばしば	しばしば。たびたび。「屢」とも。	2	0	0	0	0	8	8	3	1	surfaced	S5b	
+L1	core_old	LEXICON	function	backend/glossary_lexicon.py:57	4	1998	但し	ただし	ただし。但し書き。	2	0	0	0	0	0	0	0	0	n/a		
+L1	core_old	LEXICON	function	backend/glossary_lexicon.py:85	4	2004	犹ほ	なおほ	※「猶」に同じ（異体表記）。	2	0	0	0	0	0	0	0	0	n/a		

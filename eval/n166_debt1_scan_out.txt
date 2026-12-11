@@ -1,0 +1,569 @@
+N166 debt1 scan (N84 夹注残渣现状) — generated 2026-12-12 01:50:21
+git HEAD=dcfa415 | KANBUN_DB=C:\Users\Wang\AppData\Local\Temp\n166_debt1_kanbun_6612.db | popped KANBUN_LLM_*: ['KANBUN_LLM_API_KEY', 'KANBUN_LLM_BASE_URL', 'KANBUN_LLM_MODEL'] | KANBUN_LLM_* left: [] | backend import ok=True | no_engine=False
+RUBY_SPAN_RE used (backend) = （[^（）]*[ぁ-ゖー][^（）]*）
+
+判定标准：P1 ruby_hira=（…）含平假名/ー〔项目口径〕; P2 kata_only=（…）仅片假名; P3 nokana=（…）无假名; P4 empty=（）; P5 dangling_close=）多于（; P5n=纯数字）; P6 dangling_open; P7 nested; P8 ascii_kana=(…)含假名; P9 other_brackets=【】〔〕［］
+输出侧：O1 got 含 P1 span（B9 式）; O2 got 含任意全角（…）; O3 got 全角括号字符数; O4 got ASCII 括号字符数
+行归类（互斥）：A_ruby_hira / B_kata_only / C_nokana_span / D_empty_paren / E_dangling_only
+路由推演（/api/kundoku 现行）：engine-strip / engine-pass / kana-echo / kana-rerun / no_tail；整本导入路径（backend/main.py:1354）不判路由、直接进引擎
+
+====================================================================================================
+S1  评测集 JSON（golden_*.json 与 night1xx_results_*.json；* 稀 =未跟踪）
+--- eval/golden_1000.json  lines=1000 paren_lines=0 cls={} | pat_lines={"P9_other_brackets": 1} | pat_hits={"P9_other_brackets": 1} | route={} | out_lines={} | out_hits={}
+[skip] eval/golden_1000_stats.json (no hakubun rows)
+--- eval/golden_2000.json  lines=2000 paren_lines=0 cls={} | pat_lines={"P9_other_brackets": 1} | pat_hits={"P9_other_brackets": 1} | route={} | out_lines={} | out_hits={}
+[skip] eval/golden_2000_stats.json (no hakubun rows)
+--- eval/golden_3000.json  lines=3000 paren_lines=0 cls={} | pat_lines={"P9_other_brackets": 1} | pat_hits={"P9_other_brackets": 1} | route={} | out_lines={} | out_hits={}
+[skip] eval/golden_3000_stats.json (no hakubun rows)
+--- eval/golden_4000.json  lines=4000 paren_lines=0 cls={} | pat_lines={"P9_other_brackets": 1} | pat_hits={"P9_other_brackets": 1} | route={} | out_lines={} | out_hits={}
+[skip] eval/golden_4000_stats.json (no hakubun rows)
+--- eval/golden_7908.json  lines=7908 paren_lines=0 cls={} | pat_lines={"P9_other_brackets": 1} | pat_hits={"P9_other_brackets": 1} | route={} | out_lines={} | out_hits={}
+[skip] eval/golden_7908_stats.json (no hakubun rows)
+--- eval/golden_8165.json  lines=8165 paren_lines=257 cls={"A_ruby_hira": 251, "E_dangling_only": 6} | pat_lines={"P9_other_brackets": 1, "P1_ruby_hira": 251, "P5_dangling_close": 6, "P5n_num_close": 6} | pat_hits={"P9_other_brackets": 1, "P1_ruby_hira": 13419, "P5_dangling_close": 6, "P5n_num_close": 6} | route={"kana-echo": 30, "kana-rerun": 218, "engine-strip": 2, "no_tail": 1, "engine-pass": 6} | out_lines={} | out_hits={}
+[skip] eval/golden_8165_stats.json (no hakubun rows)
+--- eval/golden_rongo.json  lines=117 paren_lines=0 cls={} | pat_lines={} | pat_hits={} | route={} | out_lines={} | out_hits={}
+--- eval/golden_rongo_full.json  lines=498 paren_lines=0 cls={} | pat_lines={} | pat_hits={} | route={} | out_lines={} | out_hits={}
+--- eval/night122_results_4000.json  lines=4000 paren_lines=0 cls={} | pat_lines={"P9_other_brackets": 1} | pat_hits={"P9_other_brackets": 1} | route={} | out_lines={} | out_hits={}
+--- eval/night122_results_8165.json  lines=8165 paren_lines=257 cls={"A_ruby_hira": 251, "E_dangling_only": 6} | pat_lines={"P9_other_brackets": 1, "P1_ruby_hira": 251, "P5_dangling_close": 6, "P5n_num_close": 6} | pat_hits={"P9_other_brackets": 1, "P1_ruby_hira": 13419, "P5_dangling_close": 6, "P5n_num_close": 6} | route={"kana-echo": 30, "kana-rerun": 218, "engine-strip": 2, "no_tail": 1, "engine-pass": 6} | out_lines={"O3_paren_char": 6} | out_hits={"O3_paren_char": 6}
+
+S1.1 模式抽样（每源每类 ≤ 12 行；格式：位置 | 路由 | 白文片段 | got 片段〔如有〕）
+  [golden_8165.json] A_ruby_hira  n=251
+     eval/golden_8165.json:47451 (id=nekowoma-3) | kana-echo | 今朝五白死今（こん）朝（ちょう）五（ご）白（はく）死（し）し祭與飯與魚
+     eval/golden_8165.json:47457 (id=toushisen006-10) | kana-echo | 壯士慘不驕壮（そう）士（し）惨（さん）として驕（おご）らず借問大將誰
+     eval/golden_8165.json:47463 (id=toushisen007-1) | kana-echo | 溪囘松風長渓（たに）回（めぐ）りて松（しょう）風（ふう）長（なが）く蒼鼠竄古瓦
+     eval/golden_8165.json:47469 (id=toushisen007-2) | kana-echo | 不知何王殿知（し）らず何王（なにおう）の殿（でん）ぞ遺構絶壁下
+     eval/golden_8165.json:47475 (id=toushisen007-7) | kana-echo | 美人爲黄土美（び）人（じん）も黄（こう）土（ど）と為（な）る況乃粉黛假
+     eval/golden_8165.json:47481 (id=toushisen007-10) | kana-echo | 憂來藉艸坐憂（うれ）え来（きた）って草（くさ）を藉（し）いて坐（ざ）し浩歌涙盈把
+     eval/golden_8165.json:47487 (id=toushisen013-5) | kana-echo | 始至若有得始（はじ）めて至（いた）るに得（う）る有（あ）るが若（ごと）く稍深遂忘疲稍（やや）深（ふか）くして遂（つい）に疲（つか）れを忘（わす）る羈禽響幽谷
+     eval/golden_8165.json:47493 (id=toushisen013-8) | kana-echo | 懷人淚空垂人（ひと）を懐（おも）うて涙（なみだ）空（むな）しく垂（た）る孤生易爲感
+     eval/golden_8165.json:47499 (id=toushisen013-12) | kana-echo | 誰爲後來者誰（たれ）か後来（こうらい）の者（もの）と為（な）り當與此心期
+     eval/golden_8165.json:47505 (id=toushisen048-6) | kana-echo | 風多雜鼓聲風（かぜ）多（おお）くして鼓（こ）声（せい）雑（まじ）わる寧爲百夫長
+     eval/golden_8165.json:47511 (id=toushisen088-2) | kana-echo | 南樓縱目初南楼（なんろう）目（め）を縦（ほしいまま）にする初（はじ）め浮雲連海岱
+     eval/golden_8165.json:47517 (id=toushisen089-6) | kana-echo | 眞堪託死生真（しん）に死（し）生（せい）を託（たく）するに堪（た）えたり驍騰有如此
+  [golden_8165.json] E_dangling_only  n=6
+     eval/golden_8165.json:48957 (id=rongo1125-1) | engine-pass | 1）子路曾晳冉有公西華侍坐。子曰、以吾一日長乎爾、毋吾以也。居則曰、不吾知也。如或知爾、則何以哉。
+     eval/golden_8165.json:48963 (id=rongo1125b-1) | engine-pass | 2）子路率爾對曰、千乘之國、攝乎大國之間、加之以師旅、因之以饑饉。由也爲之、比及三年、可使有勇且知方也。夫子哂之。
+     eval/golden_8165.json:48969 (id=rongo1125c-1) | engine-pass | 3）求爾何如。對曰、方六七十、如五六十、求也爲之、比及三年、可使足民。如其禮樂、以俟君子。
+     eval/golden_8165.json:48975 (id=rongo1125d-1) | engine-pass | 4）赤爾何如。對曰、非曰能之。願學焉。宗廟之事、如會同、端章甫、願爲小相焉。
+     eval/golden_8165.json:48981 (id=rongo1125e-1) | engine-pass | 5）點爾何如。鼓瑟希。鏗爾舍瑟而作。對曰、異乎三子者之撰。子曰、何傷乎。亦各言其志也。曰、莫春者、春服既成。冠者五六人、童子六七人、浴乎沂、風乎舞雩、詠而歸。夫子喟然歎曰、吾與點也。
+     eval/golden_8165.json:48987 (id=rongo1125f-1) | engine-pass | 6）三子者出。曾晳後。曾晳曰、夫三子者之言何如。子曰、亦各言其志也已矣。曰、夫子何哂由也。曰、爲國以禮。其言不讓。是故哂之。唯求則非邦也與。安見方六七十、如五六十、而非邦也者。唯赤則非邦也與。宗廟會同、非諸侯而何。赤也爲…(len=119)
+  [night122_results_8165.json] A_ruby_hira  n=251
+     eval/night122_results_8165.json:71177 (id=nekowoma-3) | kana-echo | 今朝五白死今（こん）朝（ちょう）五（ご）白（はく）死（し）し祭與飯與魚
+        got: 祭与飯与魚
+     eval/night122_results_8165.json:71186 (id=toushisen006-10) | kana-echo | 壯士慘不驕壮（そう）士（し）惨（さん）として驕（おご）らず借問大將誰
+        got: 借問大将誰
+     eval/night122_results_8165.json:71195 (id=toushisen007-1) | kana-echo | 溪囘松風長渓（たに）回（めぐ）りて松（しょう）風（ふう）長（なが）く蒼鼠竄古瓦
+        got: 蒼鼠竄古瓦
+     eval/night122_results_8165.json:71204 (id=toushisen007-2) | kana-echo | 不知何王殿知（し）らず何王（なにおう）の殿（でん）ぞ遺構絶壁下
+        got: 遺構絶壁下
+     eval/night122_results_8165.json:71213 (id=toushisen007-7) | kana-echo | 美人爲黄土美（び）人（じん）も黄（こう）土（ど）と為（な）る況乃粉黛假
+        got: 況乃粉黛仮
+     eval/night122_results_8165.json:71222 (id=toushisen007-10) | kana-echo | 憂來藉艸坐憂（うれ）え来（きた）って草（くさ）を藉（し）いて坐（ざ）し浩歌涙盈把
+        got: 浩歌涙盈把
+     eval/night122_results_8165.json:71231 (id=toushisen013-5) | kana-echo | 始至若有得始（はじ）めて至（いた）るに得（う）る有（あ）るが若（ごと）く稍深遂忘疲稍（やや）深（ふか）くして遂（つい）に疲（つか）れを忘（わす）る羈禽響幽谷
+        got: 羈禽響幽谷
+     eval/night122_results_8165.json:71240 (id=toushisen013-8) | kana-echo | 懷人淚空垂人（ひと）を懐（おも）うて涙（なみだ）空（むな）しく垂（た）る孤生易爲感
+        got: 孤生易為感
+     eval/night122_results_8165.json:71249 (id=toushisen013-12) | kana-echo | 誰爲後來者誰（たれ）か後来（こうらい）の者（もの）と為（な）り當與此心期
+        got: 当与此心期
+     eval/night122_results_8165.json:71258 (id=toushisen048-6) | kana-echo | 風多雜鼓聲風（かぜ）多（おお）くして鼓（こ）声（せい）雑（まじ）わる寧爲百夫長
+        got: 寧為百夫長
+     eval/night122_results_8165.json:71267 (id=toushisen088-2) | kana-echo | 南樓縱目初南楼（なんろう）目（め）を縦（ほしいまま）にする初（はじ）め浮雲連海岱
+        got: 浮雲連海岱
+     eval/night122_results_8165.json:71276 (id=toushisen089-6) | kana-echo | 眞堪託死生真（しん）に死（し）生（せい）を託（たく）するに堪（た）えたり驍騰有如此
+        got: 驍騰有如此
+  [night122_results_8165.json] E_dangling_only  n=6
+     eval/night122_results_8165.json:73436 (id=rongo1125-1) | engine-pass | 1）子路曾晳冉有公西華侍坐。子曰、以吾一日長乎爾、毋吾以也。居則曰、不吾知也。如或知爾、則何以哉。
+        got: 1）子路曾晳冉有公西華は侍坐す。\n子曰く、\n以て吾は一日に爾に長し、\n吾を以てすること毋かれなり。\n居て則ち曰く、\n吾は知らざるなり。\n如く或は爾を知る、\n則ち何を以てするか。
+     eval/night122_results_8165.json:73445 (id=rongo1125b-1) | engine-pass | 2）子路率爾對曰、千乘之國、攝乎大國之間、加之以師旅、因之以饑饉。由也爲之、比及三年、可使有勇且知方也。夫子哂之。
+        got: 2）子路は率して爾の対えて曰く、\n千乗の国、\n大国の間に摂す、\n之を加りて師旅するを以てす、\n之を因みて饑饉を以てす。\n由なるは之を為す、\n比して三年に及ぶ、\n勇有るをしてしめて且つ方を知る可きなり。\n夫…(len=117)
+     eval/night122_results_8165.json:73454 (id=rongo1125c-1) | engine-pass | 3）求爾何如。對曰、方六七十、如五六十、求也爲之、比及三年、可使足民。如其禮樂、以俟君子。
+        got: 3）爾が何の如きを求む。\n対えて曰く、\n方は六七十、\n五六十の如し、\n求めるなるは之を為す、\n比して三年に及ぶ、\n民を足すをしてしむる可し。\n其の礼楽の如し、\n以て君子を俟つ。
+     eval/night122_results_8165.json:73463 (id=rongo1125d-1) | engine-pass | 4）赤爾何如。對曰、非曰能之。願學焉。宗廟之事、如會同、端章甫、願爲小相焉。
+        got: 4）赤よ爾は何の如くあれ。\n対えて曰く、\n之を能くと曰うに非ず。\n学ぶを願う。\n宗の廟の事、\n会同が如し、\n端なるは章甫、\n小相たるを願うか。
+     eval/night122_results_8165.json:73472 (id=rongo1125e-1) | engine-pass | 5）點爾何如。鼓瑟希。鏗爾舍瑟而作。對曰、異乎三子者之撰。子曰、何傷乎。亦各言其志也。曰、莫春者、春服既成。冠者五六人、童子六七人、浴乎沂、風乎舞雩、詠而歸。夫子喟然歎曰、吾與點也。
+        got: 5）点爾は何の如し。\n瑟を鼓して希む。\n鏗して爾は瑟を舎して作る。\n対えて曰く、\n三子の者の撰ぶに異なる。\n子曰く、\n何傷むや。\n亦た各々其に志を言うなり。\n曰く、\n莫の春の者、\n春の服は既に成す。\…(len=175)
+     eval/night122_results_8165.json:73481 (id=rongo1125f-1) | engine-pass | 6）三子者出。曾晳後。曾晳曰、夫三子者之言何如。子曰、亦各言其志也已矣。曰、夫子何哂由也。曰、爲國以禮。其言不讓。是故哂之。唯求則非邦也與。安見方六七十、如五六十、而非邦也者。唯赤則非邦也與。宗廟會同、非諸侯而何。赤也爲…(len=119)
+        got: 6）三子の者は出でて。曾晳は後。曾晳は曰う、夫れ三子の者の言は何の如く。子は曰いて、亦た各々其に志を言うなるのみか。曰いて、夫子は何由るを哂するなりて。曰いて、国を為は礼を以て。其の言は譲せずして。是の故に之を哂して。唯…(len=218)
+
+S1.2 got（書き下し文输出）含任意括号的行：共 6 行
+  [cls=E_dangling_only route=engine-pass] n=6
+     eval/night122_results_8165.json:73436 (id=rongo1125-1)
+        in : 1）子路曾晳冉有公西華侍坐。子曰、以吾一日長乎爾、毋吾以也。居則曰、不吾知也。如或知爾、則何以哉。
+        got: 1）子路曾晳冉有公西華は侍坐す。\n子曰く、\n以て吾は一日に爾に長し、\n吾を以てすること毋かれなり。\n居て則ち曰く、\n吾は知らざるなり。\n如く或は爾を知る、\n則ち何を以てするか。
+     eval/night122_results_8165.json:73445 (id=rongo1125b-1)
+        in : 2）子路率爾對曰、千乘之國、攝乎大國之間、加之以師旅、因之以饑饉。由也爲之、比及三年、可使有勇且知方也。夫子哂之。
+        got: 2）子路は率して爾の対えて曰く、\n千乗の国、\n大国の間に摂す、\n之を加りて師旅するを以てす、\n之を因みて饑饉を以てす。\n由なるは之を為す、\n比して三年に及ぶ、\n勇有るをしてしめて且つ方を知る可きなり。\n夫…(len=117)
+     eval/night122_results_8165.json:73454 (id=rongo1125c-1)
+        in : 3）求爾何如。對曰、方六七十、如五六十、求也爲之、比及三年、可使足民。如其禮樂、以俟君子。
+        got: 3）爾が何の如きを求む。\n対えて曰く、\n方は六七十、\n五六十の如し、\n求めるなるは之を為す、\n比して三年に及ぶ、\n民を足すをしてしむる可し。\n其の礼楽の如し、\n以て君子を俟つ。
+     eval/night122_results_8165.json:73463 (id=rongo1125d-1)
+        in : 4）赤爾何如。對曰、非曰能之。願學焉。宗廟之事、如會同、端章甫、願爲小相焉。
+        got: 4）赤よ爾は何の如くあれ。\n対えて曰く、\n之を能くと曰うに非ず。\n学ぶを願う。\n宗の廟の事、\n会同が如し、\n端なるは章甫、\n小相たるを願うか。
+     eval/night122_results_8165.json:73472 (id=rongo1125e-1)
+        in : 5）點爾何如。鼓瑟希。鏗爾舍瑟而作。對曰、異乎三子者之撰。子曰、何傷乎。亦各言其志也。曰、莫春者、春服既成。冠者五六人、童子六七人、浴乎沂、風乎舞雩、詠而歸。夫子喟然歎曰、吾與點也。
+        got: 5）点爾は何の如し。\n瑟を鼓して希む。\n鏗して爾は瑟を舎して作る。\n対えて曰く、\n三子の者の撰ぶに異なる。\n子曰く、\n何傷むや。\n亦た各々其に志を言うなり。\n曰く、\n莫の春の者、\n春の服は既に成す。\…(len=175)
+     eval/night122_results_8165.json:73481 (id=rongo1125f-1)
+        in : 6）三子者出。曾晳後。曾晳曰、夫三子者之言何如。子曰、亦各言其志也已矣。曰、夫子何哂由也。曰、爲國以禮。其言不讓。是故哂之。唯求則非邦也與。安見方六七十、如五六十、而非邦也者。唯赤則非邦也與。宗廟會同、非諸侯而何。赤也爲…(len=119)
+        got: 6）三子の者は出でて。曾晳は後。曾晳は曰う、夫れ三子の者の言は何の如く。子は曰いて、亦た各々其に志を言うなるのみか。曰いて、夫子は何由るを哂するなりて。曰いて、国を為は礼を以て。其の言は譲せずして。是の故に之を哂して。唯…(len=218)
+
+S1.3 golden_8165 含括号行的路由分布：
+  {"kana-echo": 30, "kana-rerun": 218, "engine-strip": 2, "no_tail": 1, "engine-pass": 6}
+
+====================================================================================================
+S2  整本导入 OCR 文本 eval/**/book.md（白文行＝「**白文**」代码块；got 行＝对齐的「書き下し文」代码块行）
+--- eval/import_pid_10301438/book.md  file_lines=2176  kana_lines(启发式)=905/965  lines=965 paren_lines=0 cls={} | pat_lines={} | pat_hits={} | route={} | out_lines={} | out_hits={}
+--- eval/import_pid_1033232/book.md  file_lines=107507  kana_lines(启发式)=24691/41965  lines=41965 paren_lines=9 cls={"E_dangling_only": 9} | pat_lines={"P5_dangling_close": 9, "P8_ascii_kana": 83, "P9_other_brackets": 1} | pat_hits={"P5_dangling_close": 9, "P8_ascii_kana": 84, "P9_other_brackets": 1} | route={"no_tail": 9} | out_lines={"O4_ascii_paren": 106, "O3_paren_char": 6} | out_hits={"O4_ascii_paren": 172, "O3_paren_char": 6}
+--- eval/import_pid_11892692/book.md  file_lines=6335  kana_lines(启发式)=53/2056  lines=2056 paren_lines=0 cls={} | pat_lines={"P9_other_brackets": 1} | pat_hits={"P9_other_brackets": 1} | route={} | out_lines={} | out_hits={}
+--- eval/import_pid_123456/book.md  [UNTRACKED]  file_lines=34  kana_lines(启发式)=0/2  lines=2 paren_lines=0 cls={} | pat_lines={} | pat_hits={} | route={} | out_lines={} | out_hits={}
+--- eval/import_pid_1287221/book.md  file_lines=1198  kana_lines(启发式)=430/432  lines=432 paren_lines=0 cls={} | pat_lines={} | pat_hits={} | route={} | out_lines={} | out_hits={}
+--- eval/import_pid_1288060/book.md  file_lines=699  kana_lines(启发式)=207/225  lines=225 paren_lines=0 cls={} | pat_lines={} | pat_hits={} | route={} | out_lines={} | out_hits={}
+--- eval/import_pid_781192/book.md  file_lines=3816  kana_lines(启发式)=429/1563  lines=1563 paren_lines=0 cls={} | pat_lines={"P8_ascii_kana": 1} | pat_hits={"P8_ascii_kana": 1} | route={} | out_lines={"O4_ascii_paren": 48} | out_hits={"O4_ascii_paren": 104}
+--- eval/import_pid_781193/book.md  file_lines=2426  kana_lines(启发式)=142/985  lines=985 paren_lines=0 cls={} | pat_lines={} | pat_hits={} | route={} | out_lines={"O4_ascii_paren": 32} | out_hits={"O4_ascii_paren": 79}
+--- eval/import_pid_9973821/book.md  file_lines=306  kana_lines(启发式)=56/113  lines=113 paren_lines=0 cls={} | pat_lines={} | pat_hits={} | route={} | out_lines={} | out_hits={}
+--- eval/import_rongo/book.md  file_lines=168  kana_lines(启发式)=0/41  lines=41 paren_lines=0 cls={} | pat_lines={} | pat_hits={} | route={} | out_lines={} | out_hits={}
+--- TOTAL tracked   lines=48345 paren_lines=9 cls={"E_dangling_only": 9} | pat_lines={"P5_dangling_close": 9, "P8_ascii_kana": 84, "P9_other_brackets": 2} | pat_hits={"P5_dangling_close": 9, "P8_ascii_kana": 85, "P9_other_brackets": 2} | route={"no_tail": 9} | out_lines={"O4_ascii_paren": 186, "O3_paren_char": 6} | out_hits={"O4_ascii_paren": 355, "O3_paren_char": 6}
+--- TOTAL untracked lines=2 paren_lines=0 cls={} | pat_lines={} | pat_hits={} | route={} | out_lines={} | out_hits={}
+--- book totals: {"files": 10, "tracked": 9, "hakubun_lines": 48347, "kk_lines": 48259, "align_mismatch": 0, "kana_lines_import_bypass": 26913}
+    kana_lines_import_bypass＝detect_text_type(hakubun 行)=='kana' 的白文行数（启发式代理：这些行在 /api/kundoku 会被分流到 kana 分支，而整本导入 main.py:1354 直接进引擎；是否真为夹注未核实）
+
+S2.1 book.md 白文含括号行抽样（每文件每类 ≤ 12）
+  [eval/import_pid_1033232/book.md] E_dangling_only  n=9
+     eval/import_pid_1033232/book.md:5246 (page=p042) | み）するとなり。
+        got: みは）するとなり。
+     eval/import_pid_1033232/book.md:24630 (page=p160) | 池(しち）として飛ぶ交ふ。
+        got: 土はの雨にうるほいて第一にの草をは茂りてらしめ、
+     eval/import_pid_1033232/book.md:32514 (page=p206) | 胃(かつちう）となし、忠貞を劍や履とする義。
+        got: に和すの聲はなりを少なり。
+     eval/import_pid_1033232/book.md:32515 (page=p206) | 冑(かつちう）となし、忠貞を劍や履とする義。
+        got: 急ぎていでは行いてけばは決してして善くき歩きてはないを調す、
+     eval/import_pid_1033232/book.md:32993 (page=p209) | ろ）は同じ仲間を照らすのである。
+        got: 小人はのの心をは
+     eval/import_pid_1033232/book.md:38284 (page=p240) | 無闘心に流れゆく閑雲は我が疎懼(ぶしやう）の心を知り、流れ
+        got: 世をしのぶはの水邊のにはてるの僧であるを立つ。
+     eval/import_pid_1033232/book.md:41882 (page=p261) | 其慮おもんばかり）を述ぶる能はぬ。
+        got: 韓は退く
+     eval/import_pid_1033232/book.md:42018 (page=p262) | (いましめ）とせねばならぬ。
+        got: 世のにはするには正すを直してをての手を本のとしてを以て處す、
+     eval/import_pid_1033232/book.md:70408 (page=p428) | 者は衣(き）ることをするではないか。
+        got: が、
+
+S2.1b book.md 白文含 ASCII 括号（无全角括号）的行抽样（每文件 ≤ 12）
+  [eval/import_pid_1033232/book.md] n=140
+     eval/import_pid_1033232/book.md:1426 (page=p022) | 根、とばり)にて花を護る義。
+        got: 春に初ににの郊に外にはぶことを遊ぶ。
+     eval/import_pid_1033232/book.md:2813 (page=p029) | 表(表(
+        got: ふかきの手の本。
+     eval/import_pid_1033232/book.md:5244 (page=p042) | ゐやは儉なるものに與(く
+        got: ゐやは儉してなるものにとも(く
+     eval/import_pid_1033232/book.md:5397 (page=p043) | つとめて修整(ととのふ)
+        got: つとめてが整するを修するは(ととのふ)
+     eval/import_pid_1033232/book.md:6813 (page=p051) | 竹席(たかむしろ)の上に寢て
+        got: 竹は席(たかむしろ)の上に寢て
+     eval/import_pid_1033232/book.md:6822 (page=p051) | 乾淳歳蒲(がま)は長じて
+        got: 乾すは淳なりて歳の蒲(がま)は長じてす
+     eval/import_pid_1033232/book.md:6837 (page=p051) | 林中に茂れる女薬(さるを
+        got: 林の中はに茂して女の薬をれる(さるを
+     eval/import_pid_1033232/book.md:6838 (page=p051) | 林中に茂れる女藏(さ
+        got: 林の中のに茂りてれる女は(さを藏す
+     eval/import_pid_1033232/book.md:6839 (page=p051) | がせ)でおくふかい。
+        got: がせは)でおくふかい。
+     eval/import_pid_1033232/book.md:8724 (page=p062) | 松にそひたる軒(家の義の義の義の義
+        got: 松にそひたるは軒家はの(義の義の義の義
+     eval/import_pid_1033232/book.md:8725 (page=p062) | (さるをがせ)のかかれる小路。
+        got: (さるをがせは)小路をのかかれる。
+     eval/import_pid_1033232/book.md:10426 (page=p073) | 諸朝月かげが(月前の桂花としても
+        got: 月桂の簷をはうての香を拂してし。
+  [eval/import_pid_781192/book.md] n=49
+     eval/import_pid_781192/book.md:113 (page=p004) | 信長公記首(是は信長保入洛無以前の双紙なり)
+        got: 長公を信じて首を記すは(是のは信じて長保が洛に入るは前のの双を以て紙無くなり)
+     eval/import_pid_781192/book.md:117 (page=p004) | (四)みの同一五千討死之事
+        got: (四)みのは一五千死を討ちての事を同じ
+     eval/import_pid_781192/book.md:118 (page=p004) | (六一大臣之事大刀之事大輔大輔大柿之城へ後卷之事
+        got: (六一大臣の事大刀の事大なりて輔けて大なりて輔けて大柿城のへは後にの事を卷す
+     eval/import_pid_781192/book.md:124 (page=p004) | 第二十二)深田松葉兩城手かは)深田松葉両城手かはり之事
+        got: 第二十二の深田松葉)兩の城の手はかは深田松葉)両の城の手かはりの事
+     eval/import_pid_781192/book.md:125 (page=p004) | (一十二)浮田村薬河城手かある
+        got: (一十二は)浮田村の薬河の城手のかある
+     eval/import_pid_781192/book.md:126 (page=p004) | (十二)深田松葉両城手かはり之事
+        got: (十二深田松葉両の城手かはりの事を)
+     eval/import_pid_781192/book.md:130 (page=p004) | (十六)村木ノ取出被攻之事
+        got: (十六)村の木ノは出でるを取りて攻せられての事
+     eval/import_pid_781192/book.md:131 (page=p004) | (十七)織田喜六郎殿事御生害(十八)勘十郎殿林柴田洋藏之
+        got: (十七)田を織りて喜びて六郎殿の事の御生害す(は十八)勘十郎の殿の林柴田洋は之を藏す
+     eval/import_pid_781192/book.md:133 (page=p004) | 十九十三郎五郎殿御謀叛之事(二一一一一一一一一一一一一一一十一
+        got: 十九十三郎は五郎の殿に叛きての謀事を御す(は二一一一一一一一一一一一一一一十一
+     eval/import_pid_781192/book.md:137 (page=p004) | (九十二月一日渡海之城へ御取出之事(廿四)今川義元討死之事
+        got: (九十二月に一日に海の城にへ御すに渡して出でての事を取るは廿は四)今に川義元は死を討ちての事を(
+     eval/import_pid_781192/book.md:138 (page=p004) | 《題：中中社家康公岡崎の御城へ御引取之事(廿六)丹羽兵藏印忠節之事
+        got: 《題：の中の中社の家康公岡崎の御して城のへ御すはの事を取りて(廿六を引きて)丹羽の兵は印を藏して忠節の事
+     eval/import_pid_781192/book.md:189 (page=p005) | (卅四)浮野合戰之事
+        got: 卅四)浮野(合戰の事
+  [eval/import_pid_781193/book.md] n=32
+     eval/import_pid_781193/book.md:75 (page=p003) | ○卷之八天正三年乙亥)
+        got: ○卷して之は八天の正して三年乙亥)
+     eval/import_pid_781193/book.md:77 (page=p003) | (二)分通作被仰付事(二)公家領徳政にて被仰付候事
+        got: (二)分ちて通作して仰がられて事を付して(二)公家は領して徳の政にて仰がられて付して事を候う
+     eval/import_pid_781193/book.md:79 (page=p003) | 四)三州長篠御合戦之事
+        got: 四)三州の長篠御すは合戦の事
+     eval/import_pid_781193/book.md:81 (page=p003) | 「七六條位進發賀越両國被仰付之事(八)大坂三軸進上之事
+        got: 「七六條位進みて賀越両の國られて仰ぎて付しての事を發して(八)大坂三軸は上の事に進む
+     eval/import_pid_781193/book.md:83 (page=p003) | 第九九四條之事十)信長作昇殿之事
+        got: 九九四條の第の事は十)長を信じて殿を昇りての事を作る
+     eval/import_pid_781193/book.md:84 (page=p003) | 十一月廿五日付にて失勝利之事(十二)菅九郎殿岩村内容分に被仰付之事
+        got: 十一月廿は五日ににてを勝利を失いての事を付して(十二)九郎殿の岩村内の容するは分にして仰がられて付しての事を菅
+     eval/import_pid_781193/book.md:87 (page=p003) | (十二)菅九郎殿岩村御存分に被仰付之事
+        got: (十二)九郎殿の岩の村御して存するは分ちてにられて仰ぎて付しての事を菅
+     eval/import_pid_781193/book.md:90 (page=p003) | (十三)菅九郎殿御位之事(十四)御家督御家督御議之事
+        got: (十三)九郎の殿御位をの事を菅は十四)家を御督するを御家を督して議すを御しての事を(
+     eval/import_pid_781193/book.md:91 (page=p003) | ○卷之九(天正四年丙子)
+        got: ○卷して之は九(天の正すは四年丙子)
+     eval/import_pid_781193/book.md:92 (page=p003) | (一)安土作普請之事(二)二條殿御搆内普請之事
+        got: (一安土)は普が請いての作る事(は二)二條の殿に御搆するの内に普は事をのを請う
+     eval/import_pid_781193/book.md:93 (page=p003) | (三)原田備中作津寺へ取出之事
+        got: (三)原の田の備中に津の寺を作りてへ出でての事を取る
+     eval/import_pid_781193/book.md:94 (page=p003) | (三)原田備中御津寺へ取出討死之事
+        got: (三)原の田の備中に津の寺を御へを取りて死を討ちての事に出づ
+
+S2.2 book.md 書き下し文块内含任意括号的行：共 188 行（白文无括号而 got 有括号的单列）
+  其中白文无括号、仅 got 有括号：102 行
+     eval/import_pid_1033232/book.md:1430 (page=p022) | hb_cls=-
+        in : 美しくのどか
+        got: とばり)にての花はをるの義を護る。
+     eval/import_pid_1033232/book.md:2818 (page=p029) | hb_cls=-
+        in : 恋誠類二字
+        got: 表すは(表(
+     eval/import_pid_1033232/book.md:5244 (page=p042) | hb_cls=-
+        in : ゐやは儉なるものに與(く
+        got: ゐやは儉してなるものにとも(く
+     eval/import_pid_1033232/book.md:5246 (page=p042) | hb_cls=E_dangling_only
+        in : み）するとなり。
+        got: みは）するとなり。
+     eval/import_pid_1033232/book.md:5397 (page=p043) | hb_cls=-
+        in : つとめて修整(ととのふ)
+        got: つとめてが整するを修するは(ととのふ)
+     eval/import_pid_1033232/book.md:6813 (page=p051) | hb_cls=-
+        in : 竹席(たかむしろ)の上に寢て
+        got: 竹は席(たかむしろ)の上に寢て
+     eval/import_pid_1033232/book.md:6822 (page=p051) | hb_cls=-
+        in : 乾淳歳蒲(がま)は長じて
+        got: 乾すは淳なりて歳の蒲(がま)は長じてす
+     eval/import_pid_1033232/book.md:6837 (page=p051) | hb_cls=-
+        in : 林中に茂れる女薬(さるを
+        got: 林の中はに茂して女の薬をれる(さるを
+     eval/import_pid_1033232/book.md:6838 (page=p051) | hb_cls=-
+        in : 林中に茂れる女藏(さ
+        got: 林の中のに茂りてれる女は(さを藏す
+     eval/import_pid_1033232/book.md:6839 (page=p051) | hb_cls=-
+        in : がせ)でおくふかい。
+        got: がせは)でおくふかい。
+     eval/import_pid_1033232/book.md:8724 (page=p062) | hb_cls=-
+        in : 松にそひたる軒(家の義の義の義の義
+        got: 松にそひたるは軒家はの(義の義の義の義
+     eval/import_pid_1033232/book.md:8725 (page=p062) | hb_cls=-
+        in : (さるをがせ)のかかれる小路。
+        got: (さるをがせは)小路をのかかれる。
+     eval/import_pid_1033232/book.md:10428 (page=p073) | hb_cls=-
+        in : 鶴声秋更に高し。
+        got: 諸の朝月にかげが(の月前にの桂の花としても
+     eval/import_pid_1033232/book.md:10429 (page=p073) | hb_cls=-
+        in : 鶴聲秋更高
+        got: よいは)軒をは香の氣を拂うてしてをにるに送る。
+     eval/import_pid_1033232/book.md:10619 (page=p074) | hb_cls=-
+        in : 秋菊清且つ香し。
+        got: 全氣をとの(秋のの氣は)が天地ににつるを滿す。
+     eval/import_pid_1033232/book.md:10832 (page=p075) | hb_cls=-
+        in : 南至暑漏長
+        got: にしはすは(師は走りて)にはんずるを安んじて意。
+     eval/import_pid_1033232/book.md:11503 (page=p079) | hb_cls=-
+        in : (まこと)を忘れてはならぬ。
+        got: (まこと)をはれてはならぬを忘る。
+     eval/import_pid_1033232/book.md:12091 (page=p082) | hb_cls=-
+        in : りではなく、政治上の理にも通ずる。
+        got: りに通して・を文章通すの政を理る英文の章は(詩状をもは含むす
+     eval/import_pid_1033232/book.md:12093 (page=p082) | hb_cls=-
+        in : 養性隨時足
+        got: 文は章(詩賦をもは含みてむ)翰墨風流してばかをは
+     eval/import_pid_1033232/book.md:12681 (page=p085) | hb_cls=-
+        in : 簡事養精神
+        got: 急ぎて(きふす)をもてこさする須つ。
+     eval/import_pid_1033232/book.md:13833 (page=p092) | hb_cls=-
+        in : 歌福降り東添遠し。
+        got: さきがけは)して咲のくからである。
+     eval/import_pid_1033232/book.md:14075 (page=p093) | hb_cls=-
+        in : 貢性之樹の小かげが涼しくして夏
+        got: 急ぎて(きふす須ちてでは毎日にしてに出でて)むを飮す
+     eval/import_pid_1033232/book.md:14598 (page=p097) | hb_cls=-
+        in : の如くせねばならぬ。
+        got: 公は平して秤をたることは(はかりは)の筆
+     eval/import_pid_1033232/book.md:15085 (page=p100) | hb_cls=-
+        in : 世のすべての事は香烟や凡(おしまづき)の間を出でぬ、幽居の
+        got: 世のすべてのの事はの香烟や凡そ(おしまづきは)のの間にをはでぬに出づ、
+     eval/import_pid_1033232/book.md:16076 (page=p107) | hb_cls=-
+        in : 机にもたれて美睡(うまい)して凉しき北向の窓を開く。
+        got: 机にもたれての美は睡りて(うまい)しての凉しきを北に向しての窓をくを開く。
+     eval/import_pid_1033232/book.md:16311 (page=p109) | hb_cls=-
+        in : 羽園扇に急須(きふす)何れも夕すずみには離されぬ。
+        got: 羽の園は扇に急ぎて(きふす須ちて何)のれも夕はすずみにはされぬに離す。
+     eval/import_pid_1033232/book.md:17321 (page=p116) | hb_cls=-
+        in : 風鶴耳に入りて心斎に入りて心斎に入りて心斎に入りて心監に
+        got: 二郎三こゑのの鶴は烟靄をは(もや)のの中ににいたを鳴す。
+     eval/import_pid_1033232/book.md:17476 (page=p117) | hb_cls=-
+        in : れの菜(な)に早いにら冬の貧乏臺所をにお
+        got: 時に菜を節おくれのして(な)に早くいにらは冬にの貧乏して豪をにぎはして所足り
+     eval/import_pid_1033232/book.md:17477 (page=p117) | hb_cls=-
+        in : 餘る。
+        got: 菜をれののな(は)に早くいにらは冬にの貧乏して臺はをにお所
+     eval/import_pid_1033232/book.md:19905 (page=p133) | hb_cls=-
+        in : 歳祥を迎ふ。
+        got: 蜻蜒は(とんぼう)はゆる〳〵と飛びてび、
+     eval/import_pid_1033232/book.md:24639 (page=p160) | hb_cls=-
+        in : 香階花影覆。芳樹鳥聲頻。
+        got: 池は(しち）として飛びてぶふを交す。
+     eval/import_pid_1033232/book.md:25337 (page=p164) | hb_cls=-
+        in : 水は遮る一村の竹、
+        got: のの咲くの朝(二月十五日にをの花はとを朝してふを云う、
+     eval/import_pid_1033232/book.md:25338 (page=p164) | hb_cls=-
+        in : 春は明なり何の處の瀧
+        got: 斯のくはしてもよいを解して)にはんだに及ぶ。
+     eval/import_pid_1033232/book.md:25850 (page=p167) | hb_cls=-
+        in : 司馬温公
+        got: のを蛙くの聲はいとたけを鳴すは(絲竹)
+     eval/import_pid_1033232/book.md:26382 (page=p170) | hb_cls=-
+        in : 窓蕉聲轉た寒し。
+        got: 落つる月影は琴柱は(ことぢ)のはにを斜にを處してらしを照る、
+     eval/import_pid_1033232/book.md:26681 (page=p172) | hb_cls=-
+        in : 呉梅村
+        got: 新樹のみどりは深してきの中は藥をには(となかい)が
+
+====================================================================================================
+S3  引擎实跑（项目自己的 udkundoku 引擎；两条路径）
+    路径①整本导入旁路＝_kundoku_result_for(text, merge=True, ortho=True, use_cache=True)（backend/main.py:1354 同式，不判 detect_text_type、不剥夹注）
+    路径②/api/kundoku＝TestClient 完整链（backend/main.py:422-601：detect_text_type→N84/N116→引擎→响应层）
+    引擎加载（lifespan 启动）耗时 18.1s
+  G-A golden_8165 真实含括号行 ×（每类路由前 2 行）
+  [A:nekowoma-3] len=35
+      in      : 今朝五白死今（こん）朝（ちょう）五（ご）白（はく）死（し）し祭與飯與魚
+      route   : kana-echo | has_ruby_annotation=True | strip_annotation→ 今朝五白死今朝五白死し祭與飯與魚
+      path1(旁路): 今の朝に五白が死するは今に（こん）朝に（ちょう）五（ご）白は（はく）死するは（し）し祭飯魚ともとも
+      path1 residue: {"O1_ruby_in_got": 5, "O2_fw_span_in_got": 5, "O3_paren_char": 10, "O4_ascii_paren": 0} | shinjitai applied? True
+      path2(端点): status=200 text_type=kana | hakubun==in: True | note=白文含全角括号 ruby 夹注（N84）：已剥离夹注，尾段白文原样直出（一句以内不做插助词訓読）。AI 初稿，仅供参考，请以原文和专业判断为…(len=72)
+      path2 out  : 祭与飯与魚
+      path2 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 0, "O4_ascii_paren": 0}
+
+  [A:toushisen006-10] len=34
+      in      : 壯士慘不驕壮（そう）士（し）惨（さん）として驕（おご）らず借問大將誰
+      route   : kana-echo | has_ruby_annotation=True | strip_annotation→ 壯士慘不驕壮士惨として驕らず借問大將誰
+      path1(旁路): 壯士は慘なりて壮なるを驕らずして（そう）士は（し）惨は（さん）として驕りて（おご）らず借は大んとするを誰と問う
+      path1 residue: {"O1_ruby_in_got": 4, "O2_fw_span_in_got": 4, "O3_paren_char": 8, "O4_ascii_paren": 0} | shinjitai applied? False
+      path2(端点): status=200 text_type=kana | hakubun==in: True | note=白文含全角括号 ruby 夹注（N84）：已剥离夹注，尾段白文原样直出（一句以内不做插助词訓読）。AI 初稿，仅供参考，请以原文和专业判断为…(len=72)
+      path2 out  : 借問大将誰
+      path2 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 0, "O4_ascii_paren": 0}
+
+  [A:goshi00_jo-2] len=416
+      in      : 起曰、臣以見占隱、以往察來。主君何言與心違。起（き）曰（いわ）く、臣（しん）、見（けん）を以（もっ）て隠（いん）を占（うらな）い、往（おう）を以（もっ）て来（らい）を察（さっ）す。主君（しゅくん）、何（なん）ぞ言（げん）…(len=416)
+      route   : kana-rerun | has_ruby_annotation=True | strip_annotation→ 起曰、臣以見占隱、以往察來。主君何言與心違。起曰く、臣、見を以て隠を占い、往を以て来を察す。主君、何ぞ言と心と違える。今君、四時使斬離皮革、掩以朱漆、畫以丹青、爍以犀象。冬日衣之則不温、夏日衣之則不涼。今、君、四時に皮革…(len=231)
+      path1(旁路): 起して曰く、\n臣は以て占隱を見る、\n以て往きて察來す。\n主君は何の言心とも違す。\n（きを起して）曰いて（いわは）く、\n臣は（しん）、\n（けんを見て）をを以て（もっ）て隠して（いん）を占して（うらな）い、\n往…(len=644)
+      path1 residue: {"O1_ruby_in_got": 38, "O2_fw_span_in_got": 44, "O3_paren_char": 88, "O4_ascii_paren": 0} | shinjitai applied? False
+      path2(端点): status=200 text_type=kana | hakubun==in: True | note=白文含全角括号 ruby 夹注（N84）：已剥离夹注，对尾段白文重新訓読。AI 初稿，仅供参考，请以原文和专业判断为准。
+      path2 out  : 長戟たりて二丈四尺、\n短戟一丈は二尺、\n革の車は戸を掩す、\n輪籠の轂を縵す、\n之を目に観すれば則ち麗せず、\n之を田を以て乗れば則ち軽ならず。\n識らず、\n主君は安んじて此を用するなり。
+      path2 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 0, "O4_ascii_paren": 0}
+
+  [A:goshi00_jo-3] len=249
+      in      : 若以備進戰退守、而不求能用者、譬猶伏雞之搏貍、乳犬之犯虎、雖有鬭心、隨之死矣。若（も）し以（もっ）て進戦（しんせん）・退守（たいしゅ）に備（そな）えて、而（しか）も能（よ）く用（もち）うる者（もの）を求（もと）めずば、譬…(len=249)
+      route   : kana-rerun | has_ruby_annotation=True | strip_annotation→ 若以備進戰退守、而不求能用者、譬猶伏雞之搏貍、乳犬之犯虎、雖有鬭心、隨之死矣。若し以て進戦・退守に備えて、而も能く用うる者を求めずば、譬えば猶お伏雞の貍を搏ち、乳犬の虎を犯すがごとく、闘心有りと雖も、之に随いて死せん。昔…(len=145)
+      path1(旁路): 若備が進戰を以て退守す、\n而して能く用する者を求めず、\n譬して若く伏雞の貍を搏つ、\n乳犬の虎を犯す、\n鬭心有りと雖も、\n之を隨いて死するか。\n若く（も）しを以て（もっ）てが進戦して（しんせんは）・は退守して（…(len=383)
+      path1 residue: {"O1_ruby_in_got": 24, "O2_fw_span_in_got": 25, "O3_paren_char": 50, "O4_ascii_paren": 0} | shinjitai applied? False
+      path2(端点): status=200 text_type=kana | hakubun==in: True | note=白文含全角括号 ruby 夹注（N84）：已剥离夹注，对尾段白文重新訓読。AI 初稿，仅供参考，请以原文和专业判断为准。
+      path2 out  : 昔に桑氏の君に承る、\n徳を廃武を修す、\n以て其の国家を滅ぶ。\n有扈氏の君、\n衆を恃みて勇を好む、\n以て其が社の稷を喪す。\n。
+      path2 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 0, "O4_ascii_paren": 0}
+
+  [A:rikutou59-2] len=201
+      in      : 太公曰、騎有十勝九敗。太公（たいこう）曰（いわ）く、騎（き）に十（じっ）勝（しょう）九（きゅう）敗（はい）有（あ）り。武王曰、十勝奈何。武（ぶ）王（おう）曰（いわ）く、十（じっ）勝（しょう）とは奈何（いかん）。太公曰、敵…(len=201)
+      route   : engine-strip | has_ruby_annotation=True | strip_annotation→ 太公曰、騎有十勝九敗。太公曰く、騎に十勝九敗有り。武王曰、十勝奈何。武王曰く、十勝とは奈何。太公曰、敵人始至、行陳未定、前後不屬、陷其前騎、撃其左右、敵人必走。敵人行陳、整齊堅固、士卒欲闘、吾騎翼而勿去、或馳而往、或馳而…(len=142)
+      path1(旁路): 太公曰く、\n騎するは十勝つ有りて九敗る。\n太公が（たいこうは）（いわと曰いて）く、\n騎するが（きは）に十（じっ）勝ちて（しょう）九（きゅうは）敗りて（はい）有りて（あ）り。\n武王曰く、\n十勝つは何の如し。\n武…(len=368)
+      path1 residue: {"O1_ruby_in_got": 12, "O2_fw_span_in_got": 13, "O3_paren_char": 28, "O4_ascii_paren": 0} | shinjitai applied? False
+      path2(端点): status=200 text_type=kanbun | hakubun==in: True | note=白文含全角括号 ruby 夹注（N116）：已剥离夹注，对剥后白文重新訓読。AI 初稿，仅供参考，请以原文和专业判断为准。
+      path2 out  : 太公曰く、\n騎するは十勝つ有りて九敗る。\n太公はくを曰く、\n騎するはには十勝ちて九敗りてり有り。\n武王曰く、\n十勝つは何の如し。\n武王はくを曰く、\n十勝とはの如何。\n太公曰く、\n敵人は始め至、\n陳を行…(len=299)
+      path2 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 0, "O4_ascii_paren": 0}
+
+  [A:sonshi09-38] len=120
+      in      : 奔走而陳兵車者、期也。奔走（ほんそう）して兵車（へいしゃ）を陳（つら）ぬるは、期（き）するなり。奔走而陳兵車者…敵が慌ただしく戦車を配置しているのは。兵車…戦車。武経本には「車」の字なし。期也…決戦を期しているからである…(len=120)
+      route   : no_tail | has_ruby_annotation=True | strip_annotation→ 奔走而陳兵車者、期也。奔走して兵車を陳ぬるは、期するなり。奔走而陳兵車者…敵が慌ただしく戦車を配置しているのは。兵車…戦車。武経本には「車」の字なし。期也…決戦を期しているからである。半進半退者、誘也。
+      path1(旁路): 奔走して兵の車を陳者を、\n期なり。\n奔走して（ほんそう）兵の車をして（へいしゃ）をは陳びて（つら）ぬるは、\n期は（き）するなり。\n而して陳の兵の車に奔走する者は…敵がはただしくを慌して戦車をに配してしているのはを…(len=192)
+      path1 residue: {"O1_ruby_in_got": 4, "O2_fw_span_in_got": 4, "O3_paren_char": 8, "O4_ascii_paren": 0} | shinjitai applied? True
+      path2(端点): status=200 text_type=kana | hakubun==in: True | note=假名为主的文本（假名文学・训读体・侯文等）不适用漢文訓読，本接口不做訓読转换；请直接使用上方的白文转写。AI 初稿，仅供参考，请以原文和专业…(len=75)
+      path2 out  : 
+      path2 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 0, "O4_ascii_paren": 0}
+
+  [A:soji07-6] len=35
+      in      : 漁父曰、漁（ぎょ）父（ほ）曰（いわ）く、聖人不凝滯於物、而能與世推移。
+      route   : engine-strip | has_ruby_annotation=True | strip_annotation→ 漁父曰、漁父曰く、聖人不凝滯於物、而能與世推移。
+      path1(旁路): 漁父に曰く、\n漁（ぎょ）父は（ほは）（いわを曰いて）く、\n聖の人は物に凝滯せず、\n而して能く世に推移して與う。
+      path1 residue: {"O1_ruby_in_got": 3, "O2_fw_span_in_got": 3, "O3_paren_char": 6, "O4_ascii_paren": 0} | shinjitai applied? False
+      path2(端点): status=200 text_type=kanbun | hakubun==in: True | note=白文含全角括号 ruby 夹注（N116）：已剥离夹注，对剥后白文重新訓読。AI 初稿，仅供参考，请以原文和专业判断为准。
+      path2 out  : 漁父に曰く、\n漁父はくを曰く、\n聖の人は物に凝滞せず、\n而して能く世に推移して与う。
+      path2 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 0, "O4_ascii_paren": 0}
+
+  [A:rongo1125-1] len=49
+      in      : 1）子路曾晳冉有公西華侍坐。子曰、以吾一日長乎爾、毋吾以也。居則曰、不吾知也。如或知爾、則何以哉。
+      route   : engine-pass | has_ruby_annotation=False | strip_annotation→ 1）子路曾晳冉有公西華侍坐。子曰、以吾一日長乎爾、毋吾以也。居則曰、不吾知也。如或知爾、則何以哉。
+      path1(旁路): 1）子路曾晳冉有公西華は侍坐す。\n子曰く、\n以て吾は一日に爾に長し、\n吾を以てすること毋かれなり。\n居て則ち曰く、\n吾は知らざるなり。\n如く或は爾を知る、\n則ち何を以てするか。
+      path1 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 1, "O4_ascii_paren": 0} | shinjitai applied? True
+      path2(端点): status=200 text_type=kanbun | hakubun==in: True | note=
+      path2 out  : 1）子路曾晳冉有公西華は侍坐す。\n子曰く、\n以て吾は一日に爾に長し、\n吾を以てすること毋かれなり。\n居て則ち曰く、\n吾は知らざるなり。\n如く或は爾を知る、\n則ち何を以てするか。
+      path2 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 1, "O4_ascii_paren": 0}
+
+  [A:rongo1125b-1] len=57
+      in      : 2）子路率爾對曰、千乘之國、攝乎大國之間、加之以師旅、因之以饑饉。由也爲之、比及三年、可使有勇且知方也。夫子哂之。
+      route   : engine-pass | has_ruby_annotation=False | strip_annotation→ 2）子路率爾對曰、千乘之國、攝乎大國之間、加之以師旅、因之以饑饉。由也爲之、比及三年、可使有勇且知方也。夫子哂之。
+      path1(旁路): 2）子路は率して爾の對えて曰く、\n千乘の國、\n大國の間に攝す、\n之を加りて師旅するを以てす、\n之を因みて饑饉を以てす。\n由なるは之を爲す、\n比して三年に及ぶ、\n勇有るをしてしめて且つ方を知る可きなり。\n夫…(len=117)
+      path1 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 1, "O4_ascii_paren": 0} | shinjitai applied? False
+      path2(端点): status=200 text_type=kanbun | hakubun==in: True | note=
+      path2 out  : 2）子路は率して爾の対えて曰く、\n千乗の国、\n大国の間に摂す、\n之を加りて師旅するを以てす、\n之を因みて饑饉を以てす。\n由なるは之を為す、\n比して三年に及ぶ、\n勇有るをしてしめて且つ方を知る可きなり。\n夫…(len=117)
+      path2 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 1, "O4_ascii_paren": 0}
+
+  G-B 未覆盖形态人工最小样本
+  [B1_kata_only] len=15
+      in      : 太公（タイコウ）曰、騎有十勝。
+      route   : kana-echo | has_ruby_annotation=False | strip_annotation→ 太公（タイコウ）曰、騎有十勝。
+      path1(旁路): 太公は（タイコウ）曰く、\n騎するは十勝つ有り。
+      path1 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 1, "O3_paren_char": 2, "O4_ascii_paren": 0} | shinjitai applied? True
+      path2(端点): status=200 text_type=kana | hakubun==in: True | note=白文含全角括号 ruby 夹注（N84）：已剥离夹注，尾段白文原样直出（一句以内不做插助词訓読）。AI 初稿，仅供参考，请以原文和专业判断为…(len=72)
+      path2 out  : 曰、騎有十勝。
+      path2 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 0, "O4_ascii_paren": 0}
+
+  [B2_nokana_span] len=17
+      in      : 子曰（孔子）學而時習之、不亦説乎。
+      route   : engine-pass | has_ruby_annotation=False | strip_annotation→ 子曰（孔子）學而時習之、不亦説乎。
+      path1(旁路): 子は（孔子に）學ぶと曰いて時に之を習う、\n亦た説ばずや。
+      path1 residue: {"O1_ruby_in_got": 1, "O2_fw_span_in_got": 1, "O3_paren_char": 2, "O4_ascii_paren": 0} | shinjitai applied? False
+      path2(端点): status=200 text_type=kanbun | hakubun==in: True | note=
+      path2 out  : 子は（孔子に）学ぶと曰いて時に之を習う、\n亦た説ばずや。
+      path2 residue: {"O1_ruby_in_got": 1, "O2_fw_span_in_got": 1, "O3_paren_char": 2, "O4_ascii_paren": 0}
+
+  [B3_nested] len=19
+      in      : 太公（たいこう（呂尚））曰、騎有十勝。
+      route   : kana-echo | has_ruby_annotation=False | strip_annotation→ 太公（たいこう（呂尚））曰、騎有十勝。
+      path1(旁路): 太公は（たいこう（呂尚は））曰く、\n騎するは十勝つ有り。
+      path1 residue: {"O1_ruby_in_got": 1, "O2_fw_span_in_got": 1, "O3_paren_char": 4, "O4_ascii_paren": 0} | shinjitai applied? True
+      path2(端点): status=200 text_type=kana | hakubun==in: True | note=白文含全角括号 ruby 夹注（N84）：已剥离夹注，尾段白文原样直出（一句以内不做插助词訓読）。AI 初稿，仅供参考，请以原文和专业判断为…(len=72)
+      path2 out  : 曰、騎有十勝。
+      path2 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 0, "O4_ascii_paren": 0}
+
+  [B4_ascii_paren] len=17
+      in      : 太公(たいこう)曰、騎に十勝あり。
+      route   : no_tail | has_ruby_annotation=False | strip_annotation→ 太公(たいこう)曰、騎に十勝あり。
+      path1(旁路): 太公は(たいこう)曰く、\n騎には十ありを勝つ。
+      path1 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 0, "O4_ascii_paren": 2} | shinjitai applied? True
+      path2(端点): status=200 text_type=kana | hakubun==in: True | note=假名为主的文本（假名文学・训读体・侯文等）不适用漢文訓読，本接口不做訓読转换；请直接使用上方的白文转写。AI 初稿，仅供参考，请以原文和专业…(len=75)
+      path2 out  : 
+      path2 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 0, "O4_ascii_paren": 0}
+
+  [B5_dangling_num] len=14
+      in      : 1）子路曾晳冉有公西華侍坐。
+      route   : engine-pass | has_ruby_annotation=False | strip_annotation→ 1）子路曾晳冉有公西華侍坐。
+      path1(旁路): 1）子路曾晳冉有公西華は侍坐す。
+      path1 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 1, "O4_ascii_paren": 0} | shinjitai applied? True
+      path2(端点): status=200 text_type=kanbun | hakubun==in: True | note=
+      path2 out  : 1）子路曾晳冉有公西華は侍坐す。
+      path2 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 1, "O4_ascii_paren": 0}
+
+  [B6_empty_paren] len=11
+      in      : 楚人（）有鬥楯與矛者。
+      route   : engine-pass | has_ruby_annotation=False | strip_annotation→ 楚人（）有鬥楯與矛者。
+      path1(旁路): 楚人（）楯矛ともを鬥する者有り。
+      path1 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 1, "O3_paren_char": 2, "O4_ascii_paren": 0} | shinjitai applied? True
+      path2(端点): status=200 text_type=kanbun | hakubun==in: True | note=
+      path2 out  : 楚人（）楯矛ともを鬥する者有り。
+      path2 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 1, "O3_paren_char": 2, "O4_ascii_paren": 0}
+
+  [B7_long_note] len=26
+      in      : 子曰學而時習之（習は習ふなり、説は悦なり）不亦説乎。
+      route   : kana-echo | has_ruby_annotation=True | strip_annotation→ 子曰學而時習之不亦説乎。
+      path1(旁路): 子は學を而して時に之を習いて（はを習いてふなりを習うと曰く、\nはを説きてなりを悦して）亦た説ばずや。
+      path1 residue: {"O1_ruby_in_got": 1, "O2_fw_span_in_got": 1, "O3_paren_char": 2, "O4_ascii_paren": 0} | shinjitai applied? False
+      path2(端点): status=200 text_type=kana | hakubun==in: True | note=白文含全角括号 ruby 夹注（N84）：已剥离夹注，尾段白文原样直出（一句以内不做插助词訓読）。AI 初稿，仅供参考，请以原文和专业判断为…(len=72)
+      path2 out  : 不亦説乎。
+      path2 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 0, "O4_ascii_paren": 0}
+
+  G-C book.md 实测含括号白文行（≤ 10 行；recorded＝book.md 对齐的書き下し文行）
+  [C:eval/import_pid_1033232/book.md:5246 (page=p042)] len=8
+      in      : み）するとなり。
+      route   : no_tail | has_ruby_annotation=False | strip_annotation→ み）するとなり。
+      recorded: みは）するとなり。
+      path1==recorded: True
+      path1(旁路): みは）するとなり。
+      path1 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 1, "O4_ascii_paren": 0} | shinjitai applied? True
+      path2(端点): status=200 text_type=kana | hakubun==in: True | note=假名为主的文本（假名文学・训读体・侯文等）不适用漢文訓読，本接口不做訓読转换；请直接使用上方的白文转写。AI 初稿，仅供参考，请以原文和专业…(len=75)
+      path2 out  : 
+      path2 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 0, "O4_ascii_paren": 0}
+
+  [C:eval/import_pid_1033232/book.md:24630 (page=p160)] len=13
+      in      : 池(しち）として飛ぶ交ふ。
+      route   : no_tail | has_ruby_annotation=False | strip_annotation→ 池(しち）として飛ぶ交ふ。
+      recorded: 土はの雨にうるほいて第一にの草をは茂りてらしめ、
+      path1==recorded: False
+      path1(旁路): 池は(しち）として飛びてぶふを交す。
+      path1 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 1, "O4_ascii_paren": 1} | shinjitai applied? True
+      path2(端点): status=200 text_type=kana | hakubun==in: True | note=假名为主的文本（假名文学・训读体・侯文等）不适用漢文訓読，本接口不做訓読转换；请直接使用上方的白文转写。AI 初稿，仅供参考，请以原文和专业…(len=75)
+      path2 out  : 
+      path2 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 0, "O4_ascii_paren": 0}
+
+  [C:eval/import_pid_1033232/book.md:32514 (page=p206)] len=22
+      in      : 胃(かつちう）となし、忠貞を劍や履とする義。
+      route   : no_tail | has_ruby_annotation=False | strip_annotation→ 胃(かつちう）となし、忠貞を劍や履とする義。
+      recorded: に和すの聲はなりを少なり。
+      path1==recorded: False
+      path1(旁路): 胃は(かつちうは）となし、\n忠貞してを劍や履とするは義。
+      path1 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 1, "O4_ascii_paren": 1} | shinjitai applied? False
+      path2(端点): status=200 text_type=kana | hakubun==in: True | note=假名为主的文本（假名文学・训读体・侯文等）不适用漢文訓読，本接口不做訓読转换；请直接使用上方的白文转写。AI 初稿，仅供参考，请以原文和专业…(len=75)
+      path2 out  : 
+      path2 residue: {"O1_ruby_in_got": 0, "O2_fw_span_in_got": 0, "O3_paren_char": 0, "O4_ascii_paren": 0}
+
+  S3 小结：路径①（旁路）实跑 19 条；端点路径实跑 19 条，其中输出仍含括号字符 5 条；访客配额占用（有效字符）≈ 1358
+      端点输出含括号: A:rongo1125-1
+      端点输出含括号: A:rongo1125b-1
+      端点输出含括号: B2_nokana_span
+      端点输出含括号: B5_dangling_num
+      端点输出含括号: B6_empty_paren
+  S3.4 落库白文去向与 EPUB 导出（端点 200 且有 request_id 的样本；先列端点输出含括号者，再列含 ruby 夹注者）
+    [A:rongo1125-1] request_id=7
+        history.hakubun == 原文: True | == strip_annotation(原文): True | 括号字符=1
+        history.hakubun: 1）子路曾晳冉有公西華侍坐。子曰、以吾一日長乎爾、毋吾以也。居則曰、不吾知也。如或知爾、則何以哉。
+        epub OEBPS/text/chapter-01.xhtml: 白文段括号字符=1 | 書き下し文段括号字符=1 | 白文段==原文 True | ==剥后 True
+    [A:rongo1125b-1] request_id=8
+        history.hakubun == 原文: True | == strip_annotation(原文): True | 括号字符=1
+        history.hakubun: 2）子路率爾對曰、千乘之國、攝乎大國之間、加之以師旅、因之以饑饉。由也爲之、比及三年、可使有勇且知方也。夫子哂之。
+        epub OEBPS/text/chapter-01.xhtml: 白文段括号字符=1 | 書き下し文段括号字符=1 | 白文段==原文 True | ==剥后 True
+    [B2_nokana_span] request_id=10
+        history.hakubun == 原文: True | == strip_annotation(原文): True | 括号字符=2
+        history.hakubun: 子曰（孔子）學而時習之、不亦説乎。
+        epub OEBPS/text/chapter-01.xhtml: 白文段括号字符=2 | 書き下し文段括号字符=2 | 白文段==原文 True | ==剥后 True
+    [B5_dangling_num] request_id=12
+        history.hakubun == 原文: True | == strip_annotation(原文): True | 括号字符=1
+        history.hakubun: 1）子路曾晳冉有公西華侍坐。
+        epub OEBPS/text/chapter-01.xhtml: 白文段括号字符=1 | 書き下し文段括号字符=1 | 白文段==原文 True | ==剥后 True
+    [B6_empty_paren] request_id=13
+        history.hakubun == 原文: True | == strip_annotation(原文): True | 括号字符=2
+        history.hakubun: 楚人（）有鬥楯與矛者。
+        epub OEBPS/text/chapter-01.xhtml: 白文段括号字符=2 | 書き下し文段括号字符=2 | 白文段==原文 True | ==剥后 True
+    [A:nekowoma-3] request_id=1
+        history.hakubun == 原文: True | == strip_annotation(原文): False | 括号字符=10
+        history.hakubun: 今朝五白死今（こん）朝（ちょう）五（ご）白（はく）死（し）し祭與飯與魚
+        epub OEBPS/text/chapter-01.xhtml: 白文段括号字符=10 | 書き下し文段括号字符=0 | 白文段==原文 True | ==剥后 False
+    [A:toushisen006-10] request_id=2
+        history.hakubun == 原文: True | == strip_annotation(原文): False | 括号字符=8
+        history.hakubun: 壯士慘不驕壮（そう）士（し）惨（さん）として驕（おご）らず借問大將誰
+        epub OEBPS/text/chapter-01.xhtml: 白文段括号字符=8 | 書き下し文段括号字符=0 | 白文段==原文 True | ==剥后 False
+    [A:goshi00_jo-2] request_id=3
+        history.hakubun == 原文: True | == strip_annotation(原文): False | 括号字符=88
+        history.hakubun: 起曰、臣以見占隱、以往察來。主君何言與心違。起（き）曰（いわ）く、臣（しん）、見（けん）を以（もっ）て隠（いん）を占（うらな）い、往（おう）を以（もっ）て来（らい）を察（さっ）す。主君（しゅくん）、何（なん）ぞ言（げん）…(len=416)
+        epub OEBPS/text/chapter-01.xhtml: 白文段括号字符=88 | 書き下し文段括号字符=0 | 白文段==原文 True | ==剥后 False
+    [A:goshi00_jo-3] request_id=4
+        history.hakubun == 原文: True | == strip_annotation(原文): False | 括号字符=50
+        history.hakubun: 若以備進戰退守、而不求能用者、譬猶伏雞之搏貍、乳犬之犯虎、雖有鬭心、隨之死矣。若（も）し以（もっ）て進戦（しんせん）・退守（たいしゅ）に備（そな）えて、而（しか）も能（よ）く用（もち）うる者（もの）を求（もと）めずば、譬…(len=249)
+        epub OEBPS/text/chapter-01.xhtml: 白文段括号字符=50 | 書き下し文段括号字符=0 | 白文段==原文 True | ==剥后 False
+    S3 耗时 26.6s
+
+scan finished 2026-12-12 01:51:28

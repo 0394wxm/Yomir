@@ -1,0 +1,75 @@
+backend/kundoku_rules.py:1030:#   ことなく guard 外・N84 遗留（夹注残渣/echo）——別拍板。
+backend/kundoku_rules.py:1125:#   N84 遗留（夹注残渣/echo）——別拍板。
+backend/main.py:164:# N84（Night 84）：全角括号 ruby 夹注白文的 kana 分流 fallback。
+backend/main.py:166:# 交织形，detect_text_type 把夹注内的假名计入分子、括号本身排除出分母，夹注行假名
+backend/main.py:168:# 处置：kana 分流命中且文本含 ruby 夹注时，取最后一个「）」之后的文本、剥掉前置的
+backend/main.py:172:# 真·假名文本（无夹注或尾段含假名）保持原行为：kakikudashi 空串。
+backend/main.py:178:    """带 ruby 夹注的白文里截取尾段纯汉文；无夹注或尾段含假名时返回 ""。"""
+backend/main.py:181:    # ruby 证据：至少一个（…）夹注内含假名（rongo 系「1）」编号无开括号，不触发）
+backend/main.py:192:# N116（Night 116）：剥夹注管線（N115 设计 Stage 0/1 实施）。
+backend/main.py:193:# 背景（N115 §2(B)）：engine 分支行若含 ruby 夹注，引擎会把注记括号卷进插助词/
+backend/main.py:203:    """白文是否含 ruby 夹注（含假名的全角（…）span；N98 B9 证据式同口径）。"""
+backend/main.py:446:        # N84: ruby 夹注混入的白文会因假名占比超标被误判成假名文学
+backend/main.py:447:        # （N78 §8 交班点名的空 got 249 行根因）。含 ruby 夹注且能截出尾段纯汉文
+backend/main.py:475:                fallback_note = "白文含全角括号 ruby 夹注（N84）：已剥离夹注，对尾段白文重新訓読。"
+backend/main.py:479:                fallback_note = "白文含全角括号 ruby 夹注（N84）：已剥离夹注，尾段白文原样直出（一句以内不做插助词訓読）。"
+backend/main.py:530:    # N116：engine 分支行若含 ruby 夹注，先剥掉含假名的全角（…）span 再进规则链
+backend/main.py:538:        strip_note = "白文含全角括号 ruby 夹注（N116）：已剥离夹注，对剥后白文重新訓読。"
+tests/test_night115_strip.py:2:"""test_night115_strip.py — 剥夹注管線（N115 设计 Stage 0/1・N116 实施）的回归测试。
+tests/test_night115_strip.py:4:背景（N115 §2(B)）：engine 分支行若含 ruby 夹注，引擎会把注记括号卷进插助词/
+tests/test_night84_empty_got.py:2:"""test_night84_empty_got.py — ruby 夹注白文 kana 分流 fallback 的回归测试（Night 84）。
+tests/test_night84_empty_got.py:6:  夹注内假名计入分子、括号排除出分母 → 假名占比 >30% 被误判为假名文学文本、
+tests/test_night84_empty_got.py:13:  ② TestClient 最小复现（夹注行不再返空串、真·假名文本行为不变）；
+tests/test_night84_empty_got.py:14:  ③ 防退化（echo/重跑两分支、幂等、无夹注文本不受影响）。
+tests/test_night84_empty_got.py:39:    """① 尾段截取单元：夹注剥离、送り仮名残段剥离、无夹注/尾段含假名返空。"""
+tests/test_night84_empty_got.py:69:    """②③ 最小复现：夹注行不再返空串；≤8 字尾段走白文直出（无返り点）。"""
+tests/test_night84_empty_got.py:90:    assert body["hakubun"] == RUBY_LONG  # 白文原样保留（含夹注）
+tests/test_night84_empty_got.py:104:    """③ 无夹注普通汉文不走 fallback：kana 分流不命中、输出非空且有返り点。"""
+tools/accept_night.py:87:    116: ["night116_results_4000.json"],   # N116 実施夜：剥夹注管線（N115 Stage 0/1・engine 分支注记行進規則鏈前剥離・backend/main.py 两处）収録後の默认口径（4000 13.455/24/0 vs night111 全行 byte-identical・8165 13.464→13.454/30/0 sum 109934→109852 diff 恰残渣 2 行 rikutou59-2 224→155・soji07-6 36→23・115 不登记＝設計夜 N98/N102/N103/N106/N109/N113 先例）
+tools/night109_status.py:2:"""night109_status.py — Night 109 (e)：項 9 N84 遗留现状确认（报告-only・不设计剥夹注管线）。
+tools/night109_status.py:4:任务书：夹注残渣是否仍为 2 行（rikutou59-2・soji07-6）、sonshi09-38 是否仍空串、
+tools/night109_status.py:6:  (i)  夹注残渣 = engine 行 ∧ 白文含（ ∧ got 含（…仮名…）〔re （[^（）]*[ぁ-ゖー][^（）]*）〕
+tools/night109_status.py:109:             "mode": "項 9 N84 遗留现状确认（夹注残渣/sonshi09-38/echo 30）",
+tools/night109_status.py:142:    pr("== (i) 夹注残渣行（engine 分支・got 带（…）仮名残渣・night98_audit B9 同款）==")
+tools/night109_status.py:149:    pr("  夹注残渣行：%d 行（N98 実測 2＝rikutou59-2・soji07-6）" % len(paren_rows))
+tools/night113_status.py:2:"""night113_status.py — Night 113 (e)：項 9 N84 遗留现状确认（报告-only・不设计剥夹注管线）。
+tools/night113_status.py:4:任务书：夹注残渣是否仍为 2 行（rikutou59-2・soji07-6）、sonshi09-38 是否仍空串、
+tools/night113_status.py:6:  (i)  夹注残渣 = engine 行 ∧ 白文含（ ∧ got 含（…仮名…）〔re （[^（）]*[ぁ-ゖー][^（）]*）〕
+tools/night113_status.py:109:             "mode": "項 9 N84 遗留现状确认（夹注残渣/sonshi09-38/echo 30・night111 基线）",
+tools/night113_status.py:142:    pr("== (i) 夹注残渣行（engine 分支・got 带（…）仮名残渣・night98_audit B9 同款）==")
+tools/night113_status.py:149:    pr("  夹注残渣行：%d 行（N98/N109 実測 2＝rikutou59-2・soji07-6）" % len(paren_rows))
+tools/night115_forms.py:2:"""night115_forms.py — Night 115 ③：夹注形态分类（实测为准・禁臆造形态）。
+tools/night115_forms.py:62:             "mode": "夹注形态分类（corpus 実測・未実測形態不記載）", "verdict": None}
+tools/night115_forms.py:106:    # ---- 形態 1：字級 ruby 夹注（漢字＋（読み仮名） juxtaposed）----
+tools/night115_forms.py:108:    pr("== 形態 1：ruby 夹注（漢字（読み仮名）交织形）==")
+tools/night115_forms.py:160:    pr("== 形態 3：括号外混在行（sonshi09-38 型＝注记が括号外・剥夹注で救えない）==")
+tools/night115_forms.py:196:    pr("  形態 1 ruby 夹注（漢字（読み仮名））251 行 → 剥対象（Stage 1）・分類別 echo30/rerun218/engine2/no_tail1")
+tools/night115_forms.py:198:    pr("  形態 3 括号外混在（sonshi09-38 型）1 行 → 管線外（注记が括号外＝剥夹注で救えない・no_tail 維持）")
+tools/night115_recheck.py:2:"""night115_recheck.py — Night 115 ②：剥夹注管線設計夜・現状重测（sim-first・禁抄旧数）。
+tools/night115_recheck.py:7:  (B) 夹注残渣 2 行（rikutou59-2・soji07-6）：night98_audit B9 判定式逐位重测
+tools/night115_recheck.py:10:  (C) sonshi09-38：no_tail 確認（tail 空串・got 空串・d0=13）＝剥夹注管線外の設計入力
+tools/night115_recheck.py:12:      ＝含（注记 行数・与夹注无关 行数（echo が管線範囲内かの設計入力）
+tools/night115_recheck.py:116:             "mode": "剥夹注管線設計夜・現状重测（sim-first・night111 基线）",
+tools/night115_recheck.py:183:    pr("== (B) 夹注残渣 2 行・B9 判定式逐位重测 ==")
+tools/night115_recheck.py:203:    pr("  夹注残渣行：%d 行（N98/N109/N113 実測 2＝rikutou59-2・soji07-6）" % len(paren_rows))
+tools/night115_recheck.py:259:    pr("  逐行分類：白文含（…仮名…）注记 %d 行・与夹注无关 %d 行"
+tools/night115_sim.py:2:"""night115_sim.py — Night 115 ④：剥夹注管線設計（Stage 0–3）＋sim 验证（sim 層・禁动 backend/）。
+tools/night115_sim.py:43:    """Stage 0 新信号：ruby 夹注（仮名含 （…） span）の有無。B9 証拠式と同一口径。"""
+tools/night115_sim.py:115:             "mode": "剥夹注管線設計 sim（Stage 0–3・backend 零改動）", "verdict": None}
+tools/night116_eval_4000.py:5:剥夹注管線（N115 Stage 0/1・N116 backend 実施）の scope＝engine 分支注记行
+tools/night116_eval_4000.py:106:    print("\n=== night116_eval_4000（剥夹注管線後・基线 night111 归档） ===", flush=True)
+tools/night116_eval_4000.py:135:                           "label": "N116 剥夹注管線（N115 Stage 0/1・engine 分支注记行剥離）収録後 golden_4000",
+tools/night116_eval_8165.py:5:剥夹注管線（N115 Stage 0/1・N116 backend 実施）の期待（N115 §4 回帰 spec）：
+tools/night116_eval_8165.py:118:    print("\n=== night116_eval_8165（剥夹注管線後・基线 night111 归档） ===", flush=True)
+tools/night116_eval_8165.py:156:                           "label": "N116 剥夹注管線（N115 Stage 0/1・engine 分支注记行剥離）収録後 golden_8165",
+tools/night84_collect.py:8:根因（N84 定性）：detect_text_type 把（…）ruby 夹注内的假名计入分子、括号本身
+tools/night84_collect.py:9:排除出分母 → 夹注行假名占比 >0.3 被误判为假名文学文本 → kana 分流直接返回
+tools/night84_eval_4000.py:2:"""night84_eval_4000.py — N84 修法夜：ruby 夹注 kana 分流 fallback 落地后的
+tools/night84_eval_4000.py:6:N84 修法只改 kana 分流（ruby 夹注尾段 fallback），golden_4000 内无空串目标行
+tools/night84_eval_4000.py:112:    print("\n=== night84_eval_4000（修法夜：ruby 夹注 kana 分流 fallback 后） ===", flush=True)
+tools/night84_eval_8165.py:2:"""night84_eval_8165.py — N84 修法夜：ruby 夹注 kana 分流 fallback 落地后的
+tools/night84_eval_8165.py:130:    print("\n=== night84_eval_8165（修法夜：ruby 夹注 kana 分流 fallback 后） ===", flush=True)
+tools/night85_eval_8165.py:9:13.505 正是本夜合入的 N84 ruby 夹注 fallback 改进。不一致 → 先查实现，
+tools/night98_audit.py:25:  B9 N84 遗留：夹注残渣行实测・sonshi09-38・echo 30 行
+tools/night98_audit.py:554:    # (i) 夹注残渣行（kanbun 分支・含（・got 含（…）假名残渣）
+tools/night98_audit.py:562:    pr("  夹注残渣行（engine 分支・got 带（…）假名）：%d 行（N84 记录 8）" % len(paren_rows))

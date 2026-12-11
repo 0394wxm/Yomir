@@ -1,0 +1,7 @@
+KANBUN_DB=/tmp/tmp.A44srj0zbo/kanbun_debt3.db
+LLM env left: [0]
+started: 2026-12-12 01:23:38
+.............                                                            [100%]
+13 passed in 101.43s (0:01:41)
+finished: 2026-12-12 01:26:02
+pytest exit code: 0

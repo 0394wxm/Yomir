@@ -4,7 +4,7 @@
 **配置方法**与**验证命令**。凡标注「未闭合」的项，按设计稿规定**不得开放注册、
 不得宣称配额已强制生效**。
 
-状态日期：2026-12-10（Night 163）。
+状态日期：2026-12-10（Night 163）。Night 166（2026-12-12）只在 §3「部署要点」第 3 条下补了两条（可信代理网段与 `X-Forwarded-For`），其余未动。
 本地实测环境：Python 3.12 / SQLite / Vite 7.3.8 / 127.0.0.1 同源（vite proxy）。
 
 ---
@@ -100,6 +100,20 @@ is_secure = request.url.scheme == "https" or os.environ.get("KANBUN_SECURE_COOKI
 2. 或直接设 `KANBUN_SECURE_COOKIE=1`（TLS 终止在代理时推荐）。
 3. 生产必须设 `KANBUN_TRUSTED_PROXIES=<代理网段>`，
    否则所有访客会被识别成代理 IP，**共享同一份 5,000 字配额**（配额被误伤）。
+
+   Night 166 补充两条（都来自 N165 对 `get_client_ip` 的修复，见 `REPORT_NIGHT165.md` §5、`backend/auth.py:357-379`）：
+
+   - **网段必须包含反向代理连到后端时的源地址**（后端只监听 `127.0.0.1` 时，就是 `127.0.0.1/32`）。
+     后端只在 TCP 对端落在这个网段内时才读 `X-Forwarded-For`；网段配错的表现同样是所有访客共享一份配额。
+     后端若用双栈监听（`--host ::`），IPv4 代理会以 `::ffff:127.0.0.1` 这种形式出现，不被 IPv4 网段匹配——
+     这种情况代码未处理（`REPORT_NIGHT165.md` §11-4），所以后端要按 `README.md` 的部署写法只监听 `127.0.0.1`。
+   - **反向代理必须自己设置 `X-Forwarded-For`**，不要把客户端自带的这个头原样转给后端。单层反代：
+     ```nginx
+     proxy_set_header X-Forwarded-For $remote_addr;
+     ```
+     应用取的是头里**右侧第一个不在可信网段内的地址**（`backend/auth.py:379-406`）。客户端自带的头若被原样转过来，
+     访客可以自报 IP 换身份，绕过按 IP 的配额与限流。这一条按 nginx 的默认行为判断（默认不新增该头、但会透传客户端的），
+     **未在真实反代上实测**；部署后用 `docs/prod_smoke_checklist.md` 的 S33／S34 验证。
 
 ### 验证命令
 

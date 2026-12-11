@@ -1,0 +1,7 @@
+8:本地实测环境：Python 3.12 / SQLite / Vite 7.3.8 / 127.0.0.1 同源（vite proxy）。
+77:- 走 HTTPS（且反向代理正确传递 `X-Forwarded-Proto`）时自动 `Secure`。
+78:- 反向代理终止 TLS、后端只见 http 时，必须显式设 `KANBUN_SECURE_COOKIE=1`。
+97:1. 反向代理（Nginx / Caddy）必须设置
+181:| `KANBUN_TRUSTED_PROXIES` | 有反向代理时必填 | 逗号分隔网段，用于正确解析 `X-Forwarded-For`。 |
+182:| `KANBUN_ALLOWED_ORIGINS` | 分域部署时必填 | 逗号分隔精确 Origin，如 `https://kanbun.example.com`。**同源部署留空**。禁止写 `*`。 |
+188:- 默认不设置 → 不挂载 CORS 中间件，前后端同源，行为与上线前完全一致。

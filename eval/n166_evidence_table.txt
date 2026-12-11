@@ -1,0 +1,26 @@
+# n166 evidence table — generated 2026-12-12 02:38:56 +0800
+# 字节数与 SHA-256 均对提交前的工作区文件计算
+
+| 文件 | 字节 | SHA-256（前 16 位） |
+| --- | --- | --- |
+| `docs/prod_smoke_checklist.md` | 31508 | `3de815d134b16c3b` |
+| `docs/auth_deploy_checklist.md` | 10978 | `93457000d3cfb804` |
+| `tests/test_night166_ocr_boundaries.py` | 6637 | `c9cec693c2ae1318` |
+| `eval/n166_pytest_offline.txt` | 988 | `21d7504d1d844e8f` |
+| `eval/n166_verify_readme.txt` | 1233 | `3f7e458a76592b83` |
+| `eval/n166_newtests_first.txt` | 139 | `a0649f2d9bad6832` |
+| `eval/n166_npm_build.txt` | 671 | `e3f9abb494601143` |
+| `eval/n166_golden_live_4000.txt` | 1010 | `5d8ff8e947bef47e` |
+| `eval/n166_golden_live_8165.txt` | 1187 | `529cb5cb46ab2b64` |
+| `eval/n166_night135_probe.txt` | 4784 | `8523ababdf62b2ec` |
+| `eval/n166_smoke_local_probe.txt` | 6436 | `7f9ab69881759e69` |
+| `eval/n166_epub_timing.txt` | 987 | `5b505f4a86b3d977` |
+| `eval/n166_debt1_findings.md` | 23867 | `d3ee876aaea38caa` |
+| `eval/n166_debt1_scan_out.txt` | 64581 | `667d0bc57fb962cb` |
+| `eval/n166_debt2_findings.md` | 25957 | `04fa5b41154dcfb1` |
+| `eval/n166_debt2_dead_entries.txt` | 43235 | `e968d6afa27ca4d3` |
+| `eval/n166_debt3_findings.md` | 34915 | `f15c9ee08c051913` |
+| `eval/n166_debt3_pytest.txt` | 256 | `4375c8b808175a5e` |
+| `eval/n166_spotcheck.txt` | 4703 | `c5059d4ed434c992` |
+| `eval/n166_spotcheck3.txt` | 3433 | `dd4ba35478f5d38d` |
+| `eval/n166_spotcheck4.txt` | 1703 | `d04e482c1cc4a0c3` |

@@ -1,0 +1,43 @@
+1:N166 debt1 scan (N84 夹注残渣现状) — generated 2026-12-12 01:50:21
+2:git HEAD=dcfa415 | KANBUN_DB=C:\Users\Wang\AppData\Local\Temp\n166_debt1_kanbun_6612.db | popped KANBUN_LLM_*: ['KANBUN_LLM_API_KEY', 'KANBUN_LLM_BASE_URL', 'KANBUN_LLM_MODEL'] | KANBUN_LLM_* left: [] | backend import ok=True | no_engine=False
+11:S1  评测集 JSON（golden_*.json 与 night1xx_results_*.json；* 稀 =未跟踪）
+12:--- eval/golden_1000.json  lines=1000 paren_lines=0 cls={} | pat_lines={"P9_other_brackets": 1} | pat_hits={"P9_other_brackets": 1} | route={} | out_lines={} | out_hits={}
+14:--- eval/golden_2000.json  lines=2000 paren_lines=0 cls={} | pat_lines={"P9_other_brackets": 1} | pat_hits={"P9_other_brackets": 1} | route={} | out_lines={} | out_hits={}
+16:--- eval/golden_3000.json  lines=3000 paren_lines=0 cls={} | pat_lines={"P9_other_brackets": 1} | pat_hits={"P9_other_brackets": 1} | route={} | out_lines={} | out_hits={}
+18:--- eval/golden_4000.json  lines=4000 paren_lines=0 cls={} | pat_lines={"P9_other_brackets": 1} | pat_hits={"P9_other_brackets": 1} | route={} | out_lines={} | out_hits={}
+20:--- eval/golden_7908.json  lines=7908 paren_lines=0 cls={} | pat_lines={"P9_other_brackets": 1} | pat_hits={"P9_other_brackets": 1} | route={} | out_lines={} | out_hits={}
+22:--- eval/golden_8165.json  lines=8165 paren_lines=257 cls={"A_ruby_hira": 251, "E_dangling_only": 6} | pat_lines={"P9_other_brackets": 1, "P1_ruby_hira": 251, "P5_dangling_close": 6, "P5n_num_close": 6} | pat_hits={"P9_other_brackets": 1, "P1_ruby_hira": 13419, "P5_dangling_close": 6, "P5n_num_close": 6} | route={"kana-echo": 30, "kana-rerun": 218, "engine-strip": 2, "no_tail": 1, "engine-pass": 6} | out_lines={} | out_hits={}
+24:--- eval/golden_rongo.json  lines=117 paren_lines=0 cls={} | pat_lines={} | pat_hits={} | route={} | out_lines={} | out_hits={}
+25:--- eval/golden_rongo_full.json  lines=498 paren_lines=0 cls={} | pat_lines={} | pat_hits={} | route={} | out_lines={} | out_hits={}
+26:--- eval/night122_results_4000.json  lines=4000 paren_lines=0 cls={} | pat_lines={"P9_other_brackets": 1} | pat_hits={"P9_other_brackets": 1} | route={} | out_lines={} | out_hits={}
+27:--- eval/night122_results_8165.json  lines=8165 paren_lines=257 cls={"A_ruby_hira": 251, "E_dangling_only": 6} | pat_lines={"P9_other_brackets": 1, "P1_ruby_hira": 251, "P5_dangling_close": 6, "P5n_num_close": 6} | pat_hits={"P9_other_brackets": 1, "P1_ruby_hira": 13419, "P5_dangling_close": 6, "P5n_num_close": 6} | route={"kana-echo": 30, "kana-rerun": 218, "engine-strip": 2, "no_tail": 1, "engine-pass": 6} | out_lines={"O3_paren_char": 6} | out_hits={"O3_paren_char": 6}
+29:S1.1 模式抽样（每源每类 ≤ 12 行；格式：位置 | 路由 | 白文片段 | got 片段〔如有〕）
+89:S1.2 got（書き下し文输出）含任意括号的行：共 6 行
+110:S1.3 golden_8165 含括号行的路由分布：
+114:S2  整本导入 OCR 文本 eval/**/book.md（白文行＝「**白文**」代码块；got 行＝对齐的「書き下し文」代码块行）
+115:--- eval/import_pid_10301438/book.md  file_lines=2176  kana_lines(启发式)=905/965  lines=965 paren_lines=0 cls={} | pat_lines={} | pat_hits={} | route={} | out_lines={} | out_hits={}
+116:--- eval/import_pid_1033232/book.md  file_lines=107507  kana_lines(启发式)=24691/41965  lines=41965 paren_lines=9 cls={"E_dangling_only": 9} | pat_lines={"P5_dangling_close": 9, "P8_ascii_kana": 83, "P9_other_brackets": 1} | pat_hits={"P5_dangling_close": 9, "P8_ascii_kana": 84, "P9_other_brackets": 1} | route={"no_tail": 9} | out_lines={"O4_ascii_paren": 106, "O3_paren_char": 6} | out_hits={"O4_ascii_paren": 172, "O3_paren_char": 6}
+117:--- eval/import_pid_11892692/book.md  file_lines=6335  kana_lines(启发式)=53/2056  lines=2056 paren_lines=0 cls={} | pat_lines={"P9_other_brackets": 1} | pat_hits={"P9_other_brackets": 1} | route={} | out_lines={} | out_hits={}
+118:--- eval/import_pid_123456/book.md  [UNTRACKED]  file_lines=34  kana_lines(启发式)=0/2  lines=2 paren_lines=0 cls={} | pat_lines={} | pat_hits={} | route={} | out_lines={} | out_hits={}
+119:--- eval/import_pid_1287221/book.md  file_lines=1198  kana_lines(启发式)=430/432  lines=432 paren_lines=0 cls={} | pat_lines={} | pat_hits={} | route={} | out_lines={} | out_hits={}
+120:--- eval/import_pid_1288060/book.md  file_lines=699  kana_lines(启发式)=207/225  lines=225 paren_lines=0 cls={} | pat_lines={} | pat_hits={} | route={} | out_lines={} | out_hits={}
+121:--- eval/import_pid_781192/book.md  file_lines=3816  kana_lines(启发式)=429/1563  lines=1563 paren_lines=0 cls={} | pat_lines={"P8_ascii_kana": 1} | pat_hits={"P8_ascii_kana": 1} | route={} | out_lines={"O4_ascii_paren": 48} | out_hits={"O4_ascii_paren": 104}
+122:--- eval/import_pid_781193/book.md  file_lines=2426  kana_lines(启发式)=142/985  lines=985 paren_lines=0 cls={} | pat_lines={} | pat_hits={} | route={} | out_lines={"O4_ascii_paren": 32} | out_hits={"O4_ascii_paren": 79}
+123:--- eval/import_pid_9973821/book.md  file_lines=306  kana_lines(启发式)=56/113  lines=113 paren_lines=0 cls={} | pat_lines={} | pat_hits={} | route={} | out_lines={} | out_hits={}
+124:--- eval/import_rongo/book.md  file_lines=168  kana_lines(启发式)=0/41  lines=41 paren_lines=0 cls={} | pat_lines={} | pat_hits={} | route={} | out_lines={} | out_hits={}
+125:--- TOTAL tracked   lines=48345 paren_lines=9 cls={"E_dangling_only": 9} | pat_lines={"P5_dangling_close": 9, "P8_ascii_kana": 84, "P9_other_brackets": 2} | pat_hits={"P5_dangling_close": 9, "P8_ascii_kana": 85, "P9_other_brackets": 2} | route={"no_tail": 9} | out_lines={"O4_ascii_paren": 186, "O3_paren_char": 6} | out_hits={"O4_ascii_paren": 355, "O3_paren_char": 6}
+126:--- TOTAL untracked lines=2 paren_lines=0 cls={} | pat_lines={} | pat_hits={} | route={} | out_lines={} | out_hits={}
+127:--- book totals: {"files": 10, "tracked": 9, "hakubun_lines": 48347, "kk_lines": 48259, "align_mismatch": 0, "kana_lines_import_bypass": 26913}
+130:S2.1 book.md 白文含括号行抽样（每文件每类 ≤ 12）
+151:S2.1b book.md 白文含 ASCII 括号（无全角括号）的行抽样（每文件 ≤ 12）
+228:S2.2 book.md 書き下し文块内含任意括号的行：共 188 行（白文无括号而 got 有括号的单列）
+340:S3  引擎实跑（项目自己的 udkundoku 引擎；两条路径）
+343:    引擎加载（lifespan 启动）耗时 18.1s
+524:  S3 小结：路径①（旁路）实跑 19 条；端点路径实跑 19 条，其中输出仍含括号字符 5 条；访客配额占用（有效字符）≈ 1358
+525:      端点输出含括号: A:rongo1125-1
+526:      端点输出含括号: A:rongo1125b-1
+527:      端点输出含括号: B2_nokana_span
+528:      端点输出含括号: B5_dangling_num
+529:      端点输出含括号: B6_empty_paren
+530:  S3.4 落库白文去向与 EPUB 导出（端点 200 且有 request_id 的样本；先列端点输出含括号者，再列含 ruby 夹注者）
+567:    S3 耗时 26.6s

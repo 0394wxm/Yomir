@@ -1,0 +1,11 @@
+.gitignore:45:desktop.ini
+LICENSE:55:      means any form of electronic, verbal, or written communication sent
+LICENSE:57:      communication on electronic mailing lists, source code control systems,
+README.md:97:`start_backend.bat` ／ `start_frontend.bat` でワンクリック起動もできます。ビルド済みフロントを同一アプリから配信するデスクトップシェルモード（Tauri sidecar）もあります（`KANBUN_SERVE_WEB`／`KANBUN_SIDECAR`）。
+README.md:113:| `KANBUN_LAZY_ENGINE` | `1` でポートを先に開けて訓読エンジンをバックグラウンド読込（デスクトップシェル用） | 無効 |
+ROADMAP.md:58:- Night 13：Tauri 2 脚手架套现有 Web，本地能跑起来，体积记下来（目标 10–50MB，对照 Electron ~150MB）。
+ROADMAP.md:59:- Night 14：桌面版离线：后端随壳启动、OCR 模型随壳打包、断网能跑訓読（現代語訳无 key 时仍占位）。
+ROADMAP.md:60:- Night 15：桌面版安装包打出来，在本机装一次实测，记安装步骤与问题。
+frontend/package-lock.json:1335:        "electron-to-chromium": "^1.5.464",
+frontend/package-lock.json:1399:    "node_modules/electron-to-chromium": {
+frontend/package-lock.json:1401:      "resolved": "https://registry.npmmirror.com/electron-to-chromium/-/electron-to-chromium-1.5.486.tgz",

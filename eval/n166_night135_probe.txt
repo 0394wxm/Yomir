@@ -1,0 +1,32 @@
+# Night166 probe: tools/night135_golden_vs_n122.py as-is (temp DB, offline)
+# start: 2026-12-12 02:05:57 +0800   elapsed: 620.0s   tool exit code: 2
+# KANBUN_DB: <temp>/probe.db（工具不隔离数据库，这里从外部指到临时库；配额记账原样，未置空）
+# POST /api/kundoku 调用总数（两个集合合计）: 12165
+# 状态码计数: [(200, 233), (429, 11932)]
+# 最后一次 200 在第 12159 次调用；第一次 429 在第 202 次调用
+# 第一次 429 的响应体（前 300 字符）: {"detail":{"message":"本日额度已用尽","limit":5000,"used":4991,"requested":34,"reset_at":"2026-12-12T00:00:00Z"}}
+# ---- 工具自身的 stdout（只保留汇总与 RESULT 行）----
+  DIFF row 202 id=iriteko-1 key=udkundoku_kakikudashi: night122='子曰く、\n弟子が入れば則ち孝す、\n出でて則ち弟す、\n謹して信ず、\n汎して衆を愛でて仁を親す、\n行いて余の力有り、\n則ち以て文を学ぶ。' current=None
+  DIFF row 203 id=irokatashi-1 key=udkundoku_kakikudashi: night122='子夏は孝を問う。\n子曰く、\n色は難。\n事有り、\n弟子は其の労を服す、\n酒の食有り、\n先生の饌を。\n曾に是を以て孝を為すや。' current=None
+  DIFF row 204 id=iroashiki-1 key=udkundoku_kakikudashi: night122='色悪は食べず。\n臭の悪は食べず。' current=None
+  DIFF row 205 id=iroonomou-1 key=udkundoku_kakikudashi: night122='孔子曰く、\n君子は九思す有り。\n視して明を思す、\n聴して聡るを思す、\n色は温なるを思す、\n貌は恭なるを思す、\n忠を思すと言う、\n事は敬すを思す、\n疑いて問うを思す、\n忿は難を思す、\n得るを見て義を思す。' current=None
+  DIFF row 206 id=irohage-1 key=udkundoku_kakikudashi: night122='子曰く、\n色は厲なりて内に荏なり、\n諸に小人を譬す、\n其は猶お穿窬の盗なるか。' current=None
+  DIFF row 207 id=iwaku-1 key=udkundoku_kakikudashi: night122='敢えて問う、\n何浩然の気を謂う。\n曰く、\n言難なるなり。\n其は気たるなり、\n至りて大なりて至るを剛なり、\n直して養うを以て害無し、\n則ち天地の間に塞ぐ。' current=None
+  DIFF row 208 id=iwadaijin-1 key=udkundoku_kakikudashi: night122='季子然は問う、\n仲由冉求は大臣と謂うべきか。\n子曰く、\n吾は子を以て異なると之問うにたり。\n曾由に之を求めるとも問う。\n所謂大臣者、\n道を以て君を事す、\n則ち止可からず。\n今に由はとも求めるなり、\n具臣と謂うべきか。\n曰く、\n然りて則ち之を従う者か。\n子曰く、\n父を弑して君とも、\n亦た従わざるなり。' current=None
+  DIFF row 210 id=inkan-2 key=udkundoku_kakikudashi: night122='人は亦た言を顚するの沛の掲する有り' current=None
+  DIFF row 211 id=inkan-3 key=udkundoku_kakikudashi: night122='枝葉は害本の実未だ有らずして撥に先す' current=None
+  DIFF row 212 id=inkan-4 key=udkundoku_kakikudashi: night122='殷の鑒は遠く夏の后の世に在らず' current=None
+golden_4000: engine OK 202 / error 3798 / exact 0/202 / avgDist 18.317 / sum 3700 / diffs vs night122=3798
+  DIFF row 1 id=mujun-1 key=udkundoku_kakikudashi: night122='楚人楯矛ともを鬻ぐ者有り。' current=None
+  DIFF row 2 id=mujun-2 key=udkundoku_kakikudashi: night122='之を誉して曰く、\n吾の楯の堅なり、\n能く陥すること莫きなり。' current=None
+  DIFF row 3 id=mujun-3 key=udkundoku_kakikudashi: night122='又其の矛を誉して曰く、\n吾の矛の利、\n物に陥せざること無きなり。' current=None
+  DIFF row 4 id=mujun-4 key=udkundoku_kakikudashi: night122='或曰く、\n子の矛を以てす、\n子の楯を陥して何の如し。' current=None
+  DIFF row 5 id=mujun-5 key=udkundoku_kakikudashi: night122='其の人は応へる能わざるなり。' current=None
+  DIFF row 6 id=dasoku-1 key=udkundoku_kakikudashi: night122='楚は祠者有り。' current=None
+  DIFF row 7 id=dasoku-2 key=udkundoku_kakikudashi: night122='其の舎の人に巵の酒を賜ぶ。' current=None
+  DIFF row 8 id=dasoku-3 key=udkundoku_kakikudashi: night122='人を舎するは相謂いて曰く、' current=None
+  DIFF row 9 id=dasoku-4 key=udkundoku_kakikudashi: night122='数なるの人が之を飲すは足さず、\n一人之を飲して余有り。' current=None
+  DIFF row 10 id=dasoku-5 key=udkundoku_kakikudashi: night122='地を画する蛇たるを請う、\n先に者を成して酒を飲す。' current=None
+golden_8165: engine OK 31 / error 8134 / exact 0/31 / avgDist 5.613 / sum 174 / diffs vs night122=8134
+RESULT: golden_4000 diffs=3798  golden_8165 diffs=8134
+FAIL: golden drift detected

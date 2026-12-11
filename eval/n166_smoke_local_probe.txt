@@ -1,0 +1,37 @@
+# Night166 本地探针（冒烟清单预期值依据）
+# start: 2026-12-12 02:23:54 +0800
+# KANBUN_DB: <temp>/probe.db   LLM: offline   OCR: stub engine   SMTP: unset
+S1 GET /health: {"status": 200, "body": {"ok": true, "engine_loaded": true, "ocr_available": true, "engine_error": ""}}
+S2 GET /api/quota (guest, fresh): {"status": 200, "body": {"subject_type": "guest_ip", "subject_id": "5b94b97ee4a05d9b1b76914cdb285d827717c73cecc8464011877e99096b535c", "limit": 5000, "committed": 0, "reserved": 0, "remaining": 5000, "period_start": "2026-12-11T00:00:00Z", "reset_at": "2026-12-12T00:00:00Z"}}
+S3 POST /api/kundoku: {"status": 200, "elapsed_sec": 0.05, "keys": ["disclaimer", "engine", "error", "glossary", "hakubun", "kaeriten_text", "kaeriten_text_raw", "kakikudashi", "modern", "note", "request_id", "text_type"], "hakubun": "學而時習之不亦説乎", "kaeriten_text": "學二而時習之一不二亦説一乎\n", "kakikudashi": "而して時に習いて之を学ぶは亦た説ばずや", "modern": "待接入 LLM（占位）", "engine": "udkundoku", "error": "", "glossary_len": 5}
+S4 GET /api/quota (after 1 request): {"status": 200, "body": {"subject_type": "guest_ip", "subject_id": "5b94b97ee4a05d9b1b76914cdb285d827717c73cecc8464011877e99096b535c", "limit": 5000, "committed": 9, "reserved": 0, "remaining": 4991, "period_start": "2026-12-11T00:00:00Z", "reset_at": "2026-12-12T00:00:00Z"}}
+S5a POST /api/kundoku (467 lines x 9 chars): {"status": 200, "elapsed_sec": 0.09, "quota_after": {"subject_type": "guest_ip", "subject_id": "5b94b97ee4a05d9b1b76914cdb285d827717c73cecc8464011877e99096b535c", "limit": 5000, "committed": 4212, "reserved": 0, "remaining": 788, "period_start": "2026-12-11T00:00:00Z", "reset_at": "2026-12-12T00:00:00Z"}}
+S5b POST /api/kundoku (900 chars, over limit): {"status": 429, "body": {"detail": {"message": "本日额度已用尽", "limit": 5000, "used": 4212, "requested": 900, "reset_at": "2026-12-12T00:00:00Z"}}}
+S5c GET /api/quota (after 429): {"status": 200, "body": {"subject_type": "guest_ip", "subject_id": "5b94b97ee4a05d9b1b76914cdb285d827717c73cecc8464011877e99096b535c", "limit": 5000, "committed": 4212, "reserved": 0, "remaining": 788, "period_start": "2026-12-11T00:00:00Z", "reset_at": "2026-12-12T00:00:00Z"}}
+S6a GET /api/history (guest G1): {"status": 200, "items": 2, "item_keys": ["created_at", "hakubun", "id", "kaeriten_text", "kakikudashi", "ocr_hakubun", "prev_request_id"]}
+S6b GET /api/history (guest G2, other IP): {"status": 200, "items": 0}
+S6c GET /api/history (guest G1, fresh client no cookie): {"status": 200, "items": 2}
+S7a POST /api/auth/register (SMTP unset, new email): {"status": 503, "body": {"detail": "邮件服务暂不可送达，请稍后重试"}}
+S7b POST /api/auth/register (same email again): {"status": 200, "body": {"ok": true, "message": "如果该邮箱尚未注册，验证邮件已发送到您的邮箱，请检查收件箱。"}}
+S7c temp db rows: {"users": [[1, "smoke-a@example.com", "unverified"]], "email_tokens": 1}
+S8a POST /api/auth/login (http, KANBUN_SECURE_COOKIE unset): {"status": 200, "body": {"ok": true, "message": "登录成功", "user": {"id": 2, "email": "smoke-u1@example.com", "status": "active"}}, "set_cookie": ["session_id=4mzMvtbCWZ37sTUibzb9d24VQWzMouUDSnSYf6n2Z0Q; HttpOnly; Path=/; SameSite=lax", "csrf_token=AmxaErD-zLaC-MwK8IF_3w; Path=/; SameSite=lax"]}
+S8b POST /api/auth/login (http, KANBUN_SECURE_COOKIE=1): {"status": 200, "set_cookie": ["session_id=78MxOf4Uqe0Tr6Y6LGraWpNUjn6-vUrlUEgeDYxGEqk; HttpOnly; Path=/; SameSite=lax; Secure", "csrf_token=Onjh3eYan14jl_9YeEx9Gg; Path=/; SameSite=lax; Secure"]}
+S8c POST /api/auth/login (scheme https, env unset): {"status": 200, "set_cookie": ["session_id=XWEYilmTZlNjECbAsiopYjqmZt99mxeuzDW_Hh6bvrg; HttpOnly; Path=/; SameSite=lax; Secure", "csrf_token=yzNi83Jy7cx4gU8Gmbo2ZQ; Path=/; SameSite=lax; Secure"]}
+S9a POST /api/kundoku (member U1): {"status": 200}
+S9b GET /api/history (member U1): {"items": 1, "hakubun_list": ["温故而知新可以為師矣"]}
+S9c GET /api/history (guest, same IP as U1, no cookie): {"items": 0, "has_U1_text": false}
+S9d GET /api/history (member U2): {"items": 0, "has_U1_text": false}
+S9e GET /api/auth/me (member U1): {"status": 200, "body": {"authenticated": true, "user": {"id": 2, "email": "smoke-u1@example.com", "status": "active", "email_verified_at": "2026-12-11T18:24:39Z", "created_at_utc": "2026-12-11T18:24:39Z"}}}
+S9f GET /api/quota (member U1): {"status": 200, "body": {"subject_type": "user", "subject_id": "2", "limit": 70000, "committed": 10, "reserved": 0, "remaining": 69990, "period_start": "2026-12-11T00:00:00Z", "reset_at": "2026-12-12T00:00:00Z"}}
+S9g POST /api/export/epub (POST 版，无主体校验的客户端文本导出): {"status": 200}
+S9h POST /api/auth/logout (with X-CSRF-Token): {"status": 200, "body": {"ok": true, "message": "已成功登出"}, "set_cookie": ["session_id=\"\"; expires=Fri, 11 Dec 2026 18:25:07 GMT; Max-Age=0; Path=/; SameSite=lax", "csrf_token=\"\"; expires=Fri, 11 Dec 2026 18:25:07 GMT; Max-Age=0; Path=/; SameSite=lax"]}
+S9i GET /api/auth/me (after logout): {"status": 200, "body": {"authenticated": false, "user": null}}
+S10 POST /api/export/epub (client chapters): {"status": 200, "content_type": "application/epub+zip", "content_disposition": "attachment; filename=\"kanbun_hakubun_20261212.epub\"", "bytes": 2382, "magic": "PK", "entries": 6, "first_entry": "mimetype", "mimetype": "application/epub+zip"}
+S11b GET /api/export/epub?ids=... (guest G2 asks G1's ids): {"status": 404, "body": {"detail": "request id 不存在或不属于当前主体: [1, 2]"}}
+S11c GET /api/export/epub?limit=5 (guest G2, no results): {"status": 404, "body": {"detail": "没有可导出的训读结果"}}
+S12 POST /api/ocr (stub engine): {"status": 200, "keys": ["disclaimer", "elapsed_sec", "hakubun", "line_count", "note", "status"], "status_field": "ok", "hakubun": "學而時習之", "line_count": 1}
+S13 POST /api/books/import pid=abc: {"status": 400, "body": {"detail": "pid 必须为纯数字字符串"}}
+S14 POST /api/kundoku whitespace only: {"status": 400, "body": {"detail": "text 为空，请先输入白文"}}
+S11a GET /api/export/epub?limit=5 (owner G1, history incl. 467-line result): {"result": "TIMEOUT", "waited_sec": 120, "note": "request did not return within 120s; see eval/n166_epub_timing.py"}
+RESULT: probe finished
+# end: 2026-12-12 02:27:08 +0800

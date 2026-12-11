@@ -1,0 +1,72 @@
+=== backend/main.py symbols ===
+6:- GET  /health                  健康检查（engine_loaded / ocr available）
+70:_WEB_DIST = None
+71:_WEB_INDEX = None
+74:def _web_index():
+76:    return FileResponse(_WEB_INDEX)
+247:    # 目的：桌面壳能在 1~2 秒内连上 /health（此时 engine_loaded=false），
+312:    if _WEB_DIST:
+322:@app.get("/health")
+323:def health():
+324:    return {"ok": True, "engine_loaded": ENGINE is not None, "ocr_available": is_available(),
+325:            "engine_error": ENGINE_ERROR}
+1580:def _mount_web():
+1581:    global _WEB_DIST, _WEB_INDEX
+1598:    _WEB_DIST = dist
+1599:    _WEB_INDEX = index
+1603:    # / 由前面注册的 root() 按 _WEB_DIST 分流，这里不再重复注册。
+=== App.tsx engine state usage ===
+300:  const [engine, setEngine] = useState<'unknown' | 'loading' | 'ready' | 'failed'>('unknown')
+301:  const [engineErr, setEngineErr] = useState('')
+364:  useEffect(() => {
+378:  useEffect(() => {
+574:  useEffect(() => {
+584:          setEngine('ready')
+588:          setEngine('failed')
+589:          setEngineErr(String(d.engine_error))
+592:        setEngine('loading')
+594:        if (!cancelled) setEngine('failed')
+879:  useEffect(() => {
+1006:        {engine === 'loading' && <p className="warn">引擎加载中…（首次启动约 10–30 秒，加载完即可訓読）</p>}
+1007:        {engine === 'failed' && <p className="error">引擎未就绪：{engineErr || '后端无响应'}</p>}
+=== App.tsx head ===
+import { useEffect, useState } from 'react'
+import './App.css'
+
+const DISCLAIMER = 'AI 初稿，仅供参考，请以原文和专业判断为准。'
+
+// D6: API 前缀。实际采用的方案是「后端同源托管前端」——桌面壳把窗口直接指向
+// http://127.0.0.1:<port>/，页面和 /api 都由同一个 FastAPI 进程发出，所以
+// 默认空前缀就够了（见 backend/main.py 的 _mount_web 与 main.rs）。
+//   - 浏览器 / 开发：空串，走 vite 代理，行为不变
+//   - 构建到别处：设 VITE_API_BASE
+// D12: 已删除未实现的 window.__KANBUN_API_BASE__ 预留分支（Rust 侧从未注入，
+// 见 REPORT_DAY6.md §7.2；保留会让人以为桌面壳在用这条路径）。
+function apiBase(): string {
+  return (import.meta.env.VITE_API_BASE as string | undefined)?.replace(/\/$/, '') ?? ''
+}
+
+=== App.tsx 295-303 ===
+}
+
+export default function App() {
+  const [inputText, setInputText] = useState('')
+  // D6: 桌面壳里后端先让出端口、引擎在后台加载，前端要能看出「还没好」
+  const [engine, setEngine] = useState<'unknown' | 'loading' | 'ready' | 'failed'>('unknown')
+  const [engineErr, setEngineErr] = useState('')
+  const [ocrNote, setOcrNote] = useState('')
+  const [ocrBusy, setOcrBusy] = useState(false)
+=== vite-env.d.ts ===
+     1	/// <reference types="vite/client" />
+     2	
+     3	// D6: 前端在桌面壳里与后端同源（后端托管 dist），API 前缀留空即可；
+     4	// 若要指向别处，构建时设 VITE_API_BASE。
+     5	// D12: 删除了 window.__KANBUN_API_BASE__ 的说明——该注入从未实现（Rust 侧无代码）。
+     6	interface ImportMetaEnv {
+     7	  readonly VITE_API_BASE?: string
+     8	}
+     9	
+    10	interface ImportMeta {
+    11	  readonly env: ImportMetaEnv
+    12	}
+=== last commits touching sidecar files ===

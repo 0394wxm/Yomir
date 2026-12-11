@@ -1,0 +1,351 @@
+N166 debt2 死条目清单扫描 — 开始 2026-12-12 02:13:51 +0800 / HEAD dcfa415 / 临时 DB=n166_debt2_kanbun_ap0i3b7p.db（结束后删除）
+词库源文件工作区状态: 干净（与 HEAD 一致）
+运行时查找入口: llm.glossary
+
+=== A. 词库结构（import 实测） ===
+len(core.GLOSSARY_LEXICON)=498  core._OLD_SIZE=207  ex1.extra_size()=291  len(ex2.LEXICON_EXTRA2)=1573  len(_ORDERED_ALL)=2071
+来源模块条数: core_old=207 extra=291 extra2=1573 （合计 2071）；两源共用同一对象=0；源模块有而 _ORDERED_ALL 没有的对象=0；_ORDERED_ALL 里来源不明的对象=0
+AST 源码字面量条数: core_old=207 extra=291 extra2=1573（合计 2071）；源码有而运行时无=0；运行时有而源码无=0
+
+=== 语料清单（19 个语料文件；单位数 159526；白文字数 2485672） ===
+  [golden] eval/golden_1000.json tracked=Y 类型=list 单位=1000 白文字数=33614 訓読字数=57580
+  [golden] eval/golden_1000_stats.json tracked=Y 类型=stats（非语料，排除） 单位=0 白文字数=0 訓読字数=0
+  [golden] eval/golden_2000.json tracked=Y 类型=list 单位=2000 白文字数=54635 訓読字数=93975
+  [golden] eval/golden_2000_stats.json tracked=Y 类型=stats（非语料，排除） 单位=0 白文字数=0 訓読字数=0
+  [golden] eval/golden_3000.json tracked=Y 类型=list 单位=3000 白文字数=60709 訓読字数=105358
+  [golden] eval/golden_3000_stats.json tracked=Y 类型=stats（非语料，排除） 单位=0 白文字数=0 訓読字数=0
+  [golden] eval/golden_4000.json tracked=Y 类型=list 单位=4000 白文字数=66575 訓読字数=116479
+  [golden] eval/golden_4000_stats.json tracked=Y 类型=stats（非语料，排除） 单位=0 白文字数=0 訓読字数=0
+  [golden] eval/golden_7908.json tracked=Y 类型=list 单位=7908 白文字数=119156 訓読字数=209054
+  [golden] eval/golden_7908_stats.json tracked=Y 类型=stats（非语料，排除） 单位=0 白文字数=0 訓読字数=0
+  [golden] eval/golden_8165.json tracked=Y 类型=list 单位=8165 白文字数=237428 訓読字数=226220
+  [golden] eval/golden_8165_stats.json tracked=Y 类型=stats（非语料，排除） 单位=0 白文字数=0 訓読字数=0
+  [golden] eval/golden_rongo.json tracked=Y 类型=list 单位=117 白文字数=5709 訓読字数=9694
+  [golden] eval/golden_rongo_full.json tracked=Y 类型=list 单位=498 白文字数=19398 訓読字数=33111
+  [night122] eval/night122_results_4000.json tracked=Y 类型=dict.results（訓読＝系统输出 udkundoku_kakikudashi） 单位=4000 白文字数=66575 訓読字数=125781
+  [night122] eval/night122_results_8165.json tracked=Y 类型=dict.results（訓読＝系统输出 udkundoku_kakikudashi） 单位=8165 白文字数=237428 訓読字数=245674
+  [book] eval/import_pid_10301438/book.md tracked=Y 类型=整本书 OCR 白文（每非空行 1 单位，无訓読） 单位=2076 白文字数=16148 訓読字数=0
+  [book] eval/import_pid_1033232/book.md tracked=Y 类型=整本书 OCR 白文（每非空行 1 单位，无訓読） 单位=104595 白文字数=1232249 訓読字数=0
+  [book] eval/import_pid_11892692/book.md tracked=Y 类型=整本书 OCR 白文（每非空行 1 单位，无訓読） 单位=6106 白文字数=76986 訓読字数=0
+  [book] eval/import_pid_1287221/book.md tracked=Y 类型=整本书 OCR 白文（每非空行 1 单位，无訓読） 单位=1058 白文字数=17706 訓読字数=0
+  [book] eval/import_pid_1288060/book.md tracked=Y 类型=整本书 OCR 白文（每非空行 1 单位，无訓読） 单位=607 白文字数=8021 訓読字数=0
+  [book] eval/import_pid_781192/book.md tracked=Y 类型=整本书 OCR 白文（每非空行 1 单位，无訓読） 单位=3558 白文字数=147391 訓読字数=0
+  [book] eval/import_pid_781193/book.md tracked=Y 类型=整本书 OCR 白文（每非空行 1 单位，无訓読） 单位=2253 白文字数=76751 訓読字数=0
+  [book] eval/import_pid_9973821/book.md tracked=Y 类型=整本书 OCR 白文（每非空行 1 单位，无訓読）［工作区已修改 M］ 单位=273 白文字数=6799 訓読字数=0
+  [book] eval/import_rongo/book.md tracked=Y 类型=整本书 OCR 白文（每非空行 1 单位，无訓読） 单位=147 白文字数=2394 訓読字数=0
+  已跟踪 book.md 总行数（含空行）=124631；磁盘上未跟踪而排除的 book.md=eval/import_pid_123456/book.md
+  小计 golden: 单位 26688 / 白文字数 597224 / 訓読字数 851471
+  小计 night122: 单位 12165 / 白文字数 304003 / 訓読字数 371455
+  小计 book: 单位 120673 / 白文字数 1584445 / 訓読字数 0
+  去重: 不同白文 111660 个；不同（白文,訓読）对 119791 个
+
+=== B. 分层计数（按来源；比例分母＝该来源条数） ===
+  来源条数: core_old=207 extra=291 extra2=1573 合计=2071；唯一词头=2071
+
+  | 口径 | core_old | extra | extra2 | 合计 |
+  |---|---|---|---|---|
+  | L1 白文零命中 | 61 (29.5%) | 0 (0.0%) | 142 (9.0%) | 203 |
+  | 白文在 golden+night122 零命中（不论 book） | 138 (66.7%) | 0 (0.0%) | 214 (13.6%) | 352 |
+  | 白文在 book 零命中（不论 golden） | 72 (34.8%) | 7 (2.4%) | 658 (41.8%) | 737 |
+  | L2a 不在运行时结构/来源不明 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 |
+  | L2b 被同词头条目遮蔽 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 |
+  | L3 数据可疑（硬∪软） | 10 (4.8%) | 2 (0.7%) | 31 (2.0%) | 43 |
+  | L3 其中: 仅硬信号 | 1 (0.5%) | 0 (0.0%) | 3 (0.2%) | 4 |
+  | L3 其中: 仅软信号 | 9 (4.3%) | 2 (0.7%) | 28 (1.8%) | 39 |
+  | L3 其中: 硬∪软任一硬 | 1 (0.5%) | 0 (0.0%) | 3 (0.2%) | 4 |
+
+  L3 分项:
+  | 信号 | 级 | 标准 | core_old | extra | extra2 | 合计 |
+  |---|---|---|---|---|---|---|
+  | H1 | 硬 | 词头为空或非字符串 | 0 | 0 | 0 | 0 |
+  | H2 | 硬 | 读法为空 | 0 | 0 | 0 | 0 |
+  | H3 | 硬 | 释义为空 | 0 | 0 | 0 | 0 |
+  | H4 | 硬 | 词头含空白（首尾或中间）或控制字符 | 1 | 0 | 0 | 1 |
+  | H5 | 硬 | 词头不是 NFC 形（含组合字符／可再规范化） | 0 | 0 | 0 | 0 |
+  | H6 | 硬 | 读法完全不含假名 | 0 | 0 | 0 | 0 |
+  | S1 | 软 | 读法含汉字 | 0 | 0 | 0 | 0 |
+  | S2 | 软 | 读法含历史假名（ゐゑヰヱ） | 0 | 1 | 0 | 1 |
+  | S3 | 软 | 读法含 ASCII 字母或数字 | 0 | 0 | 0 | 0 |
+  | H7 | 硬 | 释义不含任何假名或汉字（纯 ASCII，如英文词性串） | 0 | 0 | 3 | 3 |
+  | S4 | 软 | 读法同时含平假名与片假名（不含「・」「ー」） | 0 | 0 | 0 | 0 |
+  | S5a | 软 | 释义含简体字嫌疑汉字（非 JIS X 0208、可 GB2312、不可 Big5） | 4 | 0 | 12 | 16 |
+  | S5b | 软 | 释义含其它非 JIS X 0208 汉字（繁体・异体・极生僻字，多为正当用法） | 5 | 1 | 16 | 22 |
+  | S6 | 软 | 释义为占位（长度≤1 或属 {?／？／不明／未詳／TODO／-／—}） | 0 | 0 | 0 | 0 |
+  | S7 | 软 | 读法与释义完全相同 | 0 | 0 | 0 | 0 |
+
+  L3 信号涉及的具体字符（出现次数）:
+    S1: 无
+    S2: ゐ(U+3090)×1
+    S3: 无
+    S5a: 诗(U+8BD7)×3  义(U+4E49)×2  刚(U+521A)×1  创(U+521B)×1  尧(U+5C27)×1  强(U+5F3A)×1  汉(U+6C49)×1  爱(U+7231)×1  绝(U+7EDD)×1  荫(U+836B)×1  蔷(U+8537)×1  语(U+8BED)×1  锣(U+9523)×1  问(U+95EE)×1  颜(U+989C)×1  驭(U+9A6D)×1
+    S5b: 淝(U+6DDD)×2  簞(U+7C1E)×2  顓(U+9853)×2  姒(U+59D2)×1  屢(U+5C62)×1  嶠(U+5DA0)×1  异(U+5F02)×1  旣(U+65E3)×1  晚(U+665A)×1  曛(U+66DB)×1  洎(U+6D0E)×1  爝(U+721D)×1  玷(U+73B7)×1  荇(U+8347)×1  闚(U+95DA)×1  頊(U+980A)×1  顚(U+985A)×1  顥(U+9865)×1  騈(U+9A08)×1  鬐(U+9B10)×1
+
+  交集:
+  | 口径 | core_old | extra | extra2 | 合计 |
+  |---|---|---|---|---|
+  | L1∩L2 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 |
+  | L1∩L3 | 6 (2.9%) | 0 (0.0%) | 5 (0.3%) | 11 |
+  | L2∩L3 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 |
+  | L1∩L2∩L3 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 |
+  | 并集 L1∪L2∪L3 | 65 (31.4%) | 2 (0.7%) | 168 (10.7%) | 235 |
+
+  补充口径（不计入合计）:
+  | 口径 | core_old | extra | extra2 | 合计 |
+  |---|---|---|---|---|
+  | L1' 白文+訓読 零命中 | 24 (11.6%) | 0 (0.0%) | 0 (0.0%) | 24 |
+  | L1 但 L1' 非零（仅经訓読文本命中） | 37 (17.9%) | 0 (0.0%) | 142 (9.0%) | 179 |
+  | L1 且 L1'（白文与訓読都零命中） | 24 (11.6%) | 0 (0.0%) | 0 (0.0%) | 24 |
+  | R2 候选单位内从未露出 | 9 (4.3%) | 3 (1.0%) | 16 (1.0%) | 28 |
+  | R2 其中: 白文有命中（非 L1）却从未露出 | 8 (3.9%) | 3 (1.0%) | 13 (0.8%) | 24 |
+  | R2 其中: L1（仅经訓読命中）却露出过 | 36 (17.4%) | 0 (0.0%) | 139 (8.8%) | 175 |
+  | R2 露出过（至少 1 个候选单位） | 174 (84.1%) | 288 (99.0%) | 1557 (99.0%) | 2019 |
+  | R2 超时未测 | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 |
+  | R2 无候选单位（= L1'） | 24 (11.6%) | 0 (0.0%) | 0 (0.0%) | 24 |
+  R2 口径: 候选单位＝去重单位中「白文+" "+訓読」含该词头者；每条最多取 K=6 个等距候选单位，逐个调用生产入口 llm.glossary(hakubun, kakikudashi)；露出＝至少 1 次进入返回的 hits。调用 2734 次，测完 2047 条，未测 0 条，耗时 16.3s
+  原语校验（big.find 复核）: 复核 301 次，不一致 0 次；候选单位自检错位 0 次
+  扫描用去重单位数 119791（原单位 159526）
+
+  命中频次分布（白文单位数）:
+  | 区间 | core_old | extra | extra2 | 合计 |
+  |---|---|---|---|---|
+  | 0（=L1） | 61 (29.5%) | 0 (0.0%) | 142 (9.0%) | 203 |
+  | 1 | 5 (2.4%) | 0 (0.0%) | 16 (1.0%) | 21 |
+  | 2-4 | 28 (13.5%) | 2 (0.7%) | 282 (17.9%) | 312 |
+  | 5-19 | 37 (17.9%) | 5 (1.7%) | 703 (44.7%) | 745 |
+  | ≥20 | 76 (36.7%) | 284 (97.6%) | 430 (27.3%) | 790 |
+
+  L1 的构成（解释用）:
+  | L1 中词头不含汉字（假名等） | 0 (0.0%) | 0 (0.0%) | 0 (0.0%) | 0 |
+  | L1 中词头含假名（汉字+送り仮名形） | 43 (20.8%) | 0 (0.0%) | 2 (0.1%) | 45 |
+  | L1 中词头全汉字 | 18 (8.7%) | 0 (0.0%) | 140 (8.9%) | 158 |
+  | 全库词头不含汉字 | 14 (6.8%) | 0 (0.0%) | 0 (0.0%) | 14 |
+  | 全库词头含假名 | 131 (63.3%) | 0 (0.0%) | 3 (0.2%) | 134 |
+  | 全库词头字数=1 | 38 (18.4%) | 274 (94.2%) | 0 (0.0%) | 312 |
+  | 全库词头字数=2 | 95 (45.9%) | 16 (5.5%) | 1520 (96.6%) | 1631 |
+  | 全库词头字数=3 | 41 (19.8%) | 1 (0.3%) | 27 (1.7%) | 69 |
+  | 全库词头字数=4 | 24 (11.6%) | 0 (0.0%) | 24 (1.5%) | 48 |
+  | 全库词头字数≥5 | 9 (4.3%) | 0 (0.0%) | 2 (0.1%) | 11 |
+
+  kind 分布:
+    core_old: (无 kind→按内容词)=124, function=83
+    extra: content=264, function=27
+    extra2: content=1571, function=2
+
+  L2 细节:
+    _ORDERED_ALL 中重复词头组=0（被遮蔽条目=0）
+    NFKC+casefold 归一后同形的组=0
+    是别的词头子串的条目（非永久遮蔽，仅供参考）: core_old=26, extra=226, extra2=27
+    _OLD_FUNCTION_WORDS 成员数=83，其中不对应任何词头的成员=0: 无
+    core_old 中无 kind 标注（按内容词排前）的条目=124
+      backend/glossary_lexicon.py:136 「苛政は虎よりも猛し」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:211 「敢えて死を問う」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:126 「管鮑の交わり」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:127 「刎頸の交わり」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:202 「孰か学を好む」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:133 「梁上の君子」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:232 「五十歩百歩」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:103 「策うちて」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:114 「相謂いて」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:124 「臥薪嘗胆」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:128 「蟷螂の斧」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:129 「晏子の御」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:130 「糟糠の妻」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:131 「鼓腹撃壌」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:134 「朝三暮四」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:135 「漁父の利」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:140 「韋編三絶」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:142 「一朝一夕」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:144 「一犬吠形」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:216 「うつくし」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:230 「塞翁が馬」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:231 「四面楚歌」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:233 「鶏口牛後」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:235 「画竜点睛」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:236 「呉越同舟」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:237 「孟母断機」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:238 「酔生夢死」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:86 「所謂達」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:113 「画きて」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:119 「恥ぢる」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:132 「病膏肓」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:143 「三人虎」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:155 「食らう」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:156 「遷さず」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:157 「弐びす」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:158 「御する」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:159 「統理す」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:160 「崇飾す」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:162 「托する」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:163 「収拾す」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:164 「焚毀す」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:167 「察する」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:170 「遊ばず」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:171 「方有り」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:193 「応うる」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:197 「愈れる」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:198 「望まん」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:199 「喪ぼす」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:215 「甚だし」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:217 「凶なる」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:220 「危うし」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:226 「固より」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:90 「鬻ぐ」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:91 「祠る」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:92 「誉む」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:93 「陷す」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:94 「陷る」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:95 「牧す」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:96 「耕す」 kind=(无 kind→按内容词)
+      backend/glossary_lexicon.py:98 「赴く」 kind=(无 kind→按内容词)
+
+  L3 分项样例（每项最多 12 条）:
+    [H1 硬] 0 条: 词头为空或非字符串
+    [H2 硬] 0 条: 读法为空
+    [H3 硬] 0 条: 释义为空
+    [H4 硬] 1 条: 词头含空白（首尾或中间）或控制字符
+      backend/glossary_lexicon.py:183 「 得べからず」 读=うべからず 释义=得ることができない（「兎は復た得べからず」）。
+    [H5 硬] 0 条: 词头不是 NFC 形（含组合字符／可再规范化）
+    [H6 硬] 0 条: 读法完全不含假名
+    [S1 软] 0 条: 读法含汉字
+    [S2 软] 1 条: 读法含历史假名（ゐゑヰヱ）
+      backend/glossary_lexicon_extra.py:197 「居」 读=ゐ 释义=居る。いる。
+    [S3 软] 0 条: 读法含 ASCII 字母或数字
+    [H7 硬] 3 条: 释义不含任何假名或汉字（纯 ASCII，如英文词性串）
+      backend/glossary_lexicon_extra2.py:1472 「粒粒皆辛苦」 读=りゅうりゅうしんく 释义=Noun; Suru verb; Intransitive verb; toil
+      backend/glossary_lexicon_extra2.py:1470 「既往不咎」 读=きおうはとがめず 释义=Expressions (phrases, clauses, etc.); do
+      backend/glossary_lexicon_extra2.py:1471 「駟不及舌」 读=しもしたにおよばず 释义=Expressions (phrases, clauses, etc.); ru
+    [S4 软] 0 条: 读法同时含平假名与片假名（不含「・」「ー」）
+    [S5a 软] 16 条: 释义含简体字嫌疑汉字（非 JIS X 0208、可 GB2312、不可 Big5）
+      backend/glossary_lexicon.py:216 「うつくし」 读=うつくし 释义=（古語）いとしい・可爱い。
+      backend/glossary_lexicon.py:158 「御する」 读=ぎょする 释义=統治する・驭する（「御馬」）。
+      backend/glossary_lexicon_extra2.py:171 「張僧繇」 读=ちょうそうよう 释义=南朝梁の画家。没骨画法を创始したと伝わる。
+      backend/glossary_lexicon.py:203 「顔回」 读=がんかい 释义=孔子の弟子・颜回（「顔回なる者有り、学を好む」）。
+      backend/glossary_lexicon.py:208 「廃す」 读=はいす 释义=やめる・中绝する（「力足らざる者は中道にして廃す」）。
+      backend/glossary_lexicon_extra2.py:149 「虞舜」 读=ぐしゅん 释义=五帝の一。尧に仕えて天下を治めた聖天子。名は重華。
+      backend/glossary_lexicon_extra2.py:160 「長楽」 读=ちょうらく 释义=汉の長楽宮の称。長き楽しみの义もある。
+      backend/glossary_lexicon_extra2.py:726 「河漢」 读=かかん 释义=天の川。銀河。古诗十九首「皎皎たる河漢の女」。
+      backend/glossary_lexicon_extra2.py:770 「胡馬」 读=こば 释义=胡の馬。古诗十九首「胡馬は北風に依り、越鳥は南枝に巣くう」。
+      backend/glossary_lexicon_extra2.py:903 「何処」 读=いずこ 释义=どこ・どちら（疑问の代名詞）。
+      backend/glossary_lexicon_extra2.py:1113 「東夷」 读=とうい 释义=東方の異民族の称。（あずまえびす＝日本义は语料义と別）
+      backend/glossary_lexicon_extra2.py:1277 「緑陰」 读=りょくいん 释义=木の緑の荫。青葉の荫。
+    [S5b 软] 22 条: 释义含其它非 JIS X 0208 汉字（繁体・异体・极生僻字，多为正当用法）
+      backend/glossary_lexicon.py:111 「闚う」 读=うかがう 释义=のぞき見る（「門間より其の夫を闚う」）。
+      backend/glossary_lexicon.py:161 「玷く」 读=おかす 释义=瑕をつける・傷つける（「之を玷く」）。
+      backend/glossary_lexicon.py:165 「洎び」 读=および 释义=「洎ぶ」＝及ぶ（「相たるに洎び」）。
+      backend/glossary_lexicon_extra.py:18 「子張」 读=しちょう 释义=孔子の弟子。顓孫師。
+      backend/glossary_lexicon_extra2.py:52 「高陽」 读=こうよう 释义=中国の地名（県名）。上古帝王高陽氏＝顓頊の称。
+      backend/glossary_lexicon_extra2.py:71 「苻堅」 读=ふけん 释义=五胡十六国時代、前秦第3代の皇帝。淝水の戦いで東晋に大敗。
+      backend/glossary_lexicon_extra2.py:100 「漢武」 读=かんぶ 释义=前漢の武帝の略称。李嶠「汾歌漢武の才」。
+      backend/glossary_lexicon_extra2.py:110 「屈原」 读=くつげん 释义=戦国楚の詩人。楚辞の作者。「屈原旣放三年、不得復見」。
+      backend/glossary_lexicon_extra2.py:128 「幽王」 读=ゆうおう 释义=周王朝第12代の王（姫涅・在位前782〜前771・褒姒に溺れて驪山で殺された）。
+      backend/glossary_lexicon_extra2.py:144 「程子」 读=ていし 释义=宋の儒者程顥・程頤兄弟の称。程朱理学の祖。
+      backend/glossary_lexicon_extra2.py:154 「謝玄」 读=しゃげん 释义=東晋の将軍。淝水の戦いで苻堅を破った。
+      backend/glossary_lexicon_extra2.py:725 「江河」 读=こうが 释义=長江と黄河。広大な川。淮南子「江河を決して爝火に漑ぐ」。
+    [S6 软] 0 条: 释义为占位（长度≤1 或属 {?／？／不明／未詳／TODO／-／—}）
+    [S7 软] 0 条: 读法与释义完全相同
+
+=== C. 抽样（词库顺序＝_ORDERED_ALL 运行时查找顺序的序号 ord_idx） ===
+  S1. 清单（至少命中一层）按词库顺序的前 20 条:
+  | ord_idx | 来源 | 文件:行 | 词头 | 读法 | 释义 | 白文命中单位 | 运行时露出 | 层 |
+  |---|---|---|---|---|---|---|---|---|
+  | 0 | core_old | backend/glossary_lexicon.py:136 | 「苛政は虎よりも猛し」 | かせいはとらよりもたけし | 悪政は虎より恐ろしい（礼記・檀弓）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 1 | core_old | backend/glossary_lexicon.py:211 | 「敢えて死を問う」 | あえてしをとう | あえて死について問う（季路の問）。 | 白文命中单位 0 | R2 surfaced(候选1/测1) | L1 |
+  | 2 | core_old | backend/glossary_lexicon.py:126 | 「管鮑の交わり」 | かんぼうのまじわり | 理解し合う親友の交わり（管仲と鮑叔）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 3 | core_old | backend/glossary_lexicon.py:127 | 「刎頸の交わり」 | ふんけいのまじわり | 首を切られても惜しまない深い友情（史記・廉頗藺相如）。 | 白文命中单位 0 | R2 surfaced(候选2/测1) | L1 |
+  | 4 | core_old | backend/glossary_lexicon.py:202 | 「孰か学を好む」 | いずれかがくをこのむ | 「孰か…」＝どちらが…か（弟子孰か学を好むと為す）。 | 白文命中单位 0 | R2 surfaced(候选2/测1) | L1 |
+  | 5 | extra2 | backend/glossary_lexicon_extra2.py:1452 | 「一挙手一投足」 | いっきょしゅいっとうそく | ひとつひとつの動作。ほんの些細な労力。 | 白文命中单位 0 | R2 surfaced(候选2/测1) | L1 |
+  | 6 | core_old | backend/glossary_lexicon.py:133 | 「梁上の君子」 | りょうじょうのくんじ | 盗人の婉曲表現（後漢書・陳寔）。 | 白文命中单位 0 | R2 surfaced(候选1/测1) | L1 |
+  | 7 | core_old | backend/glossary_lexicon.py:232 | 「五十歩百歩」 | ごじゅっぽひゃっぽ | 程度の差はあれ本質は同じ（孟子）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 8 | extra2 | backend/glossary_lexicon_extra2.py:1472 | 「粒粒皆辛苦」 | りゅうりゅうしんく | Noun; Suru verb; Intransitive verb;  | 白文命中单位 4 | R2 surfaced(候选4/测1) | L3 |
+  | 9 | core_old | backend/glossary_lexicon.py:103 | 「策うちて」 | むちうちて | 「策う」＝むち打つ（「馬に策うちて」）。 | 白文命中单位 0 | R2 surfaced(候选1/测1) | L1 |
+  | 10 | core_old | backend/glossary_lexicon.py:114 | 「相謂いて」 | あいいいて | 「相謂ふ」＝互いに言い合う。 | 白文命中单位 0 | R2 surfaced(候选2/测1) | L1 |
+  | 11 | core_old | backend/glossary_lexicon.py:124 | 「臥薪嘗胆」 | がしんしょうたん | 薪の上に臥し薪を嘗めて復讐を志す（史記・越王勾践）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 12 | core_old | backend/glossary_lexicon.py:128 | 「蟷螂の斧」 | とうろうのおの | 力をわきまえない無謀な抵抗（荘子）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 13 | core_old | backend/glossary_lexicon.py:129 | 「晏子の御」 | あんしのぎょ | 御者が傲慢を恥じて謙虚になった故事（晏子の御者）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 14 | core_old | backend/glossary_lexicon.py:130 | 「糟糠の妻」 | そうこうのつま | 貧しい時代から連れ添った妻（後漢書・宋弘）。 | 白文命中单位 0 | R2 surfaced(候选2/测1) | L1 |
+  | 15 | core_old | backend/glossary_lexicon.py:131 | 「鼓腹撃壌」 | こふくげきじょう | 腹を鼓り土を打って歌う、太平の様子（荘子）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 16 | core_old | backend/glossary_lexicon.py:134 | 「朝三暮四」 | ちょうさんぼし | 目先の違いで本質は同じ（列子・狙公の故事）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 17 | core_old | backend/glossary_lexicon.py:135 | 「漁父の利」 | ぎょふのり | 漁夫の利。第三方が得をする（戦国策）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 21 | core_old | backend/glossary_lexicon.py:216 | 「うつくし」 | うつくし | （古語）いとしい・可爱い。 | 白文命中单位 15 | R2 surfaced(候选15/测1) | L3 |
+  | 22 | core_old | backend/glossary_lexicon.py:230 | 「塞翁が馬」 | さいおうがうま | 人事の禍福は予測できない（淮南子）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+
+  S2. 清单等距抽样 20 条（序号 round(i×(N-1)/19)，i=0..19；N=235）:
+  | ord_idx | 来源 | 文件:行 | 词头 | 读法 | 释义 | 白文命中单位 | 运行时露出 | 层 |
+  |---|---|---|---|---|---|---|---|---|
+  | 0 | core_old | backend/glossary_lexicon.py:136 | 「苛政は虎よりも猛し」 | かせいはとらよりもたけし | 悪政は虎より恐ろしい（礼記・檀弓）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 12 | core_old | backend/glossary_lexicon.py:128 | 「蟷螂の斧」 | とうろうのおの | 力をわきまえない無謀な抵抗（荘子）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 28 | core_old | backend/glossary_lexicon.py:238 | 「酔生夢死」 | すいせいむし | むなしく生きむなしく死ぬ。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 65 | core_old | backend/glossary_lexicon.py:163 | 「収拾す」 | しゅうしゅうす | 拾い集める（「収拾し焚毀するに暇あらず」）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 95 | extra2 | backend/glossary_lexicon_extra2.py:175 | 「黄鶴楼」 | こうかくろう | 中国湖北省武昌の名楼。黄鶴山に臨む。 | 白文命中单位 0 | R2 surfaced(候选4/测1) | L1 |
+  | 150 | core_old | backend/glossary_lexicon.py:203 | 「顔回」 | がんかい | 孔子の弟子・颜回（「顔回なる者有り、学を好む」）。 | 白文命中单位 0 | R2 surfaced(候选6/测2) | L1;L3 |
+  | 248 | extra2 | backend/glossary_lexicon_extra2.py:100 | 「漢武」 | かんぶ | 前漢の武帝の略称。李嶠「汾歌漢武の才」。 | 白文命中单位 8 | R2 surfaced(候选8/测1) | L3 |
+  | 293 | extra2 | backend/glossary_lexicon_extra2.py:149 | 「虞舜」 | ぐしゅん | 五帝の一。尧に仕えて天下を治めた聖天子。名は重華。 | 白文命中单位 8 | R2 surfaced(候选8/测1) | L3 |
+  | 630 | extra2 | backend/glossary_lexicon_extra2.py:502 | 「嬰児」 | えいじ | 生まれたばかりの赤ん坊。乳児。 | 白文命中单位 0 | R2 surfaced(候选4/测1) | L1 |
+  | 764 | extra2 | backend/glossary_lexicon_extra2.py:639 | 「変動」 | へんどう | 変わり動くこと。情勢の変化。 | 白文命中单位 0 | R2 surfaced(候选4/测1) | L1 |
+  | 895 | extra2 | backend/glossary_lexicon_extra2.py:770 | 「胡馬」 | こば | 胡の馬。古诗十九首「胡馬は北風に依り、越鳥は南枝に巣くう」。 | 白文命中单位 6 | R2 surfaced(候选6/测1) | L3 |
+  | 961 | extra2 | backend/glossary_lexicon_extra2.py:839 | 「一瓢」 | いっぴょう | 一つの瓢簞（ひさご）。 | 白文命中单位 30 | R2 surfaced(候选30/测1) | L3 |
+  | 1051 | extra2 | backend/glossary_lexicon_extra2.py:929 | 「労苦」 | ろうく | 労して苦しむこと。 | 白文命中单位 0 | R2 surfaced(候选4/测1) | L1 |
+  | 1182 | extra2 | backend/glossary_lexicon_extra2.py:1060 | 「意気」 | いき | 気概。気性。また、こころざし。 | 白文命中单位 0 | R2 surfaced(候选9/测1) | L1 |
+  | 1267 | extra2 | backend/glossary_lexicon_extra2.py:1145 | 「殺気」 | さっき | 人を殺そうとする気配。戦場の殺意の気配。 | 白文命中单位 0 | R2 surfaced(候选2/测1) | L1 |
+  | 1421 | extra2 | backend/glossary_lexicon_extra2.py:1299 | 「腰間」 | ようかん | 腰のあたり。腰の側。 | 白文命中单位 0 | R2 surfaced(候选2/测1) | L1 |
+  | 1501 | extra2 | backend/glossary_lexicon_extra2.py:1379 | 「郷関」 | きょうかん | 郷の門。故郷。 | 白文命中单位 0 | R2 surfaced(候选2/测1) | L1 |
+  | 1605 | extra2 | backend/glossary_lexicon_extra2.py:1504 | 「哀号」 | あいごう | 悲しみて号くこと。 | 白文命中单位 0 | R2 surfaced(候选2/测1) | L1 |
+  | 1701 | extra2 | backend/glossary_lexicon_extra2.py:1605 | 「遅遅」 | ちち | のろのろと進むさま。ゆったりとしてゆかしいさま。 | 白文命中单位 0 | R2 surfaced(候选2/测1) | L1 |
+  | 2004 | core_old | backend/glossary_lexicon.py:85 | 「犹ほ」 | なおほ | ※「猶」に同じ（異体表記）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+
+  S3. 全库按词库顺序的前 20 条（含层标记，供对照）:
+  | ord_idx | 来源 | 文件:行 | 词头 | 读法 | 释义 | 白文命中单位 | 运行时露出 | 层 |
+  |---|---|---|---|---|---|---|---|---|
+  | 0 | core_old | backend/glossary_lexicon.py:136 | 「苛政は虎よりも猛し」 | かせいはとらよりもたけし | 悪政は虎より恐ろしい（礼記・檀弓）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 1 | core_old | backend/glossary_lexicon.py:211 | 「敢えて死を問う」 | あえてしをとう | あえて死について問う（季路の問）。 | 白文命中单位 0 | R2 surfaced(候选1/测1) | L1 |
+  | 2 | core_old | backend/glossary_lexicon.py:126 | 「管鮑の交わり」 | かんぼうのまじわり | 理解し合う親友の交わり（管仲と鮑叔）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 3 | core_old | backend/glossary_lexicon.py:127 | 「刎頸の交わり」 | ふんけいのまじわり | 首を切られても惜しまない深い友情（史記・廉頗藺相如）。 | 白文命中单位 0 | R2 surfaced(候选2/测1) | L1 |
+  | 4 | core_old | backend/glossary_lexicon.py:202 | 「孰か学を好む」 | いずれかがくをこのむ | 「孰か…」＝どちらが…か（弟子孰か学を好むと為す）。 | 白文命中单位 0 | R2 surfaced(候选2/测1) | L1 |
+  | 5 | extra2 | backend/glossary_lexicon_extra2.py:1452 | 「一挙手一投足」 | いっきょしゅいっとうそく | ひとつひとつの動作。ほんの些細な労力。 | 白文命中单位 0 | R2 surfaced(候选2/测1) | L1 |
+  | 6 | core_old | backend/glossary_lexicon.py:133 | 「梁上の君子」 | りょうじょうのくんじ | 盗人の婉曲表現（後漢書・陳寔）。 | 白文命中单位 0 | R2 surfaced(候选1/测1) | L1 |
+  | 7 | core_old | backend/glossary_lexicon.py:232 | 「五十歩百歩」 | ごじゅっぽひゃっぽ | 程度の差はあれ本質は同じ（孟子）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 8 | extra2 | backend/glossary_lexicon_extra2.py:1472 | 「粒粒皆辛苦」 | りゅうりゅうしんく | Noun; Suru verb; Intransitive verb;  | 白文命中单位 4 | R2 surfaced(候选4/测1) | L3 |
+  | 9 | core_old | backend/glossary_lexicon.py:103 | 「策うちて」 | むちうちて | 「策う」＝むち打つ（「馬に策うちて」）。 | 白文命中单位 0 | R2 surfaced(候选1/测1) | L1 |
+  | 10 | core_old | backend/glossary_lexicon.py:114 | 「相謂いて」 | あいいいて | 「相謂ふ」＝互いに言い合う。 | 白文命中单位 0 | R2 surfaced(候选2/测1) | L1 |
+  | 11 | core_old | backend/glossary_lexicon.py:124 | 「臥薪嘗胆」 | がしんしょうたん | 薪の上に臥し薪を嘗めて復讐を志す（史記・越王勾践）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 12 | core_old | backend/glossary_lexicon.py:128 | 「蟷螂の斧」 | とうろうのおの | 力をわきまえない無謀な抵抗（荘子）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 13 | core_old | backend/glossary_lexicon.py:129 | 「晏子の御」 | あんしのぎょ | 御者が傲慢を恥じて謙虚になった故事（晏子の御者）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 14 | core_old | backend/glossary_lexicon.py:130 | 「糟糠の妻」 | そうこうのつま | 貧しい時代から連れ添った妻（後漢書・宋弘）。 | 白文命中单位 0 | R2 surfaced(候选2/测1) | L1 |
+  | 15 | core_old | backend/glossary_lexicon.py:131 | 「鼓腹撃壌」 | こふくげきじょう | 腹を鼓り土を打って歌う、太平の様子（荘子）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 16 | core_old | backend/glossary_lexicon.py:134 | 「朝三暮四」 | ちょうさんぼし | 目先の違いで本質は同じ（列子・狙公の故事）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 17 | core_old | backend/glossary_lexicon.py:135 | 「漁父の利」 | ぎょふのり | 漁夫の利。第三方が得をする（戦国策）。 | 白文命中单位 0 | R2 n/a(候选0/测0) | L1 |
+  | 18 | core_old | backend/glossary_lexicon.py:140 | 「韋編三絶」 | いへんさんぜつ | 易を愛読して綴じ紐が三度切れた（史記・孔子）。 | 白文命中单位 2 | R2 surfaced(候选2/测1) | - |
+  | 19 | core_old | backend/glossary_lexicon.py:142 | 「一朝一夕」 | いっちょういっせき | 一夜両日ではない＝短期ではできない（易・坤文言）。 | 白文命中单位 4 | R2 surfaced(候选4/测1) | - |
+
+
+  R2 定向明细: 有候选单位但在实测的候选单位里从未露出的条目（28 条）:
+      backend/glossary_lexicon_extra2.py:835 「一悪」 读=いちあく｜候选单位 4／实测 4｜层=-
+      backend/glossary_lexicon_extra2.py:902 「伺候」 读=しこう｜候选单位 4／实测 4｜层=-
+      backend/glossary_lexicon_extra2.py:904 「倉庫」 读=そうこ｜候选单位 4／实测 4｜层=-
+      backend/glossary_lexicon_extra2.py:923 「別軍」 读=べつぐん｜候选单位 4／实测 4｜层=-
+      backend/glossary_lexicon_extra2.py:1078 「散乱」 读=さんらん｜候选单位 4／实测 4｜层=-
+      backend/glossary_lexicon_extra2.py:1129 「権変」 读=けんぺん｜候选单位 2／实测 2｜层=L1
+      backend/glossary_lexicon_extra2.py:1139 「死士」 读=しし｜候选单位 4／实测 4｜层=-
+      backend/glossary_lexicon_extra2.py:1279 「織紝」 读=しょくじん｜候选单位 4／实测 4｜层=-
+      backend/glossary_lexicon_extra2.py:1317 「蓄積」 读=ちくせき｜候选单位 6／实测 6｜层=-
+      backend/glossary_lexicon_extra2.py:1330 「覇者」 读=はしゃ｜候选单位 2／实测 2｜层=L1
+      backend/glossary_lexicon_extra2.py:1344 「負薪」 读=ふしん｜候选单位 4／实测 4｜层=-
+      backend/glossary_lexicon_extra2.py:1456 「兵革」 读=へいかく｜候选单位 4／实测 4｜层=-
+      backend/glossary_lexicon_extra2.py:1464 「累世」 读=るいせい｜候选单位 4／实测 4｜层=-
+      backend/glossary_lexicon_extra2.py:1493 「長駆」 读=ちょうく｜候选单位 3／实测 3｜层=L1
+      backend/glossary_lexicon_extra2.py:1564 「不測」 读=ふそく｜候选单位 4／实测 4｜层=-
+      backend/glossary_lexicon_extra.py:221 「詐」 读=いつわ｜候选单位 28／实测 6｜层=-
+      backend/glossary_lexicon.py:49 「大いに」 读=おおいに｜候选单位 58／实测 6｜层=-
+      backend/glossary_lexicon.py:53 「敢えて」 读=あえて｜候选单位 216／实测 6｜层=-
+      backend/glossary_lexicon.py:185 「而るに」 读=しかるに｜候选单位 12／实测 6｜层=L1
+      backend/glossary_lexicon.py:190 「謂いて」 读=いいて｜候选单位 85／实测 6｜层=-
+      backend/glossary_lexicon.py:23 「乃ち」 读=すなわち｜候选单位 163／实测 6｜层=-
+      backend/glossary_lexicon.py:29 「乃至」 读=ないし｜候选单位 9／实测 6｜层=-
+      backend/glossary_lexicon.py:59 「時に」 读=ときに｜候选单位 955／实测 6｜层=-
+      backend/glossary_lexicon.py:89 「謂ふ」 读=いう｜候选单位 48／实测 6｜层=-
+      backend/glossary_lexicon_extra2.py:1617 「以下」 读=いか｜候选单位 214／实测 6｜层=-
+      backend/glossary_lexicon.py:189 「曰」 读=いわく｜候选单位 3609／实测 6｜层=-
+      backend/glossary_lexicon_extra.py:298 「乎」 读=か｜候选单位 791／实测 6｜层=-
+      backend/glossary_lexicon_extra.py:322 「雖」 读=いえど｜候选单位 603／实测 6｜层=-
+
+结束 2026-12-12 02:14:52 +0800 / 总耗时 61.0s

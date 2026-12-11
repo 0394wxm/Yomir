@@ -1,0 +1,20 @@
+### S headings: 36
+table rows: 47
+rows 未执行: 36
+PASS/FAIL/BLOCKED words in table: 0
+ids: S01 S02 S03 S05 S06 S07 S08 S09 S10 S11 S12 S13 S14 S15 S16 S17 S18 S19 S20 S21 S22 S23 S24 S25 S26 S27 S28 S29 S30 S31 S32 S33 S34 S35 S36 S37 
+--- tracked changes ---
+ M README.md
+ M SHIFT_LOG.md
+ M docs/auth_deploy_checklist.md
+ M eval/import_pid_9973821/book.md
+--- SHIFT_LOG numstat ---
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'SHIFT_LOG.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/auth_deploy_checklist.md', LF will be replaced by CRLF the next time Git touches it
+1	1	README.md
+4	0	SHIFT_LOG.md
+15	1	docs/auth_deploy_checklist.md
+--- n166 files ---
+n166_debt1_findings.md n166_debt1_probe.py n166_debt1_probe_out.txt n166_debt1_scan.py n166_debt1_scan_err.txt n166_debt1_scan_out.txt n166_debt1_tmp_book_all.txt n166_debt1_tmp_book_tracked.txt n166_debt1_tmp_grep_code.txt n166_debt1_tmp_grep_code2.txt n166_debt1_tmp_grep_docs.txt n166_debt1_tmp_grep_reports.txt n166_debt1_tmp_summary.txt n166_debt2_dead_entries.txt n166_debt2_findings.md n166_debt2_scan.py n166_debt2_scan_out.txt n166_debt3_deploy_grep.txt n166_debt3_findings.md n166_debt3_grep_desktop.txt n166_debt3_grep_related.txt n166_debt3_grep_related_core.txt n166_debt3_grep_sidecar.txt n166_debt3_pytest.txt n166_debt3_symbols.txt n166_epub_timing.py n166_epub_timing.txt n166_epub_timing_stderr.txt n166_evidence.py n166_final_check1.txt n166_golden_live_4000.txt n166_golden_live_8165.txt n166_golden_run_console.txt n166_hb.py n166_hb_fix.py n166_hb_open.txt n166_hb_progress.txt n166_newtests_first.txt n166_night135_console.txt n166_night135_probe.py n166_night135_probe.txt n166_npm_build.txt n166_probes_console.txt n166_pytest_offline.txt n166_smoke_local_probe.py n166_smoke_local_probe.txt n166_smoke_local_probe_stderr.txt n166_spotcheck.txt n166_spotcheck2.txt n166_spotcheck3.py n166_spotcheck3.txt n166_spotcheck4.py n166_spotcheck4.txt n166_spotcheck5.txt n166_start_time.txt n166_timing_console.txt n166_verify_readme.txt 
+now 02:37:15

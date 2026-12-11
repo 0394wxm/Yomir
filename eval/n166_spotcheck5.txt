@@ -1,0 +1,16 @@
+now 02:23:57
+496M	dist/kanbun-sidecar
+47M	build
+1.4G	frontend/src-tauri/target
+_internal files: 732
+total 84
+drwxr-xr-x 1 Wang 197121 0 Nov 18 19:03 .
+drwxr-xr-x 1 Wang 197121 0 Dec 12 01:52 ..
+drwxr-xr-x 1 Wang 197121 0 Nov 18 21:31 kanbun_sidecar
+./build/kanbun_sidecar/kanbun-sidecar.exe
+./dist/kanbun-sidecar/kanbun-sidecar.exe
+./frontend/src-tauri/sidecar/kanbun-sidecar.exe
+.gitignore:21:dist/	dist
+.gitignore:20:build/	build
+.gitignore:13:frontend/src-tauri/target/	frontend/src-tauri/target
+--- timing so far ---

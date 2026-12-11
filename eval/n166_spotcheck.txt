@@ -1,0 +1,77 @@
+## A. sidecar runtime refs in backend/main.py
+241:      * KANBUN_LAZY_ENGINE=1（sidecar 模式）时先让出端口、后台线程加载引擎，
+249:    lazy = os.environ.get("KANBUN_LAZY_ENGINE", "").strip() in ("1", "true", "yes", "on")
+1577:# 只在 KANBUN_SERVE_WEB=1 或 sidecar 模式（KANBUN_SIDECAR=1）下挂载，
+1619:if os.environ.get("KANBUN_SERVE_WEB", "").strip() in ("1", "true", "yes", "on") \
+1620:        or os.environ.get("KANBUN_SIDECAR", "") == "1":
+## B. README 97/115, ROADMAP 57
+`start_backend.bat` ／ `start_frontend.bat` でワンクリック起動もできます。ビルド済みフロントを同一アプリから配信するデスクトップシェルモード（Tauri sidecar）もあります（`KANBUN_SERVE_WEB`／`KANBUN_SIDEC
+| `KANBUN_SIDECAR` | `1` で `KANBUN_SERVE_WEB` と同義（Tauri sidecar 用） | 無効 |
+状态: Night 13 DONE-范围限定（REPORT_NIGHT13.md §3 更新：Rust 1.100.0 via rsproxy、MSVC 14.44、WebView2 157 全装；cargo build --release 完成，**exe 7.4MB**（目标 10-50MB 达标）；「本地能跑起来」限定为 devUrl 模式——需
+## C. dist
+total 80
+drwxr-xr-x 1 Wang 197121 0 Nov 18 21:32 .
+drwxr-xr-x 1 Wang 197121 0 Dec 12 01:52 ..
+drwxr-xr-x 1 Wang 197121 0 Nov 18 21:32 kanbun-sidecar
+total 14472
+drwxr-xr-x 1 Wang 197121        0 Nov 18 21:32 .
+drwxr-xr-x 1 Wang 197121        0 Nov 18 21:32 ..
+drwxr-xr-x 1 Wang 197121        0 Nov 18 21:32 _internal
+-rwxr-xr-x 1 Wang 197121 14802129 Nov 18 21:32 kanbun-sidecar.exe
+## D. debt3 pytest
+KANBUN_DB=/tmp/tmp.A44srj0zbo/kanbun_debt3.db
+LLM env left: [0]
+started: 2026-12-12 01:23:38
+.............                                                            [100%]
+13 passed in 101.43s (0:01:41)
+finished: 2026-12-12 01:26:02
+pytest exit code: 0
+## E. ruby/夹注 in backend/main.py
+164:# N84（Night 84）：全角括号 ruby 夹注白文的 kana 分流 fallback。
+166:# 交织形，detect_text_type 把夹注内的假名计入分子、括号本身排除出分母，夹注行假名
+168:# 处置：kana 分流命中且文本含 ruby 夹注时，取最后一个「）」之后的文本、剥掉前置的
+170:# （分段重跑，绝不编造训读）；尾段一句以内（≤ _RUBY_TAIL_ECHO_MAX 字）时引擎
+172:# 真·假名文本（无夹注或尾段含假名）保持原行为：kakikudashi 空串。
+173:_RUBY_TAIL_ECHO_MAX = 8
+174:_RUBY_LEAD_JUNK = re.compile(r"^[ぁ-ゖー　\s、。，．・「」『』（）！？―ー]*")
+177:def _ruby_tail_kanbun(text: str) -> str:
+178:    """带 ruby 夹注的白文里截取尾段纯汉文；无夹注或尾段含假名时返回 ""。"""
+181:    # ruby 证据：至少一个（…）夹注内含假名（rongo 系「1）」编号无开括号，不触发）
+185:    tail = _RUBY_LEAD_JUNK.sub("", text.rsplit("）", 1)[1])
+192:# N116（Night 116）：剥夹注管線（N115 设计 Stage 0/1 实施）。
+193:# 背景（N115 §2(B)）：engine 分支行若含 ruby 夹注，引擎会把注记括号卷进插助词/
+203:    """白文是否含 ruby 夹注（含假名的全角（…）span；N98 B9 证据式同口径）。"""
+446:        # N84: ruby 夹注混入的白文会因假名占比超标被误判成假名文学
+447:        # （N78 §8 交班点名的空 got 249 行根因）。含 ruby 夹注且能截出尾段纯汉文
+452:            if len(tail) > _RUBY_TAIL_ECHO_MAX:
+475:                fallback_note = "白文含全角括号 ruby 夹注（N84）：已剥离夹注，对尾段白文重新訓読。"
+479:                fallback_note = "白文含全角括号 ruby 夹注（N84）：已剥离夹注，尾段白文原样直出（一句以内不做插助词訓読）。"
+530:    # N116：engine 分支行若含 ruby 夹注，先剥掉含假名的全角（…）span 再进规则链
+538:        strip_note = "白文含全角括号 ruby 夹注（N116）：已剥离夹注，对剥后白文重新訓読。"
+1245:def _run_book_import_job(job_id: str):
+## F. main.py 1350-1358
+                break
+
+            t2 = time.time()
+            try:
+                kaeriten, _raw, kakikudashi = _kundoku_result_for(
+                    hakubun, merge=True, ortho=True, use_cache=True
+                )
+            except Exception:
+                db.release_quota(event_key)
+## G. App.tsx 670-676
+        return
+      }
+      if (data.text_type === 'kana') {
+        setResult(null)
+        setErrMsg(data.note || '假名文学文本不适用漢文訓読。')
+      } else {
+        setResult(data)
+## H. N） in night122_results_8165.json (count of lines)
+0
+## I. sizes
+ 23867 eval/n166_debt1_findings.md
+ 34915 eval/n166_debt3_findings.md
+ 64581 eval/n166_debt1_scan_out.txt
+123363 total
+now 02:05:03

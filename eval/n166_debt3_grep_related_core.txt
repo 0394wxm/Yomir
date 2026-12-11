@@ -1,0 +1,112 @@
+.gitignore:12:# Tauri / Rust 编译产物
+.gitignore:13:frontend/src-tauri/target/
+.gitignore:15:# D6: 暂存给 Tauri resources 的 sidecar（PyInstaller 产物 ~500MB，只在本机）
+.gitignore:16:# 由 tools/day6_stage_sidecar.py 从 dist/kanbun-sidecar 复制而来
+.gitignore:17:frontend/src-tauri/sidecar/
+.gitignore:19:# PyInstaller 产物与中间目录
+README.md:97:`start_backend.bat` ／ `start_frontend.bat` でワンクリック起動もできます。ビルド済みフロントを同一アプリから配信するデスクトップシェルモード（Tauri sidecar）もあります（`KANBUN_SERVE_WEB`／`KANBUN_SIDECAR`）。
+README.md:113:| `KANBUN_LAZY_ENGINE` | `1` でポートを先に開けて訓読エンジンをバックグラウンド読込（デスクトップシェル用） | 無効 |
+README.md:114:| `KANBUN_SERVE_WEB` | `1` で `frontend/dist` を同一アプリから配信 | 無効 |
+README.md:115:| `KANBUN_SIDECAR` | `1` で `KANBUN_SERVE_WEB` と同義（Tauri sidecar 用） | 無効 |
+ROADMAP.md:56:### Night 13–15 — 桌面壳（Tauri 2）
+ROADMAP.md:57:状态: Night 13 DONE-范围限定（REPORT_NIGHT13.md §3 更新：Rust 1.100.0 via rsproxy、MSVC 14.44、WebView2 157 全装；cargo build --release 完成，**exe 7.4MB**（目标 10-50MB 达标）；「本地能跑起来」限定为 devUrl 模式——需前后端同时开着，Night 14 sidecar 顺延）。Night 14 **DONE**（白天 D6 完成，提交 899894b：sidecar 随壳打包 493.4MB、断网訓読+OCR 实测通过——断网审计 12/12、e2e 6/6，见 REPORT_DAY6.md；无独立 REPORT_NIGHT14.md，去向登记在 REPORT_DAY8.md）。Night 15 **延期（TODO）**：壳已验证（cargo build --release 成功）、只缺 NSIS 封装——① tauri CLI 传参报错 unexpected argument ';'、② 需联网下载 NSIS 插件而本机是孤立沙盒；恢复需能联网的机器 + 用户拍板（REPORT_DAY6.md §7.1/§9、REPORT_DAY8.md §2）。
+ROADMAP.md:58:- Night 13：Tauri 2 脚手架套现有 Web，本地能跑起来，体积记下来（目标 10–50MB，对照 Electron ~150MB）。
+ROADMAP.md:96:4. 环境变量表补全：KANBUN_OCR_LAYOUT_FILTER / KANBUN_OCR_WARICHU / KANBUN_OCR_MAINCOL / KANBUN_SERVE_WEB / KANBUN_SIDECAR / KANBUN_LAZY_ENGINE / KANBUN_TIMING / KANBUN_DB 等（从 backend/ 代码里 grep 实际读的变量，不要凭记忆）；
+backend/main.py:66:# NIGHT-D6: 桌面壳模式下后端兼顾托管前端。这里是 StaticFiles 的挂载点与
+backend/main.py:241:      * KANBUN_LAZY_ENGINE=1（sidecar 模式）时先让出端口、后台线程加载引擎，
+backend/main.py:247:    # 目的：桌面壳能在 1~2 秒内连上 /health（此时 engine_loaded=false），
+backend/main.py:249:    lazy = os.environ.get("KANBUN_LAZY_ENGINE", "").strip() in ("1", "true", "yes", "on")
+backend/main.py:309:    # D6: 桌面壳里后端同时托管前端，这时 / 要给 index.html 而不是 JSON。
+backend/main.py:1570:# D6: 桌面壳模式——后端顺便把构建好的前端一起发出去。
+backend/main.py:1572:# 为什么不是让 Tauri 直接加载 dist/ 再跨域调 127.0.0.1:8000：
+backend/main.py:1577:# 只在 KANBUN_SERVE_WEB=1 或 sidecar 模式（KANBUN_SIDECAR=1）下挂载，
+backend/main.py:1585:    root = getattr(sys, "_MEIPASS", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+backend/main.py:1619:if os.environ.get("KANBUN_SERVE_WEB", "").strip() in ("1", "true", "yes", "on") \
+backend/main.py:1620:        or os.environ.get("KANBUN_SIDECAR", "") == "1":
+frontend/src-tauri/Cargo.toml:7:tauri-build = { version = "2", features = [] }
+frontend/src-tauri/Cargo.toml:10:tauri = { version = "2", features = [] }
+frontend/src-tauri/build.rs:2:    tauri_build::build()
+frontend/src-tauri/src/main.rs:1:// kanbun-kakikudashi 桌面壳（D6: Night 14 sidecar 随壳启动）
+frontend/src-tauri/src/main.rs:6://   2. 没有就启动随包的 kanbun-sidecar.exe，从 stdout 读 `KANBUN_PORT=<n>`。
+frontend/src-tauri/src/main.rs:8://      后端用 KANBUN_LAZY_ENGINE=1 启动，端口先让出来、引擎后台加载，
+frontend/src-tauri/src/main.rs:23:use tauri::{Manager, RunEvent, WebviewUrl, WebviewWindowBuilder};
+frontend/src-tauri/src/main.rs:43:/// 布局说明（onedir PyInstaller 产物，必须整个目录一起走）：
+frontend/src-tauri/src/main.rs:45:///     （tauri.conf.json 的 resources 把 sidecar/ 原样拷进安装目录）
+frontend/src-tauri/src/main.rs:83:            .env("KANBUN_LAZY_ENGINE", "1")
+frontend/src-tauri/src/main.rs:84:            .env("KANBUN_SIDECAR", "1");
+frontend/src-tauri/src/main.rs:97:/// 从 sidecar stdout 读第一行 `KANBUN_PORT=<n>`。超时返回 None。
+frontend/src-tauri/src/main.rs:117:                if let Some(rest) = line.strip_prefix("KANBUN_PORT=") {
+frontend/src-tauri/src/main.rs:133:    tauri::Builder::default()
+frontend/src-tauri/src/main.rs:170:        .build(tauri::generate_context!())
+frontend/src-tauri/src/main.rs:171:        .expect("error while building tauri application")
+frontend/src-tauri/tauri.conf.json:2:  "$schema": "https://schema.tauri.app/config/2",
+frontend/src/App.tsx:6:// D6: API 前缀。实际采用的方案是「后端同源托管前端」——桌面壳把窗口直接指向
+frontend/src/App.tsx:12:// 见 REPORT_DAY6.md §7.2；保留会让人以为桌面壳在用这条路径）。
+frontend/src/App.tsx:299:  // D6: 桌面壳里后端先让出端口、引擎在后台加载，前端要能看出「还没好」
+frontend/src/vite-env.d.ts:3:// D6: 前端在桌面壳里与后端同源（后端托管 dist），API 前缀留空即可；
+kanbun_sidecar.spec:2:"""kanbun_sidecar.spec — D6: 把 Python 后端打成 Tauri sidecar。
+kanbun_sidecar.spec:10:    纯属 PyInstaller 顺着 site-packages 里的 hook 误收集。
+kanbun_sidecar.spec:15:  sidecar_entry.py    入口（自选空闲端口，打印 KANBUN_PORT=<n>）
+kanbun_sidecar.spec:70:# ---- udkanbun：PyInstaller 只收 .py，数据文件必须手动塞 ----
+kanbun_sidecar.spec:76:    from PyInstaller.utils.hooks import collect_data_files
+kanbun_sidecar.spec:90:# 注意：numpy 不在这里。PyInstaller 已经顺着 import 链把 numpy 打进 _internal，
+kanbun_sidecar.spec:132:    # 是 PyInstaller 顺着依赖图收进来的：nltk 0.7MB、emoji 的 unicode_codes 4.3MB。
+kanbun_sidecar.spec:161:    console=True,          # 必须保留 stdout：Rust 侧要读 KANBUN_PORT=
+sidecar_entry.py:2:"""sidecar_entry.py — D6: 桌面壳随附的后端进程入口（PyInstaller 打包目标）。
+sidecar_entry.py:6:   backend/ 与 udkundoku/unidic2ud 的数据目录塞进 `_MEIPASS`，这里负责把它们
+sidecar_entry.py:9:   空闲端口，找到后既传给 uvicorn，也通过 stdout 打印 `KANBUN_PORT=<n>`，
+sidecar_entry.py:36:    """PyInstaller onefile/onedir 下资源解压目录；源码运行时是项目根。"""
+sidecar_entry.py:37:    return getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+sidecar_entry.py:66:    sys.stdout.write("KANBUN_PORT=%d\n" % port)
+sidecar_entry.py:69:    os.environ.setdefault("KANBUN_SIDECAR", "1")
+tests/test_lifespan_migration.py:9:  2. KANBUN_LAZY_ENGINE=1（桌面壳 sidecar）时后台线程加载引擎，不占端口；
+tests/test_lifespan_migration.py:60:    monkeypatch.delenv("KANBUN_LAZY_ENGINE", raising=False)
+tests/test_lifespan_migration.py:75:    monkeypatch.delenv("KANBUN_LAZY_ENGINE", raising=False)
+tests/test_lifespan_migration.py:90:    monkeypatch.setenv("KANBUN_LAZY_ENGINE", "1")
+tests/test_lifespan_migration.py:111:    monkeypatch.delenv("KANBUN_LAZY_ENGINE", raising=False)
+tests/test_lifespan_migration.py:124:    monkeypatch.delenv("KANBUN_LAZY_ENGINE", raising=False)
+tests/test_lifespan_migration.py:142:    env.pop("KANBUN_LAZY_ENGINE", None)
+tests/test_web_mount.py:2:"""test_web_mount.py — D6: 后端托管前端（桌面壳同源）的回归测试。
+tests/test_web_mount.py:35:    """默认（未设置 KANBUN_SIDECAR）不挂前端，/ 还是 JSON。"""
+tests/test_web_mount.py:74:    monkeypatch.setattr(m.sys, "_MEIPASS", empty, raising=False)
+tools/cargo_config_setup.py:2:"""cargo_config_setup.py — 写 ~/.cargo/config.toml（crates.io 走 rsproxy 镜像）。"""
+tools/day12_append_shift.py:49:2. `frontend/src-tauri/{sidecar,target}/_internal/` 是旧拷贝（含旧 on_event 与旧 dist JS），未跟踪；是否清理/重建
+tools/day12_warn_check.py:37:    env.pop("KANBUN_LAZY_ENGINE", None)
+tools/day13_purge_old_copies.py:5:  frontend/src-tauri/sidecar/_internal/
+tools/day13_purge_old_copies.py:6:  frontend/src-tauri/target/release/sidecar/_internal/
+tools/day13_purge_old_copies.py:10:`tools/day6_stage_sidecar.py` / `cargo build` 会重新生成。
+tools/day13_purge_old_copies.py:29:    "frontend/src-tauri/sidecar/_internal",
+tools/day13_purge_old_copies.py:30:    "frontend/src-tauri/target/release/sidecar/_internal",
+tools/day13_purge_old_copies.py:77:              "gitignore": ["frontend/src-tauri/target/", "frontend/src-tauri/sidecar/"],
+tools/day14_append_shift.py:23:- 2026-11-19 18:30 | D13 拍板落地（三条全做） | ①验收门 pytest 口径 `tests/test_api.py`（15 例）→ **全量 `tests`（50 例）**，基线 `MIN_PASSED` 14 → 50（防「删测试换绿灯」）；Night 22 回测 **PASS 6/6**、Night 35 **PASS 5/6+1 skip**，门耗时 24s→26s ②删两个未跟踪旧拷贝 `frontend/src-tauri/sidecar/_internal/`（732 文件/479.3MB）与 `target/release/sidecar/_internal/`（839 文件/496.7MB），共 **1,571 文件 / 976.0MB**；删前取证两者 `main.py` 仍带 `on_event`、无 `lifespan`、dist JS 仍带死全局，证据存 `eval/day13_old_copies.json`，脚本 `tools/day13_purge_old_copies.py`（默认 dry-run）③`VITE_API_BASE` 尾斜杠归一化**保留不回退**（唯一生效路径是空串默认，对空串是恒等） | 报告 REPORT_DAY13.md，提交 573709a + 2a5091b
+tools/day14_append_shift.py:42:3. 两个 `kanbun-sidecar.exe` 仍留着（删了会让 Tauri resources 引用悬空，下次打包重建更安全）
+tools/day6_pyz_audit.py:4:对 PyInstaller 产物的真实内容做判定：
+tools/day6_pyz_audit.py:57:    """PyInstaller 的 PYZ 是 zlib 归档；用 importer 读目录表最可靠。"""
+tools/day6_pyz_audit.py:59:    from PyInstaller.archive.readers import CArchiveReader, ZlibArchiveReader
+tools/day6_pyz_audit.py:68:    pyz = os.path.join(ROOT, "build", "kanbun_sidecar", "PYZ-00.pyz")
+tools/day6_sidecar_size.py:2:"""day6_sidecar_size.py — 统计 PyInstaller 产物体积与头部大文件（找误收集的 torch 等）。"""
+tools/day6_size_probe.py:30:    items.append(("src-tauri/target/release exe",
+tools/day6_size_probe.py:31:                  os.path.join(ROOT, "frontend", "src-tauri", "target", "release",
+tools/day6_sizes.py:48:t = os.path.join(ROOT, "frontend", "src-tauri", "target", "release")
+tools/day6_sizes.py:51:    out["tauri_exe_mb"] = round(os.path.getsize(exe) / 1048576.0, 2)
+tools/day6_sizes.py:53:s = os.path.join(ROOT, "frontend", "src-tauri", "sidecar")
+tools/day6_stage_sidecar.py:2:"""day6_stage_sidecar.py — 把 PyInstaller 的 onedir 产物搬到 Tauri 的 resources 目录。
+tools/day6_stage_sidecar.py:5:  tauri.conf.json 里 `bundle.resources: ["sidecar/**/*"]` 是相对 src-tauri/ 的
+tools/day6_stage_sidecar.py:6:  glob，文件必须真的在那儿，Tauri 才会在打包时把它拷进安装目录。而 PyInstaller
+tools/day6_stage_sidecar.py:8:  src-tauri/ 是壳的构建输入），用一个显式的搬运步骤把边界划清楚。
+tools/day6_stage_sidecar.py:11:  python tools/day6_stage_sidecar.py            # 复制
+tools/day6_stage_sidecar.py:12:  python tools/day6_stage_sidecar.py --check    # 只检查是否已就位
+tools/day6_stage_sidecar.py:13:  python tools/day6_stage_sidecar.py --clean    # 删掉暂存目录
+tools/day6_stage_sidecar.py:23:DST = os.path.join(ROOT, "frontend", "src-tauri", "sidecar")
+tools/day6_stage_sidecar.py:48:        print("找不到 PyInstaller 产物:", SRC)
+tools/day6_stage_sidecar.py:49:        print("先运行: python -m PyInstaller --noconfirm kanbun_sidecar.spec")
+tools/day6_startup_time.py:5:  t_port   打印 KANBUN_PORT= 的时刻（窗口能开了）
+tools/day6_startup_time.py:31:    env["KANBUN_LAZY_ENGINE"] = "1"   # 与桌面壳一致
+tools/day6_startup_time.py:32:    env.pop("KANBUN_PORT", None)
+tools/day6_startup_time.py:48:            if port is None and line.startswith("KANBUN_PORT="):
+tools/day6_startup_time.py:59:        print("超时：没读到 KANBUN_PORT")
+tools/day6_startup_time.py:64:    print("KANBUN_PORT=%d after %.2fs" % (port, t_port))
+tools/night13_make_icon.py:2:"""night13_make_icon.py — 生成 Tauri 所需的 icon.ico（32x32 占位图标）。"""
+tools/night13_make_icon.py:10:OUT_DIR = r"D:\kanbun-kakikudashi\frontend\src-tauri\icons"
+tools/night22_grep_sodashite.py:10:             "src-tauri", "__pycache__", "build", "spec", ".venv"}
+tools/scan_roadmap.py:13:    if any(k in ln for k in ("2.4", "缓存", "cached", "progress", "進捗", "sidecar", "Tauri")):
