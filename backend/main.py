@@ -272,6 +272,38 @@ app = FastAPI(title="kanbun-kakikudashi", version="0.2.0-night2",
               lifespan=lifespan)
 
 
+# ---------------------------------------------------------------------------
+# N163: 跨域白名单（仅在显式配置 KANBUN_ALLOWED_ORIGINS 时启用）
+#
+# 默认前后端同源（vite proxy / 后端托管 dist），不需要任何 CORS 配置，
+# 行为与上线前完全一致。前后端分域部署时，在环境变量里写逗号分隔的
+# 精确 Origin 列表（如 "https://kanbun.example.com"），只放行这几个源，
+# 并允许携带 Cookie（credentials）。绝不用 "*"——带 credentials 的通配
+# 等于把 CSRF 防护和会话隔离一起打开缺口。
+# ---------------------------------------------------------------------------
+def _parse_allowed_origins() -> list:
+    raw = os.environ.get("KANBUN_ALLOWED_ORIGINS", "").strip()
+    if not raw:
+        return []
+    return [o.strip().rstrip("/") for o in raw.split(",") if o.strip()]
+
+
+ALLOWED_ORIGINS = _parse_allowed_origins()
+if ALLOWED_ORIGINS:
+    from fastapi.middleware.cors import CORSMiddleware
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=ALLOWED_ORIGINS,
+        allow_credentials=True,
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["Content-Type", "X-CSRF-Token"],
+        expose_headers=["Content-Disposition"],
+        max_age=600,
+    )
+    logger.info("CORS allowlist enabled: %s", ALLOWED_ORIGINS)
+
+
 @app.get("/")
 def root():
     # D6: 桌面壳里后端同时托管前端，这时 / 要给 index.html 而不是 JSON。

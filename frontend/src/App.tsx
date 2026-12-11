@@ -213,6 +213,87 @@ interface HistoryItem {
   kakikudashi?: string
 }
 
+// N163: 认证/配额 UI（§6 前后端边界）
+interface AuthUser {
+  id: number
+  email: string
+  status: string
+  email_verified_at?: string | null
+  created_at_utc?: string
+}
+
+// GET /api/quota 的响应形状（db.get_quota_status）
+interface QuotaStatus {
+  subject_type: 'user' | 'guest_ip'
+  limit: number
+  committed: number
+  reserved: number
+  remaining: number
+  period_start: string
+  reset_at: string
+}
+
+// N163: 401/429 详情（后端 429 detail 为对象，含 reset_at/requested/limit/used）
+interface QuotaExceededDetail {
+  message?: string
+  limit?: number
+  used?: number
+  requested?: number
+  reset_at?: string
+}
+
+function fmtLocalTime(iso: string): string {
+  // reset_at 为 UTC ISO-8601 Z 时间戳，仅展示转换（设计稿 §1/§4）
+  try {
+    return new Date(iso).toLocaleString('sv-SE', { hour12: false })
+  } catch {
+    return iso
+  }
+}
+
+// N163: 统一请求助手——一律 credentials: 'include'（§6：历史/任务/EPUB 都带 cookie）。
+// 状态变更 POST 附带 X-CSRF-Token（双重 cookie CSRF，auth.verify_csrf_and_origin）。
+function apiFetch(input: string, init: RequestInit = {}): Promise<Response> {
+  const headers = new Headers(init.headers)
+  if (init.method && init.method !== 'GET' && init.method !== 'HEAD') {
+    const csrf = readCookie('csrf_token')
+    if (csrf) headers.set('X-CSRF-Token', csrf)
+  }
+  return fetch(`${API}${input}`, {
+    ...init,
+    headers,
+    credentials: 'include',
+  })
+}
+
+function readCookie(name: string): string | null {
+  const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'))
+  return m ? decodeURIComponent(m[1]) : null
+}
+
+// N163: 401 后刷新登录状态（§6：401 提供登录/注册入口）
+async function fetchAuthState(): Promise<AuthUser | null> {
+  try {
+    const res = await apiFetch('/api/auth/me')
+    if (!res.ok) return null
+    const data = await res.json()
+    return data.authenticated ? data.user : null
+  } catch {
+    return null
+  }
+}
+
+// N163: 配额查询（访客/会员主体由服务端判定）
+async function fetchQuota(): Promise<QuotaStatus | null> {
+  try {
+    const res = await apiFetch('/api/quota')
+    if (!res.ok) return null
+    return await res.json() as QuotaStatus
+  } catch {
+    return null
+  }
+}
+
 export default function App() {
   const [inputText, setInputText] = useState('')
   // D6: 桌面壳里后端先让出端口、引擎在后台加载，前端要能看出「还没好」
@@ -242,10 +323,249 @@ export default function App() {
   const [importErr, setImportErr] = useState('')
   const [importResult, setImportResult] = useState<BookImportResult | null>(null)
   const [importScreen, setImportScreen] = useState(0)
+  // N163: 认证/配额状态
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null)
+  const [authBusy, setAuthBusy] = useState(false)
+  const [authErr, setAuthErr] = useState('')
+  const [authMsg, setAuthMsg] = useState('')          // 通用成功/提示（注册/验证/找回，不暴露邮箱是否存在）
+  const [authTab, setAuthTab] = useState<'login' | 'register' | 'verify' | 'forgot' | 'reset'>('login')
+  const [regEmail, setRegEmail] = useState('')
+  const [regPassword, setRegPassword] = useState('')
+  const [loginEmail, setLoginEmail] = useState('')
+  const [loginPassword, setLoginPassword] = useState('')
+  const [verifyToken, setVerifyToken] = useState('')
+  const [forgotEmail, setForgotEmail] = useState('')
+  const [resetToken, setResetToken] = useState('')
+  const [resetPassword, setResetPassword] = useState('')
+  const [quota, setQuota] = useState<QuotaStatus | null>(null)
 
   function sendToHakubun() {
     setErrMsg('')
     setHakubun(inputText.trim())
+  }
+
+  // N163：登出后清空前端私有历史/job 数据并回到访客视图（§6）。
+  function resetClientViews() {
+    setHistoryItems([])
+    setHistoryOpen(false)
+    setBatch(null)
+    setBatchErr('')
+    setBatchFiles([])
+    setImportJob(null)
+    setImportErr('')
+    setImportResult(null)
+    setImportScreen(0)
+    setResult(null)
+    setOcrNote('')
+    setOcrImgUrl('')
+  }
+
+  // N163：会话初始状态（/api/auth/me + /api/quota；失败不阻塞访客流程）
+  useEffect(() => {
+    let cancelled = false
+    async function boot() {
+      const user = await fetchAuthState()
+      if (cancelled) return
+      setAuthUser(user)
+      const q = await fetchQuota()
+      if (!cancelled) setQuota(q)
+    }
+    void boot()
+    return () => { cancelled = true }
+  }, [])
+
+  // N163：会话期间定期刷新配额（UTC 日界线服务端判定，前端只展示）
+  useEffect(() => {
+    if (!authUser) return
+    const timer = setInterval(() => { void fetchQuota().then(setQuota) }, 60 * 1000)
+    return () => clearInterval(timer)
+  }, [authUser])
+
+  // ---- N163：认证动作（注册/验证/登录/登出/找回/重置） ----
+
+  // 注册：失败不丢输入（§6）；成功提示不暴露邮箱是否已注册（后端通用文案）
+  async function doRegister() {
+    setAuthBusy(true)
+    setAuthErr('')
+    setAuthMsg('')
+    try {
+      const res = await apiFetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: regEmail, password: regPassword }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        // 输入保留：只报错，不清空 regEmail/regPassword
+        setAuthErr(typeof data.detail === 'string' ? data.detail : '注册失败，请稍后再试')
+        return
+      }
+      setAuthMsg(data.message || '如果该邮箱尚未注册，验证邮件已发送到您的邮箱。')
+      setRegPassword('')                       // 密码成功提交后清空，邮箱保留便于核对
+    } catch {
+      setAuthErr('注册请求失败（后端未启动？）')
+    } finally {
+      setAuthBusy(false)
+    }
+  }
+
+  // 验证：验证链接里的 token 提交给 /api/auth/verify；成功即登录（服务端发会话 cookie）
+  async function doVerify() {
+    setAuthBusy(true)
+    setAuthErr('')
+    setAuthMsg('')
+    try {
+      const res = await apiFetch('/api/auth/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: verifyToken }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        setAuthErr(typeof data.detail === 'string' ? data.detail : '验证链接无效或已过期')
+        return                                // token 输入保留，便于重试
+      }
+      setAuthMsg(data.message || '邮箱验证成功！')
+      const user = await fetchAuthState()
+      setAuthUser(user)
+      const q = await fetchQuota()
+      setQuota(q)
+      setVerifyToken('')
+      resetClientViews()                      // 会员视图：清空访客期私有数据
+    } catch {
+      setAuthErr('验证请求失败（后端未启动？）')
+    } finally {
+      setAuthBusy(false)
+    }
+  }
+
+  // 重新发送验证邮件（频率限制由后端按邮箱/IP 执行）；优先用注册表单已填邮箱
+  async function doResend() {
+    const email = regEmail.trim() || forgotEmail.trim()
+    if (!email) {
+      setAuthErr('请先填写注册邮箱。')
+      return
+    }
+    setAuthBusy(true)
+    setAuthErr('')
+    try {
+      const res = await apiFetch('/api/auth/verification/resend', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        setAuthErr(typeof data.detail === 'string' ? data.detail : '重发失败，请稍后再试')
+        return
+      }
+      setAuthMsg(data.message || '如果该账号未激活，验证邮件已发送到您的邮箱。')
+    } catch {
+      setAuthErr('重发请求失败（后端未启动？）')
+    } finally {
+      setAuthBusy(false)
+    }
+  }
+
+  // 登录：未验证账号后端返回 403 提示查邮件；失败不丢输入
+  async function doLogin() {
+    setAuthBusy(true)
+    setAuthErr('')
+    setAuthMsg('')
+    try {
+      const res = await apiFetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: loginEmail, password: loginPassword }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        setAuthErr(typeof data.detail === 'string' ? data.detail : '邮箱或密码不正确')
+        return
+      }
+      setAuthMsg(data.message || '登录成功')
+      const user = await fetchAuthState()
+      setAuthUser(user)
+      const q = await fetchQuota()
+      setQuota(q)
+      resetClientViews()
+    } catch {
+      setAuthErr('登录请求失败（后端未启动？）')
+    } finally {
+      setAuthBusy(false)
+    }
+  }
+
+  // 登出：撤销服务端会话＋清前端私有数据＋回到访客视图
+  async function doLogout() {
+    setAuthBusy(true)
+    setAuthErr('')
+    try {
+      await apiFetch('/api/auth/logout', { method: 'POST' })
+    } catch {
+      // 登出请求失败也回到访客视图（前端私有数据清掉是本地义务）
+    }
+    setAuthUser(null)
+    setAuthMsg('已成功登出。')
+    resetClientViews()
+    const q = await fetchQuota()             // 访客配额（按网络 IP 共享）
+    setQuota(q)
+    setLoginEmail('')
+    setLoginPassword('')
+    setAuthBusy(false)
+  }
+
+  // 找回密码：对存在/不存在邮箱后端返回相同文案，不暴露邮箱是否存在
+  async function doForgot() {
+    setAuthBusy(true)
+    setAuthErr('')
+    setAuthMsg('')
+    try {
+      const res = await apiFetch('/api/auth/password/forgot', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: forgotEmail }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        setAuthErr(typeof data.detail === 'string' ? data.detail : '请求失败，请稍后再试')
+        return
+      }
+      setAuthMsg(data.message || '如果该邮箱存在并已激活，重置密码链接已发送到您的邮箱。')
+    } catch {
+      setAuthErr('找回请求失败（后端未启动？）')
+    } finally {
+      setAuthBusy(false)
+    }
+  }
+
+  // 重置密码：成功后服务端撤销全部会话，需重新登录
+  async function doReset() {
+    setAuthBusy(true)
+    setAuthErr('')
+    setAuthMsg('')
+    try {
+      const res = await apiFetch('/api/auth/password/reset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: resetToken, password: resetPassword }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        setAuthErr(typeof data.detail === 'string' ? data.detail : '重置失败，请稍后再试')
+        return
+      }
+      setAuthMsg(data.message || '密码已成功重置，请使用新密码重新登录。')
+      setAuthUser(null)
+      setResetToken('')
+      setResetPassword('')
+      const q = await fetchQuota()
+      setQuota(q)
+    } catch {
+      setAuthErr('重置请求失败（后端未启动？）')
+    } finally {
+      setAuthBusy(false)
+    }
   }
 
   // D6: 引擎就绪探测。sidecar 模式下后端先响应 /health（engine_loaded=false），
@@ -286,7 +606,7 @@ export default function App() {
     try {
       const fd = new FormData()
       fd.append('file', file)
-      const res = await fetch(`${API}/api/ocr`, { method: 'POST', body: fd })
+      const res = await apiFetch('/api/ocr', { method: 'POST', body: fd })
       const data: OcrResult = await res.json()
       if (data.status === 'ok' && data.hakubun) {
         setHakubun(data.hakubun)
@@ -314,7 +634,7 @@ export default function App() {
     setBusy(true)
     setErrMsg('')
     try {
-      const res = await fetch(`${API}/api/kundoku`, {
+      const res = await apiFetch('/api/kundoku', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -323,11 +643,33 @@ export default function App() {
           prev_request_id: lastRequestId,
         }),
       })
-      const data = await res.json()
+      const data = await res.json().catch(() => ({}))
+      if (res.status === 401) {
+        // N163: 401 刷新登录状态并给登录/注册入口（入口常驻 header）
+        const user = await fetchAuthState()
+        setAuthUser(user)
+        setErrMsg('需要登录后才能使用此功能（访客也可直接使用下方白文訓読）。')
+        return
+      }
       if (!res.ok) {
         setResult(null)
-        setErrMsg(typeof data.detail === 'string' ? data.detail : JSON.stringify(data))
-      } else if (data.text_type === 'kana') {
+        if (res.status === 429 && data.detail && typeof data.detail === 'object') {
+          // N163: 429 展示服务端重置时刻与本次字符数；不自动重试、不清空输入
+          const d = data.detail as QuotaExceededDetail
+          const requested = d.requested ?? '?'
+          const reset = d.reset_at ? fmtLocalTime(d.reset_at) : '今日 UTC 00:00'
+          setErrMsg(
+            `本日额度已用尽：本次 ${requested} 字已用尽 ${d.limit ?? '?'} 字/日上限，` +
+            `额度将于 ${reset}（本地时间）重置。请修改白文后明日再试，或登录会员账号。`,
+          )
+          const q = await fetchQuota()
+          setQuota(q)
+        } else {
+          setErrMsg(typeof data.detail === 'string' ? data.detail : JSON.stringify(data))
+        }
+        return
+      }
+      if (data.text_type === 'kana') {
         setResult(null)
         setErrMsg(data.note || '假名文学文本不适用漢文訓読。')
       } else {
@@ -355,7 +697,7 @@ export default function App() {
     try {
       const fd = new FormData()
       for (const f of batchFiles) fd.append('files', f)
-      const res = await fetch(`${API}/api/ocr/batch/async`, { method: 'POST', body: fd })
+      const res = await apiFetch('/api/ocr/batch/async', { method: 'POST', body: fd })
       const data = await res.json()
       if (!res.ok) {
         setBatchErr(typeof data.detail === 'string' ? data.detail : '提交失败')
@@ -372,7 +714,7 @@ export default function App() {
     // 首次加载模型要几十秒，轮询上限放到 15 分钟（20 张图实测约 8 分钟）
     while (Date.now() - started < 15 * 60 * 1000) {
       try {
-        const r = await fetch(`${API}/api/ocr/batch/${jobId}`)
+        const r = await apiFetch(`/api/ocr/batch/${jobId}`)
         if (!r.ok) {
           const e = await r.json().catch(() => ({}))
           setBatchErr(typeof e.detail === 'string' ? e.detail : `进度查询失败 ${r.status}`)
@@ -425,7 +767,7 @@ export default function App() {
       return
     }
     try {
-      const res = await fetch(`${API}/api/books/import`, {
+      const res = await apiFetch('/api/books/import', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ pid, limit, start }),
@@ -450,7 +792,7 @@ export default function App() {
     // 整本页数多（OCR+訓読逐页），轮询上限放到 30 分钟
     while (Date.now() - started < 30 * 60 * 1000) {
       try {
-        const r = await fetch(`${API}/api/books/import/${jobId}`)
+        const r = await apiFetch(`/api/books/import/${jobId}`)
         if (!r.ok) {
           const e = await r.json().catch(() => ({}))
           setImportErr(typeof e.detail === 'string' ? e.detail : `进度查询失败 ${r.status}`)
@@ -480,7 +822,7 @@ export default function App() {
 
   async function loadBookImportResult(jobId: string) {
     try {
-      const r = await fetch(`${API}/api/books/import/${jobId}/result`)
+      const r = await apiFetch(`/api/books/import/${jobId}/result`)
       if (!r.ok) {
         const e = await r.json().catch(() => ({}))
         setImportErr(typeof e.detail === 'string' ? e.detail : `结果获取失败 ${r.status}`)
@@ -498,7 +840,7 @@ export default function App() {
     const jobId = importJob?.job_id
     if (!jobId) return
     try {
-      await fetch(`${API}/api/books/import/${jobId}/cancel`, { method: 'POST' })
+      await apiFetch(`/api/books/import/${jobId}/cancel`, { method: 'POST' })
     } catch {
       setImportErr('取消失败（后端断开？）')
     }
@@ -513,7 +855,7 @@ export default function App() {
       kaeriten_text: p.kaeriten_text,
     }))
     try {
-      const res = await fetch(`${API}/api/export/epub`, {
+      const res = await apiFetch('/api/export/epub', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ title: importResult.title || '漢文 書き下し', chapters }),
@@ -591,7 +933,7 @@ export default function App() {
     const rid = result?.request_id
     if (!rid) return
     try {
-      const res = await fetch(`${API}/api/export/epub?ids=${rid}`)
+      const res = await apiFetch(`/api/export/epub?ids=${rid}`)
       if (!res.ok) {
         setErrMsg('EPUB 出力に失敗しました (HTTP ' + res.status + ')。')
         return
@@ -607,7 +949,7 @@ export default function App() {
     const text = hakubun.trim()
     if (!text) return
     try {
-      const res = await fetch(`${API}/api/export/epub`, {
+      const res = await apiFetch('/api/export/epub', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ title: '漢文 白文', chapters: [{ hakubun: text }] }),
@@ -631,7 +973,7 @@ export default function App() {
 
   async function loadHistory() {
     try {
-      const res = await fetch(`${API}/api/history?limit=20`)
+      const res = await apiFetch('/api/history?limit=20')
       const data = await res.json()
       setHistoryItems(data.items || [])
       setHistoryOpen(true)
@@ -663,7 +1005,176 @@ export default function App() {
         <p className="sub">Night 7：OCR 行別対照 + 纠错 + 历史翻回 / 訓読 UD-Kundoku / LLM 占位</p>
         {engine === 'loading' && <p className="warn">引擎加载中…（首次启动约 10–30 秒，加载完即可訓読）</p>}
         {engine === 'failed' && <p className="error">引擎未就绪：{engineErr || '后端无响应'}</p>}
+        {/* N163: 账号区——访客显示访客配额提示；会员显示邮箱＋登出 */}
+        {authUser ? (
+          <div className="authbar">
+            <span className="auth-user">
+              已登录：{authUser.email}
+              {authUser.status === 'unverified' && <em className="warn">（邮箱尚未验证，额度暂按访客计）</em>}
+            </span>
+            <button className="ghost small" onClick={doLogout} disabled={authBusy}>登出</button>
+          </div>
+        ) : (
+          <div className="authbar">
+            <span className="quota-chip guest">
+              访客：{quota ? `${quota.remaining.toLocaleString()}/${quota.limit.toLocaleString()}/日` : '5,000/日（按网络 IP 共享）'}
+              {quota === null && <em>（配额查询失败）</em>}
+            </span>
+            <button className="ghost small" onClick={() => setAuthTab('login')}>登录 / 注册</button>
+          </div>
+        )}
       </header>
+
+      {/* N163: 认证/配额卡片——注册/登录/验证/找回（未登录时显示）；配额状态常驻 */}
+      {!authUser && (
+        <section className="card auth-card">
+          <h2>账号</h2>
+          <div className="auth-tabs">
+            <button className={authTab === 'login' ? 'active' : 'ghost small'} onClick={() => setAuthTab('login')}>登录</button>
+            <button className={authTab === 'register' ? 'active' : 'ghost small'} onClick={() => setAuthTab('register')}>注册</button>
+            <button className={authTab === 'verify' ? 'active' : 'ghost small'} onClick={() => setAuthTab('verify')}>邮箱验证</button>
+            <button className={authTab === 'forgot' ? 'active' : 'ghost small'} onClick={() => setAuthTab('forgot')}>找回密码</button>
+            <button className={authTab === 'reset' ? 'active' : 'ghost small'} onClick={() => setAuthTab('reset')}>重置密码</button>
+          </div>
+
+          {authTab === 'register' && (
+            <div className="auth-form">
+              <p className="muted small">注册后须完成邮箱验证才能成为正式会员；未验证账号按访客额度使用。</p>
+              <input
+                type="email"
+                value={regEmail}
+                onChange={(e) => setRegEmail(e.target.value)}
+                placeholder="邮箱"
+                autoComplete="email"
+              />
+              <input
+                type="password"
+                value={regPassword}
+                onChange={(e) => setRegPassword(e.target.value)}
+                placeholder="密码（12–128 个字符）"
+                autoComplete="new-password"
+              />
+              <div className="row">
+                <button onClick={doRegister} disabled={authBusy || !regEmail.trim() || regPassword.length < 12}>
+                  {authBusy ? '提交中…' : '注册'}
+                </button>
+                <button className="ghost" onClick={doResend} disabled={authBusy}>重发验证邮件</button>
+              </div>
+            </div>
+          )}
+
+          {authTab === 'login' && (
+            <div className="auth-form">
+              <input
+                type="email"
+                value={loginEmail}
+                onChange={(e) => setLoginEmail(e.target.value)}
+                placeholder="邮箱"
+                autoComplete="email"
+              />
+              <input
+                type="password"
+                value={loginPassword}
+                onChange={(e) => setLoginPassword(e.target.value)}
+                placeholder="密码"
+                autoComplete="current-password"
+              />
+              <div className="row">
+                <button onClick={doLogin} disabled={authBusy || !loginEmail.trim() || !loginPassword}>
+                  {authBusy ? '登录中…' : '登录'}
+                </button>
+                <button className="ghost" onClick={() => setAuthTab('forgot')} disabled={authBusy}>忘记密码？</button>
+              </div>
+            </div>
+          )}
+
+          {authTab === 'verify' && (
+            <div className="auth-form">
+              <p className="muted small">打开验证邮件中的链接（或复制其中的 token 粘贴到下方）。验证成功即自动登录。</p>
+              <input
+                type="text"
+                value={verifyToken}
+                onChange={(e) => setVerifyToken(e.target.value)}
+                placeholder="验证令牌（验证链接中 token= 后面的部分）"
+              />
+              <div className="row">
+                <button onClick={doVerify} disabled={authBusy || !verifyToken.trim()}>
+                  {authBusy ? '验证中…' : '提交验证'}
+                </button>
+                <button className="ghost" onClick={doResend} disabled={authBusy}>重发验证邮件</button>
+              </div>
+            </div>
+          )}
+
+          {authTab === 'forgot' && (
+            <div className="auth-form">
+              <p className="muted small">输入注册邮箱；若邮箱存在且已激活，将收到一次性重置链接（30 分钟有效）。</p>
+              <input
+                type="email"
+                value={forgotEmail}
+                onChange={(e) => setForgotEmail(e.target.value)}
+                placeholder="邮箱"
+                autoComplete="email"
+              />
+              <div className="row">
+                <button onClick={doForgot} disabled={authBusy || !forgotEmail.trim()}>
+                  {authBusy ? '发送中…' : '发送重置链接'}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {authTab === 'reset' && (
+            <div className="auth-form">
+              <p className="muted small">输入重置邮件中的令牌与新密码（12–128 个字符）。重置成功后所有设备需重新登录。</p>
+              <input
+                type="text"
+                value={resetToken}
+                onChange={(e) => setResetToken(e.target.value)}
+                placeholder="重置令牌"
+              />
+              <input
+                type="password"
+                value={resetPassword}
+                onChange={(e) => setResetPassword(e.target.value)}
+                placeholder="新密码（12–128 个字符）"
+                autoComplete="new-password"
+              />
+              <div className="row">
+                <button onClick={doReset} disabled={authBusy || !resetToken.trim() || resetPassword.length < 12}>
+                  {authBusy ? '重置中…' : '重置密码'}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {authErr && <p className="error">{authErr}</p>}
+          {authMsg && <p className="auth-msg">{authMsg}</p>}
+        </section>
+      )}
+
+      {/* N163: 配额状态组件——访客/会员上限明示（§4 前端提示） */}
+      <section className="card quota-card">
+        <h2>本日额度</h2>
+        {quota ? (
+          <div className="quota-line">
+            <span>
+              {quota.subject_type === 'user'
+                ? `会员：${quota.limit.toLocaleString()}/日`
+                : `访客：${quota.limit.toLocaleString()}/日（按网络 IP 共享）`}
+              {' '}· 已用 {quota.committed.toLocaleString()} 字{quota.reserved > 0 ? `（处理中预占 ${quota.reserved.toLocaleString()} 字）` : ''}
+            </span>
+            <span className="quota-remaining">
+              剩余 {quota.remaining.toLocaleString()} 字 · UTC 周期 {quota.period_start.slice(0, 10)} · 重置于 {fmtLocalTime(quota.reset_at)}
+            </span>
+          </div>
+        ) : (
+          <p className="muted small">
+            {authUser ? '会员：70,000/日' : '访客：5,000/日（按网络 IP 共享）'}
+            （配额查询失败，稍后自动重试）
+          </p>
+        )}
+      </section>
 
       <div className="left-pane">
         <section className="card">
@@ -718,7 +1229,7 @@ export default function App() {
                     : `批量識別（${batchFiles.length} 张）`}
                 </button>
                 {batch && batch.status === 'running' && (
-                  <button className="ghost" onClick={() => void fetch(`${API}/api/ocr/batch/${batch.job_id}/cancel`, { method: 'POST' })}>
+                  <button className="ghost" onClick={() => void apiFetch(`/api/ocr/batch/${batch.job_id}/cancel`, { method: 'POST' })}>
                     取消
                   </button>
                 )}

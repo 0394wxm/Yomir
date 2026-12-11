@@ -1,0 +1,33 @@
+[1] title: 漢文 → 書き下し文
+[2] 访客配额: 本日额度 | 访客：5,000/日（按网络 IP 共享） · 已用 0 字 | 剩余 5,000 字 · UTC 周期 2026-12-10 · 重置于 2026-12-11 08:00:00
+[3] 注册反馈: 如果该邮箱尚未注册，验证邮件已发送到您的邮箱，请检查收件箱。
+    注册后邮箱输入保留: n163walk3@example.test
+    注册后密码输入已清空: True
+[4] SMTP sink 邮件首行: 欢迎注册汉文训读！请点击以下链接完成邮箱验证：
+[5] 验证后 header: 已登录：n163walk3@example.test | 登出
+    验证后配额: 本日额度 | 会员：70,000/日 · 已用 0 字 | 剩余 70,000 字 · UTC 周期 2026-12-10 · 重置于 2026-12-11 08:00:00
+[6] 登出后 header: 访客：5,000/5,000/日 | 登录 / 注册
+    登出后配额: 本日额度 | 访客：5,000/日（按网络 IP 共享） · 已用 0 字 | 剩余 5,000 字 · UTC 周期 2026-12-10 · 重置于 2026-12-11 08:00:00
+[7] 429 提示: 本日额度已用尽：本次 5110 字已用尽 5000 字/日上限，额度将于 2026-12-11 08:00:00（本地时间）重置。请修改白文后明日再试，或登录会员账号。
+    白文输入保留长度: 5110
+[8] 登录失败提示: 邮箱或密码不正确
+    邮箱输入保留: n163walk3@example.test
+[9] 登录成功 header: 已登录：n163walk3@example.test | 登出
+    会员配额: 本日额度 | 会员：70,000/日 · 已用 0 字 | 剩余 70,000 字 · UTC 周期 2026-12-10 · 重置于 2026-12-11 08:00:00
+[10] document.cookie: csrf_token=sfmFqkJEGxzQv3sPq5_BWQ
+----- 网络记录 -----
+    GET /api/auth/me -> 200
+    GET /api/auth/me -> 200
+    GET /api/quota -> 200
+    POST /api/auth/register -> 200
+    POST /api/auth/verify -> 200
+    GET /api/auth/me -> 200
+    GET /api/quota -> 200
+    POST /api/auth/logout -> 200
+    GET /api/quota -> 200
+    POST /api/kundoku -> 429
+    GET /api/quota -> 200
+    POST /api/auth/login -> 401
+    POST /api/auth/login -> 200
+    GET /api/auth/me -> 200
+    GET /api/quota -> 200
