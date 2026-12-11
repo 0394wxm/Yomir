@@ -405,3 +405,88 @@ button.ghost.small {
   padding: 1px 0;
   color: #555;
 }
+
+/* N163: 认证/配额 UI（增量） */
+.authbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+.auth-user {
+  color: #5c4a2a;
+  font-weight: 600;
+}
+
+.auth-user em {
+  font-weight: 400;
+  font-size: 0.82rem;
+}
+
+.quota-chip {
+  font-size: 0.85rem;
+  color: #5c4a2a;
+}
+
+.quota-chip em {
+  color: #a05b00;
+  font-style: normal;
+  font-size: 0.8rem;
+}
+
+.auth-card .auth-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.auth-card .auth-tabs .active {
+  background: #8a6d3b;
+  color: #fff;
+  border-color: #8a6d3b;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 420px;
+}
+
+.auth-form input {
+  padding: 8px;
+  font-size: 0.95rem;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.auth-msg {
+  color: #2e6b34;
+  font-size: 0.88rem;
+}
+
+.quota-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.quota-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: #5c4a2a;
+}
+
+.quota-remaining {
+  color: #777;
+  font-size: 0.82rem;
+}

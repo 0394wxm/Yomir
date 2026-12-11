@@ -114,6 +114,24 @@ RATE_LIMITER = RateLimiter()
 # CSRF / Origin 校验
 # ---------------------------------------------------------------------------
 
+def _origin_allowlisted(origin_or_referer: str) -> bool:
+    """N163: 判断 Origin/Referer 是否落在 KANBUN_ALLOWED_ORIGINS 白名单内。
+
+    分域部署时前端 Origin 与后端 Host 天然不同，必须按白名单放行，
+    否则所有状态变更请求会被 Origin 校验一律 403。
+    """
+    raw = os.environ.get("KANBUN_ALLOWED_ORIGINS", "").strip()
+    if not raw or not origin_or_referer:
+        return False
+    allowed = {o.strip().rstrip("/") for o in raw.split(",") if o.strip()}
+    # 归一化到 scheme://host[:port]，去掉路径部分
+    parts = origin_or_referer.split("://")
+    if len(parts) != 2:
+        return False
+    origin_base = "%s://%s" % (parts[0], parts[1].split("/")[0])
+    return origin_base in allowed
+
+
 def verify_csrf_and_origin(request: Request):
     """状态变更请求校验 CSRF Token 与 Origin/Referer Header。"""
     if request.method in ("GET", "HEAD", "OPTIONS"):
@@ -128,12 +146,22 @@ def verify_csrf_and_origin(request: Request):
     if origin:
         # origin 格式: http://localhost:8000
         origin_host = origin.split("://")[-1]
-        if host and origin_host != host and not host.startswith(origin_host):
+        # 代理场景：Origin 和 Host 端口不同但都是本地（127.0.0.1 或 localhost），允许
+        origin_is_local = origin_host.startswith("127.0.0.1:") or origin_host.startswith("localhost:")
+        host_is_local = host.startswith("127.0.0.1:") or host.startswith("localhost:")
+        if (host and origin_host != host and not host.startswith(origin_host)
+                and not (origin_is_local and host_is_local)
+                and not _origin_allowlisted(origin)):
             logger.warning("CSRF check failed: Origin %r mismatch Host %r", origin, host)
             raise HTTPException(status_code=403, detail="跨站请求拒绝 (Origin mismatch)")
     elif referer:
         referer_host = referer.split("://")[-1].split("/")[0]
-        if host and referer_host != host and not host.startswith(referer_host):
+        # 代理场景：Referer 和 Host 端口不同但都是本地，允许
+        referer_is_local = referer_host.startswith("127.0.0.1:") or referer_host.startswith("localhost:")
+        host_is_local = host.startswith("127.0.0.1:") or host.startswith("localhost:")
+        if (host and referer_host != host and not host.startswith(referer_host)
+                and not (referer_is_local and host_is_local)
+                and not _origin_allowlisted(referer)):
             logger.warning("CSRF check failed: Referer %r mismatch Host %r", referer, host)
             raise HTTPException(status_code=403, detail="跨站请求拒绝 (Referer mismatch)")
 

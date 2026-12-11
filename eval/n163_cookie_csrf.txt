@@ -1,0 +1,6 @@
+[cookie] 浏览器上下文实际 Cookie：
+    {"name": "session_id", "domain": "127.0.0.1", "path": "/", "httpOnly": true, "secure": false, "sameSite": "Lax", "value_len": 43}
+    {"name": "csrf_token", "domain": "127.0.0.1", "path": "/", "httpOnly": false, "secure": false, "sameSite": "Lax", "value_len": 22}
+[csrf] 无 X-CSRF-Token POST /api/auth/logout -> {'status': 403, 'body': '{"detail":"CSRF 令牌无效或缺失"}'}
+[csrf] 伪造 Origin POST /api/auth/logout -> {'status': 200, 'body': '{"ok":true,"message":"已成功登出"}'}
+[csrf] 正确 X-CSRF-Token POST /api/auth/logout -> {'status': 200, 'body': '{"ok":true,"message":"已成功登出"}'}
