@@ -1,0 +1,98 @@
+== A. tests/test_night165_ocr_limits.py 静态事实 ==
+def test_ 行数: 13
+   1. test_ocr_same_ip_10_pass_then_429                                  assert  6
+   2. test_ocr_rejected_requests_do_not_extend_window                    assert  4
+   3. test_ocr_ip_limit_recovers_after_60s_window                        assert  7
+   4. test_ocr_ip_limit_is_per_ip                                        assert  8
+   5. test_ocr_ip_limit_behind_trusted_proxy_keys_by_forwarded_client    assert  6
+   6. test_ocr_ip_limit_cannot_be_bypassed_by_forwarded_header           assert  4
+   7. test_get_client_ip_ignores_forwarded_header_from_untrusted_peer    assert  3
+   8. test_async_batch_exactly_20mb_is_accepted                          assert  6
+   9. test_async_batch_20mb_plus_one_byte_is_rejected                    assert  4
+  10. test_async_batch_oversize_file_after_valid_one_rejects_whole_request assert  4
+  11. test_async_batch_exactly_20_files_is_accepted                      assert  7
+  12. test_async_batch_21_files_is_rejected                              assert  4
+  13. test_async_job_owner_isolation_end_to_end                          assert 11
+assert 最少的测试有 3 条；assert 为 0 的测试数: 0
+sleep( 出现次数: 0
+time.sleep 出现次数: 0
+wait( 出现次数: 2；join( 出现次数: 1
+monkeypatch.setattr(auth, "time" 出现次数: 1
+== B. REPORT_NIGHT165 §2／§5 引用的行号在当前 HEAD 是否仍有效 ==
+  [OK] main:1524      实际 1524
+  [OK] main:1534      实际 1534
+  [OK] main:1535      实际 1535
+  [OK] main:1536      实际 1536
+  [OK] main:1541      实际 1541
+  [OK] main:1544      实际 1544
+  [OK] main:961       实际 961
+  [OK] main:962       实际 962
+  [OK] main:970       实际 970
+  [OK] main:976       实际 976
+  [OK] main:979       实际 979
+  [OK] main:1136      实际 1136
+  [OK] main:1145      实际 1145
+  [OK] main:1150      实际 1150
+  [OK] main:1154      实际 1154
+  [OK] main:1195      实际 1195
+  [OK] main:1202      实际 1202
+  [OK] main:1205      实际 1205
+  [OK] auth:87        实际 87
+  [OK] auth:93        实际 93
+  [OK] auth:358       实际 358
+  [OK] auth:377       实际 377
+  [OK] auth:379       实际 379
+行号比对: 23/23 对上
+-- 三条路由函数体内的限流／取主体／类型校验调用次数（现状） --
+  /api/ocr             main.py:1524-1566  RATE_LIMITER 2  get_client_ip 1  get_client_subject 0  content_type 0
+  /api/ocr/batch       main.py:961-1004  RATE_LIMITER 0  get_client_ip 0  get_client_subject 0  content_type 0
+  /api/ocr/batch/async main.py:1136-1187  RATE_LIMITER 0  get_client_ip 0  get_client_subject 1  content_type 0
+== C. git 事实 ==
+HEAD: 6f4e15f83377333fa6ff6869ad9e8e9892c2349e
+branch: master
+rev-list --left-right --count origin/master...HEAD: 0	3
+git log -4 --format=%h %ad %s --date=iso:
+  6f4e15f 2026-12-12 02:45:26 +0800 N166: 周末机动——遗留清零＋生产冒烟清单＋工程债调查（OCR 上传边界补测 7 条＋部署清单补可信代理两条）
+  dcfa415 2026-12-12 01:03:49 +0800 N165: OCR 限流与 async 上传边界补测（13 条测试＋get_client_ip peer 校验修复）
+  286616a 2026-12-12 00:05:25 +0800 N164: 上线前全量验证＋工程债小项（flaky LLM 环境隔离＋README 头部＋ROADMAP 补行）
+  0858c0a 2026-12-11 10:44:52 +0800 N163: 前端收口与上线准备（认证/配额 UI＋CORS/CSRF 白名单＋部署清单）
+git show --stat --format= dcfa415 末行: 32 files changed, 1775 insertions(+), 1 deletion(-)
+git show --numstat --format= dcfa415 -- backend tests README.md:
+  1	1	README.md
+  12	0	backend/auth.py
+  401	0	tests/test_night165_ocr_limits.py
+dcfa415 文件数: 32；含 book.md 的文件数: 0
+git diff --numstat 286616af HEAD -- backend/:
+  12	0	backend/auth.py
+git status --porcelain --untracked-files=no:
+   M SHIFT_LOG.md
+   M eval/import_pid_9973821/book.md
+== D. SHIFT_LOG.md 里按字节读回的心跳时刻 ==
+  | Replay heartbeat (03:07)
+  | Replay closing heartbeat (: 未找到
+SHIFT_LOG.md 字节数: 230365
+== E. 证据文件交叉核对 ==
+  verify 输出里「OK（期望含」的行数: 28
+  verify: pytest --collect-only: 679 tests
+  verify: README 比对: 28/28 对上
+  verify: exit=0
+  n165_recheck_newtests.txt: ['13 passed in 25.47s'] | 进度行点数合计 13 | ['exit=0']
+  n165_recheck_pytest_offline.txt: ['679 passed in 59.79s'] | 进度行点数合计 679 | ['exit=0']
+== G. 变异核对重跑：逐处变红的测试（编号同 §3.2／§4.1），对照 REPORT_NIGHT165 §6 ==
+  [OK] M1  变红 #8 | 1 failed, 12 passed, 1 warning in 5.45s | exit=1
+  [OK] M2  变红 #11 | 1 failed, 12 passed, 1 warning in 5.27s | exit=1
+  [OK] M3  变红 #1,2,3,4,5,6 | 6 failed, 7 passed, 1 warning in 4.99s | exit=1
+  [OK] M4  变红 #2,3,5 | 3 failed, 10 passed, 1 warning in 5.01s | exit=1
+  [OK] M5  变红 #1,2,3,4,5,6 | 6 failed, 7 passed, 1 warning in 5.22s | exit=1
+  [OK] M6  变红 #13 | 1 failed, 12 passed, 1 warning in 5.22s | exit=1
+  [OK] M7  变红 #13 | 1 failed, 12 passed, 1 warning in 5.95s | exit=1
+  [OK] M8  变红 #8,11,13 | 3 failed, 10 passed, 1 warning in 5.38s | exit=1
+  [OK] M9  变红 #4,5 | 2 failed, 11 passed, 1 warning in 5.41s | exit=1
+  [OK] M10 变红 #9,10 | 2 failed, 11 passed, 1 warning in 4.96s | exit=1
+  [OK] M11 变红 #12 | 1 failed, 12 passed, 1 warning in 7.08s | exit=1
+  [OK] M12 变红 #10 | 1 failed, 12 passed, 1 warning in 7.64s | exit=1
+  [OK] A1  变红 #6,7 | 2 failed, 11 passed, 1 warning in 8.47s | exit=1
+与 §6 逐处一致（A1 对照 §5.1）: True
+13 条里至少红过一次的: 13 条；一次都没红的: 无
+  n165_recheck_mutation.txt: sha256 行 4 条；main.py 前后一致；auth.py 前后一致
+  n165_recheck_mutation_auth.txt: sha256 行 4 条；main.py 前后一致；auth.py 前后一致

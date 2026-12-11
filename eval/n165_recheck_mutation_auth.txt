@@ -1,0 +1,22 @@
+HEAD 6f4e15f83377333fa6ff6869ad9e8e9892c2349e
+start 2026-12-12 03:18:12
+--- sha256 before ---
+168ff073661b1197c3fd8350496182e031a932229c5e78e248470e17928ac4fc *backend/main.py
+402ad1ff0b439a823462b18cb6cda996289cc7db9ba98bd0ad016e14f4829dc8 *backend/auth.py
+=== A1 start 03:18:13 ===
+.....FF......                                                            [100%]
+============================== warnings summary ===============================
+..\Python312\Lib\site-packages\_pytest\config\__init__.py:1507
+  D:\Python312\Lib\site-packages\_pytest\config\__init__.py:1507: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_cannot_be_bypassed_by_forwarded_header
+FAILED tests/test_night165_ocr_limits.py::test_get_client_ip_ignores_forwarded_header_from_untrusted_peer
+2 failed, 11 passed, 1 warning in 8.47s
+exit=1
+--- sha256 after ---
+168ff073661b1197c3fd8350496182e031a932229c5e78e248470e17928ac4fc *backend/main.py
+402ad1ff0b439a823462b18cb6cda996289cc7db9ba98bd0ad016e14f4829dc8 *backend/auth.py
+end 2026-12-12 03:18:34

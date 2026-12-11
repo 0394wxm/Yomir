@@ -298,3 +298,100 @@ N162 的 `test_ocr_batch_limitations` 测的是：同步路由 21 张 → 400、
 | `n165_payload_sizes.txt` | 67 | `069557613797fb3b` |
 | `n165_head.txt` | 576 | `bad182b96b760449` |
 | `n165_status_tracked.txt` | 35 | `e15128b9e8d3097e` |
+
+## 13. 复核补记（任务书重复下达；2026-12-12 03:07 起，另一会话追加）
+
+本节由**另一个会话**追加，只追加、不改上面 §0–§12 的原文。开工心跳 03:07 落盘；收工心跳的时刻以 `SHIFT_LOG.md` 末行为准。
+
+**起因**：同一份 N165 任务书在 N165（`dcfa415`，01:03:49 提交）和 N166（`6f4e15f`，02:45:26 提交）都已完成之后被再次下达。任务书的起点锚是「N164 提交后的 master」，实测不符，所以**没有重做**：重做会覆盖本报告和 `tests/test_night165_ocr_limits.py`，并在 master 上多出一个重复提交。按任务书「锚不对 → 先记 SHIFT_LOG、只做不冲突的步骤」处理：不改代码、不改测试、不改 README，只在当前 HEAD 上复核。
+
+### 13.1 起点锚核对（实测）
+
+| 项 | 实测 |
+| --- | --- |
+| HEAD | `6f4e15f83377333fa6ff6869ad9e8e9892c2349e` N166。任务书要求的是 N164 的 `286616af` → **不符** |
+| ahead | `git rev-list --left-right --count origin/master...HEAD` ＝ `0 3`（N164 `286616af`＋N165 `dcfa415`＋N166 `6f4e15f`，未推） |
+| 已跟踪改动 | 开工时仅 ` M eval/import_pid_9973821/book.md`（未触碰、不进提交）。本会话随后改动了 `SHIFT_LOG.md`（心跳）和本文件 |
+| N165 交付物 | 已在库：`dcfa415` 共 32 文件 +1775 −1，提交文件里没有 `book.md`；其中 `backend/auth.py` 12 增 0 删、`tests/test_night165_ocr_limits.py` 401 增、`README.md` 1 增 1 删 |
+
+证据：`eval/n165_recheck_audit.txt` 的 C 段（本节说的 A–G 段均指这个文件）。
+
+### 13.2 对照任务书逐条核对 N165 交付物
+
+| 任务书条目 | N165 交付 | 本会话核对 |
+| --- | --- | --- |
+| 读代码定位，报告写清文件:行号、阈值、拒绝方式 | §2.1、§5.3 | 对 §2／§5 引用的位置核对了 **23 个锚点行，在当前 HEAD 全部对上**（B 段）。N164 之后 `backend/` 只有 `auth.py` +12，`main.py` 没动（C 段） |
+| 某项没实现就停下、不现场发明 | §3.3、§4.3 | 两项**至今仍未实现**（B 段）：`/api/ocr/batch`、`/api/ocr/batch/async` 函数体内 `RATE_LIMITER` 与 `get_client_ip` 各出现 0 次；三条路由函数体内 `content_type` 各出现 0 次 |
+| IP 限流测试：同 IP 超阈值被拒（状态码＋错误体）／不同 IP 互不影响／窗口过后恢复；不许真等、不许 sleep | 测试 #1–#6 | #1–#6 的 `assert` 分别 6／4／7／8／6／4 条；全文件 `sleep(` 出现 0 次；假时钟 1 处（A 段） |
+| async 边界：恰好 20MB 通过／多 1 字节拒绝／恰好 20 张通过／21 张拒绝 | 测试 #8–#12 | `assert` 分别 6／4／4／7／4 条（A 段） |
+| 非图片文件拒绝 | 未实现 → 未写测试 | 仍未实现，继续待拍板（§11-2） |
+| async job owner 隔离（非 owner 查 job 得 404） | 测试 #13 | `assert` 11 条，含 404 与错误体（A 段） |
+| bug：最小修复＋回归测试＋报告写清现象／根因／改动 | §5；`auth.py` +12 −0；测试 #6、#7 | `git show --numstat dcfa415` 实测 `12 0 backend/auth.py`（C 段）；把修复那一行在内存里退回去后 #6、#7 变红（G 段的 A1） |
+| 没有凑数测试 | §6 变异核对 | 见 13.3 的后两行 |
+| 交付：pytest＋verify／报告／SHIFT_LOG／一次提交不推／book.md 不进／README 只改一处 | §7–§9 | 当前 HEAD 复测见 13.3；`dcfa415` 不含 `book.md`、README `1 1`（C 段） |
+
+- 13 条测试逐条都有 `assert`，最少 3 条（#7），没有 0 条的（A 段）。
+- 文件里的 `wait(` 2 处、`join(` 1 处是 `Event.wait`／`Thread.join` 的超时上限，用来等后台作业，不是 sleep。
+
+**结论：N165 交付物相对任务书没有缺口，本会话没有需要补做的测试。**
+
+### 13.3 当前 HEAD 实测
+
+环境一律 `env -u KANBUN_LLM_API_KEY -u KANBUN_LLM_BASE_URL -u KANBUN_LLM_MODEL`；HEAD 均为 `6f4e15f`。
+
+| 项 | 命令 | 起止 | 结果 | 证据（`eval/`） |
+| --- | --- | --- | --- | --- |
+| N165 测试文件单跑 | `python -m pytest tests/test_night165_ocr_limits.py -q` | 03:08:05 → 03:08:37 | **`13 passed in 25.47s`**，退出码 0 | `n165_recheck_newtests.txt` |
+| 离线全量 pytest | `python -m pytest tests -q` | 03:08:40 → 03:09:44 | **`679 passed in 59.79s`**，退出码 0 | `n165_recheck_pytest_offline.txt` |
+| verify | `python tools/verify_readme_facts.py` | 03:09:44 → 03:09:53 | `pytest --collect-only: 679 tests`；**`README 比对: 28/28 对上`**，退出码 0 | `n165_recheck_verify_readme.txt` |
+| 变异核对重跑（原 12 处，打在 `main.py`） | `python -X utf8 eval/n165_mutation.py M1` … `M12` | 03:14:37 → 03:16:43 | 12 处退出码全是 1；每处变红的测试与 §6 的表**逐处一致** | `n165_recheck_mutation.txt` |
+| 变异核对补 1 处（`A1`，打在 `auth.py`） | `python -X utf8 eval/n165_recheck_mutation_auth.py` | 03:18:12 → 03:18:34 | **`2 failed, 11 passed`**，退出码 1；变红的是 #6、#7，与 §5.1「修复前 2 failed」一致 | `n165_recheck_mutation_auth.txt` |
+
+- 前三项在本会话里顺序跑，期间没有别的重活。
+- 679 ＝ N165 收工时的 672 ＋ N166 新增的 7 条。本会话没有新增测试，README 数字表（第 18 行现为 679）不需要改。
+- verify 输出里「OK（期望含」的行共 28 行（E 段）。
+- 变异核对合计 13 处，**13 条新测试每一条都至少红过一次**（G 段）。13 处都是内存变异、不落盘：`backend/main.py`、`backend/auth.py` 的 SHA-256 在两次重跑的前后都相同（G 段）。
+- `A1` 是本会话补的：原 12 处全打在 `main.py` 上，碰不到函数级测 `auth.get_client_ip` 的 #7。`A1` 把 `auth.py:379` 的 `if peer_is_trusted:` 在内存里改回修复前的 `if trusted:`。
+- 这些数只说明 N165 的 13 条测试在 N166 之后仍然通过、仍然不是凑数的；**不是对 N166 的复核**。
+
+### 13.4 N165 未决项的现状（只写本会话核实过的）
+
+- **§11-3**（部署清单补两句）：N166 已补进 `docs/auth_deploy_checklist.md` §3（`git show --numstat 6f4e15f` 为 15 增 1 删）。本会话读了该提交的 diff；清单里的 nginx 写法仍**未在真实反代上实测**。
+- **§10-3、§10-4**（同步路由边界、`/api/ocr` 恰好 20MB）：N166 的 `tests/test_night166_ocr_boundaries.py` 7 条已覆盖（读过该文件；这 7 条包含在本次 679 passed 里）。
+- **§11-1、§11-2**（批量两条路由加 IP 限流、非图片文件上传期拒绝）：**仍未实现、未写测试，仍待拍板**。
+- 其余各项本会话没有逐一复核。N166 的收工心跳写的是「待拍板 21 项见 REPORT_NIGHT166 §7（沿用 13＋新发现 8）」，本会话没有打开那一节核对。
+
+### 13.5 本会话的改动
+
+只追加，没有删改：
+
+| 文件 | 变化 |
+| --- | --- |
+| `SHIFT_LOG.md` | +4（重放开工心跳、收工心跳两条，每行前留一个空行；`git diff --numstat` 实测 4 增 0 删） |
+| `REPORT_NIGHT165.md` | 新增本节 |
+| `eval/n165_recheck_newtests.txt`、`n165_recheck_pytest_offline.txt`、`n165_recheck_verify_readme.txt` | 新增（13.3 前三项的证据） |
+| `eval/n165_recheck_mutation.txt`、`n165_recheck_mutation_auth.py`、`n165_recheck_mutation_auth.txt` | 新增（13.3 后两项的输出与补的驱动） |
+| `eval/n165_recheck_audit.py`、`n165_recheck_audit.txt`、`n165_recheck_hashes.txt` | 新增（只读核对脚本、输出、证据哈希） |
+| `eval/n165_recheck_hb_open.txt`、`n165_recheck_hb_close.txt` | 新增（两条心跳的文本源；`@@TIME@@` 由 `eval/n166_hb.py` 在落盘那一刻替换） |
+
+- 代码、测试、README、词库、规则、golden、`ACCEPT_LOG.md` 均未动。心跳用的是已在库的 `eval/n166_hb.py`，没有新造工具。
+- `tools/accept_night.py 165` 仍然**没有跑**（任务书没要求，跑了会给 `ACCEPT_LOG` 追加一行）。
+- `n165_recheck_audit.txt` 是在写本节、落收工心跳**之前**跑出来的：所以它的 C 段只列出当时已改的 `SHIFT_LOG.md` 和 `book.md`，D 段的收工心跳一行显示「未找到」。
+
+### 13.6 证据文件哈希
+
+同 §12 的说明：这是**提交前工作区文件**的字节数，`.txt` 多为混合行尾，入库时会被归一，仓库里 blob 的哈希与此不同。表由 `python eval/n165_recheck_audit.py --hashes` 生成（`eval/n165_recheck_hashes.txt`）；该文件自身和收工心跳文本 `n165_recheck_hb_close.txt` 产生在哈希表之后，未列入。
+
+| 文件（均在 `eval/`） | 字节 | SHA-256（前 16 位） |
+| --- | --- | --- |
+| `n165_recheck_newtests.txt` | 205 | `2147df5593339289` |
+| `n165_recheck_pytest_offline.txt` | 935 | `64086cefc3e6ce14` |
+| `n165_recheck_verify_readme.txt` | 3556 | `3cc76cf9b0324a97` |
+| `n165_recheck_hb_open.txt` | 1065 | `1bdd726ba50ae45d` |
+| `n165_recheck_audit.py` | 12878 | `a85ec583bedc7f60` |
+| `n165_recheck_audit.txt` | 5920 | `646d9a8b4d0786bd` |
+| `n165_recheck_mutation.txt` | 11009 | `8a4b77700aae303b` |
+| `n165_recheck_mutation_auth.py` | 2303 | `aa845bb11fee712e` |
+| `n165_recheck_mutation_auth.txt` | 1339 | `d30e34eedf5e11e3` |
+
+- 提交前把本节的数字用一次性脚本逐个对回了证据文件（每项要求「§13 原文里有这个串」且「证据文件里有对应的串或数值」）：64 项、0 项不符。脚本放在系统临时目录、没有入库，这一条无法在仓库里复跑；上面各处括号里标的 A–G 段和证据文件名才是可复查的出处。

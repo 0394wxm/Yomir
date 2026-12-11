@@ -1,0 +1,169 @@
+HEAD 6f4e15f83377333fa6ff6869ad9e8e9892c2349e
+start 2026-12-12 03:14:37
+--- sha256 before ---
+168ff073661b1197c3fd8350496182e031a932229c5e78e248470e17928ac4fc *backend/main.py
+402ad1ff0b439a823462b18cb6cda996289cc7db9ba98bd0ad016e14f4829dc8 *backend/auth.py
+=== M1 start 03:14:38 ===
+.......F.....                                                            [100%]
+============================== warnings summary ===============================
+..\Python312\Lib\site-packages\_pytest\config\__init__.py:1507
+  D:\Python312\Lib\site-packages\_pytest\config\__init__.py:1507: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_night165_ocr_limits.py::test_async_batch_exactly_20mb_is_accepted
+1 failed, 12 passed, 1 warning in 5.45s
+exit=1
+=== M2 start 03:14:55 ===
+..........F..                                                            [100%]
+============================== warnings summary ===============================
+..\Python312\Lib\site-packages\_pytest\config\__init__.py:1507
+  D:\Python312\Lib\site-packages\_pytest\config\__init__.py:1507: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_night165_ocr_limits.py::test_async_batch_exactly_20_files_is_accepted
+1 failed, 12 passed, 1 warning in 5.27s
+exit=1
+=== M3 start 03:15:04 ===
+FFFFFF.......                                                            [100%]
+============================== warnings summary ===============================
+..\Python312\Lib\site-packages\_pytest\config\__init__.py:1507
+  D:\Python312\Lib\site-packages\_pytest\config\__init__.py:1507: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_night165_ocr_limits.py::test_ocr_same_ip_10_pass_then_429
+FAILED tests/test_night165_ocr_limits.py::test_ocr_rejected_requests_do_not_extend_window
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_recovers_after_60s_window
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_is_per_ip - asser...
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_behind_trusted_proxy_keys_by_forwarded_client
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_cannot_be_bypassed_by_forwarded_header
+6 failed, 7 passed, 1 warning in 4.99s
+exit=1
+=== M4 start 03:15:13 ===
+.FF.F........                                                            [100%]
+============================== warnings summary ===============================
+..\Python312\Lib\site-packages\_pytest\config\__init__.py:1507
+  D:\Python312\Lib\site-packages\_pytest\config\__init__.py:1507: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_night165_ocr_limits.py::test_ocr_rejected_requests_do_not_extend_window
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_recovers_after_60s_window
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_behind_trusted_proxy_keys_by_forwarded_client
+3 failed, 10 passed, 1 warning in 5.01s
+exit=1
+=== M5 start 03:15:22 ===
+FFFFFF.......                                                            [100%]
+============================== warnings summary ===============================
+..\Python312\Lib\site-packages\_pytest\config\__init__.py:1507
+  D:\Python312\Lib\site-packages\_pytest\config\__init__.py:1507: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_night165_ocr_limits.py::test_ocr_same_ip_10_pass_then_429
+FAILED tests/test_night165_ocr_limits.py::test_ocr_rejected_requests_do_not_extend_window
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_recovers_after_60s_window
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_is_per_ip - asser...
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_behind_trusted_proxy_keys_by_forwarded_client
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_cannot_be_bypassed_by_forwarded_header
+6 failed, 7 passed, 1 warning in 5.22s
+exit=1
+=== M6 start 03:15:31 ===
+............F                                                            [100%]
+============================== warnings summary ===============================
+..\Python312\Lib\site-packages\_pytest\config\__init__.py:1507
+  D:\Python312\Lib\site-packages\_pytest\config\__init__.py:1507: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_night165_ocr_limits.py::test_async_job_owner_isolation_end_to_end
+1 failed, 12 passed, 1 warning in 5.22s
+exit=1
+=== M7 start 03:15:40 ===
+............F                                                            [100%]
+============================== warnings summary ===============================
+..\Python312\Lib\site-packages\_pytest\config\__init__.py:1507
+  D:\Python312\Lib\site-packages\_pytest\config\__init__.py:1507: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_night165_ocr_limits.py::test_async_job_owner_isolation_end_to_end
+1 failed, 12 passed, 1 warning in 5.95s
+exit=1
+=== M8 start 03:15:49 ===
+.......F..F.F                                                            [100%]
+============================== warnings summary ===============================
+..\Python312\Lib\site-packages\_pytest\config\__init__.py:1507
+  D:\Python312\Lib\site-packages\_pytest\config\__init__.py:1507: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_night165_ocr_limits.py::test_async_batch_exactly_20mb_is_accepted
+FAILED tests/test_night165_ocr_limits.py::test_async_batch_exactly_20_files_is_accepted
+FAILED tests/test_night165_ocr_limits.py::test_async_job_owner_isolation_end_to_end
+3 failed, 10 passed, 1 warning in 5.38s
+exit=1
+=== M9 start 03:15:59 ===
+...FF........                                                            [100%]
+============================== warnings summary ===============================
+..\Python312\Lib\site-packages\_pytest\config\__init__.py:1507
+  D:\Python312\Lib\site-packages\_pytest\config\__init__.py:1507: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_is_per_ip - Asser...
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_behind_trusted_proxy_keys_by_forwarded_client
+2 failed, 11 passed, 1 warning in 5.41s
+exit=1
+=== M10 start 03:16:08 ===
+........FF...                                                            [100%]
+============================== warnings summary ===============================
+..\Python312\Lib\site-packages\_pytest\config\__init__.py:1507
+  D:\Python312\Lib\site-packages\_pytest\config\__init__.py:1507: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_night165_ocr_limits.py::test_async_batch_20mb_plus_one_byte_is_rejected
+FAILED tests/test_night165_ocr_limits.py::test_async_batch_oversize_file_after_valid_one_rejects_whole_request
+2 failed, 11 passed, 1 warning in 4.96s
+exit=1
+=== M11 start 03:16:16 ===
+...........F.                                                            [100%]
+============================== warnings summary ===============================
+..\Python312\Lib\site-packages\_pytest\config\__init__.py:1507
+  D:\Python312\Lib\site-packages\_pytest\config\__init__.py:1507: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_night165_ocr_limits.py::test_async_batch_21_files_is_rejected
+1 failed, 12 passed, 1 warning in 7.08s
+exit=1
+=== M12 start 03:16:30 ===
+.........F...                                                            [100%]
+============================== warnings summary ===============================
+..\Python312\Lib\site-packages\_pytest\config\__init__.py:1507
+  D:\Python312\Lib\site-packages\_pytest\config\__init__.py:1507: PytestAssertRewriteWarning: Module already imported so cannot be rewritten; anyio
+    self._mark_plugins_for_rewrite(hook, disable_autoload)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_night165_ocr_limits.py::test_async_batch_oversize_file_after_valid_one_rejects_whole_request
+1 failed, 12 passed, 1 warning in 7.64s
+exit=1
+--- sha256 after ---
+168ff073661b1197c3fd8350496182e031a932229c5e78e248470e17928ac4fc *backend/main.py
+402ad1ff0b439a823462b18cb6cda996289cc7db9ba98bd0ad016e14f4829dc8 *backend/auth.py
+end 2026-12-12 03:16:43
