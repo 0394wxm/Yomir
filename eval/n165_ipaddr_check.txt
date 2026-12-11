@@ -1,0 +1,11 @@
+10.0.0.1           version=4 in_nets=[True, False] any=True
+172.16.0.1         version=4 in_nets=[False, True] any=True
+203.0.113.9        version=4 in_nets=[False, False] any=False
+::1                version=6 in_nets=[False, False] any=False
+::ffff:10.0.0.1    version=6 in_nets=[False, False] any=False
+2001:db8::1        version=6 in_nets=[False, False] any=False
+testclient         ValueError 'testclient' does not appear to be an IPv4 or IPv6 address
+                   ValueError '' does not appear to be an IPv4 or IPv6 address
+10.0.0.1:5000      ValueError '10.0.0.1:5000' does not appear to be an IPv4 or IPv6 address
+example.com        ValueError 'example.com' does not appear to be an IPv4 or IPv6 address
+ipv4_mapped of ::ffff:10.0.0.1 = 10.0.0.1 ; in 10/8 = True

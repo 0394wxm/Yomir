@@ -1,0 +1,11 @@
+start 00:42:55
+.............                                                            [100%]
+============================= slowest 5 durations =============================
+4.31s call     tests/test_night165_ocr_limits.py::test_ocr_same_ip_10_pass_then_429
+0.63s call     tests/test_night165_ocr_limits.py::test_ocr_ip_limit_is_per_ip
+0.40s call     tests/test_night165_ocr_limits.py::test_ocr_ip_limit_recovers_after_60s_window
+0.18s call     tests/test_night165_ocr_limits.py::test_async_batch_20mb_plus_one_byte_is_rejected
+0.18s call     tests/test_night165_ocr_limits.py::test_async_batch_exactly_20mb_is_accepted
+13 passed in 15.65s
+exit=0
+end 00:43:21

@@ -1,0 +1,76 @@
+start 00:44:49
+=== M1 ===
+FAILED tests/test_night165_ocr_limits.py::test_async_batch_exactly_20mb_is_accepted
+1 failed, 12 passed, 1 warning in 6.80s
+exit=1
+=== M2 ===
+FAILED tests/test_night165_ocr_limits.py::test_async_batch_exactly_20_files_is_accepted
+1 failed, 12 passed, 1 warning in 7.91s
+exit=1
+=== M3 ===
+FAILED tests/test_night165_ocr_limits.py::test_ocr_same_ip_10_pass_then_429
+FAILED tests/test_night165_ocr_limits.py::test_ocr_rejected_requests_do_not_extend_window
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_recovers_after_60s_window
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_is_per_ip - asser...
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_behind_trusted_proxy_keys_by_forwarded_client
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_cannot_be_bypassed_by_forwarded_header
+6 failed, 7 passed, 1 warning in 6.88s
+exit=1
+=== M4 ===
+FAILED tests/test_night165_ocr_limits.py::test_ocr_rejected_requests_do_not_extend_window
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_recovers_after_60s_window
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_behind_trusted_proxy_keys_by_forwarded_client
+3 failed, 10 passed, 1 warning in 7.32s
+exit=1
+=== M5 ===
+FAILED tests/test_night165_ocr_limits.py::test_ocr_same_ip_10_pass_then_429
+FAILED tests/test_night165_ocr_limits.py::test_ocr_rejected_requests_do_not_extend_window
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_recovers_after_60s_window
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_is_per_ip - asser...
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_behind_trusted_proxy_keys_by_forwarded_client
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_cannot_be_bypassed_by_forwarded_header
+6 failed, 7 passed, 1 warning in 6.57s
+exit=1
+=== M6 ===
+FAILED tests/test_night165_ocr_limits.py::test_async_job_owner_isolation_end_to_end
+1 failed, 12 passed, 1 warning in 7.90s
+exit=1
+=== M7 ===
+exit=1
+=== M8 ===
+exit=1
+=== M9 ===
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_is_per_ip - Asser...
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_behind_trusted_proxy_keys_by_forwarded_client
+2 failed, 11 passed, 1 warning in 6.60s
+exit=1
+end 00:46:30
+=== rerun M7/M8 with unique context (first attempt stopped at the exactly-once guard) ===
+rerun start 00:47:16
+=== M7 (rerun) ===
+FAILED tests/test_night165_ocr_limits.py::test_async_job_owner_isolation_end_to_end
+1 failed, 12 passed, 1 warning in 7.34s
+exit=1
+=== M8 (rerun) ===
+FAILED tests/test_night165_ocr_limits.py::test_async_batch_exactly_20mb_is_accepted
+FAILED tests/test_night165_ocr_limits.py::test_async_batch_exactly_20_files_is_accepted
+FAILED tests/test_night165_ocr_limits.py::test_async_job_owner_isolation_end_to_end
+3 failed, 10 passed, 1 warning in 9.00s
+exit=1
+rerun end 00:47:47
+=== reject-side mutations M10-M12 ===
+M10-12 start 00:48:22
+=== M10 ===
+FAILED tests/test_night165_ocr_limits.py::test_async_batch_20mb_plus_one_byte_is_rejected
+FAILED tests/test_night165_ocr_limits.py::test_async_batch_oversize_file_after_valid_one_rejects_whole_request
+2 failed, 11 passed, 1 warning in 6.55s
+exit=1
+=== M11 ===
+FAILED tests/test_night165_ocr_limits.py::test_async_batch_21_files_is_rejected
+1 failed, 12 passed, 1 warning in 7.26s
+exit=1
+=== M12 ===
+FAILED tests/test_night165_ocr_limits.py::test_async_batch_oversize_file_after_valid_one_rejects_whole_request
+1 failed, 12 passed, 1 warning in 6.88s
+exit=1
+M10-12 end 00:49:01

@@ -1,0 +1,60 @@
+start 00:36:41
+.....FF......                                                            [100%]
+================================== FAILURES ===================================
+__________ test_ocr_ip_limit_cannot_be_bypassed_by_forwarded_header ___________
+
+clients = <function clients.<locals>._make at 0x00000184F6E28EA0>
+clock = <test_night165_ocr_limits._Clock object at 0x00000184F6EAAB10>
+stub_engine = <test_night165_ocr_limits._StubEngine object at 0x00000184F6EA9E20>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000184F6EAAC00>
+
+    def test_ocr_ip_limit_cannot_be_bypassed_by_forwarded_header(clients, clock, stub_engine,
+                                                                 monkeypatch):
+        """回归：配置了可信代理网段，但直连后端的 peer 不是代理。
+        此前只要配置非空就读 X-Forwarded-For——同一个 peer 每次换一个伪造的
+        转发地址，就能永远不被限流（N165 探针实测连发 40 次全部 200）。"""
+        monkeypatch.setenv("KANBUN_TRUSTED_PROXIES", "10.0.0.0/8")
+        c = clients(IP_A)                                  # 203.0.113.10 不在 10.0.0.0/8 内
+    
+        codes = [_post_ocr(c, {"x-forwarded-for": "198.51.100.%d" % (i + 1)}).status_code
+                 for i in range(LIMIT)]
+        assert codes == [200] * LIMIT
+    
+        r = _post_ocr(c, {"x-forwarded-for": "198.51.100.99"})
+>       assert r.status_code == 429, "非代理 peer 靠伪造 X-Forwarded-For 换了身份，绕过了限流"
+E       AssertionError: 非代理 peer 靠伪造 X-Forwarded-For 换了身份，绕过了限流
+E       assert 200 == 429
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests\test_night165_ocr_limits.py:262: AssertionError
+_______ test_get_client_ip_ignores_forwarded_header_from_untrusted_peer _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000184F6EA92E0>
+
+    def test_get_client_ip_ignores_forwarded_header_from_untrusted_peer(monkeypatch):
+        """回归：auth.get_client_ip 只有在 peer 落进 KANBUN_TRUSTED_PROXIES 时才读转发头
+        （docstring、docs/auth_quota_design.md §配额、N162 报告都是这么写的，代码此前漏判）。"""
+        monkeypatch.setenv("KANBUN_TRUSTED_PROXIES", "10.0.0.0/8")
+        req = mock.Mock()
+        req.headers = {"x-forwarded-for": "198.51.100.7"}
+    
+        req.client.host = "203.0.113.9"                    # IP 字面量，但不在可信网段
+>       assert auth.get_client_ip(req) == "203.0.113.9"
+E       AssertionError: assert '198.51.100.7' == '203.0.113.9'
+E         
+E         - 203.0.113.9
+E         + 198.51.100.7
+
+tests\test_night165_ocr_limits.py:275: AssertionError
+============================= slowest 5 durations =============================
+7.88s call     tests/test_night165_ocr_limits.py::test_ocr_same_ip_10_pass_then_429
+0.33s call     tests/test_night165_ocr_limits.py::test_ocr_ip_limit_is_per_ip
+0.29s call     tests/test_night165_ocr_limits.py::test_ocr_ip_limit_recovers_after_60s_window
+0.25s call     tests/test_night165_ocr_limits.py::test_async_batch_exactly_20mb_is_accepted
+0.25s call     tests/test_night165_ocr_limits.py::test_ocr_rejected_requests_do_not_extend_window
+=========================== short test summary info ===========================
+FAILED tests/test_night165_ocr_limits.py::test_ocr_ip_limit_cannot_be_bypassed_by_forwarded_header
+FAILED tests/test_night165_ocr_limits.py::test_get_client_ip_ignores_forwarded_header_from_untrusted_peer
+2 failed, 11 passed in 24.11s
+exit=1
+end 00:37:09

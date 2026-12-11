@@ -1,0 +1,5 @@
+286616af48170935c9968c272b7c8571cee24e7e 286616a 2026-12-12 00:05:25 +0800 N164: 上线前全量验证＋工程债小项（flaky LLM 环境隔离＋README 头部＋ROADMAP 补行）
+0858c0a0e3d7d4230ed4d41e12f8c4d0c58100cc 0858c0a 2026-12-11 10:44:52 +0800 N163: 前端收口与上线准备（认证/配额 UI＋CORS/CSRF 白名单＋部署清单）
+b53fe8b8f4b42300b02a0db866b0a7cd6fba9db6 b53fe8b 2026-12-10 01:15:12 +0800 N162: 配额与资源授权（UTC 日配额原子扣费＋owner 隔离）＋follow-up 补三项配额测试
+master
+## master...origin/master [ahead 1]

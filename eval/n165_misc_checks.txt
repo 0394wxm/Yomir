@@ -1,0 +1,5 @@
+bare 10.0.0.1     -> 10.0.0.1/32 (num_addresses=1)
+bare ::1          -> ::/32 (num_addresses=79228162514264337593543950336)
+bare 2001:db8::1  -> 2001:db8::/32 (num_addresses=79228162514264337593543950336)
+get_client_ip(client=None) -> None
+exit=0

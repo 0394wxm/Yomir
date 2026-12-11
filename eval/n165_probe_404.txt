@@ -1,0 +1,22 @@
+start 00:56:26
+INFO:kanbun:udkundoku engine loaded
+INFO:kanbun:ocr available: True
+INFO:kanbun:udkundoku engine loaded
+INFO:kanbun:ocr available: True
+INFO:httpx2:HTTP Request: POST http://testserver/api/ocr/batch/async "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: GET http://testserver/api/ocr/batch/c026937a42be "HTTP/1.1 404 Not Found"
+INFO:httpx2:HTTP Request: GET http://testserver/api/ocr/batch/c026937a42be "HTTP/1.1 404 Not Found"
+INFO:httpx2:HTTP Request: GET http://testserver/api/ocr/batch/nope-nope-nope "HTTP/1.1 404 Not Found"
+INFO:httpx2:HTTP Request: GET http://testserver/api/ocr/batch/nope-nope-nope "HTTP/1.1 404 Not Found"
+INFO:httpx2:HTTP Request: POST http://testserver/api/ocr/batch/c026937a42be/cancel "HTTP/1.1 404 Not Found"
+INFO:httpx2:HTTP Request: POST http://testserver/api/ocr/batch/c026937a42be/cancel "HTTP/1.1 404 Not Found"
+INFO:httpx2:HTTP Request: POST http://testserver/api/ocr/batch/nope-nope-nope/cancel "HTTP/1.1 404 Not Found"
+INFO:httpx2:HTTP Request: POST http://testserver/api/ocr/batch/nope-nope-nope/cancel "HTTP/1.1 404 Not Found"
+existing_job_non_owner_get => [404, {"detail": "job 不存在"}]
+missing_job_get => [404, {"detail": "job 不存在（进程重启会清空作业表）"}]
+existing_job_non_owner_cancel => [404, {"detail": "job 不存在"}]
+missing_job_cancel => [404, {"detail": "job 不存在"}]
+job_id_sample => "c026937a42be"
+job_id_hex_len => 12
+exit=0
+end 00:56:42

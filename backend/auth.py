@@ -355,6 +355,7 @@ def get_client_ip(request: Request) -> str:
         return None
 
     trusted = os.environ.get("KANBUN_TRUSTED_PROXIES", "").strip()
+    peer_is_trusted = False
     if trusted:
         trusted_nets = []
         for part in trusted.split(","):
@@ -365,6 +366,17 @@ def get_client_ip(request: Request) -> str:
                 # 单个 IP 也视为 /32 网段
                 trusted_nets.append(ip_network(f"{part}/32", strict=False))
 
+        # N165: peer 本身落在可信网段内，才有资格读它带来的转发头（上面 docstring
+        # 一直是这么写的，此前漏了这一步：只要配置非空就读，直连后端的任何人都能
+        # 用 X-Forwarded-For 自报 IP，绕过按 IP 的限速与访客配额）。
+        # peer 不是 IP 字面量（如测试客户端）时同样按不可信处理。
+        try:
+            peer_ip = ip_address(peer)
+        except ValueError:
+            peer_ip = None
+        peer_is_trusted = peer_ip is not None and any(peer_ip in net for net in trusted_nets)
+
+    if peer_is_trusted:
         # X-Forwarded-For 格式: client, proxy1, proxy2
         forwarded_for = request.headers.get("x-forwarded-for")
         if forwarded_for:

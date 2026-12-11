@@ -1,0 +1,17 @@
+INFO:kanbun:udkundoku engine loaded
+INFO:kanbun:ocr available: True
+INFO:httpx2:HTTP Request: GET http://testserver/health "HTTP/1.1 200 OK"
+INFO:kanbun:udkundoku engine loaded
+INFO:kanbun:ocr available: True
+INFO:httpx2:HTTP Request: GET http://testserver/health "HTTP/1.1 200 OK"
+TestClient.__init__ signature: (self, app: 'ASGIApp', base_url: 'str' = 'http://testserver', raise_server_exceptions: 'bool' = True, root_path: 'str' = '', backend: "Literal['asyncio', 'trio']" = 'asyncio', backend_options: 'dict[str, Any] | None' = None, cookies: 'httpx._types.CookieTypes | None' = None, headers: 'dict[str, str] | None' = None, follow_redirects: 'bool' = True, client: 'tuple[str, int]' = ('testclient', 50000)) -> 'None'
+auth.time is module time: True
+main.RATE_LIMITER is auth.RATE_LIMITER: True
+main has RATE_LIMITER attr: False
+KANBUN_TRUSTED_PROXIES in env: False
+default_health => (200, '{"ok":true,"engine_loaded":true,"ocr_available":true,"engine_error":""}')
+client_param_health => (200, '{"ok":true,"engine_loaded":true,"ocr_available":true,"engine_error":""}')
+no_proxy_peer => 203.0.113.10
+proxy_peer_not_trusted_xff => 198.51.100.7
+proxy_peer_not_trusted_noxff => 203.0.113.10
+proxy_testclient_xff => 198.51.100.7

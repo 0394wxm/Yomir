@@ -1,0 +1,120 @@
+start 00:34:12
+INFO:kanbun:udkundoku engine loaded
+INFO:kanbun:ocr available: True
+ERROR:kanbun:ocr failed
+Traceback (most recent call last):
+  File "D:\kanbun-kakikudashi\backend\main.py", line 1553, in ocr
+    result = await run_in_threadpool(engine.recognize_bytes, data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python312\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python312\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python312\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "D:\Python312\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\kanbun-kakikudashi\backend\ocr_engine.py", line 232, in recognize_bytes
+    pil_image = Image.open(io.BytesIO(data)).convert("RGB")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python312\Lib\site-packages\PIL\Image.py", line 3730, in open
+    raise UnidentifiedImageError(msg)
+PIL.UnidentifiedImageError: cannot identify image file <_io.BytesIO object at 0x0000023C09A08680>
+INFO:httpx2:HTTP Request: POST http://testserver/api/ocr "HTTP/1.1 200 OK"
+ERROR:kanbun:ocr failed
+Traceback (most recent call last):
+  File "D:\kanbun-kakikudashi\backend\main.py", line 1553, in ocr
+    result = await run_in_threadpool(engine.recognize_bytes, data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python312\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python312\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python312\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "D:\Python312\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\kanbun-kakikudashi\backend\ocr_engine.py", line 232, in recognize_bytes
+    pil_image = Image.open(io.BytesIO(data)).convert("RGB")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python312\Lib\site-packages\PIL\Image.py", line 3730, in open
+    raise UnidentifiedImageError(msg)
+PIL.UnidentifiedImageError: cannot identify image file <_io.BytesIO object at 0x0000023C23FCB6F0>
+INFO:httpx2:HTTP Request: POST http://testserver/api/ocr "HTTP/1.1 200 OK"
+ERROR:kanbun:ocr failed
+Traceback (most recent call last):
+  File "D:\kanbun-kakikudashi\backend\main.py", line 1553, in ocr
+    result = await run_in_threadpool(engine.recognize_bytes, data)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python312\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python312\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python312\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "D:\Python312\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\kanbun-kakikudashi\backend\ocr_engine.py", line 232, in recognize_bytes
+    pil_image = Image.open(io.BytesIO(data)).convert("RGB")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python312\Lib\site-packages\PIL\Image.py", line 3730, in open
+    raise UnidentifiedImageError(msg)
+PIL.UnidentifiedImageError: cannot identify image file <_io.BytesIO object at 0x0000023C09906070>
+INFO:httpx2:HTTP Request: POST http://testserver/api/ocr "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: POST http://testserver/api/ocr/batch/async "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: GET http://testserver/api/ocr/batch/3f66e87e4731 "HTTP/1.1 200 OK"
+ERROR:kanbun:batch ocr failed on 'note.txt'
+Traceback (most recent call last):
+  File "D:\kanbun-kakikudashi\backend\main.py", line 1106, in _run_batch_job
+    r = engine.recognize_bytes(data, progress_cb=_cb)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\kanbun-kakikudashi\backend\ocr_engine.py", line 232, in recognize_bytes
+    pil_image = Image.open(io.BytesIO(data)).convert("RGB")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python312\Lib\site-packages\PIL\Image.py", line 3730, in open
+    raise UnidentifiedImageError(msg)
+PIL.UnidentifiedImageError: cannot identify image file <_io.BytesIO object at 0x0000023C23FCB6F0>
+ERROR:kanbun:batch ocr failed on 'fake.png'
+Traceback (most recent call last):
+  File "D:\kanbun-kakikudashi\backend\main.py", line 1106, in _run_batch_job
+    r = engine.recognize_bytes(data, progress_cb=_cb)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\kanbun-kakikudashi\backend\ocr_engine.py", line 232, in recognize_bytes
+    pil_image = Image.open(io.BytesIO(data)).convert("RGB")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python312\Lib\site-packages\PIL\Image.py", line 3730, in open
+    raise UnidentifiedImageError(msg)
+PIL.UnidentifiedImageError: cannot identify image file <_io.BytesIO object at 0x0000023C23FCB6F0>
+ERROR:kanbun:batch ocr failed on 'doc.pdf'
+Traceback (most recent call last):
+  File "D:\kanbun-kakikudashi\backend\main.py", line 1106, in _run_batch_job
+    r = engine.recognize_bytes(data, progress_cb=_cb)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\kanbun-kakikudashi\backend\ocr_engine.py", line 232, in recognize_bytes
+    pil_image = Image.open(io.BytesIO(data)).convert("RGB")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Python312\Lib\site-packages\PIL\Image.py", line 3730, in open
+    raise UnidentifiedImageError(msg)
+PIL.UnidentifiedImageError: cannot identify image file <_io.BytesIO object at 0x0000023C23FCB6F0>
+INFO:httpx2:HTTP Request: GET http://testserver/api/ocr/batch/3f66e87e4731 "HTTP/1.1 200 OK"
+ocr_available => true
+single_note.txt => {"status_code": 200, "json": {"hakubun": "", "status": "ocr_error", "note": "OCR 处理失败: UnidentifiedImageError('cannot identify image file <_io.BytesIO object at 0x0000023C09A08680>')"}, "elapsed_sec": 61.17}
+single_fake.png => {"status_code": 200, "json": {"hakubun": "", "status": "ocr_error", "note": "OCR 处理失败: UnidentifiedImageError('cannot identify image file <_io.BytesIO object at 0x0000023C23FCB6F0>')"}, "elapsed_sec": 0.02}
+single_doc.pdf => {"status_code": 200, "json": {"hakubun": "", "status": "ocr_error", "note": "OCR 处理失败: UnidentifiedImageError('cannot identify image file <_io.BytesIO object at 0x0000023C09906070>')"}, "elapsed_sec": 0.02}
+async_submit => {"status_code": 200, "json": {"job_id": "3f66e87e4731", "total": 3, "status": "queued"}, "elapsed_sec": 0.08}
+async_final => {"status": "done", "total": 3, "done": 3, "error": "", "results": [{"file": "note.txt", "status": "ocr_error", "note": "UnidentifiedImageError('cannot identify image file <_io.BytesIO object at 0x0000023C23FCB6F0>')"}, {"file": "fake.png", "status": "ocr_error", "note": "UnidentifiedImageError('cannot identify image file <_io.BytesIO object at 0x0000023C23FCB6F0>')"}, {"file": "doc.pdf", "status": "ocr_error", "note": "UnidentifiedImageError('cannot identify image file <_io.BytesIO object at 0x0000023C23FCB6F0>')"}], "waited_sec": 0.33}
+total_elapsed_sec => 68.7
+exit=0
+end 00:35:37
