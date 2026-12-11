@@ -25,12 +25,37 @@ conftest 先于一切测试模块被 pytest 导入，所以这里定的值必然
 backend 的文件（test_api.py）真正生效，其余文件的环境变量行是死代码——
 让人误以为「每文件独立 DB」。现在：会话内全部测试共享一个临时库，
 与仓库根 kanbun.db（真实运行数据）物理隔离；逐文件独立跑走同一入口。
+
+**NIGHT164 追加：LLM 环境变量在测试进程里一律剥离**（与上面 KANBUN_DB
+同一思路：测试环境与宿主环境的隔离只在这一处做）。背景：宿主 shell 常驻
+`KANBUN_LLM_API_KEY / BASE_URL / MODEL`，不带 `env -u` 跑 pytest 时
+`backend/llm.py` 的 `_has_key()` 为真，`/api/kundoku` 每次请求都会真去连
+LLM——主路由＋回落路由、`modern_translate` 与 `glossary` 各一次＝4 次连接。
+基地址不可达时每个请求挂约 85 秒（连接超时），表现为「pytest 挂在
+test_db_persistence」；可达时語釈走 LLM 而非离线词库，test_night79/80/82/89
+等离线词表断言直接失败（N163 验收门首次误跑 fail=2 的原因）。这不是某一条
+测试的毛病：全套 9 个文件 42 处 `/api/kundoku` 调用都受影响。
+这里在 import 时剥离＝整套测试恒为离线 LLM 口径（modern 占位、語釈查词库），
+与官方验收口径一致。只动测试进程的环境，不碰 backend/llm.py；需要在线分支的
+单测自己用 `monkeypatch.setenv` 设 key（tests/test_night140_switchyard_llm.py
+即如此，不受影响）。
 """
 import os
 import tempfile
 
 _TMP = tempfile.mkdtemp(prefix="kanbun_pytest_db_")
 os.environ["KANBUN_DB"] = os.path.join(_TMP, "test.db")
+
+_LLM_ENV_KEYS = (
+    "KANBUN_LLM_API_KEY",
+    "KANBUN_LLM_BASE_URL",
+    "KANBUN_LLM_MODEL",
+    "KANBUN_LLM_FALLBACK_BASE_URL",
+    "KANBUN_LLM_FALLBACK_MODEL",
+    "KANBUN_LLM_FALLBACK_API_KEY",
+)
+for _llm_key in _LLM_ENV_KEYS:
+    os.environ.pop(_llm_key, None)
 
 collect_ignore = [
     "tools/test_ocr.py",

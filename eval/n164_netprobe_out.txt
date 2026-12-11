@@ -1,0 +1,6 @@
+# TCP connect probe, timeout=10.0s
+127.0.0.1:9 -> ConnectionRefusedError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。 (2.55s)
+10.255.255.1:9 -> TimeoutError: timed out (10.01s)
+192.0.2.1:9 -> TimeoutError: timed out (10.01s)
+198.51.100.1:9 -> TimeoutError: timed out (10.00s)
+203.0.113.1:9 -> TimeoutError: timed out (10.00s)

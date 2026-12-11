@@ -1,0 +1,52 @@
+# Night164 flaky repro
+# start: 2026-12-11 23:40:58 +0800
+# flavor=refused cap=200s
+# env: KANBUN_LLM_API_KEY=dummy-n164-key(<redacted>) KANBUN_LLM_BASE_URL=http://127.0.0.1:9/v1 KANBUN_LLM_MODEL=dummy-n164-model KANBUN_LLM_FALLBACK_BASE_URL=http://127.0.0.1:9/v1
+# cmd: D:\Python312\python.exe -m pytest -p n164_pytest_progress tests/test_api.py -v
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- D:\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: D:\kanbun-kakikudashi
+configfile: pytest.ini
+plugins: anyio-4.16.0, platformdirs-4.14.5
+collecting ... collected 16 items
+
+tests/test_api.py::test_health PASSED                                    [  6%]
+tests/test_api.py::test_kundoku_classic PASSED                           [ 12%]
+tests/test_api.py::test_kundoku_empty_text PASSED                        [ 18%]
+tests/test_api.py::test_kana_routing PASSED                              [ 25%]
+tests/test_api.py::test_kanbun_not_misrouted PASSED                      [ 31%]
+tests/test_api.py::test_ortho_shinjitai PASSED                           [ 37%]
+tests/test_api.py::test_merge_proper_noun PASSED                         [ 43%]
+tests/test_api.py::test_normalize_shinjitai_unit PASSED                  [ 50%]
+tests/test_api.py::test_db_path_is_conftest_isolated PASSED              [ 56%]
+tests/test_api.py::test_db_persistence PASSED                            [ 62%]
+tests/test_api.py::test_ocr_empty_upload PASSED                          [ 68%]
+tests/test_api.py::test_cache_path_equivalent_to_whole_text PASSED       [ 75%]
+tests/test_api.py::test_history_roundtrip PASSED                         [ 81%]
+tests/test_api.py::test_history_limit_clamped PASSED                     [ 87%]
+tests/test_api.py::test_prev_request_id_null_accepted PASSED             [ 93%]
+tests/test_api.py::test_ocr_missing_runtime_message_shape PASSED         [100%]
+
+============================= 16 passed in 13.83s =============================
+# exit=0 killed=False elapsed=22.7s
+
+# ---- progress summary (from n164_pytest_progress) ----
+# tests started: 16, finished: 16
+#   done s,c,t            tests/test_api.py::test_health                                         9.89s
+#   done s,c,t            tests/test_api.py::test_kundoku_classic                                0.07s
+#   done s,c,t            tests/test_api.py::test_kundoku_empty_text                             0.01s
+#   done s,c,t            tests/test_api.py::test_kana_routing                                   0.01s
+#   done s,c,t            tests/test_api.py::test_kanbun_not_misrouted                           0.08s
+#   done s,c,t            tests/test_api.py::test_ortho_shinjitai                                0.10s
+#   done s,c,t            tests/test_api.py::test_merge_proper_noun                              0.11s
+#   done s,c,t            tests/test_api.py::test_normalize_shinjitai_unit                       0.00s
+#   done s,c,t            tests/test_api.py::test_db_path_is_conftest_isolated                   0.00s
+#   done s,c,t            tests/test_api.py::test_db_persistence                                 0.18s
+#   done s,c,t            tests/test_api.py::test_ocr_empty_upload                               0.01s
+#   done s,c,t            tests/test_api.py::test_cache_path_equivalent_to_whole_text            0.22s
+#   done s,c,t            tests/test_api.py::test_history_roundtrip                              0.13s
+#   done s,c,t            tests/test_api.py::test_history_limit_clamped                          0.02s
+#   done s,c,t            tests/test_api.py::test_prev_request_id_null_accepted                  0.10s
+#   done s,c,t            tests/test_api.py::test_ocr_missing_runtime_message_shape              0.01s
+# stuck tests: 0

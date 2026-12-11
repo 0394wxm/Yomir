@@ -1,0 +1,17 @@
+# Night164 golden live rerun vs night122 archive
+# start: 2026-12-11 23:50:55 +0800
+# set: golden_8165.json vs night122_results_8165.json
+# KANBUN_DB: <temp>/golden_live.db
+  1000/8165 (146s) diffs so far=0
+  2000/8165 (197s) diffs so far=0
+  3000/8165 (234s) diffs so far=0
+  4000/8165 (275s) diffs so far=0
+  5000/8165 (307s) diffs so far=0
+  6000/8165 (330s) diffs so far=0
+  7000/8165 (383s) diffs so far=0
+  8000/8165 (424s) diffs so far=0
+HTTP status counts: {200: 8165}
+golden_8165 LIVE: engine OK 8165 / error 0 / exact 30/8165 / avgDist 13.453 / sum 109843 / diffs vs night122=0
+night122_8165 archive summary: {'n': 8165, 'errors': 0, 'exact': 30, 'avg_edit_distance': 13.453, 'sum_edit_distance': 109843, 'expect': {'avg': 13.453, 'exact': 30, 'errors': 0, 'sum': 109843}, 'label': 'N122 毋系 follow entry（ことなき guard 毋・follow 変体 こと毋かれ/こと毋き・N121 §3.4 選肢①破線実施）収録後 golden_8165', 'changed_ids_vs_n119': ['daigaku06-1', 'ichijicho-1', 'rongo1125-1', 'shindoku-1'], 'changed_d_vs_n119': ['daigaku06-1|12→11', 'ichijicho-1|15→13', 'rongo1125-1|33→31', 'shindoku-1|32→31']}
+# elapsed: 434.2s
+RESULT: PASS (diff 0)

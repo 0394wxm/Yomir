@@ -1,0 +1,22 @@
+# Night164 flaky repro
+# start: 2026-12-11 23:17:55 +0800
+# flavor=timeout cap=420s
+# env: KANBUN_LLM_API_KEY=dummy-n164-key(<redacted>) KANBUN_LLM_BASE_URL=http://192.0.2.1:9/v1 KANBUN_LLM_MODEL=dummy-n164-model KANBUN_LLM_FALLBACK_BASE_URL=http://192.0.2.1:9/v1
+# cmd: D:\Python312\python.exe -m pytest -p n164_pytest_progress tests/test_api.py::test_db_persistence -v
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- D:\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: D:\kanbun-kakikudashi
+configfile: pytest.ini
+plugins: anyio-4.16.0, platformdirs-4.14.5
+collecting ... collected 1 item
+
+tests/test_api.py::test_db_persistence PASSED                            [100%]
+
+======================== 1 passed in 105.89s (0:01:45) ========================
+# exit=0 killed=False elapsed=115.5s
+
+# ---- progress summary (from n164_pytest_progress) ----
+# tests started: 1, finished: 1
+#   done s,c,t            tests/test_api.py::test_db_persistence                                 96.95s
+# stuck tests: 0
