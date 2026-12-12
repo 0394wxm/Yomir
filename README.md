@@ -90,7 +90,7 @@ npm run dev    # http://localhost:5173/
 # バックエンド（http://127.0.0.1:8000）
 python -X utf8 -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 
-# テスト（659 条）
+# テスト（**709 passed**）
 python -X utf8 -m pytest tests -q
 ```
 
@@ -160,7 +160,7 @@ EPUB は EPUB 3・`writing-mode: vertical-rl` の縦書き（非対応リーダ�
 backend/       FastAPI(8000)：main / kundoku_rules / ocr_engine / ocr_layout /
                ocr_postfix / db / llm / epub_export / glossary_lexicon(+extra)
 frontend/      Vite + React + TS(5173)：行別対照・履歴・EPUB 出力・レスポンシブ
-tests/         pytest 659 条
+tests/         pytest 709 条
 eval/          評価セット（golden*.json）＋実行結果アーカイブ＋OCR GT（ocr_gt_100.tsv）
 tools/         評価・一括取り込み・検証・shim 生成などの補助スクリプト
 ocr_runtime/   （非同梱）OCR エンジン展開先（.gitignore 済）

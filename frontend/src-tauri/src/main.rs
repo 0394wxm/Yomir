@@ -162,7 +162,7 @@ fn main() {
 
             let url = format!("http://127.0.0.1:{}/", port);
             WebviewWindowBuilder::new(app, "main", WebviewUrl::External(url.parse()?))
-                .title("漢文 → 書き下し文")
+                .title("訓読堂")
                 .inner_size(1280.0, 860.0)
                 .build()?;
             Ok(())

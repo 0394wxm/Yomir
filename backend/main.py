@@ -437,6 +437,15 @@ def kundoku(
         raise HTTPException(status_code=401, detail="无法判定主体身份")
     subject_type, subject_id, limit_chars = subject
 
+    # N168 N8: 单请求有效字符上限 10000（NFC 去空白，与配额同一口径）
+    # 仅 HTTP 入口拦截；整本导入走 db 内部逐页调用不受影响。配额预占之前拒绝。
+    effective_chars_precheck = count_effective_chars(text)
+    if effective_chars_precheck > 10000:
+        raise HTTPException(
+            status_code=413,
+            detail={"message": "1回あたりの有効文字数が上限(10000字)を超えました",
+                    "limit": 10000, "requested": effective_chars_precheck})
+
     t_req = _now_ms()
     seg = collections.defaultdict(float)
 
@@ -631,6 +640,9 @@ def quota_status(request: Request):
 
 @app.post("/api/auth/register")
 def auth_register(req: RegisterRequest, request: Request):
+    # N168 N1: 注册开关关闭时直接 503，不建用户、不发令牌
+    if not auth.is_registration_enabled():
+        raise HTTPException(status_code=503, detail="注册暂未开放")
     auth.verify_csrf_and_origin(request)
     client_ip = auth.get_client_ip(request)
     email_norm = auth.normalize_email(req.email)
@@ -700,6 +712,9 @@ def auth_verify(req: VerifyRequest, request: Request, response: Response):
 
 @app.post("/api/auth/verification/resend")
 def auth_verification_resend(req: ResendRequest, request: Request):
+    # N168 N1: 注册开关关闭时不允许重发验证邮件（同注册口径）
+    if not auth.is_registration_enabled():
+        raise HTTPException(status_code=503, detail="注册暂未开放")
     auth.verify_csrf_and_origin(request)
     client_ip = auth.get_client_ip(request)
     email_norm = auth.normalize_email(req.email)
@@ -852,9 +867,11 @@ def auth_password_reset(req: ResetPasswordRequest, request: Request, response: R
 def auth_me(request: Request):
     user = auth.get_current_user_from_request(request)
     if not user:
-        return {"authenticated": False, "user": None}
+        return {"authenticated": False, "user": None,
+                "registration_open": auth.is_registration_enabled()}
     return {
         "authenticated": True,
+        "registration_open": auth.is_registration_enabled(),
         "user": {
             "id": user["id"],
             "email": user["email_normalized"],
@@ -932,12 +949,20 @@ class ExportRequest(BaseModel):
 
 
 @app.post("/api/export/epub")
-def export_epub_raw(req: ExportRequest):
+def export_epub_raw(req: ExportRequest, request: Request):
     """NIGHT53: 客户端持有的文本直接导出 EPUB（不要求落库）。
 
     覆盖「批量 OCR 白文 / 纠错后白文」这类没走过 /api/kundoku 的文本；
     GET 版（?ids=）覆盖已落库的訓読结果。章节 kakikudashi 可空 = 纯白文章节。
+
+    N168 N2: 单章上限 20000 字符（413）、IP 限速 10/60s（429）。
     """
+    # N168 N2: IP 限速 10/60s
+    client_ip = auth.get_client_ip(request)
+    ip_key = f"epub_ip:{client_ip}"
+    if auth.RATE_LIMITER.is_rate_limited(ip_key, max_attempts=10, window_seconds=60):
+        raise HTTPException(status_code=429, detail="导出请求过于频繁，请稍后再试")
+
     if not req.chapters:
         raise HTTPException(status_code=400, detail="chapters 不能为空")
     if len(req.chapters) > 500:
@@ -945,6 +970,14 @@ def export_epub_raw(req: ExportRequest):
     for i, ch in enumerate(req.chapters):
         if not (ch.hakubun.strip() or ch.kakikudashi.strip()):
             raise HTTPException(status_code=400, detail="第 %d 章为空（白文/書き下し文至少一项）" % (i + 1))
+        # N168 N2: 单章字符上限 20000（白文+返り点+書き下し文合计）
+        chapter_chars = len(ch.hakubun) + len(ch.kakikudashi) + len(ch.kaeriten_text)
+        if chapter_chars > 20000:
+            raise HTTPException(status_code=413,
+                                detail="第 %d 章字符数(%d)超过单章上限 20000" % (i + 1, chapter_chars))
+
+    # 限速通过后记账（拒绝的不计——413/400 不会走到这里）
+    auth.RATE_LIMITER.record_attempt(ip_key)
 
     from backend import epub_export
     rows = [{
@@ -958,16 +991,51 @@ def export_epub_raw(req: ExportRequest):
     return _epub_response(data, prefix="kanbun_hakubun")
 
 
+def _is_valid_image_magic(data: bytes) -> bool:
+    """N168 P8: 魔数校验上传文件是否为支持的图片格式。
+
+    检查文件头魔法字节（非扩展名/MIME），支持：
+    PNG / JPEG / WebP / GIF / BMP / TIFF
+    """
+    if not data:
+        return False
+    if data[:8] == b'\x89PNG\r\n\x1a\n':
+        return True
+    if data[:3] == b'\xff\xd8\xff':
+        return True
+    if data[:4] == b'RIFF' and data[8:12] == b'WEBP':
+        return True
+    if data[:6] in (b'GIF87a', b'GIF89a'):
+        return True
+    if data[:2] == b'BM':
+        return True
+    if data[:4] in (b'II*\x00', b'MM\x00*'):
+        return True
+    return False
+
+
 @app.post("/api/ocr/batch")
-async def ocr_batch(files: list[UploadFile]):
+async def ocr_batch(request: Request, files: list[UploadFile]):
     """NIGHT11: OCR 批量端点——多张图按顺序串行识别（不并行压 Celeron）。
 
     N162: 限制最多 20 张、单张 20MB。
+    N168 P7: IP 限速 60 张/60s（按图片数权重记账），整请求拒绝 429。
+    N168 P8: 非图片文件按 per-file status="unsupported_type" 标记（请求仍 200）。
     """
     if not files:
         raise HTTPException(status_code=400, detail="files 为空")
     if len(files) > 20:
         raise HTTPException(status_code=400, detail="批量 OCR 最多 20 张图片")
+
+    # N168 P7: IP 限速——按图片数权重记账，60 张/60s；拒绝的不计
+    client_ip = auth.get_client_ip(request)
+    batch_key = f"ocr_batch_ip:{client_ip}"
+    img_count = len(files)
+    if auth.RATE_LIMITER.is_rate_limited(batch_key, max_attempts=60,
+                                          window_seconds=60, weight=img_count):
+        raise HTTPException(status_code=429, detail="批量 OCR 请求过于频繁，请稍后再试")
+    auth.RATE_LIMITER.record_attempt(batch_key, weight=img_count)
+
     results = []
     t0 = time.time()
     for f in files:
@@ -978,6 +1046,11 @@ async def ocr_batch(files: list[UploadFile]):
         if len(data) > 20 * 1024 * 1024:
             results.append({"file": f.filename or "", "status": "too_large",
                             "note": "单文件超过 20MB 限制"})
+            continue
+        # N168 P8: 魔数校验——非图片标记 unsupported_type（per-file，请求仍 200）
+        if not _is_valid_image_magic(data):
+            results.append({"file": f.filename or "", "status": "unsupported_type",
+                            "note": "文件格式不受支持（仅 PNG/JPEG/WebP/GIF/BMP/TIFF）"})
             continue
         if not is_available():
             results.append({"file": f.filename or "", "hakubun": "", "status": "not_implemented_yet",
@@ -1138,17 +1211,35 @@ async def ocr_batch_async(request: Request, files: list[UploadFile]):
     """D7: 提交批量 OCR 作业，立即返回 job_id；进度查 GET /api/ocr/batch/<id>。
 
     N162: 限制最多 20 张、单张 20MB。
+    N168 P7: IP 限速 60 张/60s（按图片数权重记账），整请求拒绝 429，不建作业。
+    N168 P8: 非图片文件 415，建作业前拒绝并点名文件。
     """
     if not files:
         raise HTTPException(status_code=400, detail="files 为空")
     if len(files) > 20:
         raise HTTPException(status_code=400, detail="批量 OCR 最多 20 张图片")
+
+    # N168 P7: IP 限速检查（拒绝的不记账；通过校验后才记账）
+    client_ip = auth.get_client_ip(request)
+    batch_key = f"ocr_batch_ip:{client_ip}"
+    img_count = len(files)
+    if auth.RATE_LIMITER.is_rate_limited(batch_key, max_attempts=60,
+                                          window_seconds=60, weight=img_count):
+        raise HTTPException(status_code=429, detail="批量 OCR 请求过于频繁，请稍后再试")
+
     payload = []
     for f in files:
         data = await f.read()
         if len(data) > 20 * 1024 * 1024:
             raise HTTPException(status_code=413, detail="文件 %s 超过 20MB 限制" % (f.filename or ""))
+        # N168 P8: 魔数校验——建作业前拒绝（415），点名文件
+        if not _is_valid_image_magic(data):
+            raise HTTPException(status_code=415,
+                                detail="文件 %s 格式不受支持（仅 PNG/JPEG/WebP/GIF/BMP/TIFF）" % (f.filename or ""))
         payload.append((f.filename or "", data))
+
+    # 全部校验通过后才记账（413/415 拒绝不计）
+    auth.RATE_LIMITER.record_attempt(batch_key, weight=img_count)
 
     # N162: 记录创建者主体
     subject = auth.get_client_subject(request)
@@ -1208,7 +1299,7 @@ def ocr_batch_progress(job_id: str, request: Request):
     with _JOBS_LOCK:
         job = _JOBS.get(job_id)
     if job is None:
-        raise HTTPException(status_code=404, detail="job 不存在（进程重启会清空作业表）")
+        raise HTTPException(status_code=404, detail="job 不存在")
     _check_job_owner(job, request)
     return _job_snapshot(job)
 
@@ -1542,6 +1633,10 @@ async def ocr(file: UploadFile, request: Request = None):
     # N162: 单文件大小限制 20MB
     if len(data) > 20 * 1024 * 1024:
         raise HTTPException(status_code=413, detail="上传文件过大（限制 20MB）")
+    # N168 P8: 魔数校验——非图片 415（按文件头，不看扩展名/MIME）
+    if not _is_valid_image_magic(data):
+        raise HTTPException(status_code=415,
+                            detail="文件格式不受支持（仅 PNG/JPEG/WebP/GIF/BMP/TIFF）")
     if not is_available():
         return {
             "hakubun": "",

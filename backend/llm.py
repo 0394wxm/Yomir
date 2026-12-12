@@ -21,7 +21,7 @@ from backend.glossary_lexicon_extra2 import find_in_lexicon2
 
 logger = logging.getLogger("kanbun.llm")
 
-MODERN_PLACEHOLDER = "待接入 LLM（占位）"
+MODERN_PLACEHOLDER = "LLM 未接続（準備中）"
 
 # LLM 默认路由配置 (Night 140)
 DEFAULT_BASE_URL = "https://railways.astana.qzz.io/v1"
@@ -178,7 +178,7 @@ def modern_translate(hakubun: str, kakikudashi: str) -> str:
         prompt = MODERN_PROMPT_TEMPLATE.format(hakubun=hakubun, kakikudashi=kakikudashi)
         return _chat([{"role": "user", "content": prompt}]).strip()
     except Exception as e:
-        return "LLM 调用失败: %r" % (e,)
+        return "LLM 呼び出し失敗: %r" % (e,)
 
 
 def _extract_json(content: str):

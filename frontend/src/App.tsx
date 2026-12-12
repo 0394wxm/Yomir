@@ -1,7 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import './App.css'
 
-const DISCLAIMER = 'AI 初稿，仅供参考，请以原文和专业判断为准。'
+// N167: 上屏文案一律日语（代码注释保留中文）。后端返回的 detail / message / note / job error
+// 多为中文，一律不原文上屏：错误按「场景 × HTTP 状态」取日语（HTTP_ERROR_JA），成功提示用
+// 前端日语（MSG_*），未知状态走 GENERIC_ERROR。
+const DISCLAIMER = 'AI による下書きです。参考程度にとどめ、原文と専門的な判断を優先してください。'
+const GENERIC_ERROR = 'エラーが発生しました。しばらくしてから再度お試しください。'
+const NETWORK_ERROR = 'サーバーに接続できませんでした。しばらくしてから再度お試しください。'
 
 // D6: API 前缀。实际采用的方案是「后端同源托管前端」——桌面壳把窗口直接指向
 // http://127.0.0.1:<port>/，页面和 /api 都由同一个 FastAPI 进程发出，所以
@@ -16,7 +21,7 @@ function apiBase(): string {
 
 const API = apiBase()
 
-// udkanbun 的返り点合字（U+3191–U+319F）→ 通用写法
+// udkanbun の返り点合字（U+3191–U+319F）→ 通用写法
 const KAERITEN_MAP: Record<string, string> = {
   '㆑': 'レ',
   '㆒': '一', '㆓': '二', '㆔': '三', '㆕': '四',
@@ -154,18 +159,18 @@ interface BatchProgress {
 }
 
 const PHASE_LABEL: Record<string, string> = {
-  '': '准备中',
-  detect: '检测行框',
-  recognize: '识别文字',
+  '': '準備中',
+  detect: '行の検出',
+  recognize: '文字の認識',
 }
 
 const STATUS_LABEL: Record<string, string> = {
-  queued: '排队中',
-  loading: '加载模型（首次约 10–50 秒）',
-  running: '识别中',
-  done: '已完成',
-  error: '失败',
-  cancelled: '已取消',
+  queued: '待機中',
+  loading: 'モデルを読み込み中（初回は約 10〜50 秒）',
+  running: '認識中',
+  done: '完了',
+  error: '失敗',
+  cancelled: 'キャンセル済み',
 }
 
 // N154: 整本導入（NDL PID → 進度 → 按頁結果 → 整本 EPUB）
@@ -196,11 +201,11 @@ interface BookImportResult {
 }
 
 const BOOK_IMPORT_STATUS_LABEL: Record<string, string> = {
-  queued: '排队中',
-  running: '导入中',
-  done: '已完成',
-  error: '失败',
-  cancelled: '已取消',
+  queued: '待機中',
+  running: '取り込み中',
+  done: '完了',
+  error: '失敗',
+  cancelled: 'キャンセル済み',
 }
 
 const BOOK_PAGES_PER_SCREEN = 5
@@ -272,14 +277,18 @@ function readCookie(name: string): string | null {
 }
 
 // N163: 401 后刷新登录状态（§6：401 提供登录/注册入口）
-async function fetchAuthState(): Promise<AuthUser | null> {
+// N168 N1: 同时带回 registration_open（/api/auth/me 新增字段），用于隐藏注册 tab
+async function fetchAuthState(): Promise<{ user: AuthUser | null; registrationOpen: boolean }> {
   try {
     const res = await apiFetch('/api/auth/me')
-    if (!res.ok) return null
+    if (!res.ok) return { user: null, registrationOpen: true }
     const data = await res.json()
-    return data.authenticated ? data.user : null
+    return {
+      user: data.authenticated ? data.user : null,
+      registrationOpen: data.registration_open !== false,
+    }
   } catch {
-    return null
+    return { user: null, registrationOpen: true }
   }
 }
 
@@ -294,11 +303,175 @@ async function fetchQuota(): Promise<QuotaStatus | null> {
   }
 }
 
+// ---------------------------------------------------------------------------
+// N167: 上屏日语文案（后端中文不上屏）
+// ---------------------------------------------------------------------------
+
+// 认证各动作的成功/提示文案。后端 message 为中文，不显示；一律取这里的日语。
+const MSG_REGISTERED =
+  'ご入力のメールアドレスが未登録の場合は、確認メールをお送りしました。メールボックスをご確認ください。'
+const MSG_VERIFIED = 'メール確認が完了しました。'
+const MSG_RESENT = 'アカウントが未確認の場合は、確認メールを再送しました。メールボックスをご確認ください。'
+const MSG_LOGGED_IN = 'ログインしました。'
+const MSG_LOGGED_OUT = 'ログアウトしました。'
+const MSG_FORGOT =
+  '確認済みのメールアドレスであれば、再設定用リンクをお送りしました。メールボックスをご確認ください。'
+const MSG_RESET = 'パスワードを再設定しました。新しいパスワードで再度ログインしてください。'
+const ERR_RESEND_NO_EMAIL = '確認メールの宛先となるメールアドレスを先に入力してください。'
+
+// 错误文案——「场景 × HTTP 状态」。场景键与调用点一一对应；表里没有的状态走
+// httpErrorMessage 的通用分支，再不明则 GENERIC_ERROR。后端 detail 一律不读。
+const ERR_REJECTED = 'リクエストを完了できませんでした。ページを再読み込みして再度お試しください。'
+const ERR_TOO_MANY = 'リクエストが集中しています。しばらくしてから再度お試しください。'
+
+const HTTP_ERROR_JA: Record<string, Record<number, string>> = {
+  register: {
+    400: 'メールアドレスまたはパスワードに誤りがあります。メールアドレスの形式と、パスワードが 12〜128 文字の推測されにくいものであるかをご確認ください。',
+    403: ERR_REJECTED,
+    429: ERR_TOO_MANY,
+    503: '現在、会員登録をご利用いただけません。しばらくしてから再度お試しください。',
+  },
+  login: {
+    400: 'メールアドレスとパスワードをご確認ください。',
+    401: 'メールアドレスまたはパスワードが正しくありません。',
+    403: 'アカウントのメール確認が済んでいません。確認メールをご確認いただくか、「メール確認」から確認メールを再送してください。',
+    429: 'ログインの試行回数が多すぎます。15 分ほど待ってから再度お試しください。',
+  },
+  verify: {
+    400: '確認リンクが無効か、有効期限が切れています。',
+  },
+  resend: {
+    400: 'メールアドレスの形式をご確認ください。',
+    403: ERR_REJECTED,
+    429: ERR_TOO_MANY,
+    503: '現在、確認メールを送信できません。しばらくしてから再度お試しください。',
+  },
+  forgot: {
+    400: 'メールアドレスの形式をご確認ください。',
+    403: ERR_REJECTED,
+    429: ERR_TOO_MANY,
+    503: '現在、再設定用メールを送信できません。しばらくしてから再度お試しください。',
+  },
+  reset: {
+    400: 'パスワードを再設定できませんでした。再設定用リンクが無効か期限切れの可能性があります。リンクをご確認いただくか、パスワードが 12〜128 文字の推測されにくいものであるかをご確認ください。',
+    403: ERR_REJECTED,
+  },
+  kundoku: {
+    400: '白文が空か、訓読できる文字が含まれていません。白文をご確認ください。',
+    503: '訓読エンジンの準備ができていません。しばらくしてから再度お試しください。',
+  },
+  ocr: {
+    400: '画像を選択してください。',
+    429: 'OCR のリクエストが集中しています。しばらくしてから再度お試しください。',
+  },
+  batch: {
+    400: '画像を選択してください（一度に 20 枚まで）。',
+  },
+  import: {
+    400: 'PID・limit・start の値をご確認ください（PID は数字のみ、limit／start は 0 以上の整数）。',
+  },
+  epub: {
+    400: 'EPUB を出力できませんでした。内容をご確認ください。',
+    404: '出力できる訓読結果がありません。',
+  },
+}
+
+function httpErrorMessage(scene: string, status: number): string {
+  const sceneTable = HTTP_ERROR_JA[scene]
+  if (sceneTable && sceneTable[status]) return sceneTable[status]
+  if (status === 400 || status === 422) return '入力内容に誤りがあります。ご確認のうえ再度お試しください。'
+  if (status === 401) return '利用者を確認できませんでした。ページを再読み込みするか、ログインして再度お試しください。'
+  if (status === 403) return ERR_REJECTED
+  if (status === 404) return '対象が見つかりませんでした。サーバーの再起動により取り消された可能性があります。もう一度最初からお試しください。'
+  if (status === 413) return 'ファイルサイズが大きすぎます（1 ファイル 20MB まで）。'
+  if (status === 429) return ERR_TOO_MANY
+  return GENERIC_ERROR
+}
+
+// OCR 失败：HTTP 200 + status≠ok 时后端在 note 里给中文理由，不上屏，按状态码取日语。
+// OCR_STATUS_LABEL 用于单张（整句），OCR_ITEM_LABEL 用于批量／整本的逐项列表（短语）。
+const OCR_FAILED = 'OCR 処理に失敗しました。'
+const OCR_STATUS_LABEL: Record<string, string> = {
+  empty: '画像から文字を検出できませんでした。',
+  too_large: 'ファイルサイズが大きすぎます（1 ファイル 20MB まで）。',
+  not_implemented_yet: 'OCR エンジンが設置されていないため、利用できません。',
+  ocr_error: OCR_FAILED,
+}
+const OCR_ITEM_LABEL: Record<string, string> = {
+  empty: '文字未検出',
+  too_large: 'サイズ超過（20MB まで）',
+  not_implemented_yet: 'OCR エンジン未設置',
+  ocr_error: 'OCR 失敗',
+}
+const OCR_DONE_PREFIX = 'OCR 完了'
+const BATCH_OCR_DONE_PREFIX = '一括 OCR 完了'
+const BATCH_OCR_FAILED = '一括 OCR に失敗しました。'
+const BOOK_IMPORT_FAILED = '一冊の取り込みに失敗しました。'
+
+// 假名分流：后端 note 为中文，按返回形状区分三种情形（不读 note 原文）。
+const KANA_NOTE =
+  'かなを主とするテキスト（仮名文学・訓読体・侯文など）は漢文訓読の対象外のため、訓読していません。上の白文をそのままお使いください。'
+const KANA_RUBY_KUNDOKU_NOTE =
+  '白文に全角括弧のルビ注記が含まれているため、注記を除いた末尾部分のみを訓読しました。'
+const KANA_RUBY_PASSTHROUGH_NOTE =
+  '白文に全角括弧のルビ注記が含まれているため、注記を除いた末尾部分はそのまま出力しました（一文以内のため訓読はしていません）。'
+
+// 配额上限的展示默认值（与后端 db.get_quota_status 一致：访客 5000／会员 70000）。
+// 仅在 /api/quota 取不到时用于 title 说明；竖排条此时显示「不明」，不虚报剩余数。
+const GUEST_LIMIT_DEFAULT = 5000
+const USER_LIMIT_DEFAULT = 70000
+const QUOTA_UNKNOWN = '本日残り不明'
+
+// N167: 阿拉伯数字 → 汉字数字（日文万进法：一〜九・十・百・千・万・零）。
+//   0→零、10→十、100→百、1000→千、1001→千一、10000→一万、12345→一万二千三百四十五
+// 范围外（负数／非整数／1 亿以上／NaN）原样返回带分隔的阿拉伯数字，不抛错、不显示错字。
+const KANJI_DIGITS = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九']
+
+function fourDigitKanji(n: number): string {
+  // 0〜9999 → 十百千；千／百／十前的一省略（十、百、千），与中文习惯不同
+  let out = ''
+  const thousands = Math.floor(n / 1000)
+  const hundreds = Math.floor((n % 1000) / 100)
+  const tens = Math.floor((n % 100) / 10)
+  const ones = n % 10
+  if (thousands > 0) out += (thousands === 1 ? '' : KANJI_DIGITS[thousands]) + '千'
+  if (hundreds > 0) out += (hundreds === 1 ? '' : KANJI_DIGITS[hundreds]) + '百'
+  if (tens > 0) out += (tens === 1 ? '' : KANJI_DIGITS[tens]) + '十'
+  if (ones > 0) out += KANJI_DIGITS[ones]
+  return out
+}
+
+function toKanjiNumber(n: number): string {
+  if (!Number.isSafeInteger(n) || n < 0 || n >= 100000000) return Number.isFinite(n) ? n.toLocaleString('ja-JP') : '?'
+  if (n === 0) return KANJI_DIGITS[0]
+  const man = Math.floor(n / 10000)
+  const rest = n % 10000
+  let out = ''
+  if (man > 0) out += fourDigitKanji(man) + '万'   // 万位的一不省略：一万（区别于 千／百／十）
+  if (rest > 0) out += fourDigitKanji(rest)
+  return out
+}
+
+// 竖排条／页脚的文案与 title（悬停给阿拉伯数字详情：残り／上限／重置时刻）
+function quotaStripText(q: QuotaStatus | null): string {
+  return q ? `本日残り${toKanjiNumber(q.remaining)}字` : QUOTA_UNKNOWN
+}
+
+function quotaDetailText(q: QuotaStatus | null, isMember: boolean): string {
+  const num = (n: number) => n.toLocaleString('ja-JP')
+  if (!q) {
+    return `残り 取得できませんでした ／ 上限 ${num(isMember ? USER_LIMIT_DEFAULT : GUEST_LIMIT_DEFAULT)} 字／日`
+  }
+  const who = q.subject_type === 'user' ? '会員' : '訪問者は IP 単位で共有'
+  return `残り ${num(q.remaining)} ／ 上限 ${num(q.limit)} 字／日（${who}）／ リセット ${fmtLocalTime(q.reset_at)}（現地時間）`
+}
+
 export default function App() {
   const [inputText, setInputText] = useState('')
   // D6: 桌面壳里后端先让出端口、引擎在后台加载，前端要能看出「还没好」
   const [engine, setEngine] = useState<'unknown' | 'loading' | 'ready' | 'failed'>('unknown')
-  const [engineErr, setEngineErr] = useState('')
+  // N167: engine_error 原文（后端中文／异常文本）不再上屏，只保留 setter 供探测循环使用
+  const [, setEngineErr] = useState('')
   const [ocrNote, setOcrNote] = useState('')
   const [ocrBusy, setOcrBusy] = useState(false)
   const [ocrHakubun, setOcrHakubun] = useState('')       // OCR 原始白文（纠错基线）
@@ -325,6 +498,7 @@ export default function App() {
   const [importScreen, setImportScreen] = useState(0)
   // N163: 认证/配额状态
   const [authUser, setAuthUser] = useState<AuthUser | null>(null)
+  const [registrationOpen, setRegistrationOpen] = useState(true)  // N168 N1: 注册开关（false 时隐藏新規登録 tab）
   const [authBusy, setAuthBusy] = useState(false)
   const [authErr, setAuthErr] = useState('')
   const [authMsg, setAuthMsg] = useState('')          // 通用成功/提示（注册/验证/找回，不暴露邮箱是否存在）
@@ -338,6 +512,10 @@ export default function App() {
   const [resetToken, setResetToken] = useState('')
   const [resetPassword, setResetPassword] = useState('')
   const [quota, setQuota] = useState<QuotaStatus | null>(null)
+  // N167: 账号面板开合（纯 UI 状态；认证状态机与请求逻辑未动）
+  const [authOpen, setAuthOpen] = useState(false)
+  const accountRef = useRef<HTMLDivElement>(null)
+  const accountIconRef = useRef<HTMLButtonElement>(null)
 
   function sendToHakubun() {
     setErrMsg('')
@@ -364,9 +542,10 @@ export default function App() {
   useEffect(() => {
     let cancelled = false
     async function boot() {
-      const user = await fetchAuthState()
+      const { user, registrationOpen: reg } = await fetchAuthState()
       if (cancelled) return
       setAuthUser(user)
+      setRegistrationOpen(reg)
       const q = await fetchQuota()
       if (!cancelled) setQuota(q)
     }
@@ -381,6 +560,26 @@ export default function App() {
     return () => clearInterval(timer)
   }, [authUser])
 
+  // N167：面板打开时——点面板与图标以外处、或按 Escape 即关闭。
+  useEffect(() => {
+    if (!authOpen) return
+    function onPointerDown(e: PointerEvent) {
+      if (!accountRef.current?.contains(e.target as Node)) setAuthOpen(false)
+    }
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') {
+        setAuthOpen(false)
+        accountIconRef.current?.focus()
+      }
+    }
+    document.addEventListener('pointerdown', onPointerDown)
+    document.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown)
+      document.removeEventListener('keydown', onKeyDown)
+    }
+  }, [authOpen])
+
   // ---- N163：认证动作（注册/验证/登录/登出/找回/重置） ----
 
   // 注册：失败不丢输入（§6）；成功提示不暴露邮箱是否已注册（后端通用文案）
@@ -394,16 +593,16 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: regEmail, password: regPassword }),
       })
-      const data = await res.json().catch(() => ({}))
+      await res.json().catch(() => ({}))               // N167: 后端 message（中文）不显示，读完响应体即弃
       if (!res.ok) {
         // 输入保留：只报错，不清空 regEmail/regPassword
-        setAuthErr(typeof data.detail === 'string' ? data.detail : '注册失败，请稍后再试')
+        setAuthErr(httpErrorMessage('register', res.status))
         return
       }
-      setAuthMsg(data.message || '如果该邮箱尚未注册，验证邮件已发送到您的邮箱。')
+      setAuthMsg(MSG_REGISTERED)
       setRegPassword('')                       // 密码成功提交后清空，邮箱保留便于核对
     } catch {
-      setAuthErr('注册请求失败（后端未启动？）')
+      setAuthErr(NETWORK_ERROR)
     } finally {
       setAuthBusy(false)
     }
@@ -420,20 +619,21 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token: verifyToken }),
       })
-      const data = await res.json().catch(() => ({}))
+      await res.json().catch(() => ({}))
       if (!res.ok) {
-        setAuthErr(typeof data.detail === 'string' ? data.detail : '验证链接无效或已过期')
+        setAuthErr(httpErrorMessage('verify', res.status))
         return                                // token 输入保留，便于重试
       }
-      setAuthMsg(data.message || '邮箱验证成功！')
-      const user = await fetchAuthState()
+      setAuthMsg(MSG_VERIFIED)
+      const { user, registrationOpen: reg } = await fetchAuthState()
       setAuthUser(user)
+      setRegistrationOpen(reg)
       const q = await fetchQuota()
       setQuota(q)
       setVerifyToken('')
       resetClientViews()                      // 会员视图：清空访客期私有数据
     } catch {
-      setAuthErr('验证请求失败（后端未启动？）')
+      setAuthErr(NETWORK_ERROR)
     } finally {
       setAuthBusy(false)
     }
@@ -443,7 +643,7 @@ export default function App() {
   async function doResend() {
     const email = regEmail.trim() || forgotEmail.trim()
     if (!email) {
-      setAuthErr('请先填写注册邮箱。')
+      setAuthErr(ERR_RESEND_NO_EMAIL)
       return
     }
     setAuthBusy(true)
@@ -454,14 +654,14 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
       })
-      const data = await res.json().catch(() => ({}))
+      await res.json().catch(() => ({}))
       if (!res.ok) {
-        setAuthErr(typeof data.detail === 'string' ? data.detail : '重发失败，请稍后再试')
+        setAuthErr(httpErrorMessage('resend', res.status))
         return
       }
-      setAuthMsg(data.message || '如果该账号未激活，验证邮件已发送到您的邮箱。')
+      setAuthMsg(MSG_RESENT)
     } catch {
-      setAuthErr('重发请求失败（后端未启动？）')
+      setAuthErr(NETWORK_ERROR)
     } finally {
       setAuthBusy(false)
     }
@@ -478,19 +678,20 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: loginEmail, password: loginPassword }),
       })
-      const data = await res.json().catch(() => ({}))
+      await res.json().catch(() => ({}))
       if (!res.ok) {
-        setAuthErr(typeof data.detail === 'string' ? data.detail : '邮箱或密码不正确')
+        setAuthErr(httpErrorMessage('login', res.status))
         return
       }
-      setAuthMsg(data.message || '登录成功')
-      const user = await fetchAuthState()
+      setAuthMsg(MSG_LOGGED_IN)
+      const { user, registrationOpen: reg } = await fetchAuthState()
       setAuthUser(user)
+      setRegistrationOpen(reg)
       const q = await fetchQuota()
       setQuota(q)
       resetClientViews()
     } catch {
-      setAuthErr('登录请求失败（后端未启动？）')
+      setAuthErr(NETWORK_ERROR)
     } finally {
       setAuthBusy(false)
     }
@@ -506,7 +707,7 @@ export default function App() {
       // 登出请求失败也回到访客视图（前端私有数据清掉是本地义务）
     }
     setAuthUser(null)
-    setAuthMsg('已成功登出。')
+    setAuthMsg(MSG_LOGGED_OUT)
     resetClientViews()
     const q = await fetchQuota()             // 访客配额（按网络 IP 共享）
     setQuota(q)
@@ -526,14 +727,14 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: forgotEmail }),
       })
-      const data = await res.json().catch(() => ({}))
+      await res.json().catch(() => ({}))
       if (!res.ok) {
-        setAuthErr(typeof data.detail === 'string' ? data.detail : '请求失败，请稍后再试')
+        setAuthErr(httpErrorMessage('forgot', res.status))
         return
       }
-      setAuthMsg(data.message || '如果该邮箱存在并已激活，重置密码链接已发送到您的邮箱。')
+      setAuthMsg(MSG_FORGOT)
     } catch {
-      setAuthErr('找回请求失败（后端未启动？）')
+      setAuthErr(NETWORK_ERROR)
     } finally {
       setAuthBusy(false)
     }
@@ -550,19 +751,19 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token: resetToken, password: resetPassword }),
       })
-      const data = await res.json().catch(() => ({}))
+      await res.json().catch(() => ({}))
       if (!res.ok) {
-        setAuthErr(typeof data.detail === 'string' ? data.detail : '重置失败，请稍后再试')
+        setAuthErr(httpErrorMessage('reset', res.status))
         return
       }
-      setAuthMsg(data.message || '密码已成功重置，请使用新密码重新登录。')
+      setAuthMsg(MSG_RESET)
       setAuthUser(null)
       setResetToken('')
       setResetPassword('')
       const q = await fetchQuota()
       setQuota(q)
     } catch {
-      setAuthErr('重置请求失败（后端未启动？）')
+      setAuthErr(NETWORK_ERROR)
     } finally {
       setAuthBusy(false)
     }
@@ -613,13 +814,14 @@ export default function App() {
         setOcrHakubun(data.hakubun)                     // 纠错基线
         setOcrImgUrl(URL.createObjectURL(file))         // 行对照用原图
         setOcrNote(
-          `OCR 完成（${data.line_count ?? '?'} 行）。白文已填入下方，可修改后点击「訓読}。${DISCLAIMER}`,
+          `${OCR_DONE_PREFIX}（${data.line_count ?? '?'} 行）。認識した白文を下の欄に反映しました。修正してから「訓読」を押してください。${DISCLAIMER}`,
         )
       } else {
-        setOcrNote(data.note || data.status)
+        // N167: 失败理由（后端 note 为中文）不上屏——HTTP 错误按状态，业务状态按状态码取日语
+        setOcrNote(res.ok ? (OCR_STATUS_LABEL[data.status] ?? OCR_FAILED) : httpErrorMessage('ocr', res.status))
       }
     } catch {
-      setOcrNote('OCR 接口调用失败（后端未启动？）')
+      setOcrNote(NETWORK_ERROR)
     } finally {
       setOcrBusy(false)
     }
@@ -628,7 +830,7 @@ export default function App() {
   async function runKundoku() {
     const text = hakubun.trim()
     if (!text) {
-      setErrMsg('白文为空，请先粘贴漢文、上传图片或手动输入。')
+      setErrMsg('白文が空です。漢文を貼り付けるか、画像をアップロードするか、直接入力してください。')
       return
     }
     setBusy(true)
@@ -646,9 +848,10 @@ export default function App() {
       const data = await res.json().catch(() => ({}))
       if (res.status === 401) {
         // N163: 401 刷新登录状态并给登录/注册入口（入口常驻 header）
-        const user = await fetchAuthState()
+        const { user, registrationOpen: reg } = await fetchAuthState()
         setAuthUser(user)
-        setErrMsg('需要登录后才能使用此功能（访客也可直接使用下方白文訓読）。')
+        setRegistrationOpen(reg)
+        setErrMsg('この機能を利用するにはログインが必要です（訪問者の方も、下の白文の訓読はそのままご利用いただけます）。')
         return
       }
       if (!res.ok) {
@@ -657,21 +860,35 @@ export default function App() {
           // N163: 429 展示服务端重置时刻与本次字符数；不自动重试、不清空输入
           const d = data.detail as QuotaExceededDetail
           const requested = d.requested ?? '?'
-          const reset = d.reset_at ? fmtLocalTime(d.reset_at) : '今日 UTC 00:00'
+          const reset = d.reset_at ? `${fmtLocalTime(d.reset_at)}（現地時間）` : 'UTC 0 時'
           setErrMsg(
-            `本日额度已用尽：本次 ${requested} 字已用尽 ${d.limit ?? '?'} 字/日上限，` +
-            `额度将于 ${reset}（本地时间）重置。请修改白文后明日再试，或登录会员账号。`,
+            `本日の文字数上限に達しました（今回 ${requested} 字／上限 ${d.limit ?? '?'} 字・1 日あたり）。` +
+            `上限は ${reset}にリセットされます。` +
+            // N167: 会员（服务端已按 70000/日 计）不再提示登录；访客保留原有的登录提示
+            (quota?.subject_type === 'user'
+              ? '白文を修正して明日以降にお試しください。'
+              : '白文を修正して明日以降にお試しいただくか、会員アカウントでログインしてください。'),
           )
           const q = await fetchQuota()
           setQuota(q)
         } else {
-          setErrMsg(typeof data.detail === 'string' ? data.detail : JSON.stringify(data))
+          setErrMsg(httpErrorMessage('kundoku', res.status))
         }
         return
       }
+      // N168 167-2: 训读成功（200）后立即刷新配额，纵向配额条即时更新（仅此一处新增请求）
+      const q = await fetchQuota()
+      setQuota(q)
       if (data.text_type === 'kana') {
         setResult(null)
-        setErrMsg(data.note || '假名文学文本不适用漢文訓読。')
+        // N167: 后端 note（中文）不上屏——无書き下し＝纯假名不转换；有返り点＝剥注记后对末段重新訓読；
+        // 有書き下し無返り点＝末段原样直出
+        const note = !data.kakikudashi
+          ? KANA_NOTE
+          : (data.kaeriten_text_raw || data.kaeriten_text)
+            ? KANA_RUBY_KUNDOKU_NOTE
+            : KANA_RUBY_PASSTHROUGH_NOTE
+        setErrMsg(note + DISCLAIMER)
       } else {
         setResult(data)
         if (data.request_id) setLastRequestId(data.request_id)
@@ -679,7 +896,7 @@ export default function App() {
       }
     } catch {
       setResult(null)
-      setErrMsg('后端调用失败：请确认 uvicorn 已在 8000 端口启动。')
+      setErrMsg(NETWORK_ERROR)
     } finally {
       setBusy(false)
     }
@@ -688,7 +905,7 @@ export default function App() {
   // D7: 批量 OCR——提交后台作业后轮询进度，进度条按 done/total 走
   async function runBatchOcr() {
     if (batchFiles.length === 0) {
-      setBatchErr('请先选择至少一张图片。')
+      setBatchErr('画像を 1 枚以上選択してください。')
       return
     }
     setBatchErr('')
@@ -700,12 +917,12 @@ export default function App() {
       const res = await apiFetch('/api/ocr/batch/async', { method: 'POST', body: fd })
       const data = await res.json()
       if (!res.ok) {
-        setBatchErr(typeof data.detail === 'string' ? data.detail : '提交失败')
+        setBatchErr(httpErrorMessage('batch', res.status))
         return
       }
       await pollBatch(data.job_id)
     } catch {
-      setBatchErr('批量 OCR 提交失败（后端未启动？）')
+      setBatchErr(NETWORK_ERROR)
     }
   }
 
@@ -716,8 +933,8 @@ export default function App() {
       try {
         const r = await apiFetch(`/api/ocr/batch/${jobId}`)
         if (!r.ok) {
-          const e = await r.json().catch(() => ({}))
-          setBatchErr(typeof e.detail === 'string' ? e.detail : `进度查询失败 ${r.status}`)
+          await r.json().catch(() => ({}))
+          setBatchErr(httpErrorMessage('batch', r.status))
           return
         }
         const s: BatchProgress = await r.json()
@@ -734,26 +951,26 @@ export default function App() {
               setOcrHakubun(text)
               setOcrImgUrl('')
             }
-            setOcrNote(`批量 OCR 完成：${ok}/${s.total} 张成功，用时 ${s.elapsed_sec}s。白文已填入下方，可修改后点击「訓読}。${DISCLAIMER}`)
+            setOcrNote(`${BATCH_OCR_DONE_PREFIX}：${ok}／${s.total} 枚を処理し、所要 ${s.elapsed_sec} 秒でした。認識した白文を下の欄に反映しました。修正してから「訓読」を押してください。${DISCLAIMER}`)
           } else if (s.status === 'error') {
-            setBatchErr(s.error || '批量 OCR 失败')
+            setBatchErr(BATCH_OCR_FAILED)     // N167: 后端 s.error 原文不上屏
           }
           return
         }
       } catch {
-        setBatchErr('进度查询中断（后端断开？）')
+        setBatchErr('進捗の取得が中断されました。しばらくしてから再度お試しください。')
         return
       }
       await new Promise((r) => setTimeout(r, 1000))
     }
-    setBatchErr('轮询超时（15 分钟），作业可能仍在后台跑。')
+    setBatchErr('進捗の待機が 15 分を超えました。処理はサーバー側で続いている可能性があります。')
   }
 
   // N154: 入口 D——整本導入。提交 NDL PID，后台 OCR+訓読，轮询进度（形態照入口 C）。
   async function runBookImport() {
     const pid = importPid.trim()
     if (!pid || !/^\d+$/.test(pid)) {
-      setImportErr('PID 必须为纯数字。')
+      setImportErr('PID は数字のみで入力してください。')
       return
     }
     setImportErr('')
@@ -763,7 +980,7 @@ export default function App() {
     const limit = importLimit.trim() === '' ? 0 : Number(importLimit)
     const start = importStart.trim() === '' ? 0 : Number(importStart)
     if (!Number.isInteger(limit) || limit < 0 || !Number.isInteger(start) || start < 0) {
-      setImportErr('limit / start 必须是非负整数（留空 = 全本 / 从头）。')
+      setImportErr('limit／start は 0 以上の整数で入力してください（空欄なら全巻／最初から）。')
       return
     }
     try {
@@ -774,16 +991,16 @@ export default function App() {
       })
       const data = await res.json().catch(() => ({}))
       if (res.status !== 202 && !res.ok) {
-        setImportErr(typeof data.detail === 'string' ? data.detail : `提交失败（HTTP ${res.status}）`)
+        setImportErr(httpErrorMessage('import', res.status))
         return
       }
       if (!data.job_id) {
-        setImportErr('提交失败：未返回 job_id。')
+        setImportErr(GENERIC_ERROR)
         return
       }
       await pollBookImport(data.job_id)
     } catch {
-      setImportErr('整本導入提交失败（后端未启动？）')
+      setImportErr(NETWORK_ERROR)
     }
   }
 
@@ -794,8 +1011,8 @@ export default function App() {
       try {
         const r = await apiFetch(`/api/books/import/${jobId}`)
         if (!r.ok) {
-          const e = await r.json().catch(() => ({}))
-          setImportErr(typeof e.detail === 'string' ? e.detail : `进度查询失败 ${r.status}`)
+          await r.json().catch(() => ({}))
+          setImportErr(httpErrorMessage('import', r.status))
           return
         }
         const s: BookImportProgress = await r.json()
@@ -805,34 +1022,34 @@ export default function App() {
           return
         }
         if (s.status === 'error') {
-          setImportErr(s.error || '整本導入失败')
+          setImportErr(BOOK_IMPORT_FAILED)    // N167: 后端 s.error 原文不上屏
           return
         }
         if (s.status === 'cancelled') {
           return
         }
       } catch {
-        setImportErr('进度查询中断（后端断开？）')
+        setImportErr('進捗の取得が中断されました。しばらくしてから再度お試しください。')
         return
       }
       await new Promise((r) => setTimeout(r, 1000))
     }
-    setImportErr('轮询超时（30 分钟），作业可能仍在后台跑。')
+    setImportErr('進捗の待機が 30 分を超えました。処理はサーバー側で続いている可能性があります。')
   }
 
   async function loadBookImportResult(jobId: string) {
     try {
       const r = await apiFetch(`/api/books/import/${jobId}/result`)
       if (!r.ok) {
-        const e = await r.json().catch(() => ({}))
-        setImportErr(typeof e.detail === 'string' ? e.detail : `结果获取失败 ${r.status}`)
+        await r.json().catch(() => ({}))
+        setImportErr(httpErrorMessage('import', r.status))
         return
       }
       const data: BookImportResult = await r.json()
       setImportResult(data)
       setImportScreen(0)
     } catch {
-      setImportErr('结果获取中断（后端断开？）')
+      setImportErr('結果の取得が中断されました。しばらくしてから再度お試しください。')
     }
   }
 
@@ -842,7 +1059,7 @@ export default function App() {
     try {
       await apiFetch(`/api/books/import/${jobId}/cancel`, { method: 'POST' })
     } catch {
-      setImportErr('取消失败（后端断开？）')
+      setImportErr('キャンセルできませんでした。しばらくしてから再度お試しください。')
     }
   }
 
@@ -861,13 +1078,13 @@ export default function App() {
         body: JSON.stringify({ title: importResult.title || '漢文 書き下し', chapters }),
       })
       if (!res.ok) {
-        const e = await res.json().catch(() => ({}))
-        setImportErr(typeof e.detail === 'string' ? e.detail : '整本 EPUB 出力に失敗しました (HTTP ' + res.status + ')。')
+        await res.json().catch(() => ({}))
+        setImportErr(httpErrorMessage('epub', res.status))
         return
       }
       saveBlob(await res.blob(), 'kundoku_book_' + (importResult.pid || 'book') + '_' + new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-') + '.epub')
     } catch {
-      setImportErr('整本 EPUB 出力に失敗しました（ネットワーク？）。')
+      setImportErr(NETWORK_ERROR)
     }
   }
 
@@ -890,7 +1107,7 @@ export default function App() {
     const parts: string[] = []
     parts.push('【返り点付き原文】\n' + (result.kaeriten_text_raw || result.kaeriten_text || '—').trim())
     parts.push('【書き下し文】\n' + (result.kakikudashi || '—').trim())
-    parts.push('【現代語訳】\n' + ((result.modern || '待接入 LLM（占位）') as string).trim())
+    parts.push('【現代語訳】\n' + ((result.modern || 'LLM 未接続（準備中）') as string).trim())
     if (result.glossary.length > 0) {
       parts.push('【語釈】\n' + result.glossary.map((g) => `${g.word}（${g.reading || ''}）：${g.meaning}`).join('\n'))
     }
@@ -901,9 +1118,9 @@ export default function App() {
   async function copyResult() {
     try {
       await navigator.clipboard.writeText(resultAsText())
-      setErrMsg('已复制到剪贴板。')
+      setErrMsg('クリップボードにコピーしました。')
     } catch {
-      setErrMsg('复制失败（浏览器权限？）。')
+      setErrMsg('コピーできませんでした（ブラウザーの許可設定をご確認ください）。')
     }
   }
 
@@ -978,7 +1195,7 @@ export default function App() {
       setHistoryItems(data.items || [])
       setHistoryOpen(true)
     } catch {
-      setErrMsg('履歴の取得に失敗（后端未启动？）')
+      setErrMsg('履歴を取得できませんでした。しばらくしてから再度お試しください。')
     }
   }
 
@@ -998,190 +1215,197 @@ export default function App() {
     setErrMsg('')
   }
 
+  // N167: 竖排条／页脚小字的文案与 title
+  const quotaText = quotaStripText(quota)
+  const quotaDetail = quotaDetailText(quota, Boolean(authUser))
+
   return (
     <div className="layout">
+      {/* N167: 额度——页面最左侧竖排小字（fixed 定位，不占格；<720px 隐藏，改为页尾 footer 小字） */}
+      <div className="quota-strip" title={quotaDetail}>{quotaText}</div>
       <header className="header">
-        <h1>漢文 → 書き下し文</h1>
-        <p className="sub">Night 7：OCR 行別対照 + 纠错 + 历史翻回 / 訓読 UD-Kundoku / LLM 占位</p>
-        {engine === 'loading' && <p className="warn">引擎加载中…（首次启动约 10–30 秒，加载完即可訓読）</p>}
-        {engine === 'failed' && <p className="error">引擎未就绪：{engineErr || '后端无响应'}</p>}
-        {/* N163: 账号区——访客显示访客配额提示；会员显示邮箱＋登出 */}
-        {authUser ? (
-          <div className="authbar">
-            <span className="auth-user">
-              已登录：{authUser.email}
-              {authUser.status === 'unverified' && <em className="warn">（邮箱尚未验证，额度暂按访客计）</em>}
-            </span>
-            <button className="ghost small" onClick={doLogout} disabled={authBusy}>登出</button>
-          </div>
-        ) : (
-          <div className="authbar">
-            <span className="quota-chip guest">
-              访客：{quota ? `${quota.remaining.toLocaleString()}/${quota.limit.toLocaleString()}/日` : '5,000/日（按网络 IP 共享）'}
-              {quota === null && <em>（配额查询失败）</em>}
-            </span>
-            <button className="ghost small" onClick={() => setAuthTab('login')}>登录 / 注册</button>
-          </div>
-        )}
+        {/* N167: 账号区——右上角一行：会员显示邮箱；访客显示「ログイン / 登録」入口；右端图标开合面板 */}
+        <div className="account-area" ref={accountRef}>
+          {authUser ? (
+            <span className="auth-user" title={authUser.email}>{authUser.email}</span>
+          ) : (
+            <button className="ghost small" onClick={() => { setAuthTab('login'); setAuthOpen(true) }}>
+              ログイン / 登録
+            </button>
+          )}
+          <button
+            className="account-icon"
+            ref={accountIconRef}
+            title="アカウント"
+            aria-label={authUser ? `アカウント：${authUser.email}` : 'アカウント'}
+            aria-haspopup="dialog"
+            aria-expanded={authOpen}
+            onClick={() => setAuthOpen((o) => !o)}
+          >
+            {/* inline SVG 人形图标（不引入图标库） */}
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="7.5" r="4.25" />
+              <path d="M3.5 20.5c0-4.4 3.8-7 8.5-7s8.5 2.6 8.5 7z" />
+            </svg>
+          </button>
+          {/* N167: 账号面板（下拉卡片）——默认收起、不占布局空间；点外部／Escape／关闭钮／再点图标均可关 */}
+          {authOpen && (
+            <section className="card auth-card auth-popover" role="dialog" aria-label="アカウント">
+              <button className="auth-close" aria-label="閉じる" title="閉じる" onClick={() => setAuthOpen(false)}>×</button>
+              <h2>アカウント</h2>
+
+              {authUser ? (
+                // 会员：邮箱＋登出（登出入口在面板内）
+                <div className="auth-member">
+                  <p className="auth-user">
+                    {authUser.email}
+                    {authUser.status === 'unverified' && <em className="warn">（メール未確認のため、1 日の文字数上限は訪問者と同じです）</em>}
+                  </p>
+                  <button className="ghost" onClick={doLogout} disabled={authBusy}>ログアウト</button>
+                </div>
+              ) : (
+                <>
+                  <div className="auth-tabs">
+                    <button className={authTab === 'login' ? 'active' : 'ghost small'} onClick={() => setAuthTab('login')}>ログイン</button>
+                    {/* N168 N1: 注册关闭时隐藏新規登録 tab（ログイン/メール確認/再発行 保留） */}
+                    {registrationOpen && (
+                      <button className={authTab === 'register' ? 'active' : 'ghost small'} onClick={() => setAuthTab('register')}>新規登録</button>
+                    )}
+                    <button className={authTab === 'verify' ? 'active' : 'ghost small'} onClick={() => setAuthTab('verify')}>メール確認</button>
+                    <button className={authTab === 'forgot' ? 'active' : 'ghost small'} onClick={() => setAuthTab('forgot')}>パスワード再発行</button>
+                    <button className={authTab === 'reset' ? 'active' : 'ghost small'} onClick={() => setAuthTab('reset')}>パスワード再設定</button>
+                  </div>
+
+                  {authTab === 'register' && registrationOpen && (
+                    <div className="auth-form">
+                        <p className="muted small">登録後、お送りする確認メールのリンクを開くと会員になります。確認が済むまでは、訪問者と同じ 1 日の文字数上限が適用されます。</p>
+                      <input
+                        type="email"
+                        value={regEmail}
+                        onChange={(e) => setRegEmail(e.target.value)}
+                        placeholder="メールアドレス"
+                        autoComplete="email"
+                      />
+                      <input
+                        type="password"
+                        value={regPassword}
+                        onChange={(e) => setRegPassword(e.target.value)}
+                        placeholder="パスワード（12〜128 文字）"
+                        autoComplete="new-password"
+                      />
+                      <div className="row">
+                        <button onClick={doRegister} disabled={authBusy || !regEmail.trim() || regPassword.length < 12}>
+                          {authBusy ? '送信中…' : '登録する'}
+                        </button>
+                        <button className="ghost" onClick={doResend} disabled={authBusy}>確認メールを再送</button>
+                      </div>
+                    </div>
+                  )}
+
+                  {authTab === 'login' && (
+                    <div className="auth-form">
+                      <input
+                        type="email"
+                        value={loginEmail}
+                        onChange={(e) => setLoginEmail(e.target.value)}
+                        placeholder="メールアドレス"
+                        autoComplete="email"
+                      />
+                      <input
+                        type="password"
+                        value={loginPassword}
+                        onChange={(e) => setLoginPassword(e.target.value)}
+                        placeholder="パスワード"
+                        autoComplete="current-password"
+                      />
+                      <div className="row">
+                        <button onClick={doLogin} disabled={authBusy || !loginEmail.trim() || !loginPassword}>
+                          {authBusy ? 'ログイン中…' : 'ログイン'}
+                        </button>
+                        <button className="ghost" onClick={() => setAuthTab('forgot')} disabled={authBusy}>パスワードをお忘れの方</button>
+                      </div>
+                    </div>
+                  )}
+
+                  {authTab === 'verify' && (
+                    <div className="auth-form">
+                      <p className="muted small">確認メール内のリンクを開くか、リンクの token= 以降をコピーして下の欄に貼り付けてください。確認が完了すると自動的にログインします。</p>
+                      <input
+                        type="text"
+                        value={verifyToken}
+                        onChange={(e) => setVerifyToken(e.target.value)}
+                        placeholder="確認トークン（確認リンクの token= の後ろの部分）"
+                      />
+                      <div className="row">
+                        <button onClick={doVerify} disabled={authBusy || !verifyToken.trim()}>
+                          {authBusy ? '確認中…' : '確認する'}
+                        </button>
+                        <button className="ghost" onClick={doResend} disabled={authBusy}>確認メールを再送</button>
+                      </div>
+                    </div>
+                  )}
+
+                  {authTab === 'forgot' && (
+                    <div className="auth-form">
+                      <p className="muted small">登録済みのメールアドレスを入力してください。確認済みのアカウントであれば、再設定用リンク（30 分間有効）をお送りします。</p>
+                      <input
+                        type="email"
+                        value={forgotEmail}
+                        onChange={(e) => setForgotEmail(e.target.value)}
+                        placeholder="メールアドレス"
+                        autoComplete="email"
+                      />
+                      <div className="row">
+                        <button onClick={doForgot} disabled={authBusy || !forgotEmail.trim()}>
+                          {authBusy ? '送信中…' : '再設定用リンクを送信'}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {authTab === 'reset' && (
+                    <div className="auth-form">
+                      <p className="muted small">再設定用メールに記載のトークンと、新しいパスワード（12〜128 文字）を入力してください。再設定後は、すべての端末で再度ログインが必要になります。</p>
+                      <input
+                        type="text"
+                        value={resetToken}
+                        onChange={(e) => setResetToken(e.target.value)}
+                        placeholder="再設定トークン"
+                      />
+                      <input
+                        type="password"
+                        value={resetPassword}
+                        onChange={(e) => setResetPassword(e.target.value)}
+                        placeholder="新しいパスワード（12〜128 文字）"
+                        autoComplete="new-password"
+                      />
+                      <div className="row">
+                        <button onClick={doReset} disabled={authBusy || !resetToken.trim() || resetPassword.length < 12}>
+                          {authBusy ? '再設定中…' : 'パスワードを再設定'}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </>
+              )}
+
+              {authErr && <p className="error">{authErr}</p>}
+              {authMsg && <p className="auth-msg">{authMsg}</p>}
+            </section>
+          )}
+        </div>
+
+        <h1>訓読堂</h1>
+        {engine === 'loading' && <p className="warn engine-status">訓読エンジンを読み込み中…（初回は約 10〜30 秒かかります。完了後すぐに訓読できます）</p>}
+        {engine === 'failed' && <p className="error engine-status">訓読エンジンを準備できませんでした。しばらくしてからページを再読み込みしてください。</p>}
       </header>
-
-      {/* N163: 认证/配额卡片——注册/登录/验证/找回（未登录时显示）；配额状态常驻 */}
-      {!authUser && (
-        <section className="card auth-card">
-          <h2>账号</h2>
-          <div className="auth-tabs">
-            <button className={authTab === 'login' ? 'active' : 'ghost small'} onClick={() => setAuthTab('login')}>登录</button>
-            <button className={authTab === 'register' ? 'active' : 'ghost small'} onClick={() => setAuthTab('register')}>注册</button>
-            <button className={authTab === 'verify' ? 'active' : 'ghost small'} onClick={() => setAuthTab('verify')}>邮箱验证</button>
-            <button className={authTab === 'forgot' ? 'active' : 'ghost small'} onClick={() => setAuthTab('forgot')}>找回密码</button>
-            <button className={authTab === 'reset' ? 'active' : 'ghost small'} onClick={() => setAuthTab('reset')}>重置密码</button>
-          </div>
-
-          {authTab === 'register' && (
-            <div className="auth-form">
-              <p className="muted small">注册后须完成邮箱验证才能成为正式会员；未验证账号按访客额度使用。</p>
-              <input
-                type="email"
-                value={regEmail}
-                onChange={(e) => setRegEmail(e.target.value)}
-                placeholder="邮箱"
-                autoComplete="email"
-              />
-              <input
-                type="password"
-                value={regPassword}
-                onChange={(e) => setRegPassword(e.target.value)}
-                placeholder="密码（12–128 个字符）"
-                autoComplete="new-password"
-              />
-              <div className="row">
-                <button onClick={doRegister} disabled={authBusy || !regEmail.trim() || regPassword.length < 12}>
-                  {authBusy ? '提交中…' : '注册'}
-                </button>
-                <button className="ghost" onClick={doResend} disabled={authBusy}>重发验证邮件</button>
-              </div>
-            </div>
-          )}
-
-          {authTab === 'login' && (
-            <div className="auth-form">
-              <input
-                type="email"
-                value={loginEmail}
-                onChange={(e) => setLoginEmail(e.target.value)}
-                placeholder="邮箱"
-                autoComplete="email"
-              />
-              <input
-                type="password"
-                value={loginPassword}
-                onChange={(e) => setLoginPassword(e.target.value)}
-                placeholder="密码"
-                autoComplete="current-password"
-              />
-              <div className="row">
-                <button onClick={doLogin} disabled={authBusy || !loginEmail.trim() || !loginPassword}>
-                  {authBusy ? '登录中…' : '登录'}
-                </button>
-                <button className="ghost" onClick={() => setAuthTab('forgot')} disabled={authBusy}>忘记密码？</button>
-              </div>
-            </div>
-          )}
-
-          {authTab === 'verify' && (
-            <div className="auth-form">
-              <p className="muted small">打开验证邮件中的链接（或复制其中的 token 粘贴到下方）。验证成功即自动登录。</p>
-              <input
-                type="text"
-                value={verifyToken}
-                onChange={(e) => setVerifyToken(e.target.value)}
-                placeholder="验证令牌（验证链接中 token= 后面的部分）"
-              />
-              <div className="row">
-                <button onClick={doVerify} disabled={authBusy || !verifyToken.trim()}>
-                  {authBusy ? '验证中…' : '提交验证'}
-                </button>
-                <button className="ghost" onClick={doResend} disabled={authBusy}>重发验证邮件</button>
-              </div>
-            </div>
-          )}
-
-          {authTab === 'forgot' && (
-            <div className="auth-form">
-              <p className="muted small">输入注册邮箱；若邮箱存在且已激活，将收到一次性重置链接（30 分钟有效）。</p>
-              <input
-                type="email"
-                value={forgotEmail}
-                onChange={(e) => setForgotEmail(e.target.value)}
-                placeholder="邮箱"
-                autoComplete="email"
-              />
-              <div className="row">
-                <button onClick={doForgot} disabled={authBusy || !forgotEmail.trim()}>
-                  {authBusy ? '发送中…' : '发送重置链接'}
-                </button>
-              </div>
-            </div>
-          )}
-
-          {authTab === 'reset' && (
-            <div className="auth-form">
-              <p className="muted small">输入重置邮件中的令牌与新密码（12–128 个字符）。重置成功后所有设备需重新登录。</p>
-              <input
-                type="text"
-                value={resetToken}
-                onChange={(e) => setResetToken(e.target.value)}
-                placeholder="重置令牌"
-              />
-              <input
-                type="password"
-                value={resetPassword}
-                onChange={(e) => setResetPassword(e.target.value)}
-                placeholder="新密码（12–128 个字符）"
-                autoComplete="new-password"
-              />
-              <div className="row">
-                <button onClick={doReset} disabled={authBusy || !resetToken.trim() || resetPassword.length < 12}>
-                  {authBusy ? '重置中…' : '重置密码'}
-                </button>
-              </div>
-            </div>
-          )}
-
-          {authErr && <p className="error">{authErr}</p>}
-          {authMsg && <p className="auth-msg">{authMsg}</p>}
-        </section>
-      )}
-
-      {/* N163: 配额状态组件——访客/会员上限明示（§4 前端提示） */}
-      <section className="card quota-card">
-        <h2>本日额度</h2>
-        {quota ? (
-          <div className="quota-line">
-            <span>
-              {quota.subject_type === 'user'
-                ? `会员：${quota.limit.toLocaleString()}/日`
-                : `访客：${quota.limit.toLocaleString()}/日（按网络 IP 共享）`}
-              {' '}· 已用 {quota.committed.toLocaleString()} 字{quota.reserved > 0 ? `（处理中预占 ${quota.reserved.toLocaleString()} 字）` : ''}
-            </span>
-            <span className="quota-remaining">
-              剩余 {quota.remaining.toLocaleString()} 字 · UTC 周期 {quota.period_start.slice(0, 10)} · 重置于 {fmtLocalTime(quota.reset_at)}
-            </span>
-          </div>
-        ) : (
-          <p className="muted small">
-            {authUser ? '会员：70,000/日' : '访客：5,000/日（按网络 IP 共享）'}
-            （配额查询失败，稍后自动重试）
-          </p>
-        )}
-      </section>
 
       <div className="left-pane">
         <section className="card">
-          <h2>输入</h2>
+          <h2>入力</h2>
           <div className="entries">
             <div className="entry">
-              <h3>入口 A：粘贴漢文文本</h3>
+              <h3>入力方法 A：漢文テキストを貼り付け</h3>
               <textarea
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
@@ -1189,11 +1413,11 @@ export default function App() {
                 rows={5}
               />
               <button onClick={sendToHakubun} disabled={!inputText.trim()}>
-                → 送入白文
+                → 白文へ送る
               </button>
             </div>
             <div className="entry">
-              <h3>入口 B：上传图片（くずし字）</h3>
+              <h3>入力方法 B：画像をアップロード（くずし字）</h3>
               <input
                 type="file"
                 accept="image/*"
@@ -1203,11 +1427,11 @@ export default function App() {
                 }}
                 disabled={ocrBusy}
               />
-              {ocrBusy && <p className="muted">OCR 处理中…（首次调用要加载模型，请稍候）</p>}
-              {ocrNote && <p className={ocrNote.startsWith('OCR 完成') || ocrNote.startsWith('批量 OCR 完成') ? 'muted' : 'warn'}>{ocrNote}</p>}
+              {ocrBusy && <p className="muted">OCR 処理中…（初回はモデルの読み込みがあるため、しばらくお待ちください）</p>}
+              {ocrNote && <p className={ocrNote.startsWith(OCR_DONE_PREFIX) || ocrNote.startsWith(BATCH_OCR_DONE_PREFIX) ? 'muted' : 'warn'}>{ocrNote}</p>}
             </div>
             <div className="entry">
-              <h3>入口 C：批量上传（多张，带进度）</h3>
+              <h3>入力方法 C：一括アップロード（複数枚・進捗表示あり）</h3>
               <input
                 type="file"
                 accept="image/*"
@@ -1225,12 +1449,12 @@ export default function App() {
                   disabled={batchFiles.length === 0 || (batch !== null && (batch.status === 'running' || batch.status === 'loading' || batch.status === 'queued'))}
                 >
                   {batch && (batch.status === 'running' || batch.status === 'loading' || batch.status === 'queued')
-                    ? '批量識別中…'
-                    : `批量識別（${batchFiles.length} 张）`}
+                    ? '一括認識中…'
+                    : `一括認識（${batchFiles.length} 枚）`}
                 </button>
                 {batch && batch.status === 'running' && (
                   <button className="ghost" onClick={() => void apiFetch(`/api/ocr/batch/${batch.job_id}/cancel`, { method: 'POST' })}>
-                    取消
+                    キャンセル
                   </button>
                 )}
               </div>
@@ -1242,18 +1466,17 @@ export default function App() {
                     <div className="progressfill" style={{ width: `${batch.percent}%` }} />
                   </div>
                   <p className="muted small progressline">
-                    {STATUS_LABEL[batch.status] ?? batch.status}　
-                    {batch.done}/{batch.total} 张（{batch.percent}%）
+                    {STATUS_LABEL[batch.status] ?? '状態不明'}　
+                    {batch.done}/{batch.total} 枚（{batch.percent}%）
                     {batch.phase ? `　·　${PHASE_LABEL[batch.phase] ?? batch.phase} ${batch.phase_done}/${batch.phase_total}` : ''}
-                    {`　·　${batch.elapsed_sec}s`}
+                    {`　·　${batch.elapsed_sec} 秒`}
                   </p>
-                  {batch.current_file && <p className="muted small">当前：{batch.current_file}</p>}
-                  {batch.error && <p className="error">{batch.error}</p>}
+                  {batch.current_file && <p className="muted small">現在：{batch.current_file}</p>}
                   {batch.results.length > 0 && (
                     <ul className="batchresults">
                       {batch.results.map((x, i) => (
                         <li key={i} className={x.status === 'ok' ? '' : 'warn'}>
-                          {x.file} — {x.status === 'ok' ? `${x.line_count ?? '?'} 行 / ${x.elapsed_sec ?? '?'}s` : `${x.status}`}
+                          {x.file} — {x.status === 'ok' ? `${x.line_count ?? '?'} 行／${x.elapsed_sec ?? '?'} 秒` : (OCR_ITEM_LABEL[x.status] ?? '処理できませんでした')}
                         </li>
                       ))}
                     </ul>
@@ -1264,10 +1487,10 @@ export default function App() {
             </div>
             {/* 入口 D：整本导入（NDL PID） */}
             <div className="entry">
-              <h3>入口 D：整本導入（NDL PID）</h3>
+              <h3>入力方法 D：一冊まるごと取り込み（NDL PID）</h3>
               <div className="row" style={{ gap: '8px', flexWrap: 'wrap', alignItems: 'flex-end' }}>
                 <div style={{ flex: '1 1 200px', minWidth: '180px' }}>
-                  <label style={{ display: 'block', fontSize: '0.8rem', color: '#666', marginBottom: '2px' }}>NDL 图书 PID（纯数字）</label>
+                  <label style={{ display: 'block', fontSize: '0.8rem', color: '#666', marginBottom: '2px' }}>NDL 資料 PID（数字のみ）</label>
                   <input
                     type="text"
                     inputMode="numeric"
@@ -1279,26 +1502,26 @@ export default function App() {
                   />
                 </div>
                 <div style={{ flex: '0 0 100px', minWidth: '90px' }}>
-                  <label style={{ display: 'block', fontSize: '0.8rem', color: '#666', marginBottom: '2px' }}>limit（可选）</label>
+                  <label style={{ display: 'block', fontSize: '0.8rem', color: '#666', marginBottom: '2px' }}>limit（任意）</label>
                   <input
                     type="number"
                     min="0"
                     step="1"
                     value={importLimit}
                     onChange={(e) => setImportLimit(e.target.value)}
-                    placeholder="留空=全本"
+                    placeholder="空欄＝全巻"
                     style={{ width: '100%', padding: '8px', fontSize: '1rem', border: '1px solid #bbb', borderRadius: '4px', boxSizing: 'border-box' }}
                   />
                 </div>
                 <div style={{ flex: '0 0 100px', minWidth: '90px' }}>
-                  <label style={{ display: 'block', fontSize: '0.8rem', color: '#666', marginBottom: '2px' }}>start（可选）</label>
+                  <label style={{ display: 'block', fontSize: '0.8rem', color: '#666', marginBottom: '2px' }}>start（任意）</label>
                   <input
                     type="number"
                     min="0"
                     step="1"
                     value={importStart}
                     onChange={(e) => setImportStart(e.target.value)}
-                    placeholder="留空=从头"
+                    placeholder="空欄＝最初から"
                     style={{ width: '100%', padding: '8px', fontSize: '1rem', border: '1px solid #bbb', borderRadius: '4px', boxSizing: 'border-box' }}
                   />
                 </div>
@@ -1309,12 +1532,12 @@ export default function App() {
                   disabled={!importPid.trim() || !/^\d+$/.test(importPid.trim()) || importJob !== null && (importJob.status === 'running' || importJob.status === 'queued')}
                 >
                   {importJob && (importJob.status === 'running' || importJob.status === 'queued')
-                    ? '整本導入中…'
-                    : '整本導入'}
+                    ? '取り込み中…'
+                    : '取り込み'}
                 </button>
                 {importJob && importJob.status === 'running' && (
                   <button className="ghost" onClick={cancelBookImport}>
-                    取消
+                    キャンセル
                   </button>
                 )}
               </div>
@@ -1326,15 +1549,15 @@ export default function App() {
                     <div className="progressfill" style={{ width: `${importJob.percent}%` }} />
                   </div>
                   <p className="muted small progressline">
-                    {BOOK_IMPORT_STATUS_LABEL[importJob.status] ?? importJob.status}　
-                    {importJob.done}/{importJob.total} 页（{importJob.percent}%）
-                    {importJob.current_page > 0 ? `　·　当前页：${importJob.current_page}` : ''}
+                    {BOOK_IMPORT_STATUS_LABEL[importJob.status] ?? '状態不明'}　
+                    {importJob.done}/{importJob.total} ページ（{importJob.percent}%）
+                    {importJob.current_page > 0 ? `　·　現在のページ：${importJob.current_page}` : ''}
                   </p>
                   {importJob.pages.length > 0 && (
                     <ul className="batchresults">
                       {importJob.pages.map((x, i) => (
                         <li key={i} className={x.status === 'ok' ? '' : 'warn'}>
-                          第 {x.page} 页 — {x.status === 'ok' ? `${x.line_count ?? '?'} 行` : x.status}
+                          {x.page} ページ目 — {x.status === 'ok' ? `${x.line_count ?? '?'} 行` : (OCR_ITEM_LABEL[x.status] ?? '処理できませんでした')}
                         </li>
                       ))}
                     </ul>
@@ -1347,18 +1570,18 @@ export default function App() {
         </section>
 
         <section className="card">
-          <h2>白文（可编辑）</h2>
+          <h2>白文（編集可）</h2>
           <textarea
             value={hakubun}
             onChange={(e) => setHakubun(e.target.value)}
-            placeholder={'OCR / 粘贴得到的白文会显示在这里，可直接修改后点击「訓読}。'}
+            placeholder={'OCR や貼り付けで得た白文がここに表示されます。修正してから「訓読」を押してください。'}
             rows={6}
           />
           <div className="row">
             <button onClick={runKundoku} disabled={busy || !hakubun.trim()}>
               {busy ? '訓読中…' : '訓読'}
             </button>
-            <button className="ghost" onClick={loadHistory}>履歴（翻回上一条）</button>
+            <button className="ghost" onClick={loadHistory}>履歴（前の結果を呼び出す）</button>
           </div>
           {errMsg && <p className="error">{errMsg}</p>}
         </section>
@@ -1366,10 +1589,10 @@ export default function App() {
         {/* NIGHT7: 行別対照（OCR ↔ 手改） */}
         {ocrLines.length > 0 && (
           <section className="card">
-            <h2>行別対照（改过的行会高亮，訓読只重算提交的文本）</h2>
+            <h2>行別対照（修正した行は強調表示されます。訓読は送信したテキストのみ再計算します）</h2>
             <div className="linecompare">
               <div className="imgcol">
-                {ocrImgUrl && <img src={ocrImgUrl} alt="原图" />}
+                {ocrImgUrl && <img src={ocrImgUrl} alt="元画像" />}
               </div>
               <div className="linescol">
                 {curLines.map((line, idx) => {
@@ -1378,7 +1601,7 @@ export default function App() {
                   return (
                     <div key={idx} className={'linerow' + (changed ? ' changed' : '')}>
                       <span className="lineno">{idx + 1}</span>
-                      <span className="origline">{orig || '（新行）'}</span>
+                      <span className="origline">{orig || '（新しい行）'}</span>
                       <textarea
                         className="lineinput"
                         rows={1}
@@ -1399,7 +1622,7 @@ export default function App() {
                     </div>
                   )
                 })}
-                {curLines.length === 0 && <p className="muted">白文为空。</p>}
+                {curLines.length === 0 && <p className="muted">白文が空です。</p>}
               </div>
             </div>
           </section>
@@ -1408,7 +1631,7 @@ export default function App() {
         {/* NIGHT7: 历史翻回 */}
         {historyOpen && (
           <section className="card">
-            <h2>履歴（最近 20 条，点一条翻回）</h2>
+            <h2>履歴（直近 20 件。選ぶと前の結果を呼び出します）</h2>
             <ul className="historylist">
               {historyItems.map((h) => (
                 <li key={h.id}>
@@ -1417,20 +1640,20 @@ export default function App() {
                   </button>
                 </li>
               ))}
-              {historyItems.length === 0 && <li className="muted">还没有记录。</li>}
+              {historyItems.length === 0 && <li className="muted">まだ記録がありません。</li>}
             </ul>
           </section>
         )}
       </div>
 
       <section className="card output-pane">
-        <h2>输出</h2>
+        <h2>出力</h2>
         <div className="row export-row">
-          <button className="ghost" onClick={copyResult} disabled={!result}>一键复制</button>
-          <button className="ghost" onClick={downloadTxt} disabled={!result}>下载 txt</button>
+          <button className="ghost" onClick={copyResult} disabled={!result}>コピー</button>
+          <button className="ghost" onClick={downloadTxt} disabled={!result}>txt をダウンロード</button>
           <button className="ghost" onClick={() => void downloadEpub()} disabled={!result?.request_id}>EPUB 出力</button>
           <button className="ghost" onClick={() => void downloadEpubRaw()} disabled={!hakubun.trim()}>白文 EPUB</button>
-          <button className="ghost" onClick={printResult} disabled={!result}>打印</button>
+          <button className="ghost" onClick={printResult} disabled={!result}>印刷</button>
         </div>
         <div className="outputs">
           <div className="out">
@@ -1449,7 +1672,7 @@ export default function App() {
           </div>
           <div className="out">
             <h3>③ 現代語訳</h3>
-            <pre className="placeholder">{result?.modern || '待接入 LLM（占位）'}</pre>
+            <pre className="placeholder">{result?.modern || 'LLM 未接続（準備中）'}</pre>
             <p className="muted small">{DISCLAIMER}</p>
           </div>
           <div className="out">
@@ -1464,7 +1687,7 @@ export default function App() {
                 ))}
               </ul>
             ) : (
-              <pre className="placeholder">待接入 LLM（占位）</pre>
+              <pre className="placeholder">LLM 未接続（準備中）</pre>
             )}
             <p className="muted small">{DISCLAIMER}</p>
           </div>
@@ -1474,20 +1697,20 @@ export default function App() {
       {/* N154: 整本導入结果——分页显示（每屏 5 页） */}
       {importResult && importResult.pages.length > 0 && (
         <section className="card import-result-section">
-          <h2>整本結果：{importResult.title || '未知书名'} (PID: {importResult.pid})</h2>
+          <h2>取り込み結果：{importResult.title || '書名不明'}（PID: {importResult.pid}）</h2>
           <div className="row export-row" style={{ marginBottom: '10px' }}>
             <button className="ghost" onClick={downloadBookEpub} disabled={!importResult.pages.length}>
-              整本 EPUB
+              一冊分の EPUB
             </button>
             <span className="muted small" style={{ alignSelf: 'center', marginLeft: '12px' }}>
-              共 {importResult.pages.length} 页 / {importResult.summary.ok} 成功 / {importResult.summary.skip} 跳过
+              全 {importResult.pages.length} ページ／成功 {importResult.summary.ok}／スキップ {importResult.summary.skip}
             </span>
           </div>
           <div className="importpages" style={{ minWidth: 0 }}>
             {importResult.pages.slice(importScreen * BOOK_PAGES_PER_SCREEN, (importScreen + 1) * BOOK_PAGES_PER_SCREEN).map((page) => (
               <div key={page.page} className="importpage-card" style={{ minWidth: 0, overflowX: 'hidden' }}>
                 <div className="out">
-                  <h3>第 {page.page} 页</h3>
+                  <h3>{page.page} ページ目</h3>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0 }}>
                     <div>
                       <h4 style={{ margin: '0 0 6px', fontSize: '0.9rem', color: '#5c4a2a' }}>返り点付き原文</h4>
@@ -1506,19 +1729,22 @@ export default function App() {
           {Math.ceil(importResult.pages.length / BOOK_PAGES_PER_SCREEN) > 1 && (
             <div className="pagenav" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '12px', marginTop: '12px', flexWrap: 'wrap' }}>
               <button className="ghost" onClick={() => setImportScreen(s => Math.max(0, s - 1))} disabled={importScreen === 0}>
-                上一頁
+                前へ
               </button>
               <span className="muted" style={{ fontSize: '0.9rem' }}>
-                第 {importScreen + 1} / {Math.ceil(importResult.pages.length / BOOK_PAGES_PER_SCREEN)} 屏
+                {importScreen + 1}／{Math.ceil(importResult.pages.length / BOOK_PAGES_PER_SCREEN)} 画面
               </span>
               <button className="ghost" onClick={() => setImportScreen(s => Math.min(Math.ceil(importResult.pages.length / BOOK_PAGES_PER_SCREEN) - 1, s + 1))} disabled={importScreen >= Math.ceil(importResult.pages.length / BOOK_PAGES_PER_SCREEN) - 1}>
-                下一頁
+                次へ
               </button>
             </div>
           )}
           {importErr && <p className="error">{importErr}</p>}
         </section>
       )}
+
+      {/* N167: <720px 时竖排条隐藏，额度改为页脚小字（通栏格，在流内，不遮挡任何区域） */}
+      <footer className="quota-footer">{quotaText}<br />{quotaDetail}</footer>
     </div>
   )
 }

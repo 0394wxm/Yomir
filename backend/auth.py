@@ -55,6 +55,16 @@ def validate_password_policy(password: str):
         raise HTTPException(status_code=400, detail="密码过于简单，请选用更复杂的密码")
 
 
+def is_registration_enabled() -> bool:
+    """N168 N1: 注册开关。KANBUN_REGISTRATION_ENABLED=0 关闭新注册；
+
+    未设置或其它值（含 1）沿用现有 SMTP 开关行为。关闭时注册/重发验证
+    接口返回 503 且不建用户、不发令牌；登录与密码重置不受影响。
+    """
+    raw = os.environ.get("KANBUN_REGISTRATION_ENABLED", "1").strip()
+    return raw != "0"
+
+
 def hash_password(password: str) -> str:
     """使用 Argon2id 进行密码哈希。"""
     return _pwd_hash.hash(password)
@@ -85,23 +95,29 @@ def hash_token(raw_token: str) -> str:
 # ---------------------------------------------------------------------------
 
 class RateLimiter:
-    """内存固定窗口/滑块限速器。按 IP 与 account 两个维度记录。"""
+    """内存固定窗口/滑块限速器。按 IP 与 account 两个维度记录。
+
+    N168 P7: 支持权重记账（按张数计费的批量 OCR）。一条记录按 weight 份
+    timestamp 展开，沿用原有「窗口内计数」口径；weight 缺省 1 时行为与
+    旧版完全一致（len + 1 > max 等价旧版 len >= max）。
+    """
 
     def __init__(self):
         self._records: Dict[str, list] = {}
 
-    def is_rate_limited(self, key: str, max_attempts: int, window_seconds: int) -> bool:
+    def is_rate_limited(self, key: str, max_attempts: int,
+                        window_seconds: int, weight: int = 1) -> bool:
         now = time.time()
         cutoff = now - window_seconds
         timestamps = [t for t in self._records.get(key, []) if t > cutoff]
         self._records[key] = timestamps
-        return len(timestamps) >= max_attempts
+        return len(timestamps) + weight > max_attempts
 
-    def record_attempt(self, key: str):
+    def record_attempt(self, key: str, weight: int = 1):
         now = time.time()
         if key not in self._records:
             self._records[key] = []
-        self._records[key].append(now)
+        self._records[key].extend([now] * weight)
 
     def clear(self, key: str):
         self._records.pop(key, None)
@@ -326,6 +342,24 @@ def _ipv6_prefix64(addr: str) -> str:
     return "%s/64" % net.network_address
 
 
+def _unmap_ipv4(ip_str: str):
+    """N168 P9: 若 ip_str 为 IPv4-mapped IPv6 (::ffff:a.b.c.d) 则解映射为纯 IPv4；
+
+    返回 IPv4Address 或 IPv6Address 对象。普通 IPv4/IPv6 原样返回。
+    解析失败返回 None。
+    """
+    import ipaddress
+    try:
+        ip = ipaddress.ip_address(ip_str)
+    except ValueError:
+        return None
+    if isinstance(ip, ipaddress.IPv6Address):
+        mapped = ip.ipv4_mapped
+        if mapped is not None:
+            return mapped
+    return ip
+
+
 def _hmac_secret() -> str:
     """从环境变量读取 IP HMAC 密钥；无配置时返回测试默认值（带注明仅限测试）。"""
     import os
@@ -356,6 +390,10 @@ def get_client_ip(request: Request) -> str:
 
     trusted = os.environ.get("KANBUN_TRUSTED_PROXIES", "").strip()
     peer_is_trusted = False
+
+    # Import ipaddress module for isinstance check
+    import ipaddress
+
     if trusted:
         trusted_nets = []
         for part in trusted.split(","):
@@ -363,17 +401,16 @@ def get_client_ip(request: Request) -> str:
             if "/" in part:
                 trusted_nets.append(ip_network(part, strict=False))
             else:
-                # 单个 IP 也视为 /32 网段
-                trusted_nets.append(ip_network(f"{part}/32", strict=False))
+                # N168 P12: 单个 IP 视为 /32（IPv4）或 /128（IPv6）
+                prefix = "128" if ":" in part else "32"
+                trusted_nets.append(ip_network(f"{part}/{prefix}", strict=False))
 
         # N165: peer 本身落在可信网段内，才有资格读它带来的转发头（上面 docstring
         # 一直是这么写的，此前漏了这一步：只要配置非空就读，直连后端的任何人都能
         # 用 X-Forwarded-For 自报 IP，绕过按 IP 的限速与访客配额）。
         # peer 不是 IP 字面量（如测试客户端）时同样按不可信处理。
-        try:
-            peer_ip = ip_address(peer)
-        except ValueError:
-            peer_ip = None
+        # N168 P9: ::ffff:a.b.c.d 形式的 IPv4-mapped IPv6 先解映射再比对。
+        peer_ip = _unmap_ipv4(peer)
         peer_is_trusted = peer_ip is not None and any(peer_ip in net for net in trusted_nets)
 
     if peer_is_trusted:
@@ -385,7 +422,10 @@ def get_client_ip(request: Request) -> str:
             # 从右向左逐个检查是否为可信代理
             for candidate in reversed(ips):
                 try:
-                    cand_ip = ip_address(candidate)
+                    # N168 P9: ::ffff:a.b.c.d 先解映射再比对可信网段
+                    cand_ip = _unmap_ipv4(candidate)
+                    if cand_ip is None:
+                        continue
                     # 检查是否在受信任网段（作为转发者）
                     is_trusted = False
                     for net in trusted_nets:
@@ -396,16 +436,20 @@ def get_client_ip(request: Request) -> str:
                         continue  # 该 IP 可能是代理，继续检查下一个
                     else:
                         # 不在受信任网段，作为真实客户端返回
-                        # IPv6 归一化为 /64
-                        if ":" in candidate:
-                            return _ipv6_prefix64(candidate)
-                        return candidate
+                        # 解映射后的 IPv4 按纯地址返回；IPv6 归一化为 /64
+                        if isinstance(cand_ip, ipaddress.IPv6Address):
+                            return _ipv6_prefix64(str(cand_ip))
+                        return str(cand_ip)
                 except ValueError:
                     continue
             # 如果全部是可信代理 IP，则回退到 peer
             return peer if peer else None
 
     # 无信任代理配置，直接返回 peer 地址
+    # N168 P9: ::ffff:a.b.c.d 先解映射
+    peer_ip = _unmap_ipv4(peer)
+    if peer_ip is not None and not isinstance(peer_ip, ipaddress.IPv6Address):
+        return str(peer_ip)
     # IPv6 归一化为 /64
     if ":" in peer:
         return _ipv6_prefix64(peer)

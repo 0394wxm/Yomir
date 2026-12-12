@@ -191,6 +191,7 @@ pytest tests/test_night162_quota.py -q
 
 | 变量 | 必要性 | 说明 |
 |------|--------|------|
+| `KANBUN_REGISTRATION_ENABLED` | **生产建议显式设 `0`** | 注册开关（N168 N1）。未设或 `"1"` = 按 B1 SMTP 可达性决定；设 `"0"` = 直接返回 503「注册暂未开放」，不建用户行、不发信、不扣配额。**B1 SMTP 闭合前必须设 `0`**（与拍板记录一致：B1/B2 未闭合前不得开放注册）。 |
 | `KANBUN_IP_SECRET` | **生产必填** | 访客 IP HMAC 密钥。未设时用代码内测试默认值，**所有部署共用同一密钥**，等于访客主体可被跨站关联。 |
 | `KANBUN_TRUSTED_PROXIES` | 有反向代理时必填 | 逗号分隔网段，用于正确解析 `X-Forwarded-For`。 |
 | `KANBUN_ALLOWED_ORIGINS` | 分域部署时必填 | 逗号分隔精确 Origin，如 `https://kanbun.example.com`。**同源部署留空**。禁止写 `*`。 |
@@ -215,6 +216,7 @@ pytest tests/test_night162_quota.py -q
 - [ ] B3：迁移前备份文件存在且可打开，回滚步骤演练过
 - [ ] B4/B5：`pytest tests/test_night162_quota.py -q` 全绿
 - [ ] `KANBUN_IP_SECRET` 已设且未入库
+- [ ] `KANBUN_REGISTRATION_ENABLED=0`（B1 SMTP 闭合前注册必须关闭，N168 N1）
 - [ ] `KANBUN_TRUSTED_PROXIES` 已按实际代理网段设置
 - [ ] 分域部署时 `KANBUN_ALLOWED_ORIGINS` 已设且无 `*`
 - [ ] 全量 `pytest` 通过、`tools/verify_readme_facts.py` 28/28

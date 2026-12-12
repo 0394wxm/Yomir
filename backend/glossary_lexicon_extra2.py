@@ -1467,9 +1467,9 @@ NOUNS = [
     ("君子豹變", "くんしひょうへん", "君子が身を慎んで文采を備えるように変わること。転じて、急に態度が変わること。"),
     ("大器晩成", "たいきばんせい", "大物は遅れて頭角を現すものだということ（老子）。"),
     ("無\u7232", "ぶい", "あえてしないこと。自然のままにしておくこと。老子の語。"),
-    ("既往不咎", "きおうはとがめず", "Expressions (phrases, clauses, etc.); don't dwell on the past; let bygones be bygones"),
-    ("駟不及舌", "しもしたにおよばず", "Expressions (phrases, clauses, etc.); rumors travel faster than a four-horse carriage; a word once uttered cannot be recalled"),
-    ("粒粒皆辛苦", "りゅうりゅうしんく", "Noun; Suru verb; Intransitive verb; toil and moil; working assiduously for; tireless hard work; painstaking labor (labour)"),
+    ("既往不咎", "きおうはとがめず", "過去のあやまちを追及しないこと。昔のことは問わない。"),
+    ("駟不及舌", "しもしたにおよばず", "一度口にした言葉はもう取り消せないということ。"),
+    ("粒粒皆辛苦", "りゅうりゅうしんく", "一粒一粒がみな辛苦のたまもの。勤労の結晶。"),
 ]
 
 VERBS = [

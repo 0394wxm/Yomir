@@ -89,9 +89,17 @@ def _modified_and_dt(rows):
 _KAERITEN_MARKERS = set(u"レ一二三四上下中甲乙丙丁天地人\u3191\u3192\u3193\u3194\u3195\u3196\u3197\u3198\u3199\u319a\u319b\u319c\u319d\u319e\u319f")
 _BOUNDARY_CHARS = set(u"\n\r\t 、。，．・「」『』（）！？―ー<>&")
 
+# N168 N2: difflib SequenceMatcher 对超长文本 O(n²) 级别会卡死导出。
+# 超过此阈值时跳过对齐消歧，仅保留原始标记位置（返り点仍保留）。
+_DIFFLIB_MAX_CHARS = 6000
+
 
 def _kaeriten_marker_positions(kaeriten_text, hakubun):
-    """Return marker positions, using hakubun alignment to disambiguate normalized kanji."""
+    """Return marker positions, using hakubun alignment to disambiguate normalized kanji.
+
+    N168 N2: source/target 超过 _DIFFLIB_MAX_CHARS(6000) 时跳过 difflib 对齐，
+    仅返回原始 Unicode 返り点 ligature 位置——避免超长文本 O(n²) 卡住导出。
+    """
     positions = {i for i, char in enumerate(kaeriten_text)
                  if char == u"レ" or u"\u3191" <= char <= u"\u319f"}
     if not hakubun:
@@ -100,6 +108,9 @@ def _kaeriten_marker_positions(kaeriten_text, hakubun):
     target = [(i, c) for i, c in enumerate(kaeriten_text) if not c.isspace()]
     source = u"".join(c for c in hakubun if not c.isspace())
     target_text = u"".join(c for _, c in target)
+    # N168 N2: 超长文本跳过 difflib 对齐，仅保留原始标记位置
+    if len(source) > _DIFFLIB_MAX_CHARS or len(target_text) > _DIFFLIB_MAX_CHARS:
+        return positions
     matcher = SequenceMatcher(None, source, target_text, autojunk=False)
     for tag, _i1, _i2, j1, j2 in matcher.get_opcodes():
         if tag == "insert":

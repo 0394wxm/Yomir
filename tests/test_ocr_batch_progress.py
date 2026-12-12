@@ -53,7 +53,8 @@ def client():
 
 
 def _submit(client, n=2):
-    files = [("files", ("p%d.png" % i, b"\x89PNG fake bytes %d" % i, "image/png"))
+    # N168 P8: 魔数校验要求完整 PNG 签名（前 4 字节不够），这里补全 8 字节头
+    files = [("files", ("p%d.png" % i, b"\x89PNG\r\n\x1a\n fake bytes %d" % i, "image/png"))
              for i in range(n)]
     return client.post("/api/ocr/batch/async", files=files)
 

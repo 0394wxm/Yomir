@@ -9,15 +9,21 @@
   grid-column: 1 / -1;
 }
 
+/* N167: 标题居中大字（明朝体）。旧标题「漢文 → 書き下し文」、副标题行已删。
+   padding-left 与 letter-spacing 等量：末尾字距会计入行宽，补回后字形才落在正中。 */
 .header h1 {
-  margin: 4px 0;
-  font-size: 1.6rem;
+  margin: 4px 0 8px;
+  text-align: center;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
 }
 
-.sub {
-  margin: 0;
-  color: #777;
-  font-size: 0.9rem;
+.header .engine-status {
+  text-align: center;
 }
 
 .card {
@@ -252,6 +258,11 @@ button.ghost.small {
   margin-bottom: 10px;
 }
 
+/* N167: 日文标签比原中文长，按钮行允许折行——窄屏下不再撑破卡片／横向滚动 */
+.export-row {
+  flex-wrap: wrap;
+}
+
 .export-row button {
   margin-top: 0;
 }
@@ -323,11 +334,13 @@ button.ghost.small {
     padding: 0;
   }
 
-  .header .sub,
   .left-pane,
   button,
   .export-row,
-  .muted.small {
+  .muted.small,
+  .account-area,
+  .quota-strip,
+  .quota-footer {
     display: none !important;
   }
 
@@ -406,17 +419,8 @@ button.ghost.small {
   color: #555;
 }
 
-/* N163: 认证/配额 UI（增量） */
-.authbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 8px;
-  font-size: 0.9rem;
-}
-
+/* N163: 认证/配额 UI（增量）。N167：页眉 authbar／访客额度行／本日额度卡片已删，
+   相关样式（.authbar .quota-chip .quota-card .quota-line .quota-remaining）一并移除。 */
 .auth-user {
   color: #5c4a2a;
   font-weight: 600;
@@ -425,17 +429,6 @@ button.ghost.small {
 .auth-user em {
   font-weight: 400;
   font-size: 0.82rem;
-}
-
-.quota-chip {
-  font-size: 0.85rem;
-  color: #5c4a2a;
-}
-
-.quota-chip em {
-  color: #a05b00;
-  font-style: normal;
-  font-size: 0.8rem;
 }
 
 .auth-card .auth-tabs {
@@ -466,27 +459,151 @@ button.ghost.small {
   box-sizing: border-box;
 }
 
+/* N167: 面板变窄（<720px 时最窄约 296px）时表单按钮行折行，不溢出面板 */
+.auth-form .row {
+  flex-wrap: wrap;
+}
+
 .auth-msg {
   color: #2e6b34;
   font-size: 0.88rem;
 }
 
-.quota-card {
+/* N167: 账号区——页眉右上角一行（入口文字＋图标）；下拉面板锚定本行右端 */
+.account-area {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  min-height: 38px;
+}
+
+/* 会员标识（邮箱）：过长时省略号，完整地址在 title */
+.account-area .auth-user {
+  max-width: 16rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+
+.account-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  padding: 7px;
+  background: transparent;
+  border: 1px solid #8a6d3b;
+  border-radius: 50%;
+  color: #8a6d3b;
+}
+
+.account-icon:hover {
+  background: #f1e9d8;
+}
+
+.account-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* 下拉卡片：外观沿用 .card.auth-card，只加定位、阴影、关闭钮。默认不渲染（不占布局） */
+.auth-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  width: min(28rem, calc(100vw - 4rem));
+  max-height: calc(100vh - 7rem);
+  overflow-y: auto;
+  margin: 0;
+  box-shadow: 0 8px 22px rgba(60, 44, 16, 0.18);
+}
+
+.auth-popover h2 {
+  padding-right: 48px;
+}
+
+.auth-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  margin: 0;
+  padding: 0 10px;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  background: transparent;
+  color: #8a6d3b;
+  border: 1px solid #8a6d3b;
+}
+
+.auth-member {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  align-items: flex-start;
+  gap: 8px;
 }
 
-.quota-line {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  font-size: 0.9rem;
-  color: #5c4a2a;
+.auth-member .auth-user {
+  margin: 0;
+  word-break: break-all;
 }
 
-.quota-remaining {
+.auth-member .auth-user em {
+  display: block;
+}
+
+/* N167: 额度——页面最左侧竖排小字（默认隐藏；≥720px 见文件末尾的媒体查询） */
+.quota-strip {
+  display: none;
+}
+
+/* <720px：竖排条隐藏，额度改为页脚小字（.layout 的通栏格，在流内，不遮挡任何区域） */
+.quota-footer {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1.6;
   color: #777;
-  font-size: 0.82rem;
+  opacity: 0.85;
+}
+
+@media (min-width: 720px) {
+  /* 给竖排条留出左边距；右侧同量补齐，标题仍对页面正中。竖排条约 2.2rem 宽（字高×行高＋左留白），
+     留 2.5rem，任何宽度都不压到输入区。 */
+  body #root {
+    padding-left: calc(16px + 2.5rem);
+    padding-right: calc(16px + 2.5rem);
+  }
+
+  .quota-strip {
+    display: block;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    padding: 0 0 0 8px;
+    writing-mode: vertical-rl;
+    text-align: center;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
+    font-size: 0.85rem;
+    line-height: 2;
+    letter-spacing: 0.12em;
+    color: #3d2e14;
+    opacity: 0.55;
+    z-index: 5;
+    cursor: help;
+  }
+
+  .quota-footer {
+    display: none;
+  }
 }

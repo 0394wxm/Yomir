@@ -1,13 +1,16 @@
 # -*- coding: utf-8 -*-
-"""n164_golden_live.py — Night 164 只读：引擎现跑 golden_4000 / golden_8165，与 night122 归档逐行比对。
+"""golden_live_check.py — 引擎现跑 golden_4000 / golden_8165，与 night122 归档逐行比对（只读）。
 
-口径与 tools/night135_golden_vs_n122.py 相同（TestClient 全链、norm 后 Levenshtein、逐行比
-id / udkundoku_kakikudashi / edit_distance / exact_match；不写任何归档）。差异只有三点：
+N168 P4: 由 eval/n164_golden_live.py 转正至 tools/。口径不变：TestClient 全链、
+norm 后 Levenshtein、逐行比 id / udkundoku_kakikudashi / edit_distance /
+exact_match；不写任何归档。
+三点隔离与 n164 原版一致：
   1. KANBUN_DB 先指到一次性临时库——N162 起 /api/kundoku 会写配额表，不隔离就会写仓库根 kanbun.db；
   2. 配额记账（reserve/commit/release）在本进程里置空——访客日配额 5000 字，golden 跑几百行就会 429，
      而 429 与训读输出无关；训读链路（引擎→规则链→正字化）原样走；
   3. LLM 六个环境变量先剥离——保证离线口径、不发生对外请求。
-用法: python eval/n164_golden_live.py <out.txt> <4000|8165>
+
+用法: python tools/golden_live_check.py <out.txt> <4000|8165>
 退出码: 0 = 与 night122 归档 diff 0；2 = 有漂移。
 """
 import json
@@ -23,7 +26,7 @@ EV = os.path.join(ROOT, "eval")
 out_path, which = sys.argv[1], sys.argv[2]
 assert which in ("4000", "8165"), which
 
-_TMP = tempfile.mkdtemp(prefix="n164_golden_live_")
+_TMP = tempfile.mkdtemp(prefix="golden_live_")
 os.environ["KANBUN_DB"] = os.path.join(_TMP, "golden_live.db")
 for _k in ("KANBUN_LLM_API_KEY", "KANBUN_LLM_BASE_URL", "KANBUN_LLM_MODEL",
            "KANBUN_LLM_FALLBACK_BASE_URL", "KANBUN_LLM_FALLBACK_MODEL", "KANBUN_LLM_FALLBACK_API_KEY"):
@@ -37,7 +40,7 @@ from backend.main import app  # noqa: E402
 import backend.db as dbmod  # noqa: E402
 
 KEYS = ("id", "udkundoku_kakikudashi", "edit_distance", "exact_match")
-log = ["# Night164 golden live rerun vs night122 archive",
+log = ["# golden_live_check vs night122 archive",
        "# start: %s" % time.strftime("%Y-%m-%d %H:%M:%S %z"),
        "# set: golden_%s.json vs night122_results_%s.json" % (which, which),
        "# KANBUN_DB: <temp>/%s" % os.path.basename(os.environ["KANBUN_DB"])]
@@ -74,7 +77,7 @@ def main():
     t0 = time.time()
     real = (dbmod.save_kundoku, dbmod.reserve_quota, dbmod.commit_quota, dbmod.release_quota)
     dbmod.save_kundoku = lambda *a, **k: 1
-    dbmod.reserve_quota = lambda *a, **k: ("n164-golden-live", 10 ** 9, 0, "")
+    dbmod.reserve_quota = lambda *a, **k: ("golden-live", 10 ** 9, 0, "")
     dbmod.commit_quota = lambda *a, **k: None
     dbmod.release_quota = lambda *a, **k: None
     try:

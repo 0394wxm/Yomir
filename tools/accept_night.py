@@ -39,6 +39,21 @@ sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
+# N168 P3: 与根 conftest.py 同一口径，剥离宿主常驻的 6 个 KANBUN_LLM_* 变量。
+# 否则本脚本调起 pytest 子进程时会继承这些变量，`backend/llm.py._has_key()` 为真，
+# 每个 /api/kundoku 请求真连 LLM（约 85 秒超时 / 走 LLM 語釈而破坏离线词库断言）。
+# 剥离后跑 accept 不再需要 `env -u KANBUN_LLM_API_KEY ...` 前缀。
+_LLM_ENV_KEYS = (
+    "KANBUN_LLM_API_KEY",
+    "KANBUN_LLM_BASE_URL",
+    "KANBUN_LLM_MODEL",
+    "KANBUN_LLM_FALLBACK_BASE_URL",
+    "KANBUN_LLM_FALLBACK_MODEL",
+    "KANBUN_LLM_FALLBACK_API_KEY",
+)
+for _llm_key in _LLM_ENV_KEYS:
+    os.environ.pop(_llm_key, None)
+
 LOG_PATH = os.path.join(ROOT, "ACCEPT_LOG.md")
 OUT_DIR = os.path.join(ROOT, "eval")
 
