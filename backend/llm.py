@@ -78,6 +78,13 @@ def _check_and_update_guardrail(prompt_len: int):
     _daily_guardrail_state["calls"] += 1
 
 
+# N169: kana 模式（訓読体/仮名文）两个模板共用的说明段——原文已是訓読体或
+# 仮名文，没有白文/書き下し文之分，不做書き下し文转换；具体任务句由各模板
+# 自己给（現代語訳模板＝译成现代语，語釈模板＝从原文选词）。
+_KANA_MODE_CONTEXT = (
+    "入力は漢文訓読体または仮名文（かなを主とする原文）で、白文と書き下し文の区別がない。"
+    "書き下し文への変換は行わないこと。"
+)
 MODERN_PROMPT_TEMPLATE = (
     "あなたは漢文教育の専門家です。次の漢文の白文と書き下し文を、"
     "現代日本語の自然な文に翻訳してください。\n"
@@ -88,7 +95,18 @@ MODERN_PROMPT_TEMPLATE = (
     "4. 原文が複数文の場合は、文の順序を保って訳す。\n\n"
     "白文:\n{hakubun}\n\n書き下し文:\n{kakikudashi}"
 )
-
+# N169: kana 模式的現代語訳模板（{hakubun} 槽填原文、書き下し文槽不出现）
+MODERN_PROMPT_TEMPLATE_KANA = (
+    "あなたは漢文教育の専門家です。次の訓読体・仮名文の原文を、"
+    "現代日本語の自然な文に翻訳してください。\n"
+    "要件:\n"
+    "1. 原文の語順と意味を保ちつつ、現代語として自然な文にすること。\n"
+    "2. 固有名詞・数詞は原文の漢字を保つこと。\n"
+    "3. 出力は訳文のみ（前後に説明を付けない）。\n"
+    "4. 原文が複数文の場合は、文の順序を保って訳す。\n"
+    "5. {kana_context}以下の原文をそのまま現代日本語の自然な文に訳すこと。\n\n"
+    "原文:\n{hakubun}"
+)
 GLOSSARY_PROMPT_TEMPLATE = (
     "あなたは漢文教育の専門家です。次の漢文の白文から、初学者向けに重要な語"
     "5語程度を選び、語釈を作ってください。\n"
@@ -100,6 +118,19 @@ GLOSSARY_PROMPT_TEMPLATE = (
     "4. meaning は50字以内の簡明な説明（出典の故事成語の場合は故事名を添える）。\n"
     "5. 次の词库ヒットは参考にできる（そのまま採用してもよい）:\n{lexicon_hits}\n\n"
     "白文:\n{hakubun}\n\n書き下し文:\n{kakikudashi}"
+)
+# N169: kana 模式的語釈模板（原文即訓読体，語釈从原文抽词）
+GLOSSARY_PROMPT_TEMPLATE_KANA = (
+    "あなたは漢文教育の専門家です。次の訓読体・仮名文の原文から、初学者向けに重要な語"
+    "5語程度を選び、語釈を作ってください。\n"
+    "要件:\n"
+    "1. 出力は JSON 配列のみとする。前書き・説明・コメント・markdown fence"
+    "（```json など）を一切含めず、最初の文字は [、最後の文字は ] にすること。\n"
+    "2. JSON 形式: [{{\"word\":\"…\",\"reading\":\"…\",\"meaning\":\"…\"}}]\n"
+    "3. reading は現代仮名遣い。\n"
+    "4. meaning は50字以内の簡明な説明（出典の故事成語の場合は故事名を添える）。\n"
+    "5. 次の辞書ヒットは参考にできる（そのまま採用してもよい）:\n{lexicon_hits}\n\n"
+    "{kana_context}原文から語を選ぶこと。\n\n原文:\n{hakubun}"
 )
 
 
@@ -170,12 +201,21 @@ def _chat(messages, timeout=60):
             )
 
 
-def modern_translate(hakubun: str, kakikudashi: str) -> str:
-    """現代語訳。无 key 时走离线 mock，返回占位字符串。"""
+def modern_translate(hakubun: str, kakikudashi: str, input_mode: str = "kanbun") -> str:
+    """現代語訳。无 key 时走离线 mock，返回占位字符串。
+
+    N169: input_mode="kana" 时原文为訓読体或仮名文（かな混じり），没有白文/書き下し文
+    之分，提示词改用 kana 模板（{hakubun} 槽填原文）。kanbun 模式行为与
+    提示词一字不变。
+    """
     if not _has_key():
         return MODERN_PLACEHOLDER
     try:
-        prompt = MODERN_PROMPT_TEMPLATE.format(hakubun=hakubun, kakikudashi=kakikudashi)
+        if input_mode == "kana":
+            prompt = MODERN_PROMPT_TEMPLATE_KANA.format(
+                hakubun=hakubun, kana_context=_KANA_MODE_CONTEXT)
+        else:
+            prompt = MODERN_PROMPT_TEMPLATE.format(hakubun=hakubun, kakikudashi=kakikudashi)
         return _chat([{"role": "user", "content": prompt}]).strip()
     except Exception as e:
         return "LLM 呼び出し失敗: %r" % (e,)
@@ -216,8 +256,12 @@ def _extract_json(content: str):
     return json.loads(s)
 
 
-def glossary(hakubun: str, kakikudashi: str = "") -> list:
-    """語釈。无 key 时查 2071 条文语词库；查不到留空。"""
+def glossary(hakubun: str, kakikudashi: str = "", input_mode: str = "kanbun") -> list:
+    """語釈。无 key 时查 2071 条文语词库；查不到留空。
+
+    N169: input_mode="kana" 时原文为訓読体，提示词改用 kana 模板。
+    kanbun 模式行为与提示词一字不变。
+    """
     if not _has_key():
         hits = find_in_lexicon2((hakubun or "") + " " + (kakikudashi or ""), max_hits=5)
         return hits
@@ -226,9 +270,13 @@ def glossary(hakubun: str, kakikudashi: str = "") -> list:
         lexicon_lines = "\n".join(
             "- {w}（{r}）: {m}".format(w=h["word"], r=h["reading"], m=h["meaning"]) for h in hits
         ) or "（なし）"
-        prompt = GLOSSARY_PROMPT_TEMPLATE.format(
-            hakubun=hakubun, kakikudashi=kakikudashi, lexicon_hits=lexicon_lines
-        )
+        if input_mode == "kana":
+            prompt = GLOSSARY_PROMPT_TEMPLATE_KANA.format(
+                hakubun=hakubun, lexicon_hits=lexicon_lines, kana_context=_KANA_MODE_CONTEXT)
+        else:
+            prompt = GLOSSARY_PROMPT_TEMPLATE.format(
+                hakubun=hakubun, kakikudashi=kakikudashi, lexicon_hits=lexicon_lines
+            )
         content = _chat([{"role": "user", "content": prompt}]).strip()
         return _extract_json(content)
     except Exception as e:

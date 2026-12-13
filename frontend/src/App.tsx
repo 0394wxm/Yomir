@@ -409,8 +409,11 @@ const BATCH_OCR_FAILED = '一括 OCR に失敗しました。'
 const BOOK_IMPORT_FAILED = '一冊の取り込みに失敗しました。'
 
 // 假名分流：后端 note 为中文，按返回形状区分三种情形（不读 note 原文）。
+// N169: 训读体/假名文不再空 modern/glossary，而是提供現代語訳＋語釈，
+// kakikudashi 为原文直出。红字文案改为与新行为一致的口径。
 const KANA_NOTE =
-  'かなを主とするテキスト（仮名文学・訓読体・侯文など）は漢文訓読の対象外のため、訓読していません。上の白文をそのままお使いください。'
+  'かなを主とするテキスト（仮名文学・訓読体・侯文など）は漢文訓読の対象外のため、'
+  + '訓読変換は行いません（書き下し文は原文のまま表示）。代わりに現代語訳と語釈のみ表示しています。'
 const KANA_RUBY_KUNDOKU_NOTE =
   '白文に全角括弧のルビ注記が含まれているため、注記を除いた末尾部分のみを訓読しました。'
 const KANA_RUBY_PASSTHROUGH_NOTE =
@@ -880,12 +883,18 @@ export default function App() {
       const q = await fetchQuota()
       setQuota(q)
       if (data.text_type === 'kana') {
-        setResult(null)
-        // N167: 后端 note（中文）不上屏——无書き下し＝纯假名不转换；有返り点＝剥注记后对末段重新訓読；
-        // 有書き下し無返り点＝末段原样直出
-        const note = !data.kakikudashi
+        // N169: 假名/訓読体文本也进 result——kakikudashi 为原文直出，
+        // ③現代語訳/④語釈 上屏；红字说明不适用漢文訓読（未做訓読转换）。
+        setResult(data as KundokuResult)
+        if (data.request_id) setLastRequestId(data.request_id)
+        // 后端 note（中文）不上屏——按返回形状区分三种情形：
+        // ① 无返り点且 kakikudashi 与原文相同＝无尾段的假名/訓読体（N169：不转换、原文直出＋現代語訳/語釈）
+        // ② 有返り点＝剥注记后对末段重新訓読
+        // ③ 无返り点但 kakikudashi 只是尾段＝N84 短尾段原样直出（不能用「有无 kakikudashi」判，N169 起三者都非空）
+        const hasKaeriten = !!(data.kaeriten_text_raw || data.kaeriten_text)
+        const note = !hasKaeriten && data.kakikudashi === data.hakubun
           ? KANA_NOTE
-          : (data.kaeriten_text_raw || data.kaeriten_text)
+          : hasKaeriten
             ? KANA_RUBY_KUNDOKU_NOTE
             : KANA_RUBY_PASSTHROUGH_NOTE
         setErrMsg(note + DISCLAIMER)

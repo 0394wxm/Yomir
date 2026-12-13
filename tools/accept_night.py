@@ -494,9 +494,11 @@ def check_engine_smoke(night):
             c.fail("白文被改动（应原样保留旧字体）", got=out["ortho_hakubun"])
 
         r = client.post("/api/kundoku", json={"text": "いまはむかし、竹取の翁といふものありけり。"})
+        kana_text = "いまはむかし、竹取の翁といふものありけり。"
         out["kana"] = {"status": r.status_code, "text_type": r.json().get("text_type"),
                        "kk": r.json().get("kakikudashi")}
-        if out["kana"]["text_type"] != "kana" or out["kana"]["kk"] != "":
+        # N169: 假名分流仍命中，但 kakikudashi 改为原文直出（不再空串）
+        if out["kana"]["text_type"] != "kana" or out["kana"]["kk"] != kana_text:
             c.fail("假名分流失效", got=out["kana"])
 
         r = client.post("/api/kundoku", json={"text": "   "})

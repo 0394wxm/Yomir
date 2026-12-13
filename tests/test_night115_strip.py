@@ -182,7 +182,9 @@ def test_engine_rows_without_annotation_byte_identical(client):
 
 
 def test_kana_branch_untouched_end_to_end(client):
-    """kana 分支一字不动：echo 行（N84 尾段直出）got 与归档逐位一致、真·假名仍空串。"""
+    """kana 分支（ruby 尾段路径）一字不动：echo 行 got 与归档逐位一致。
+    N169 起真·假名无尾段路径改为原文直出＋現代語訳/語釈，此处只锁 ruby 路径。
+    """
     rows = _load_rows("night111_results_8165.json")
     r = client.post("/api/kundoku", json={"text": rows["toushisen006-10"]["hakubun"]})
     assert r.status_code == 200
@@ -194,4 +196,4 @@ def test_kana_branch_untouched_end_to_end(client):
     assert r.status_code == 200
     body = r.json()
     assert body["text_type"] == "kana"
-    assert body["kakikudashi"] == ""
+    assert body["kakikudashi"] == KANA_TEXT  # N169: 原文直出（不再空串）

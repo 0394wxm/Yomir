@@ -455,7 +455,7 @@ def kundoku(
         # N84: ruby 夹注混入的白文会因假名占比超标被误判成假名文学
         # （N78 §8 交班点名的空 got 249 行根因）。含 ruby 夹注且能截出尾段纯汉文
         # 时只对尾段做转换（分段重跑）；尾段一句以内（≤8 字）时引擎插助词输出
-        # 实测变差，退回白文直出。无尾段（真·假名文本）保持原行为：空串。
+        # 实测变差，退回白文直出。无尾段（真·假名文本）走下方 N169 路径（不转换、原文直出）。
         tail = _ruby_tail_kanbun(text)
         if tail:
             if len(tail) > _RUBY_TAIL_ECHO_MAX:
@@ -515,19 +515,53 @@ def kundoku(
                 text_type="kana",
                 note=fallback_note + DISCLAIMER,
             )
+        # N169: 真·假名/訓読体文本（无 ruby 尾段）——不做訓読转换，
+        # kakikudashi 原文直出，現代語訳＋語釈走 LLM（kana 模式提示词），
+        # 配额同引擎分支口径预占/结算，落库照 N84 尾段路径形状。
+        effective_chars = count_effective_chars(text)
+        if effective_chars == 0:
+            raise HTTPException(status_code=400, detail="text 有效字符为空（仅含空白），请先输入白文")
+        event_key, q_limit, q_used, q_reset = db.reserve_quota(subject_type, subject_id, effective_chars)
+        if event_key is None:
+            raise HTTPException(status_code=429, detail={
+                "message": "本日额度已用尽",
+                "limit": q_limit, "used": q_used,
+                "requested": effective_chars, "reset_at": q_reset})
+        try:
+            modern = llm.modern_translate(text, text, input_mode="kana")
+            glossary = llm.glossary(text, text, input_mode="kana")
+        except Exception:
+            db.release_quota(event_key)
+            logger.exception("kundoku failed on kana text %r", text[:50])
+            raise HTTPException(status_code=500, detail="訓読処理失敗: LLM 呼び出しエラー")
+        db.commit_quota(event_key)
+        request_id = None
+        t = _now_ms()
+        try:
+            request_id = db.save_kundoku(
+                text, "", text,
+                ocr_hakubun=(req.ocr_hakubun or None),
+                prev_request_id=req.prev_request_id,
+                user_id=(int(subject_id) if subject_type == "user" else None),
+                guest_subject_id=(subject_id if subject_type == "guest_ip" else None),
+            )
+        except Exception:
+            logger.exception("db save failed (API 照常返回)")
+        seg["db"] = _now_ms() - t
         if _TIMING:
-            logger.info("TIMING %d chars cache=%s hit=0 total=%.1fms | kana-branch (no kundoku)",
+            logger.info("TIMING %d chars cache=%s hit=0 total=%.1fms | kana-branch (modern+glossary, no kundoku)",
                         len(text), cache, _now_ms() - t_req)
         return KundokuResponse(
             hakubun=text,
             kaeriten_text="",
             kaeriten_text_raw="",
-            kakikudashi="",
-            modern="",
-            glossary=[],
+            kakikudashi=text,
+            modern=modern,
+            glossary=glossary,
+            request_id=request_id,
             text_type="kana",
-            note="假名为主的文本（假名文学・训读体・侯文等）不适用漢文訓読，"
-                 "本接口不做訓読转换；请直接使用上方的白文转写。" + DISCLAIMER,
+            note="假名为主的文本（假名文学・训读体・明治文书等）不做訓読转换（kakikudashi 为原文直出）；"
+                 "已提供現代語訳与語釈。" + DISCLAIMER,
         )
 
     if ENGINE is None:

@@ -91,12 +91,15 @@ def test_ruby_long_tail_engine_rerun(client):
 
 
 def test_true_kana_text_unchanged(client):
-    """③ 真·假名文本保持原行为：kakikudashi 空串、note 无 N84。"""
+    """③ 真·假名文本：ruby fallback 不触发（无尾段纯汉文）。
+    N169 起无尾段路径改为原文直出 + 現代語訳/語釈（配额/落库），
+    kakikudashi == 原文、kaeriten 为空、text_type 仍为 kana。"""
     r = client.post("/api/kundoku", json={"text": KANA_TEXT})
     assert r.status_code == 200
     body = r.json()
     assert body["text_type"] == "kana"
-    assert body["kakikudashi"] == ""
+    assert body["kakikudashi"] == KANA_TEXT  # N169: 原文直出（不再空串）
+    assert body["kaeriten_text"] == ""
     assert "N84" not in body["note"]
 
 

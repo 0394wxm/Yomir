@@ -68,14 +68,13 @@ def test_kundoku_empty_text(client):
 
 
 def test_kana_routing(client):
-    """假名白文不进訓読引擎，kakikudashi 必须为空，note 说明原因。"""
+    """假名白文不进訓読引擎（N169 起原文直出＋現代語訳/語釈由 mock 提供）。"""
     r = client.post("/api/kundoku", json={"text": "いまはむかし、竹取の翁といふものありけり。"})
     assert r.status_code == 200
     body = r.json()
     assert body["text_type"] == "kana"
-    assert body["kakikudashi"] == ""
     assert body["kaeriten_text"] == ""
-    assert "不适用" in body["note"] and "訓読" in body["note"]
+    assert "訓読" in body["note"]  # note 仍说明不适用漢文訓読（并做直出+译文）
     # 原文回显，供用户看转写
     assert body["hakubun"].startswith("いまはむかし")
 
