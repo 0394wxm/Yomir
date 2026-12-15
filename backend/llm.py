@@ -132,6 +132,40 @@ GLOSSARY_PROMPT_TEMPLATE_KANA = (
     "5. 次の辞書ヒットは参考にできる（そのまま採用してもよい）:\n{lexicon_hits}\n\n"
     "{kana_context}原文から語を選ぶこと。\n\n原文:\n{hakubun}"
 )
+# N170: hentai 模式（変体漢文/万葉仮名）两个模板共用的说明段——原文是日本式
+# 汉文（古事记等変体漢文）或万葉仮名音写（万葉集歌等），不是純漢文白文，
+# 不做書き下し文转换；万葉仮名须按音读解（汉字只表音、不表义）。
+_HENTAI_MODE_CONTEXT = (
+    "入力は変体漢文（日本式の漢文。古事記・風土記など）または万葉仮名"
+    "（漢字を音だけに用いた表記。万葉集の歌など）で、純漢文の白文ではない。"
+    "書き下し文への変換は行わないこと。"
+    "万葉仮名の部分は漢字の意味ではなく音で読み解くこと。"
+)
+# N170: hentai 模式的現代語訳模板（{hakubun} 槽填原文、書き下し文槽不出现）
+MODERN_PROMPT_TEMPLATE_HENTAI = (
+    "あなたは古代日本語・漢文教育の専門家です。次の変体漢文・万葉仮名の原文を、"
+    "現代日本語の自然な文に翻訳してください。\n"
+    "要件:\n"
+    "1. 原文の意味を保ちつつ、現代語として自然な文にすること。\n"
+    "2. 固有名詞・数詞は原文の漢字を保つこと。\n"
+    "3. 出力は訳文のみ（前後に説明を付けない）。\n"
+    "4. 原文が複数文の場合は、文の順序を保って訳す。\n"
+    "5. {hentai_context}以下の原文をそのまま現代日本語の自然な文に訳すこと。\n\n"
+    "原文:\n{hakubun}"
+)
+# N170: hentai 模式的語釈模板（原文即変体漢文/万葉仮名，語釈从原文抽词）
+GLOSSARY_PROMPT_TEMPLATE_HENTAI = (
+    "あなたは古代日本語・漢文教育の専門家です。次の変体漢文・万葉仮名の原文から、"
+    "初学者向けに重要な語5語程度を選び、語釈を作ってください。\n"
+    "要件:\n"
+    "1. 出力は JSON 配列のみとする。前書き・説明・コメント・markdown fence"
+    "（```json など）を一切含めず、最初の文字は [、最後の文字は ] にすること。\n"
+    "2. JSON 形式: [{{\"word\":\"…\",\"reading\":\"…\",\"meaning\":\"…\"}}]\n"
+    "3. reading は現代仮名遣い。\n"
+    "4. meaning は50字以内の簡明な説明（出典の故事成語の場合は故事名を添える）。\n"
+    "5. 次の辞書ヒットは参考にできる（そのまま採用してもよい）:\n{lexicon_hits}\n\n"
+    "{hentai_context}原文から語を選ぶこと。\n\n原文:\n{hakubun}"
+)
 
 
 def _has_key() -> bool:
@@ -207,6 +241,8 @@ def modern_translate(hakubun: str, kakikudashi: str, input_mode: str = "kanbun")
     N169: input_mode="kana" 时原文为訓読体或仮名文（かな混じり），没有白文/書き下し文
     之分，提示词改用 kana 模板（{hakubun} 槽填原文）。kanbun 模式行为与
     提示词一字不变。
+    N170: input_mode="hentai" 时原文为変体漢文/万葉仮名，提示词改用 hentai
+    模板（{hakubun} 槽填原文）。kanbun/kana 两模式行为与提示词一字不变。
     """
     if not _has_key():
         return MODERN_PLACEHOLDER
@@ -214,6 +250,9 @@ def modern_translate(hakubun: str, kakikudashi: str, input_mode: str = "kanbun")
         if input_mode == "kana":
             prompt = MODERN_PROMPT_TEMPLATE_KANA.format(
                 hakubun=hakubun, kana_context=_KANA_MODE_CONTEXT)
+        elif input_mode == "hentai":
+            prompt = MODERN_PROMPT_TEMPLATE_HENTAI.format(
+                hakubun=hakubun, hentai_context=_HENTAI_MODE_CONTEXT)
         else:
             prompt = MODERN_PROMPT_TEMPLATE.format(hakubun=hakubun, kakikudashi=kakikudashi)
         return _chat([{"role": "user", "content": prompt}]).strip()
@@ -261,6 +300,8 @@ def glossary(hakubun: str, kakikudashi: str = "", input_mode: str = "kanbun") ->
 
     N169: input_mode="kana" 时原文为訓読体，提示词改用 kana 模板。
     kanbun 模式行为与提示词一字不变。
+    N170: input_mode="hentai" 时原文为変体漢文/万葉仮名，提示词改用 hentai
+    模板。kanbun/kana 两模式行为与提示词一字不变。
     """
     if not _has_key():
         hits = find_in_lexicon2((hakubun or "") + " " + (kakikudashi or ""), max_hits=5)
@@ -273,6 +314,9 @@ def glossary(hakubun: str, kakikudashi: str = "", input_mode: str = "kanbun") ->
         if input_mode == "kana":
             prompt = GLOSSARY_PROMPT_TEMPLATE_KANA.format(
                 hakubun=hakubun, lexicon_hits=lexicon_lines, kana_context=_KANA_MODE_CONTEXT)
+        elif input_mode == "hentai":
+            prompt = GLOSSARY_PROMPT_TEMPLATE_HENTAI.format(
+                hakubun=hakubun, lexicon_hits=lexicon_lines, hentai_context=_HENTAI_MODE_CONTEXT)
         else:
             prompt = GLOSSARY_PROMPT_TEMPLATE.format(
                 hakubun=hakubun, kakikudashi=kakikudashi, lexicon_hits=lexicon_lines

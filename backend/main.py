@@ -110,7 +110,7 @@ class KundokuResponse(BaseModel):
     engine: str = "udkundoku"
     # NIGHT3: 文本类型分流。kana（假名文学文本）不进 UD-Kundoku，
     # 只回显原文 + 提示，避免输出乱插助词的“書き下し文”。
-    text_type: str = "kanbun"   # "kanbun" | "kana"
+    text_type: str = "kanbun"   # "kanbun" | "kana" | "hentai"（N170 変体漢文/万葉仮名）
     note: str = ""
     request_id: int = None      # NIGHT7: 落库后的请求 id（前端翻回链用）
     error: str = ""
@@ -159,6 +159,67 @@ def detect_text_type(text: str) -> str:
         return "kanbun"
     kana = sum(1 for c in chars if ("\u3041" <= c <= "\u309f") or ("\u30a0" <= c <= "\u30ff"))
     return "kana" if (kana / len(chars)) > threshold else "kanbun"
+
+
+# N170：変体漢文/万葉仮名识别。背景：古事记等変体漢文（日语语序＋固有名词密集）
+# 与万葉仮名歌（全汉字音写、假名占比为零）过不了 detect_text_type，进引擎后
+# 書き下し文崩坏甚至现代语译编造。处置：规则特征打分（不调 LLM），命中时降级
+# 为原文直出＋現代語訳＋語釈（照 N169 kana 路径形状），不硬生成返り点。
+# 特征与权重（golden_8165 字频/行命中实测校准，详见 REPORT_NIGHT170.md）：
+#  A. 万葉仮名音仮名字密度：强字（8165 字频 ≤8：幣2 賀5 岐8 碁0 袁0 麻5 沼1
+#     零7 陀0 訶0 打3 摩4 宇6）每字 2 分；中字（字频 6~56：伊8 豆8 乞8 菜6
+#     浦11 兒23 眞38 嶺21 波40 毛19 都37 留56 阿16 妙15 乾12 遲29 比37）
+#     每字 0.5 分；合计按 30/max(有效字数,20) 归一（短行单强字不触发）。
+#  B. 変体漢文固定搭配/语序标记（8165 行命中：成坐0 隱身0 處在0 成成0 神者0
+#     詔之1 坐而1 身者3 於…成6 於…在5）：逐项权重见 _HENTAI_MARKERS。
+#  C. 功能词异常：≥20 字全无乎矣焉哉且之/也密度 <3% 时 +1（弱信号，只做叠加）。
+# 阈值 4.5：校准阳性 8.75~27.61、阴性 0~1.0；golden_4000 误报 0/4000、
+# golden_8165 误报 1/8165（0.012%，零丁洋裏歎零丁）。宁漏检不变体、勿误降级
+# 正常漢文——訓仮名为主的万葉歌（如持統「春過而夏來良之…」1.5 分）与近純漢文
+# 体的風土記文会漏检，属已知边界（REPORT_NIGHT170.md 明示）。
+_HENTAI_MANYO_STRONG = frozenset("幣賀岐碁袁麻沼零陀訶打摩宇")
+_HENTAI_MANYO_MED = frozenset("伊豆乞菜浦兒眞嶺波毛都留阿妙乾遲比")
+_HENTAI_MARKERS = (
+    (re.compile(r"成坐"), 3.0),
+    (re.compile(r"隱身"), 3.0),
+    (re.compile(r"處在"), 3.0),
+    (re.compile(r"成成"), 3.0),
+    (re.compile(r"詔之"), 3.0),
+    (re.compile(r"產巢"), 3.0),
+    (re.compile(r"伊邪"), 3.0),
+    (re.compile(r"邪那"), 3.0),
+    (re.compile(r"神者"), 2.0),
+    (re.compile(r"坐而"), 2.0),
+    (re.compile(r"御中"), 2.0),
+    (re.compile(r"柱神"), 2.0),
+    (re.compile(r"身者"), 2.0),
+    # 於+处所+成/在/生/坐：日式语序（純漢文作「成於/在於」，动词在於之前）
+    (re.compile(r"於[^、，。]{1,4}(?:成|在|生|坐)"), 2.0),
+)
+_HENTAI_THRESHOLD = 4.5
+
+
+def hentai_kanbun_score(text: str) -> float:
+    """変体漢文/万葉仮名特征分（规则打分，不调 LLM；特征表见上方注释）。"""
+    chars = [c for c in text if not c.isspace() and c not in "、。，．・「」『』（）！？―ー"]
+    n = len(chars)
+    if n == 0:
+        return 0.0
+    strong = sum(1 for c in chars if c in _HENTAI_MANYO_STRONG)
+    med = sum(1 for c in chars if c in _HENTAI_MANYO_MED)
+    score = (strong * 2.0 + med * 0.5) * 30.0 / max(n, 20)
+    for pat, weight in _HENTAI_MARKERS:
+        score += weight * len(pat.findall(text))
+    func = sum(1 for c in chars if c in "乎矣焉哉")
+    zhi_ye = sum(1 for c in chars if c in "之也")
+    if n >= 20 and func == 0 and zhi_ye / n < 0.03:
+        score += 1.0
+    return score
+
+
+def detect_hentai_kanbun(text: str) -> bool:
+    """特征分 ≥ 阈值 4.5 判为変体漢文/万葉仮名（降级直出，不进引擎）。"""
+    return hentai_kanbun_score(text) >= _HENTAI_THRESHOLD
 
 
 # N84（Night 84）：全角括号 ruby 夹注白文的 kana 分流 fallback。
@@ -562,6 +623,56 @@ def kundoku(
             text_type="kana",
             note="假名为主的文本（假名文学・训读体・明治文书等）不做訓読转换（kakikudashi 为原文直出）；"
                  "已提供現代語訳与語釈。" + DISCLAIMER,
+        )
+
+    # N170: 変体漢文/万葉仮名分流——kana 判定之后、引擎之前。命中时照 N169
+    # kana 路径形状降级：kakikudashi 原文直出、現代語訳＋語釈走 LLM（hentai
+    # 模式提示词）、配额预占/结算、落库；不生成返り点。text_type="hentai"。
+    if detect_hentai_kanbun(text):
+        effective_chars = count_effective_chars(text)
+        if effective_chars == 0:
+            raise HTTPException(status_code=400, detail="text 有效字符为空（仅含空白），请先输入白文")
+        event_key, q_limit, q_used, q_reset = db.reserve_quota(subject_type, subject_id, effective_chars)
+        if event_key is None:
+            raise HTTPException(status_code=429, detail={
+                "message": "本日额度已用尽",
+                "limit": q_limit, "used": q_used,
+                "requested": effective_chars, "reset_at": q_reset})
+        try:
+            modern = llm.modern_translate(text, text, input_mode="hentai")
+            glossary = llm.glossary(text, text, input_mode="hentai")
+        except Exception:
+            db.release_quota(event_key)
+            logger.exception("kundoku failed on hentai text %r", text[:50])
+            raise HTTPException(status_code=500, detail="訓読処理失敗: LLM 呼び出しエラー")
+        db.commit_quota(event_key)
+        request_id = None
+        t = _now_ms()
+        try:
+            request_id = db.save_kundoku(
+                text, "", text,
+                ocr_hakubun=(req.ocr_hakubun or None),
+                prev_request_id=req.prev_request_id,
+                user_id=(int(subject_id) if subject_type == "user" else None),
+                guest_subject_id=(subject_id if subject_type == "guest_ip" else None),
+            )
+        except Exception:
+            logger.exception("db save failed (API 照常返回)")
+        seg["db"] = _now_ms() - t
+        if _TIMING:
+            logger.info("TIMING %d chars cache=%s hit=0 total=%.1fms | hentai-branch (modern+glossary, no kundoku)",
+                        len(text), cache, _now_ms() - t_req)
+        return KundokuResponse(
+            hakubun=text,
+            kaeriten_text="",
+            kaeriten_text_raw="",
+            kakikudashi=text,
+            modern=modern,
+            glossary=glossary,
+            request_id=request_id,
+            text_type="hentai",
+            note="変体漢文・万葉仮名と判定したため訓読変換は行わず、原文をそのまま表示し、"
+                 "現代語訳と語釈のみ提供しています。" + DISCLAIMER,
         )
 
     if ENGINE is None:

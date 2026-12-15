@@ -418,6 +418,10 @@ const KANA_RUBY_KUNDOKU_NOTE =
   '白文に全角括弧のルビ注記が含まれているため、注記を除いた末尾部分のみを訓読しました。'
 const KANA_RUBY_PASSTHROUGH_NOTE =
   '白文に全角括弧のルビ注記が含まれているため、注記を除いた末尾部分はそのまま出力しました（一文以内のため訓読はしていません）。'
+// N170: 変体漢文・万葉仮名（text_type='hentai'）は訓読変換を行わず原文直出＋
+// 現代語訳・語釈のみ。后端 note 不上屏，前端按 text_type 出红字说明。
+const HENTAI_NOTE =
+  '変体漢文・万葉仮名のため訓読変換は行わず、現代語訳と語釈のみ表示しています。'
 
 // 配额上限的展示默认值（与后端 db.get_quota_status 一致：访客 5000／会员 70000）。
 // 仅在 /api/quota 取不到时用于 title 说明；竖排条此时显示「不明」，不虚报剩余数。
@@ -882,7 +886,13 @@ export default function App() {
       // N168 167-2: 训读成功（200）后立即刷新配额，纵向配额条即时更新（仅此一处新增请求）
       const q = await fetchQuota()
       setQuota(q)
-      if (data.text_type === 'kana') {
+      if (data.text_type === 'hentai') {
+        // N170: 変体漢文・万葉仮名——kakikudashi 为原文直出，
+        // ③現代語訳/④語釈 上屏；红字说明未做訓読转换。
+        setResult(data as KundokuResult)
+        if (data.request_id) setLastRequestId(data.request_id)
+        setErrMsg(HENTAI_NOTE + DISCLAIMER)
+      } else if (data.text_type === 'kana') {
         // N169: 假名/訓読体文本也进 result——kakikudashi 为原文直出，
         // ③現代語訳/④語釈 上屏；红字说明不适用漢文訓読（未做訓読转换）。
         setResult(data as KundokuResult)
