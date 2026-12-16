@@ -8,6 +8,8 @@ llm.py — 現代語訳 / 語釈 的 LLM 适配层（Night 140: Switchyard 接�
     KANBUN_LLM_API_KEY   必需。没有它 → 离线模式（語釈走词库 / modern 留占位）。
     KANBUN_LLM_BASE_URL  可选。默认: https://railways.astana.qzz.io/v1 (Switchyard 网关)。
     KANBUN_LLM_MODEL     可选。默认: yomir-llm (Yomir 专用 Switchyard 模型别名)。
+    KANBUN_LLM_HENTAI_MODEL 可选。默认: kundoku (N171: hentai 模式专用强模型，
+                         失败落回 KANBUN_LLM_MODEL 再走 fallback)。
 - Fallback 备用路由: Switchyard 不通时回落 Kaggle gemini-3 (https://kaggle.astana.qzz.io/v1 / google/gemini-3.6-flash)。
 - 成本 Guardrail: 单次输入字符上限、单次 max_tokens 上限、日累计调用上限。超限抛异常并记 error 日志。
 """
@@ -198,8 +200,21 @@ def _chat_request(base_url: str, model: str, api_key: str, messages: list, timeo
     return body["choices"][0]["message"]["content"]
 
 
-def _chat(messages, timeout=60):
-    """LLM 调用入口：Cost Guardrail + Switchyard 主路由 + Kaggle gemini-3 Fallback。"""
+def _hentai_model() -> str:
+    """N171: hentai 模式专用模型（変体漢文/万葉仮名音读需强模型）。
+
+    KANBUN_LLM_HENTAI_MODEL 可覆盖；默认 kundoku（Switchyard 强模型池）。
+    """
+    return os.environ.get("KANBUN_LLM_HENTAI_MODEL", "kundoku")
+
+
+def _chat(messages, timeout=60, model_override=None):
+    """LLM 调用入口：Cost Guardrail + Switchyard 主路由 + Kaggle gemini-3 Fallback。
+
+    N171: model_override 非空时先试该模型（hentai 模式走 kundoku 强模型），
+    失败再落回主路由 model，之后照旧走 fallback 路由。kanbun/kana 两模式
+    不传 override，行为一字不变。
+    """
     api_key = os.environ.get("KANBUN_LLM_API_KEY")
     if not api_key:
         raise ValueError("KANBUN_LLM_API_KEY is missing")
@@ -210,6 +225,15 @@ def _chat(messages, timeout=60):
     # 1. 主路由 (Switchyard)
     base = os.environ.get("KANBUN_LLM_BASE_URL", DEFAULT_BASE_URL)
     model = os.environ.get("KANBUN_LLM_MODEL", DEFAULT_MODEL)
+
+    if model_override and model_override != model:
+        try:
+            return _chat_request(base, model_override, api_key, messages, timeout=timeout)
+        except Exception as e:
+            logger.warning(
+                f"Hentai LLM call failed ({base}, {model_override}): {e!r}. "
+                f"Falling back to primary model {model}..."
+            )
 
     try:
         return _chat_request(base, model, api_key, messages, timeout=timeout)
@@ -255,7 +279,9 @@ def modern_translate(hakubun: str, kakikudashi: str, input_mode: str = "kanbun")
                 hakubun=hakubun, hentai_context=_HENTAI_MODE_CONTEXT)
         else:
             prompt = MODERN_PROMPT_TEMPLATE.format(hakubun=hakubun, kakikudashi=kakikudashi)
-        return _chat([{"role": "user", "content": prompt}]).strip()
+        override = _hentai_model() if input_mode == "hentai" else None
+        kw = {"model_override": override} if override else {}
+        return _chat([{"role": "user", "content": prompt}], **kw).strip()
     except Exception as e:
         return "LLM 呼び出し失敗: %r" % (e,)
 
@@ -321,7 +347,9 @@ def glossary(hakubun: str, kakikudashi: str = "", input_mode: str = "kanbun") ->
             prompt = GLOSSARY_PROMPT_TEMPLATE.format(
                 hakubun=hakubun, kakikudashi=kakikudashi, lexicon_hits=lexicon_lines
             )
-        content = _chat([{"role": "user", "content": prompt}]).strip()
+        override = _hentai_model() if input_mode == "hentai" else None
+        kw = {"model_override": override} if override else {}
+        content = _chat([{"role": "user", "content": prompt}], **kw).strip()
         return _extract_json(content)
     except Exception as e:
         return [{"word": "(LLM 調用失敗)", "reading": "", "meaning": repr(e), "source": "llm-error"}]

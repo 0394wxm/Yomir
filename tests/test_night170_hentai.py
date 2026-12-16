@@ -196,7 +196,7 @@ def test_llm_hentai_prompt_mode(monkeypatch):
     llm.reset_daily_guardrail()
     calls = []
 
-    def fake_chat(msgs, timeout=60):
+    def fake_chat(msgs, timeout=60, model_override=None):  # N171: hentai 传 kundoku override
         calls.append(msgs[0]["content"])
         return '[{"word":"試験","reading":"しけん","meaning":"テスト"}]'
 
