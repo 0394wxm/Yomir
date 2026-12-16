@@ -10,6 +10,8 @@ llm.py — 現代語訳 / 語釈 的 LLM 适配层（Night 140: Switchyard 接�
     KANBUN_LLM_MODEL     可选。默认: yomir-llm (Yomir 专用 Switchyard 模型别名)。
     KANBUN_LLM_HENTAI_MODEL 可选。默认: kundoku (N171: hentai 模式专用强模型，
                          失败落回 KANBUN_LLM_MODEL 再走 fallback)。
+-    KANBUN_LLM_GLOSSARY_MAX_TOKENS 可选。默认: 4096 (N174: 語釈专用
+                         max_tokens，思考型强模型思考 token 不再挤爆 JSON)。
 - Fallback 备用路由: Switchyard 不通时回落 Kaggle gemini-3 (https://kaggle.astana.qzz.io/v1 / google/gemini-3.6-flash)。
 - 成本 Guardrail: 单次输入字符上限、单次 max_tokens 上限、日累计调用上限。超限抛异常并记 error 日志。
 """
@@ -36,6 +38,9 @@ FALLBACK_MODEL = "google/gemini-3.6-flash"
 # 成本 Guardrail 阈值
 SINGLE_CALL_MAX_CHARS = 4000
 SINGLE_CALL_MAX_TOKENS = 1024
+# N174: 語釈专用上限。kundoku 强模型思考 token 计入 max_tokens，1024 时
+# JSON 写到一半被截断（2026-12-16 实测 char 214/66 两次破断）。
+GLOSSARY_MAX_TOKENS = 4096
 DAILY_CUMULATIVE_MAX_CALLS = 500
 
 # 内存级日累计计数器
@@ -114,7 +119,7 @@ GLOSSARY_PROMPT_TEMPLATE = (
     "5語程度を選び、語釈を作ってください。\n"
     "要件:\n"
     "1. 出力は JSON 配列のみとする。前書き・説明・コメント・markdown fence"
-    "（```json など）を一切含めず、最初の文字は [、最後の文字は ] にすること。\n"
+    "（```json など）を一切含めず、最初の文字は [、最後の文字は ] にすること。改行・インデントなしの1行（コンパクトJSON）で出力すること。\n"
     "2. JSON 形式: [{{\"word\":\"…\",\"reading\":\"…\",\"meaning\":\"…\"}}]\n"
     "3. reading は現代仮名遣い。\n"
     "4. meaning は50字以内の簡明な説明（出典の故事成語の場合は故事名を添える）。\n"
@@ -127,7 +132,7 @@ GLOSSARY_PROMPT_TEMPLATE_KANA = (
     "5語程度を選び、語釈を作ってください。\n"
     "要件:\n"
     "1. 出力は JSON 配列のみとする。前書き・説明・コメント・markdown fence"
-    "（```json など）を一切含めず、最初の文字は [、最後の文字は ] にすること。\n"
+    "（```json など）を一切含めず、最初の文字は [、最後の文字は ] にすること。改行・インデントなしの1行（コンパクトJSON）で出力すること。\n"
     "2. JSON 形式: [{{\"word\":\"…\",\"reading\":\"…\",\"meaning\":\"…\"}}]\n"
     "3. reading は現代仮名遣い。\n"
     "4. meaning は50字以内の簡明な説明（出典の故事成語の場合は故事名を添える）。\n"
@@ -161,7 +166,7 @@ GLOSSARY_PROMPT_TEMPLATE_HENTAI = (
     "初学者向けに重要な語5語程度を選び、語釈を作ってください。\n"
     "要件:\n"
     "1. 出力は JSON 配列のみとする。前書き・説明・コメント・markdown fence"
-    "（```json など）を一切含めず、最初の文字は [、最後の文字は ] にすること。\n"
+    "（```json など）を一切含めず、最初の文字は [、最後の文字は ] にすること。改行・インデントなしの1行（コンパクトJSON）で出力すること。\n"
     "2. JSON 形式: [{{\"word\":\"…\",\"reading\":\"…\",\"meaning\":\"…\"}}]\n"
     "3. reading は現代仮名遣い。\n"
     "4. meaning は50字以内の簡明な説明（出典の故事成語の場合は故事名を添える）。\n"
@@ -174,7 +179,7 @@ def _has_key() -> bool:
     return bool(os.environ.get("KANBUN_LLM_API_KEY"))
 
 
-def _chat_request(base_url: str, model: str, api_key: str, messages: list, timeout: int = 60) -> str:
+def _chat_request(base_url: str, model: str, api_key: str, messages: list, timeout: int = 60, max_tokens: int = SINGLE_CALL_MAX_TOKENS) -> str:
     """底层的单次 HTTP POST 请求封装。"""
     import urllib.request
 
@@ -183,7 +188,7 @@ def _chat_request(base_url: str, model: str, api_key: str, messages: list, timeo
         "model": model,
         "messages": messages,
         "temperature": 0.2,
-        "max_tokens": SINGLE_CALL_MAX_TOKENS,
+        "max_tokens": max_tokens,
     }
     req = urllib.request.Request(
         url,
@@ -197,7 +202,12 @@ def _chat_request(base_url: str, model: str, api_key: str, messages: list, timeo
     )
     with urllib.request.urlopen(req, timeout=timeout) as r:
         body = json.loads(r.read().decode("utf-8"))
-    return body["choices"][0]["message"]["content"]
+    choice = body["choices"][0]
+    if choice.get("finish_reason") == "length":
+        logger.warning(
+            "LLM output truncated (finish_reason=length, model=%s, max_tokens=%d)",
+            model, max_tokens)
+    return choice["message"]["content"]
 
 
 def _hentai_model() -> str:
@@ -217,12 +227,24 @@ def _hentai_timeout() -> int:
         return 120
 
 
-def _chat(messages, timeout=60, model_override=None):
+def _glossary_max_tokens() -> int:
+    """N174: 語釈专用 max_tokens。env KANBUN_LLM_GLOSSARY_MAX_TOKENS
+    可覆盖，默认 4096，下限 256，非法值回落 4096。現代語訳仍 1024。"""
+    try:
+        return max(256, int(os.environ.get(
+            "KANBUN_LLM_GLOSSARY_MAX_TOKENS", str(GLOSSARY_MAX_TOKENS))))
+    except ValueError:
+        return GLOSSARY_MAX_TOKENS
+
+
+def _chat(messages, timeout=60, model_override=None, max_tokens=None):
     """LLM 调用入口：Cost Guardrail + Switchyard 主路由 + Kaggle gemini-3 Fallback。
 
     N171: model_override 非空时先试该模型（hentai 模式走 kundoku 强模型），
     失败再落回主路由 model，之后照旧走 fallback 路由。kanbun/kana 两模式
     不传 override，行为一字不变。
+    N174: max_tokens 非空时透传给 _chat_request（語釈专用放宽）；
+    为空时不传该 kwarg，現代語訳调用形状一字不变。
     """
     api_key = os.environ.get("KANBUN_LLM_API_KEY")
     if not api_key:
@@ -230,6 +252,9 @@ def _chat(messages, timeout=60, model_override=None):
 
     prompt_len = sum(len(m.get("content", "")) for m in messages)
     _check_and_update_guardrail(prompt_len)
+    req_kw = {"timeout": timeout}
+    if max_tokens:
+        req_kw["max_tokens"] = max_tokens
 
     # 1. 主路由 (Switchyard)
     base = os.environ.get("KANBUN_LLM_BASE_URL", DEFAULT_BASE_URL)
@@ -237,7 +262,7 @@ def _chat(messages, timeout=60, model_override=None):
 
     if model_override and model_override != model:
         try:
-            return _chat_request(base, model_override, api_key, messages, timeout=timeout)
+            return _chat_request(base, model_override, api_key, messages, **req_kw)
         except Exception as e:
             logger.warning(
                 f"Hentai LLM call failed ({base}, {model_override}): {e!r}. "
@@ -245,7 +270,7 @@ def _chat(messages, timeout=60, model_override=None):
             )
 
     try:
-        return _chat_request(base, model, api_key, messages, timeout=timeout)
+        return _chat_request(base, model, api_key, messages, **req_kw)
     except Exception as e:
         logger.warning(
             f"Switchyard LLM call failed ({base}, {model}): {e!r}. Falling back to Kaggle gemini-3..."
@@ -257,7 +282,7 @@ def _chat(messages, timeout=60, model_override=None):
         fb_api_key = os.environ.get("KANBUN_LLM_FALLBACK_API_KEY", api_key)
 
         try:
-            return _chat_request(fb_base, fb_model, fb_api_key, messages, timeout=timeout)
+            return _chat_request(fb_base, fb_model, fb_api_key, messages, **req_kw)
         except Exception as fb_err:
             logger.error(
                 f"Fallback Kaggle LLM call also failed ({fb_base}, {fb_model}): {fb_err!r}"
@@ -337,6 +362,51 @@ def _extract_json(content: str):
         return json.loads(repaired)
 
 
+def _salvage_glossary_entries(content: str) -> list:
+    """截断 JSON 抢救（N174）：从破断的配列文本里捞已写完整的词条对象。
+
+    思考型强模型 max_tokens 被思考吃掉时，输出会在 JSON 中途断掉；
+    已闭合的 {...} 对象逐个 parse，只留带 word 的 dict，
+    reading/meaning 缺失时补空串。捞不到返回空 list。
+    """
+    entries = []
+    depth = 0
+    start = -1
+    in_str = False
+    esc = False
+    for i, c in enumerate(content):
+        if in_str:
+            if esc:
+                esc = False
+            elif c == "\\":
+                esc = True
+            elif c == '"':
+                in_str = False
+            continue
+        if c == '"':
+            in_str = True
+        elif c == "{":
+            if depth == 0:
+                start = i
+            depth += 1
+        elif c == "}":
+            if depth > 0:
+                depth -= 1
+                if depth == 0 and start >= 0:
+                    try:
+                        obj = json.loads(content[start:i + 1])
+                    except ValueError:
+                        obj = None
+                    if isinstance(obj, dict) and obj.get("word"):
+                        entries.append({
+                            "word": obj.get("word", ""),
+                            "reading": obj.get("reading", ""),
+                            "meaning": obj.get("meaning", ""),
+                        })
+                    start = -1
+    return entries
+
+
 def glossary(hakubun: str, kakikudashi: str = "", input_mode: str = "kanbun") -> list:
     """語釈。无 key 时查 2071 条文语词库；查不到留空。
 
@@ -345,6 +415,8 @@ def glossary(hakubun: str, kakikudashi: str = "", input_mode: str = "kanbun") ->
     N170: input_mode="hentai" 时原文为変体漢文/万葉仮名，提示词改用 hentai
     模板。kanbun/kana 两模式行为与提示词一字不变。
     N173: JSON parse 失败时重试一次并记录原文断片（全模式共通）。
+    N174: 語釈专用 max_tokens（默认 4096）＋紧凑 JSON 提示词；两次
+    parse 都失败时抢救已写完整的词条，捞不到才返回错误项目。
     """
     if not _has_key():
         hits = find_in_lexicon2((hakubun or "") + " " + (kakikudashi or ""), max_hits=5)
@@ -365,11 +437,14 @@ def glossary(hakubun: str, kakikudashi: str = "", input_mode: str = "kanbun") ->
                 hakubun=hakubun, kakikudashi=kakikudashi, lexicon_hits=lexicon_lines
             )
         override = _hentai_model() if input_mode == "hentai" else None
-        kw = {"model_override": override, "timeout": _hentai_timeout()} if override else {}
+        kw = {"max_tokens": _glossary_max_tokens()}
+        if override:
+            kw.update({"model_override": override, "timeout": _hentai_timeout()})
         # N173: 強モデルが稀に畸形 JSON を返す（2026-12-16 実測 char 83 で破断）。
         # parse 失敗時のみ 1 回だけ再試行し、原文断片をログに残す。
         # _chat 自体の例外（超时等）は再試行せず従来通りエラー項目を返す。
         last_err = None
+        best_salvage = []
         for attempt in range(2):
             content = _chat([{"role": "user", "content": prompt}], **kw).strip()
             try:
@@ -379,6 +454,14 @@ def glossary(hakubun: str, kakikudashi: str = "", input_mode: str = "kanbun") ->
                 logger.warning(
                     "glossary JSON parse failed (attempt %d/2, mode=%s): %r; raw[:500]=%r",
                     attempt + 1, input_mode, e, content[:500])
+                salvaged = _salvage_glossary_entries(content)
+                if len(salvaged) > len(best_salvage):
+                    best_salvage = salvaged
+        if best_salvage:
+            logger.warning(
+                "glossary salvaged %d complete entries from truncated JSON (mode=%s)",
+                len(best_salvage), input_mode)
+            return best_salvage
         raise last_err
     except Exception as e:
         return [{"word": "(LLM 調用失敗)", "reading": "", "meaning": repr(e), "source": "llm-error"}]

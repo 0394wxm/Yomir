@@ -11,7 +11,7 @@ from backend import llm
 def fake_chat(monkeypatch):
     calls = []
 
-    def fake_request(base_url, model, api_key, messages, timeout=60):
+    def fake_request(base_url, model, api_key, messages, timeout=60, max_tokens=None):
         calls.append(model)
         if model == "kundoku":
             return "強モデル訳"
@@ -34,7 +34,7 @@ def test_hentai_modern_uses_kundoku(fake_chat):
 def test_hentai_glossary_uses_kundoku(fake_chat, monkeypatch):
     monkeypatch.setattr(
         llm, "_chat_request",
-        lambda base_url, model, api_key, messages, timeout=60: (
+        lambda base_url, model, api_key, messages, timeout=60, max_tokens=None: (
             fake_chat.append(model) or '[{"word":"夜久","reading":"やく","meaning":"x"}]'
         ),
     )
@@ -44,7 +44,7 @@ def test_hentai_glossary_uses_kundoku(fake_chat, monkeypatch):
 
 
 def test_hentai_falls_back_to_primary(fake_chat, monkeypatch):
-    def flaky(base_url, model, api_key, messages, timeout=60):
+    def flaky(base_url, model, api_key, messages, timeout=60, max_tokens=None):
         fake_chat.append(model)
         if model == "kundoku":
             raise RuntimeError("boom")

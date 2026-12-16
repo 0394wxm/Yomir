@@ -18,7 +18,7 @@ def fake_chat(monkeypatch):
     def install(responses):
         queue = list(responses)
 
-        def fake_request(base_url, model, api_key, messages, timeout=60):
+        def fake_request(base_url, model, api_key, messages, timeout=60, max_tokens=None):
             calls.append(model)
             return queue.pop(0)
 

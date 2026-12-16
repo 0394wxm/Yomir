@@ -9,7 +9,7 @@ from backend import llm
 def fake_chat(monkeypatch):
     calls = []
 
-    def fake_request(base_url, model, api_key, messages, timeout=60):
+    def fake_request(base_url, model, api_key, messages, timeout=60, max_tokens=None):
         calls.append((model, timeout))
         return "訳"
 
