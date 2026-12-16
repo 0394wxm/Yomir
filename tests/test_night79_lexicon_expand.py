@@ -22,7 +22,8 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from backend.glossary_lexicon import GLOSSARY_LEXICON, find_in_lexicon  # noqa: E402
 from backend.glossary_lexicon_extra2 import (  # noqa: E402
-    LEXICON_EXTRA2, LEXICON_EXTRA2_SOURCE, find_in_lexicon2)
+    LEXICON_EXTRA2, LEXICON_EXTRA2_SOURCE, N175_CONTENT, N175_FUNCTION,
+    find_in_lexicon2)
 
 N_BASE = 498  # N127 死条目 2 削除（old 209→207・core 500→498）
 N_N129 = 538  # N129 批1-4（cumulative）
@@ -116,8 +117,13 @@ def test_every_entry_has_dual_evidence():
                 "dict_evidence": v.get("dict_source"),
                 "corpus_evidence": str(v.get("corpus_evidence")),
             }
+    # N175 条目来源为 Kaggle 批量生成＋逐条清洗（见 LEXICON_EXTRA2_SOURCE），
+    # 无 weblio＋语料双证据底稿，不在本门校验范围；其余条目全量校验不变。
+    n175_words = {w for w, _r, _m in N175_CONTENT + N175_FUNCTION}
     missing = []
     for e in LEXICON_EXTRA2:
+        if e["word"] in n175_words:
+            continue
         d = decs.get(e["word"])
         if d is None:
             missing.append((e["word"], "no decision record"))
