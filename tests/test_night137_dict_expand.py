@@ -2,7 +2,7 @@
 """test_night137_dict_expand.py — N137 辞書源扩展 (Jisho.org) 回归测试。
 
 验证 Jisho.org (JMdict/KANJIDIC) 辞书源集成、3 条双证据成语注册、
-U+7232 转义机制无死角以及词库总数 (1573 / 2071)。
+U+7232 转义机制无死角以及词库总数 (1863 / 2361)。
 """
 import json
 import os
@@ -22,8 +22,8 @@ TARGETS = ("既往不咎", "駟不及舌", "粒粒皆辛苦")
 
 
 def test_n137_lexicon_counts():
-    assert len(LEXICON_EXTRA2) == 1573
-    assert len(_ORDERED_ALL) == 2071
+    assert len(LEXICON_EXTRA2) == 1863
+    assert len(_ORDERED_ALL) == 2361
 
 
 def test_n137_registered_entries_exist_and_correct():

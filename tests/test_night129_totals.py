@@ -22,8 +22,9 @@ N_EXTRA2_PRE = 1031   # N79〜N89 追加済み
 N_N129 = 538          # N129 批 1-4 累計収録
 N_N132 = 1            # N132 無爲 1 条
 N_N137 = 3            # N137 Jisho.org 3 条
-N_EXTRA2 = N_EXTRA2_PRE + N_N129 + N_N132 + N_N137   # 1573
-N_TOTAL = 1529 + N_N129 + N_N132 + N_N137            # 2071
+N_N175 = 290  # N175 Kaggle 語釈清洗 290 条
+N_EXTRA2 = N_EXTRA2_PRE + N_N129 + N_N132 + N_N137 + N_N175   # 1863
+N_TOTAL = 1529 + N_N129 + N_N132 + N_N137 + N_N175            # 2361
 
 
 def test_n129_lexicon_totals():

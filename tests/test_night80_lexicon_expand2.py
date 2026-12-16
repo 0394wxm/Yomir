@@ -31,8 +31,9 @@ N_N89 = 230  # 必要伴随: 词库 1301->1531（N89 追加 230）
 N_N129 = 538  # N129 批1-4（cumulative）
 N_N132 = 1    # N132 無爲
 N_N137 = 3    # N137 Jisho.org 3 条
-N_EXTRA = N_N79 + N_N80 + N_N82 + N_N89 + N_N129 + N_N132 + N_N137
-N_TOTAL = N_BASE + N_EXTRA  # 2071
+N_N175 = 290  # N175 Kaggle 語釈清洗 290 条
+N_EXTRA = N_N79 + N_N80 + N_N82 + N_N89 + N_N129 + N_N132 + N_N137 + N_N175
+N_TOTAL = N_BASE + N_EXTRA  # 2361
 
 _EXTRA2_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                             "backend", "glossary_lexicon_extra2.py")
@@ -47,8 +48,8 @@ def test_base_lexicon_unchanged_498():
 
 
 def test_extra2_size_and_total():
-    assert len(LEXICON_EXTRA2) == N_EXTRA == 1573
-    assert N_TOTAL == 2071
+    assert len(LEXICON_EXTRA2) == N_EXTRA == 1863
+    assert N_TOTAL == 2361
 
 
 def test_source_string_mentions_both_waves():
