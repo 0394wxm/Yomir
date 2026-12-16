@@ -208,6 +208,15 @@ def _hentai_model() -> str:
     return os.environ.get("KANBUN_LLM_HENTAI_MODEL", "kundoku")
 
 
+def _hentai_timeout() -> int:
+    """N172: hentai 模式超时（秒）。kundoku 强模型思考慢，默认 120，
+    KANBUN_LLM_HENTAI_TIMEOUT 可覆盖；非法值回落 120。"""
+    try:
+        return max(10, int(os.environ.get("KANBUN_LLM_HENTAI_TIMEOUT", "120")))
+    except ValueError:
+        return 120
+
+
 def _chat(messages, timeout=60, model_override=None):
     """LLM 调用入口：Cost Guardrail + Switchyard 主路由 + Kaggle gemini-3 Fallback。
 
@@ -280,7 +289,7 @@ def modern_translate(hakubun: str, kakikudashi: str, input_mode: str = "kanbun")
         else:
             prompt = MODERN_PROMPT_TEMPLATE.format(hakubun=hakubun, kakikudashi=kakikudashi)
         override = _hentai_model() if input_mode == "hentai" else None
-        kw = {"model_override": override} if override else {}
+        kw = {"model_override": override, "timeout": _hentai_timeout()} if override else {}
         return _chat([{"role": "user", "content": prompt}], **kw).strip()
     except Exception as e:
         return "LLM 呼び出し失敗: %r" % (e,)
@@ -348,7 +357,7 @@ def glossary(hakubun: str, kakikudashi: str = "", input_mode: str = "kanbun") ->
                 hakubun=hakubun, kakikudashi=kakikudashi, lexicon_hits=lexicon_lines
             )
         override = _hentai_model() if input_mode == "hentai" else None
-        kw = {"model_override": override} if override else {}
+        kw = {"model_override": override, "timeout": _hentai_timeout()} if override else {}
         content = _chat([{"role": "user", "content": prompt}], **kw).strip()
         return _extract_json(content)
     except Exception as e:
