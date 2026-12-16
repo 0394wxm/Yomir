@@ -29,6 +29,7 @@ import threading
 import time
 import uuid
 
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import asynccontextmanager
 from typing import Optional
 
@@ -57,6 +58,19 @@ KAERITEN_MAP = {
 }
 
 DISCLAIMER = "AI 初稿，仅供参考，请以原文和专业判断为准。"
+
+
+def _modern_and_glossary(hakubun, kakikudashi, input_mode=None):
+    """N173: 現代語訳と語釈は互いに独立なので並行実行し、待ち時間を半減する。
+
+    input_mode=None（kanbun / N84 尾段）時は従来通りキーワード引数なしで
+    呼ぶ。kana / hentai 時は input_mode をそのまま渡す。
+    """
+    kw = {"input_mode": input_mode} if input_mode else {}
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        f_modern = pool.submit(llm.modern_translate, hakubun, kakikudashi, **kw)
+        f_glossary = pool.submit(llm.glossary, hakubun, kakikudashi, **kw)
+        return f_modern.result(), f_glossary.result()
 
 # NIGHT-D4: 分段计时开关。默认关闭（不改变生产路径的性能与行为）；
 # 设 KANBUN_TIMING=1 后，每次 /api/kundoku 往 logger 打一行
@@ -547,8 +561,7 @@ def kundoku(
                 kaeriten_text = kaeriten_raw = ""
                 kakikudashi = tail
                 fallback_note = "白文含全角括号 ruby 夹注（N84）：已剥离夹注，尾段白文原样直出（一句以内不做插助词訓読）。"
-            modern = llm.modern_translate(tail, kakikudashi)
-            glossary = llm.glossary(tail, kakikudashi)
+            modern, glossary = _modern_and_glossary(tail, kakikudashi)
             request_id = None
             t = _now_ms()
             try:
@@ -589,8 +602,7 @@ def kundoku(
                 "limit": q_limit, "used": q_used,
                 "requested": effective_chars, "reset_at": q_reset})
         try:
-            modern = llm.modern_translate(text, text, input_mode="kana")
-            glossary = llm.glossary(text, text, input_mode="kana")
+            modern, glossary = _modern_and_glossary(text, text, input_mode="kana")
         except Exception:
             db.release_quota(event_key)
             logger.exception("kundoku failed on kana text %r", text[:50])
@@ -639,8 +651,7 @@ def kundoku(
                 "limit": q_limit, "used": q_used,
                 "requested": effective_chars, "reset_at": q_reset})
         try:
-            modern = llm.modern_translate(text, text, input_mode="hentai")
-            glossary = llm.glossary(text, text, input_mode="hentai")
+            modern, glossary = _modern_and_glossary(text, text, input_mode="hentai")
         except Exception:
             db.release_quota(event_key)
             logger.exception("kundoku failed on hentai text %r", text[:50])
@@ -714,8 +725,7 @@ def kundoku(
     # 現代語訳 / 語釈：适配层在 backend/llm.py。
     # 无 KANBUN_LLM_API_KEY 时：語釈先查 500 条文语词库（NIGHT8/D3）、modern 留占位。
     t = _now_ms()
-    modern = llm.modern_translate(text, kakikudashi)
-    glossary = llm.glossary(text, kakikudashi)
+    modern, glossary = _modern_and_glossary(text, kakikudashi)
     seg["glossary"] = _now_ms() - t
 
     request_id = None

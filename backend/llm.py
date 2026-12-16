@@ -302,7 +302,8 @@ def _extract_json(content: str):
     以下の順で洗浄してから json.loads を試みる:
     1. ```json … ``` / ``` … ``` fence を剥ぐ
     2. 最初の [ または { から最後の ] または } までの部分文字列を抽出
-    3. json.loads — 失敗時は ValueError を送出（呼び出し元で catch）
+    3. json.loads — 失敗時は末尾カンマ（,} / ,]）を除去して再試行（N173）
+    4. それでも失敗時は ValueError を送出（呼び出し元で catch）
     """
     import re as _re
     s = content.strip()
@@ -326,8 +327,14 @@ def _extract_json(content: str):
     if start >= 0 and end > start:
         s = s[start:end]
 
-    # 3. parse
-    return json.loads(s)
+    # 3. parse（N173: 末尾カンマだけの畸形は修復して再試行）
+    try:
+        return json.loads(s)
+    except ValueError:
+        repaired = _re.sub(r",\s*([}\]])", r"\1", s)
+        if repaired == s:
+            raise
+        return json.loads(repaired)
 
 
 def glossary(hakubun: str, kakikudashi: str = "", input_mode: str = "kanbun") -> list:
@@ -337,6 +344,7 @@ def glossary(hakubun: str, kakikudashi: str = "", input_mode: str = "kanbun") ->
     kanbun 模式行为与提示词一字不变。
     N170: input_mode="hentai" 时原文为変体漢文/万葉仮名，提示词改用 hentai
     模板。kanbun/kana 两模式行为与提示词一字不变。
+    N173: JSON parse 失败时重试一次并记录原文断片（全模式共通）。
     """
     if not _has_key():
         hits = find_in_lexicon2((hakubun or "") + " " + (kakikudashi or ""), max_hits=5)
@@ -358,7 +366,19 @@ def glossary(hakubun: str, kakikudashi: str = "", input_mode: str = "kanbun") ->
             )
         override = _hentai_model() if input_mode == "hentai" else None
         kw = {"model_override": override, "timeout": _hentai_timeout()} if override else {}
-        content = _chat([{"role": "user", "content": prompt}], **kw).strip()
-        return _extract_json(content)
+        # N173: 強モデルが稀に畸形 JSON を返す（2026-12-16 実測 char 83 で破断）。
+        # parse 失敗時のみ 1 回だけ再試行し、原文断片をログに残す。
+        # _chat 自体の例外（超时等）は再試行せず従来通りエラー項目を返す。
+        last_err = None
+        for attempt in range(2):
+            content = _chat([{"role": "user", "content": prompt}], **kw).strip()
+            try:
+                return _extract_json(content)
+            except ValueError as e:
+                last_err = e
+                logger.warning(
+                    "glossary JSON parse failed (attempt %d/2, mode=%s): %r; raw[:500]=%r",
+                    attempt + 1, input_mode, e, content[:500])
+        raise last_err
     except Exception as e:
         return [{"word": "(LLM 調用失敗)", "reading": "", "meaning": repr(e), "source": "llm-error"}]
