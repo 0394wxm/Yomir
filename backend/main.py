@@ -57,7 +57,7 @@ KAERITEN_MAP = {
     "\u319D": "天", "\u319E": "地", "\u319F": "人",                  # 天地点
 }
 
-DISCLAIMER = "AI 初稿，仅供参考，请以原文和专业判断为准。"
+DISCLAIMER = "AIによる初稿です。原文と専門的判断でご確認ください。"
 
 
 def _modern_and_glossary(hakubun, kakikudashi, input_mode=None):

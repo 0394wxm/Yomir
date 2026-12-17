@@ -87,16 +87,81 @@ _EVAL_DATA_TESTS = {
 _EVAL_PRESENT = os.path.exists(os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "eval", "golden_4000.json"))
 
+# N177: candidates/decisions 底稿（N79-N89 词库 burn chain 与 N129 2 区的判定草稿、
+# lexicon_surface_candidates.txt は書き下し文断片を含む）も公開リポジトリから撤去し、
+# ローカル保持のみとした（N176 の継続）。データが無い環境では依存テストを skip
+# する（ローカルに在れば従来通り実行＝skip 0）。
+#  - test_night129_batch1-6.py は import 時に night129_candidates.json を読むため
+#    skip マーカーでは間に合わない → collect_ignore で収集自体を除外する。
+#  - それ以外は N176 同款の skip マーカーでテスト関数単位に skip（同一ファイル内の
+#    非依存テストは実行のまま）。
+import glob as _glob
+
+_EVAL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "eval")
+
+
+def _eval_file_exists(name):
+    return os.path.exists(os.path.join(_EVAL_DIR, name))
+
+
+def _eval_glob_nonempty(pattern):
+    return bool(_glob.glob(os.path.join(_EVAL_DIR, pattern)))
+
+
+_N129_DECISIONS_OK = _eval_glob_nonempty("night129_decisions_*.json")
+_ALL_DECISION_FAMILIES_OK = all(
+    _eval_glob_nonempty(prefix + "*.json")
+    for prefix in ("night79_decisions_", "night80_decisions_",
+                   "night82_decisions_", "night89_decisions_", "night129_decisions_"))
+
+if not (_eval_file_exists("night129_candidates.json") and _N129_DECISIONS_OK):
+    collect_ignore += [
+        "tests/test_night129_batch1.py",
+        "tests/test_night129_batch2.py",
+        "tests/test_night129_batch3.py",
+        "tests/test_night129_batch4.py",
+        "tests/test_night129_batch5.py",
+        "tests/test_night129_batch6.py",
+    ]
+    collect_ignore_glob += ["tests/test_night129_batch*.py"]
+
+# テストファイル名 → (テスト関数名, 底稿がローカルに揃っているか) の並び。
+# 底稿が在れば全フラグ True＝何も skip しない（N176 同款の現状維持）。
+_N177_SKIP_TESTS = {
+    "test_night79_lexicon_expand.py": (
+        ("test_every_entry_has_dual_evidence", _ALL_DECISION_FAMILIES_OK),),
+    "test_night80_lexicon_expand2.py": (
+        ("test_n80_dual_evidence_gate_full",
+         _eval_glob_nonempty("night80_decisions_*.json")),),
+    "test_night82_lexicon_expand3.py": (
+        ("test_n82_dual_evidence_gate_full",
+         _eval_glob_nonempty("night82_decisions_*.json")),),
+    "test_night89_lexicon_freq2.py": (
+        ("test_n89_dual_evidence_gate_full",
+         _eval_glob_nonempty("night89_decisions_*.json")),),
+    "test_night130_u7232_escape.py": (
+        ("test_n130_decision_files_store_u7232_as_escape", _N129_DECISIONS_OK),
+        ("test_batch1_4_u7232_dispositions_untouched", _N129_DECISIONS_OK),
+    ),
+}
+
 
 def pytest_collection_modifyitems(items):
-    if _EVAL_PRESENT:
-        return
-    skip = _pytest.mark.skip(
-        reason="eval データはローカル保持のみ（N176 で公開リポジトリから撤去）")
+    if not _EVAL_PRESENT:
+        skip = _pytest.mark.skip(
+            reason="eval データはローカル保持のみ（N176 で公開リポジトリから撤去）")
+        for item in items:
+            base = os.path.basename(str(item.fspath))
+            if base == "test_night170_hentai.py":
+                if "golden" in item.name:
+                    item.add_marker(skip)
+            elif base in _EVAL_DATA_TESTS:
+                item.add_marker(skip)
+    skip177 = _pytest.mark.skip(
+        reason="candidates/decisions 底稿はローカル保持のみ（N177 で公開リポジトリから撤去）")
     for item in items:
         base = os.path.basename(str(item.fspath))
-        if base == "test_night170_hentai.py":
-            if "golden" in item.name:
-                item.add_marker(skip)
-        elif base in _EVAL_DATA_TESTS:
-            item.add_marker(skip)
+        name = item.name.split("[", 1)[0]
+        for test_name, ok in _N177_SKIP_TESTS.get(base, ()):
+            if not ok and name == test_name:
+                item.add_marker(skip177)

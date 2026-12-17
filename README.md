@@ -11,7 +11,7 @@
 
 ---
 
-## 数字（2026-12-11 時点、Night 164（起点 master 0858c0a）のコード／アーカイブから実測。pytest 全量 **659 passed** は同日オフライン実測）
+## 数字（2026-12-17 時点、Night 177（起点 master 5b417d5）のコード／アーカイブから実測。pytest 全量 **759 passed** は同日オフライン実測）
 
 | 項目 | 数値 |
 | --- | --- |
@@ -90,7 +90,7 @@ npm run dev    # http://localhost:5173/
 # バックエンド（http://127.0.0.1:8000）
 python -X utf8 -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 
-# テスト（**709 passed**）
+# テスト（**759 passed**）
 python -X utf8 -m pytest tests -q
 ```
 
@@ -173,7 +173,9 @@ ACCEPT_LOG.md  毎夜の検収（tools/accept_night.py）の運行記録
 ## 出典・クレジット
 
 - OCR エンジン・モデル：国立国会図書館 **ndl-lab/ndlkotenocr-lite**（CC BY 4.0）。推理フローは同梱 GUI の `main.py` をプロセス内に移植したもので、アルゴリズムは未改変。
-- 評価セット：kanbun.info（Web漢文大系）の白文・書き下し文ペアから構築。書き下し文は同サイト運営者の著作物のため、データ本体は公開リポジトリに収録していない（N176、ローカル保持のみ）。
+- 語釈辞書：UniDic（国立国語研究所、出典表記）。
+- 語釈検証：JMdict/Jisho（CC BY-SA、N137 語釈検証に使用）。
+- 評価セット：kanbun.info（Web漢文大系）の白文・書き下し文ペアから構築。書き下し文は同サイト運営者の著作物のため、データ本体は公開リポジトリに収録していない（N176、ローカル保持のみ）。candidates/decisions 底稿も N177 でローカル保持のみとした。
 - OCR GT（92 行）：NDL デジタル資料の印刷物から人工採録。
 - 書誌取り込み：NDL デジタルコレクション IIIF。
 

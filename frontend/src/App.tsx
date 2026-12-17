@@ -1764,6 +1764,16 @@ export default function App() {
 
       {/* N167: <720px 时竖排条隐藏，额度改为页脚小字（通栏格，在流内，不遮挡任何区域） */}
       <footer className="quota-footer">{quotaText}<br />{quotaDetail}</footer>
+
+      {/* N177: 出典・再読文字対応・訓読初稿の注記（quota-footer 同様の通栏フッター小字・在流内） */}
+      <footer
+        className="muted small"
+        style={{ gridColumn: '1 / -1', marginTop: '8px', textAlign: 'center', lineHeight: 1.6, opacity: 0.85 }}
+      >
+        OCRエンジン：国立国会図書館 ndl-lab/ndlkotenocr-lite（CC BY 4.0）
+        <br />再読文字は現在「未」のみ対応しています（将・当・応・須・宜・蓋は未対応）
+        <br />本ツールの出力は訓読の初稿です。原文と専門的判断でご確認ください
+      </footer>
     </div>
   )
 }
