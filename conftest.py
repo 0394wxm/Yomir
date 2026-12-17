@@ -72,3 +72,31 @@ collect_ignore_glob = [
     "tools/test_ocr_chain.py",
     "tools/test_udkundoku.py",
 ]
+
+# N176: eval 評価データ（kanbun.info 由来の書き下し文を含む 120 ファイル）は
+# 著作権配慮のため公開リポジトリから撤去し、ローカル保持のみとした。
+# データが無い環境では依存テストを skip する（ローカルに在れば従来通り実行）。
+import pytest as _pytest
+
+_EVAL_DATA_TESTS = {
+    "test_golden_3000.py", "test_golden_4000.py", "test_golden_7908.py",
+    "test_golden_8165.py", "test_night107_item4_impl.py",
+    "test_night115_strip.py", "test_night119_rule_v.py",
+    "test_night170_hentai.py",
+}
+_EVAL_PRESENT = os.path.exists(os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "eval", "golden_4000.json"))
+
+
+def pytest_collection_modifyitems(items):
+    if _EVAL_PRESENT:
+        return
+    skip = _pytest.mark.skip(
+        reason="eval データはローカル保持のみ（N176 で公開リポジトリから撤去）")
+    for item in items:
+        base = os.path.basename(str(item.fspath))
+        if base == "test_night170_hentai.py":
+            if "golden" in item.name:
+                item.add_marker(skip)
+        elif base in _EVAL_DATA_TESTS:
+            item.add_marker(skip)
