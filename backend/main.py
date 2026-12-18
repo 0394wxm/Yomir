@@ -825,9 +825,9 @@ def auth_register(req: RegisterRequest, request: Request):
     db.create_email_token(user_id, "verify", token_hash, expires_at)
 
     link = f"{auth.get_public_base_url()}/verify?token={raw_token}"
-    body = f"欢迎注册汉文训读！请点击以下链接完成邮箱验证：\n{link}\n链接有效期 24 小时。如非本人操作请忽略。"
+    body = f"訓読帖へのご登録ありがとうございます。以下のリンクからメールアドレスの確認を完了してください。\n{link}\nリンクの有効期限は24時間です。心当たりのない場合は、このメールを破棄してください。"
     try:
-        auth.send_auth_email(email_norm, "汉文训读 - 邮箱验证", body)
+        auth.send_auth_email(email_norm, "訓読帖 - メールアドレス確認", body)
     except Exception as e:
         logger.warning("注册验证邮件发送失败: %r", e)
         raise HTTPException(status_code=503, detail="邮件服务暂不可送达，请稍后重试")
@@ -894,9 +894,9 @@ def auth_verification_resend(req: ResendRequest, request: Request):
     db.create_email_token(user["id"], "verify", token_hash, expires_at)
 
     link = f"{auth.get_public_base_url()}/verify?token={raw_token}"
-    body = f"请点击以下链接完成邮箱验证：\n{link}\n链接有效期 24 小时。"
+    body = f"以下のリンクからメールアドレスの確認を完了してください。\n{link}\nリンクの有効期限は24時間です。心当たりのない場合は、このメールを破棄してください。"
     try:
-        auth.send_auth_email(email_norm, "汉文训读 - 重新发送邮箱验证", body)
+        auth.send_auth_email(email_norm, "訓読帖 - メールアドレス確認（再送）", body)
     except Exception as e:
         logger.warning("重发验证邮件失败: %r", e)
         raise HTTPException(status_code=503, detail="邮件服务暂不可送达，请稍后重试")
@@ -987,9 +987,9 @@ def auth_password_forgot(req: ForgotPasswordRequest, request: Request):
     db.create_email_token(user["id"], "password_reset", token_hash, expires_at)
 
     link = f"{auth.get_public_base_url()}/reset-password?token={raw_token}"
-    body = f"您正在申请重置汉文训读账号密码。请点击以下链接：\n{link}\n链接有效期 30 分钟。如非本人操作请及时检查账号安全。"
+    body = f"訓読帖アカウントのパスワード再設定を受け付けました。以下のリンクから新しいパスワードを設定してください。\n{link}\nリンクの有効期限は30分です。心当たりのない場合は、アカウントの安全をご確認ください。"
     try:
-        auth.send_auth_email(email_norm, "汉文训读 - 密码重置", body)
+        auth.send_auth_email(email_norm, "訓読帖 - パスワード再設定", body)
     except Exception as e:
         logger.warning("密码重置邮件发送失败: %r", e)
         raise HTTPException(status_code=503, detail="邮件服务暂不可送达，请稍后重试")

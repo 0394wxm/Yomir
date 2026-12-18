@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
+import { PrivacyPolicy, TermsOfUse } from './legal'
 
 // N167: 上屏文案一律日语（代码注释保留中文）。后端返回的 detail / message / note / job error
 // 多为中文，一律不原文上屏：错误按「场景 × HTTP 状态」取日语（HTTP_ERROR_JA），成功提示用
@@ -475,6 +476,7 @@ function quotaDetailText(q: QuotaStatus | null, isMember: boolean): string {
 
 export default function App() {
   const [inputText, setInputText] = useState('')
+  const [legalView, setLegalView] = useState<'none' | 'privacy' | 'terms'>('none')
   // D6: 桌面壳里后端先让出端口、引擎在后台加载，前端要能看出「还没好」
   const [engine, setEngine] = useState<'unknown' | 'loading' | 'ready' | 'failed'>('unknown')
   // N167: engine_error 原文（后端中文／异常文本）不再上屏，只保留 setter 供探测循环使用
@@ -1772,8 +1774,13 @@ export default function App() {
       >
         OCRエンジン：国立国会図書館 ndl-lab/ndlkotenocr-lite（CC BY 4.0）
         <br />再読文字は現在「未」のみ対応しています（将・当・応・須・宜・蓋は未対応）
-        <br />本ツールの出力は訓読の初稿です。原文と専門的判断でご確認ください
+        <br />
+        <button type="button" onClick={() => setLegalView(legalView === 'privacy' ? 'none' : 'privacy')}>プライバシーポリシー</button>
+        {' / '}
+        <button type="button" onClick={() => setLegalView(legalView === 'terms' ? 'none' : 'terms')}>利用規約</button>
       </footer>
+      {legalView === 'privacy' && <PrivacyPolicy />}
+      {legalView === 'terms' && <TermsOfUse />}
     </div>
   )
 }

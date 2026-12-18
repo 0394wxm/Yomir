@@ -105,6 +105,10 @@ _MU_NEEDLE = ("N122 で毋系 follow entry（ことなき guard 毋・follow_map
 
 cer = json.load(io.open(os.path.join(ROOT, "eval/night68_gt_cer.json"), encoding="utf-8"))
 README = io.open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
+# N180: 技術詳細は docs/TECHNICAL.md へ移したため両方を照合対象にする
+_tech = os.path.join(ROOT, "docs/TECHNICAL.md")
+if os.path.exists(_tech):
+    README += io.open(_tech, encoding="utf-8").read()
 
 def _flat(s):
     return _re.sub(r"\s+", "", s)
