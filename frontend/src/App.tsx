@@ -1242,11 +1242,11 @@ export default function App() {
 
   return (
     <div className="layout">
-      {/* N167: 额度——页面最左侧竖排小字（fixed 定位，不占格；<720px 隐藏，改为页尾 footer 小字） */}
-      <div className="quota-strip" title={quotaDetail}>{quotaText}</div>
       <header className="header">
         {/* N167: 账号区——右上角一行：会员显示邮箱；访客显示「ログイン / 登録」入口；右端图标开合面板 */}
         <div className="account-area" ref={accountRef}>
+          {/* N181: 额度横排在登录/注册按钮左侧 */}
+          <span className="quota-inline" title={quotaDetail}>{quotaText}</span>
           {authUser ? (
             <span className="auth-user" title={authUser.email}>{authUser.email}</span>
           ) : (
@@ -1510,7 +1510,7 @@ export default function App() {
             <div className="entry">
               <h3>入力方法 D：一冊まるごと取り込み（NDL PID）</h3>
               <div className="row" style={{ gap: '8px', flexWrap: 'wrap', alignItems: 'flex-end' }}>
-                <div style={{ flex: '1 1 200px', minWidth: '180px' }}>
+                <div style={{ flex: '1 1 100%', minWidth: '0' }}>
                   <label style={{ display: 'block', fontSize: '0.8rem', color: '#666', marginBottom: '2px' }}>NDL 資料 PID（数字のみ）</label>
                   <input
                     type="text"
@@ -1522,7 +1522,7 @@ export default function App() {
                     style={{ width: '100%', padding: '8px', fontSize: '1rem', border: '1px solid #bbb', borderRadius: '4px', boxSizing: 'border-box' }}
                   />
                 </div>
-                <div style={{ flex: '0 0 100px', minWidth: '90px' }}>
+                <div style={{ flex: '1 1 0', minWidth: '0' }}>
                   <label style={{ display: 'block', fontSize: '0.8rem', color: '#666', marginBottom: '2px' }}>limit（任意）</label>
                   <input
                     type="number"
@@ -1534,7 +1534,7 @@ export default function App() {
                     style={{ width: '100%', padding: '8px', fontSize: '1rem', border: '1px solid #bbb', borderRadius: '4px', boxSizing: 'border-box' }}
                   />
                 </div>
-                <div style={{ flex: '0 0 100px', minWidth: '90px' }}>
+                <div style={{ flex: '1 1 0', minWidth: '0' }}>
                   <label style={{ display: 'block', fontSize: '0.8rem', color: '#666', marginBottom: '2px' }}>start（任意）</label>
                   <input
                     type="number"
@@ -1765,7 +1765,6 @@ export default function App() {
       )}
 
       {/* N167: <720px 时竖排条隐藏，额度改为页脚小字（通栏格，在流内，不遮挡任何区域） */}
-      <footer className="quota-footer">{quotaText}<br />{quotaDetail}</footer>
 
       {/* N177: 出典・再読文字対応・訓読初稿の注記（quota-footer 同様の通栏フッター小字・在流内） */}
       <footer

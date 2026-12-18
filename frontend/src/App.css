@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: minmax(340px, 1fr) minmax(0, 1.4fr);
   gap: 16px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .header {
@@ -579,31 +579,18 @@ button.ghost.small {
 @media (min-width: 720px) {
   /* 给竖排条留出左边距；右侧同量补齐，标题仍对页面正中。竖排条约 2.2rem 宽（字高×行高＋左留白），
      留 2.5rem，任何宽度都不压到输入区。 */
-  body #root {
-    padding-left: calc(16px + 2.5rem);
-    padding-right: calc(16px + 2.5rem);
-  }
+  
 
-  .quota-strip {
-    display: block;
-    position: fixed;
-    left: 0;
-    top: 0;
-    height: 100vh;
-    padding: 0 0 0 8px;
-    writing-mode: vertical-rl;
-    text-align: center;
-    font-family: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
-    font-size: 0.85rem;
-    line-height: 2;
-    letter-spacing: 0.12em;
-    color: #3d2e14;
-    opacity: 0.55;
-    z-index: 5;
-    cursor: help;
-  }
+  .quota-strip { display: none; }
 
-  .quota-footer {
-    display: none;
-  }
+  .quota-footer { display: none; }
 }
+
+/* N181: 版面三修 */
+.left-pane { display: flex; flex-direction: column; }
+.left-pane > .card:last-child { margin-bottom: 0; }
+.output-pane { height: 100%; margin-bottom: 0; box-sizing: border-box; display: flex; flex-direction: column; }
+.output-pane .outputs { flex: 1; grid-auto-rows: 1fr; }
+.entry { min-width: 0; }
+.quota-inline { font-size: 0.9rem; color: #5c4a2a; white-space: nowrap; cursor: help; }
+@media (max-width: 900px) { .output-pane { height: auto; } }
