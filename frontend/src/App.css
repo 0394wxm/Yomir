@@ -14,7 +14,7 @@
 .header h1 {
   margin: 4px 0 8px;
   text-align: center;
-  font-family: "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
+  font-family: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
   font-size: clamp(2rem, 6vw, 3.2rem);
   font-weight: 500;
   line-height: 1.2;

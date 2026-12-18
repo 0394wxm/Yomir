@@ -1414,7 +1414,7 @@ export default function App() {
           )}
         </div>
 
-        <h1>訓読堂</h1>
+        <h1>訓読帖</h1>
         {engine === 'loading' && <p className="warn engine-status">訓読エンジンを読み込み中…（初回は約 10〜30 秒かかります。完了後すぐに訓読できます）</p>}
         {engine === 'failed' && <p className="error engine-status">訓読エンジンを準備できませんでした。しばらくしてからページを再読み込みしてください。</p>}
       </header>
