@@ -246,7 +246,7 @@ def test_rule_n_chain_order_after_m():
     # M の そく→即ち と N の しばしば→屢〻 同時発火
     full = style_fix_with_hakubun("そく当して相待つ、しばしば人に憎す",
                                   "即當刮目相待。屢憎於人")
-    assert full == "即ち当して相待つ、屢〻人に憎す"
+    assert full == "即ち当に相待つ、屢〻人に憎すべし。"  # N182 Rule W 当再読
 
 
 def test_rule_n_chain_combo_with_m():

@@ -1281,6 +1281,35 @@ def style_guard_followup(text: str, hakubun: str = "") -> str:
     return text
 
 
+
+# ---------------------------------------------------------------------------
+# N182 Rule W：再読文字（将・当・応・須・宜・蓋）の第一読補完
+# エンジンは第二読（べし等）は出すが第一読（まさに/すべからく/よろしく）を
+# 落とす。白文護欄＋文頭位置の保守パターンのみ。未は既対応のため対象外。
+# 実測（2026-12-18 live）：應知此事→「此の事を知るべし」（応に欠落）等。
+# ---------------------------------------------------------------------------
+def style_saidoku_w(text: str, hakubun: str = "") -> str:
+    if not text or not hakubun:
+        return text
+    h = hakubun.strip()
+    t = text
+    # 応・須・宜：文頭の再読字＋出力がべしで終わる → 第一読を文頭に補う
+    for ch, first in (("應", "応に"), ("応", "応に"), ("須", "須く"), ("宜", "宜しく")):
+        if h.startswith(ch) and first not in t and "べし" in t:
+            t = first + t
+            break
+    # 将：文頭将＋出力に将に/まさに無し → 将にを補う
+    if h[:1] in ("将", "將") and "将に" not in t and "まさに" not in t:
+        t = "将に" + t
+    # 当：出力の「当して」を「当に」に直し、べしが無ければ文末に補う
+    if "當" in h or "当" in h:
+        if "当して" in t:
+            t = t.replace("当して", "当に", 1)
+            if "べし" not in t:
+                t = t.rstrip("。") + "べし。"
+    # 蓋：蓋し/けだしが既にあれば何もしない（エンジン対応済みを確認）
+    return t
+
 def style_fix_with_hakubun(text: str, hakubun: str) -> str:
     """带白文上下文的规则总入口（D11 起后端实际调用这个）。
 
@@ -1310,6 +1339,7 @@ def style_fix_with_hakubun(text: str, hakubun: str) -> str:
     t = style_kana_to_kanji_u(t, hakubun)   # N104 Rule U
     t = style_kana_to_kanji_v(t, hakubun)   # N119 Rule V（項 7 嗟や→嗟乎・拍板夜）
     t = style_guard_followup(t, hakubun)    # N111 守り字後继字機構（链尾追加・N106 §1.2 差し替え接続）
+    t = style_saidoku_w(t, hakubun)         # N182 Rule W 再読文字第一読補完
     return t
 
 # ---------------------------------------------------------------------------

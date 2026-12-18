@@ -1653,7 +1653,7 @@ def _run_book_import_job(job_id: str):
 def book_import(req: BookImportRequest, request: Request):
     pid = (req.pid or "").strip()
     if not pid or not pid.isdigit():
-        raise HTTPException(status_code=400, detail="pid 必须为纯数字字符串")
+        raise HTTPException(status_code=400, detail="PID は数字のみで入力してください")
     if req.limit is None or req.limit < 0:
         raise HTTPException(status_code=400, detail="limit 必须是非负整数")
     if req.start is None or req.start < 0:

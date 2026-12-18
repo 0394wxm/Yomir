@@ -110,9 +110,9 @@ def test_rule_v_chain_order_lock():
     src = inspect.getsource(style_fix_with_hakubun)
     order = re.findall(r"t = (style_\w+)\(t, hakubun\)", src)
     assert order.index("style_kana_to_kanji_v") == order.index("style_kana_to_kanji_u") + 1
-    assert order[-2] == "style_kana_to_kanji_v"
-    assert order[-1] == "style_guard_followup"
-    assert len(order) == 19                      # 18→19（N119 Rule V 追加）
+    assert order[-3] == "style_kana_to_kanji_v"  # N182 Rule W 追加で末尾から3番目
+    assert order[-2] == "style_guard_followup" and order[-1] == "style_saidoku_w"
+    assert len(order) == 20  # N182 Rule W 追加
 
 
 # ---------- 幂等／無 kana 现代句／N84 echo 行型 ----------

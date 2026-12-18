@@ -293,6 +293,23 @@ def _chat(messages, timeout=60, model_override=None, max_tokens=None):
             )
 
 
+
+def sanitize_llm_text(text: str) -> str:
+    """N183: LLM 出力洗浄——韓文漏出・U+FFFD・重複生成を除去する。"""
+    if not text:
+        return text
+    import re as _re
+    t = text.replace("\ufffd", "")
+    # 先頭の韓文（ハングル）漏出ブロックを除去
+    t = _re.sub(r"^[\uac00-\ud7a3\s.,，。、:：;；!?！？\-—…]+", "", t)
+    # 本文中のハングル連続も除去
+    t = _re.sub(r"[\uac00-\ud7a3]+", "", t)
+    # 同一文の重複生成：前半と後半がほぼ同一なら後半（完全版）を残す
+    lines = [ln for ln in t.split("\n") if ln.strip()]
+    if len(lines) >= 2 and lines[0] in lines[-1] and len(lines[-1]) > len(lines[0]):
+        t = "\n".join(lines[1:])
+    return t.strip()
+
 def modern_translate(hakubun: str, kakikudashi: str, input_mode: str = "kanbun") -> str:
     """現代語訳。无 key 时走离线 mock，返回占位字符串。
 
@@ -315,7 +332,7 @@ def modern_translate(hakubun: str, kakikudashi: str, input_mode: str = "kanbun")
             prompt = MODERN_PROMPT_TEMPLATE.format(hakubun=hakubun, kakikudashi=kakikudashi)
         override = _hentai_model() if input_mode == "hentai" else None
         kw = {"model_override": override, "timeout": _hentai_timeout()} if override else {}
-        return _chat([{"role": "user", "content": prompt}], **kw).strip()
+        return sanitize_llm_text(_chat([{"role": "user", "content": prompt}], **kw))
     except Exception as e:
         return "LLM 呼び出し失敗: %r" % (e,)
 

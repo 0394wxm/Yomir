@@ -41,7 +41,7 @@ def test_invalid_params_400(client):
     # 非法 pid
     r = client.post("/api/books/import", json={"pid": "abc"})
     assert r.status_code == 400
-    assert "pid" in r.json()["detail"]
+    assert "PID" in r.json()["detail"]
 
     r = client.post("/api/books/import", json={"pid": ""})
     assert r.status_code == 400

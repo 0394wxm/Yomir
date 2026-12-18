@@ -1772,7 +1772,7 @@ export default function App() {
         style={{ gridColumn: '1 / -1', marginTop: '8px', textAlign: 'center', lineHeight: 1.6, opacity: 0.85 }}
       >
         OCRエンジン：国立国会図書館 ndl-lab/ndlkotenocr-lite（CC BY 4.0）
-        <br />再読文字は現在「未」のみ対応しています（将・当・応・須・宜・蓋は未対応）
+        <br />再読文字（未・将・当・応・須・宜・蓋）は基本形に対応しています（文脈により読みが異なる場合があります）
         <br />
         <button type="button" onClick={() => setLegalView(legalView === 'privacy' ? 'none' : 'privacy')}>プライバシーポリシー</button>
         {' / '}
