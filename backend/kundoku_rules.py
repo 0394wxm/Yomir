@@ -1303,8 +1303,8 @@ def style_saidoku_w(text: str, hakubun: str = "") -> str:
         t = "将に" + t
     # 当：出力の「当して」を「当に」に直し、べしが無ければ文末に補う
     if "當" in h or "当" in h:
-        if "当して" in t:
-            t = t.replace("当して", "当に", 1)
+        if "当して" in t or "當して" in t:
+            t = t.replace("当して", "当に", 1).replace("當して", "当に", 1)
             if "べし" not in t:
                 t = t.rstrip("。") + "べし。"
     # 蓋：蓋し/けだしが既にあれば何もしない（エンジン対応済みを確認）
