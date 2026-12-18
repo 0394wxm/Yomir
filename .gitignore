@@ -250,3 +250,10 @@ eval/night89_decisions_300.json
 eval/night89_decisions_350.json
 eval/night89_decisions_400.json
 eval/night89_decisions_450.json
+
+# N178 excluded local only
+eval/night79_excluded.json
+eval/night80_excluded.json
+eval/night82_excluded.json
+eval/night89_excluded.json
+eval/night129_excluded*.json
