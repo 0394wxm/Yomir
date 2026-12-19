@@ -463,12 +463,16 @@ def glossary(hakubun: str, kakikudashi: str = "", input_mode: str = "kanbun") ->
     N173: JSON parse 失败时重试一次并记录原文断片（全模式共通）。
     N174: 語釈专用 max_tokens（默认 4096）＋紧凑 JSON 提示词；两次
     parse 都失败时抢救已写完整的词条，捞不到才返回错误项目。
+    N185: kana 模式（仮名混じり文）下，离线词库的单汉字词条只匹配独立的汉字
+    （「取」←「竹取」型部分一致误命中收窄）；kanbun / hentai 模式与提示词不变。
     """
+    # N185: 仮名混じり文は漢字の連なりを一語とみなす——kana モードだけ有効
+    lex_kw = {"isolate_single_kanji": True} if input_mode == "kana" else {}
     if not _has_key():
-        hits = find_in_lexicon2((hakubun or "") + " " + (kakikudashi or ""), max_hits=5)
+        hits = find_in_lexicon2((hakubun or "") + " " + (kakikudashi or ""), max_hits=5, **lex_kw)
         return hits
     try:
-        hits = find_in_lexicon2((hakubun or "") + " " + (kakikudashi or ""), max_hits=5)
+        hits = find_in_lexicon2((hakubun or "") + " " + (kakikudashi or ""), max_hits=5, **lex_kw)
         lexicon_lines = "\n".join(
             "- {w}（{r}）: {m}".format(w=h["word"], r=h["reading"], m=h["meaning"]) for h in hits
         ) or "（なし）"

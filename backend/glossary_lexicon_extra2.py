@@ -1960,9 +1960,29 @@ def _ordered_all():
 _ORDERED_ALL = _ordered_all()
 
 
-def find_in_lexicon2(text: str, max_hits: int = 5):
+def _is_kanji(ch: str) -> bool:
+    """CJK 漢字（統合・拡張 A・互換・拡張 B 以降）。仮名・記号・返り点合字は False。"""
+    o = ord(ch)
+    return (0x4E00 <= o <= 0x9FFF or 0x3400 <= o <= 0x4DBF
+            or 0xF900 <= o <= 0xFAFF or 0x20000 <= o <= 0x3FFFF)
+
+
+def _is_isolated_kanji(text: str, pos: int) -> bool:
+    """text[pos] の漢字の左右に別の漢字が隣接していない（＝独立した一語の漢字）。"""
+    left = pos > 0 and _is_kanji(text[pos - 1])
+    right = pos + 1 < len(text) and _is_kanji(text[pos + 1])
+    return not left and not right
+
+
+def find_in_lexicon2(text: str, max_hits: int = 5, isolate_single_kanji: bool = False):
     """find_in_lexicon 的 500+N 条版：语义/返回结构与 find_in_lexicon 完全一致。
     修改点：查询形本身一定入选（max_hits=5 限制下，若查询形在词库但未进 top-5，须将其纳入，替换排名最低的 1 条）。
+
+    N185: isolate_single_kanji=True 时，单汉字词条只匹配「独立」的汉字（左右都不是
+    汉字），落在多字汉字连段内部的不再命中。仮名混じり文把汉字连段（「竹取」
+    「宏遠」）当成一个词，给其中的单字挂语釈是部分一致误命中（N169 §3「取（と）」
+    ←「竹取」）。漢文白文没有词边界，单字本来就是词，所以默认 False、行为不变；
+    调用方只在 kana 模式打开。
     """
     hits = []
     if not text:
@@ -1979,11 +1999,13 @@ def find_in_lexicon2(text: str, max_hits: int = 5):
         start = text.find(w)
         if start < 0:
             continue
+        isolate = isolate_single_kanji and len(w) == 1 and _is_kanji(w)
         # 跳过完全落在已命中词条内部的匹配（与 find_in_lexicon 同款）
         pos = start
         free = -1
         while pos >= 0:
-            if not any(covered[pos:pos + len(w)]):
+            if ((not isolate or _is_isolated_kanji(text, pos))
+                    and not any(covered[pos:pos + len(w)])):
                 free = pos
                 break
             pos = text.find(w, pos + 1)
