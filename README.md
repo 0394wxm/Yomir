@@ -11,7 +11,7 @@
 
 ---
 
-## 数字（2026-12-19 時点、Night 188（起点 master 6afc3a4）のコード／アーカイブから実測。pytest 全量 **907 passed** は同日オフライン実測）
+## 数字（2026-12-19 時点、Night 188（起点 master 6afc3a4）のコード／アーカイブから実測。pytest 全量 **907 passed** は同日オフライン実測——ただし `tests/test_night173_glossary_retry_parallel.py::test_modern_and_glossary_run_in_parallel`（並列実行の所要が 0.55 秒未満であることを見る時間判定）は負荷が高いと揺れ、同日に 906 passed＋この 1 件 failed も 2 回観測した）
 
 | 項目 | 数値 |
 | --- | --- |
