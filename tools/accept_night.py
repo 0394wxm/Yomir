@@ -131,6 +131,7 @@ NIGHT_ARTIFACTS = {
     151: ["night122_results_4000.json"],   # N151 UI 复查夜：N150 两处 UI 修复实测复查与精细化调整（归档源维持 night122）
     152: ["night122_results_4000.json"],   # N152 合并夜：night151-ui-recheck 入 master（归档源维持 night122）
     155: ["night122_results_4000.json"],   # N155 EPUB 真机验证夜（报告-only・不改引擎/规则/词库/golden・EPUB 结构验证 tools/night155_epub_check.py＋Edge 打开实测 tools/night155_reader_probe.py・归档源维持 night122＝N133〜N152 先例）
+    188: ["night188_results_4000.json"],   # N188 実施夜：MERGE_WORDS に「年年」収録（複合語切分審計 tools/night188_split_audit.py・留出复核で 春風・今年 は不採用）＋改前／改後の全量真跑（tools/night188_eval.py：4000 sum 53786→53781・4 行改写・変差 0・8165 109931→109920・7 行改写）＝归档源 night122→night188（N123〜N187 は归档未産出・改前の vs night122 差分は 4000 33 行／8165 86 行）
     156: ["night122_results_4000.json"],   # N156 EPUB 章节样式表断链修复（P1：_XHTML_HEAD href 参数化・章节 ../style.css・nav style.css・pytest +4=615・night155_epub_check C8 PASS・Playwright computed style vertical-rl 确認・归档源维持 night122）
     22: ["night22_results_full.json"],
     23: ["night23_results_rongo.json"],

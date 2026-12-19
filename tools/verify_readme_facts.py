@@ -4,6 +4,8 @@
 打印的每个数字都与 README.md 的「数字」一节一一对应，改 README 前先跑这个：
   SHINJITAI_MAP / MERGE_WORDS / Rule E/F/G/H/I/J/K/L/M/N/O/Q/R/S/T/U/V / night122 评测（N122 實施夜 毋系 follow
   entry 収録後の golden_4000 口径——N78/N107/N111/N116/N119 先例同款：登记归档切换＝README 数字行更新の必要伴随）
+  / night188 评测（N188 で MERGE_WORDS に「年年」を収録した後の現行口径・4000 と 8165——改前・改後の全量真跑は
+  tools/night188_eval.py、归档はローカル保持）
   / golden_4000 与 golden_7908 构成 / OCR GT 行数 / 割注右先率基线（night50 归档）／
   pytest 收集计数（N73 新增断言——N70 テスト行漂移漏网的再発防止＝N72 移交⑥）。
 """
@@ -46,6 +48,18 @@ s = json.load(io.open(os.path.join(ROOT, "eval/night122_results_4000.json"), enc
 sm = s["summary"]
 print("night122(golden_4000): total=%s n=%s exact=%s avgDist=%s errors=%s"
       % (s.get("total"), sm["n"], sm["exact"], sm["avg_edit_distance"], sm["errors"]))
+# N188 新增：MERGE_WORDS に「年年」を収録した後の現行口径（tools/night188_eval.py post の归档・ローカル保持）。
+# night122 の数値は N119/N122 の歴史記述としてそのまま残る（上の s/sm は変更しない）。
+s188 = json.load(io.open(os.path.join(ROOT, "eval/night188_results_4000.json"), encoding="utf-8"))
+sm188 = s188["summary"]
+print("night188(golden_4000): total=%s n=%s exact=%s avgDist=%s errors=%s sum=%s"
+      % (s188.get("total"), sm188["n"], sm188["exact"], sm188["avg_edit_distance"], sm188["errors"],
+         sm188["sum_edit_distance"]))
+s188b = json.load(io.open(os.path.join(ROOT, "eval/night188_results_8165.json"), encoding="utf-8"))
+sm188b = s188b["summary"]
+print("night188(golden_8165): total=%s n=%s exact=%s avgDist=%s errors=%s sum=%s"
+      % (s188b.get("total"), sm188b["n"], sm188b["exact"], sm188b["avg_edit_distance"], sm188b["errors"],
+         sm188b["sum_edit_distance"]))
 g = json.load(io.open(os.path.join(ROOT, "eval/golden_4000_stats.json"), encoding="utf-8"))
 print("golden_4000: total=%s uniq_hakubun=%s" % (g["total"], g["uniq_hakubun"]))
 g7 = json.load(io.open(os.path.join(ROOT, "eval/golden_7908_stats.json"), encoding="utf-8"))
@@ -103,6 +117,16 @@ _MU_NEEDLE = ("N122 で毋系 follow entry（ことなき guard 毋・follow_map
               % (_MU_ROWS_4000["ichijicho-1"], _MU_D_RONGO,
                  _MU_ROWS_4000["shindoku-1"], _MU_ROWS_4000["daigaku06-1"]))
 
+# N188 新增：MERGE_WORDS「年年」収録断言（N107/N111/N119/N122 同款の実施伴随检查——
+# 改写 4 行の d 値は night188_results_4000.json から実測取得）
+_N188_ROWS = {r["id"]: r["edit_distance"] for r in s188["results"]
+              if r["id"] in ("toushisen033-8", "toushisen042-3", "toushisen043-10", "toushisen202-3")}
+assert len(_N188_ROWS) == 4, sorted(_N188_ROWS)
+_N188_NEEDLE = ("N188 で「年年」を収録（4 行改写・変差 0・d %d/%d/%d/%d＝toushisen033-8/toushisen042-3/"
+                "toushisen043-10/toushisen202-3"
+                % (_N188_ROWS["toushisen033-8"], _N188_ROWS["toushisen042-3"],
+                   _N188_ROWS["toushisen043-10"], _N188_ROWS["toushisen202-3"]))
+
 cer = json.load(io.open(os.path.join(ROOT, "eval/night68_gt_cer.json"), encoding="utf-8"))
 README = io.open(os.path.join(ROOT, "README.md"), encoding="utf-8").read()
 # N180: 技術詳細は docs/TECHNICAL.md へ移したため両方を照合対象にする
@@ -143,6 +167,11 @@ CHECKS = [
     ("N111 守り字後继字機構", _FOLLOWMAP_NEEDLE),
     ("N119 Rule V 収録", _V_NEEDLE),
     ("N122 毋系 follow entry", _MU_NEEDLE),
+    ("N188 MERGE_WORDS 年年 収録", _N188_NEEDLE),
+    ("night188 golden_4000 avgDist", "**%.3f**" % sm188["avg_edit_distance"]),
+    ("night188 golden_4000 exact", "**%d/4000**" % sm188["exact"]),
+    ("night188 golden_8165 avgDist", "**%.3f**" % sm188b["avg_edit_distance"]),
+    ("night188 golden_8165 exact", "**%d/8165**" % sm188b["exact"]),
 ]
 
 # N73 新增：テスト行の pytest 計数断言（N72 移交⑥；--collect-only で実行せず数える）
