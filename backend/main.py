@@ -255,6 +255,18 @@ def hentai_kanbun_score(text: str) -> float:
     return score
 
 
+def detect_soro_bun(text: str) -> bool:
+    """N190a: 戦国候文前置闸。候密度>0.02、または kana>0.02 かつ候≥2
+    で候文と判定し kana 経路へ回す。吾妻鏡样本の候密度最高 0.0145 は誤傷しない。"""
+    chars = [c for c in text if not c.isspace() and c not in "、。，．・「」『』（）！？―ー"]
+    n = len(chars)
+    if n < 20:
+        return False
+    soro = sum(1 for c in chars if c == "候")
+    kana = sum(1 for c in chars if ("\u3041" <= c <= "\u309f") or ("\u30a0" <= c <= "\u30ff"))
+    return soro / n > 0.02 or (kana / n > 0.02 and soro >= 2)
+
+
 def detect_hentai_kanbun(text: str) -> bool:
     """特征分 ≥ 阈值 4.5 判为変体漢文/万葉仮名（降级直出，不进引擎）。"""
     return hentai_kanbun_score(text) >= _HENTAI_THRESHOLD
@@ -550,7 +562,7 @@ def kundoku(
 
     # NIGHT3: 假名白文分流——假名文学文本（竹取物語等）与假名占多数的
     # 训读体/明治文书（侯文）都不适用漢文訓読，不做二次插助词。
-    if detect_text_type(text) == "kana":
+    if detect_text_type(text) == "kana" or detect_soro_bun(text):
         # N84: ruby 夹注混入的白文会因假名占比超标被误判成假名文学
         # （N78 §8 交班点名的空 got 249 行根因）。含 ruby 夹注且能截出尾段纯汉文
         # 时只对尾段做转换（分段重跑）；尾段一句以内（≤8 字）时引擎插助词输出
