@@ -339,7 +339,7 @@ def sanitize_llm_text(text: str) -> str:
         t = "\n".join(lines[1:])
     return t.strip()
 
-def modern_translate(hakubun: str, kakikudashi: str, input_mode: str = "kanbun") -> str:
+def modern_translate(hakubun: str, kakikudashi: str, input_mode: str = "kanbun", readings_hint: str = "") -> str:
     """現代語訳。无 key 时走离线 mock，返回占位字符串。
 
     N169: input_mode="kana" 时原文为訓読体或仮名文（かな混じり），没有白文/書き下し文
@@ -359,6 +359,8 @@ def modern_translate(hakubun: str, kakikudashi: str, input_mode: str = "kanbun")
                 hakubun=hakubun, hentai_context=_HENTAI_MODE_CONTEXT)
         else:
             prompt = MODERN_PROMPT_TEMPLATE.format(hakubun=hakubun, kakikudashi=kakikudashi)
+        if readings_hint:
+            prompt += "\n\n参考（語釈で得た読み。万葉仮名は表音文字なので、読みに従って解釈すること）：\n" + readings_hint
         override = _hentai_model() if input_mode == "hentai" else None
         kw = {"model_override": override, "timeout": _hentai_timeout()} if override else {}
         return sanitize_llm_text(_chat([{"role": "user", "content": prompt}], **kw))
@@ -486,6 +488,8 @@ def glossary(hakubun: str, kakikudashi: str = "", input_mode: str = "kanbun") ->
             prompt = GLOSSARY_PROMPT_TEMPLATE.format(
                 hakubun=hakubun, kakikudashi=kakikudashi, lexicon_hits=lexicon_lines
             )
+        if readings_hint:
+            prompt += "\n\n参考（語釈で得た読み。万葉仮名は表音文字なので、読みに従って解釈すること）：\n" + readings_hint
         override = _hentai_model() if input_mode == "hentai" else None
         kw = {"max_tokens": _glossary_max_tokens()}
         if override:

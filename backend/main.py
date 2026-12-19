@@ -67,6 +67,15 @@ def _modern_and_glossary(hakubun, kakikudashi, input_mode=None):
     呼ぶ。kana / hentai 時は input_mode をそのまま渡す。
     """
     kw = {"input_mode": input_mode} if input_mode else {}
+    if input_mode == "hentai":
+        # N189: 万葉仮名は表音漢字を modern が固有名詞と誤読するため、
+        # 語釈（読み）を先に取り、modern のプロンプトに読み情報を渡す。
+        glossary = llm.glossary(hakubun, kakikudashi, **kw)
+        readings = "、".join(
+            "%s＝%s" % (g.get("word", ""), g.get("reading", ""))
+            for g in glossary if g.get("word") and g.get("reading"))
+        modern = llm.modern_translate(hakubun, kakikudashi, readings_hint=readings, **kw)
+        return modern, glossary
     with ThreadPoolExecutor(max_workers=2) as pool:
         f_modern = pool.submit(llm.modern_translate, hakubun, kakikudashi, **kw)
         f_glossary = pool.submit(llm.glossary, hakubun, kakikudashi, **kw)
@@ -571,11 +580,11 @@ def kundoku(
                     # 引擎对尾段返空（249 行实测未出现）：退回白文直出兜底
                     kaeriten_text = kaeriten_raw = ""
                     kakikudashi = tail
-                fallback_note = "白文含全角括号 ruby 夹注（N84）：已剥离夹注，对尾段白文重新訓読。"
+                fallback_note = "全角括弧のルビ注記を除去し、残りの白文を訓読しました。"
             else:
                 kaeriten_text = kaeriten_raw = ""
                 kakikudashi = tail
-                fallback_note = "白文含全角括号 ruby 夹注（N84）：已剥离夹注，尾段白文原样直出（一句以内不做插助词訓読）。"
+                fallback_note = "全角括弧のルビ注記を除去し、残りの白文をそのまま表示しています。"
             modern, glossary = _modern_and_glossary(tail, kakikudashi)
             request_id = None
             t = _now_ms()
@@ -648,8 +657,7 @@ def kundoku(
             glossary=glossary,
             request_id=request_id,
             text_type="kana",
-            note="假名为主的文本（假名文学・训读体・明治文书等）不做訓読转换（kakikudashi 为原文直出）；"
-                 "已提供現代語訳与語釈。" + DISCLAIMER,
+            note="仮名主体のテキストのため訓読変換は行わず、原文をそのまま表示し、現代語訳と語釈のみ提供しています。" + DISCLAIMER,
         )
 
     # N170: 変体漢文/万葉仮名分流——kana 判定之后、引擎之前。命中时照 N169
@@ -715,7 +723,7 @@ def kundoku(
     strip_note = ""
     if has_ruby_annotation(text):
         text = strip_annotation(text)
-        strip_note = "白文含全角括号 ruby 夹注（N116）：已剥离夹注，对剥后白文重新訓読。"
+        strip_note = "全角括弧のルビ注記を除去して訓読しました。"
 
     # N162: 配额预占必须在引擎调用前完成
     effective_chars = count_effective_chars(text)
