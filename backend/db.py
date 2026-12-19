@@ -712,6 +712,45 @@ def get_quota_status(subject_type: str, subject_id: str):
     }
 
 
+def _assert_prev_request_allowed(conn, prev_request_id, user_id, guest_subject_id):
+    """prev_request_id 跨主体引用校验（N162）。N184: 保存前的只读判定抽成函数，
+    好让 /api/kundoku 在配额预占之前就用同一规则拒绝（拒绝的请求不扣配额）。"""
+    if prev_request_id is None:
+        return
+    cur = conn.execute(
+        "SELECT user_id, guest_subject_id FROM requests WHERE id = ?",
+        (int(prev_request_id),))
+    prev_row = cur.fetchone()
+    if prev_row is None:
+        return
+    prev_uid, prev_gsid = prev_row
+    # 旧记录可能两者都为 NULL（N162 前的数据），不允许引用
+    if prev_uid is not None:
+        if user_id is None or int(user_id) != int(prev_uid):
+            raise ValueError("prev_request_id 跨主体引用被拒绝")
+    elif prev_gsid is not None:
+        if guest_subject_id is None or guest_subject_id != prev_gsid:
+            raise ValueError("prev_request_id 跨主体引用被拒绝")
+    else:
+        # 旧记录无主体，不允许新有主体记录引用
+        raise ValueError("prev_request_id 指向旧无主体记录，跨主体引用被拒绝")
+
+
+def check_prev_request_owner(prev_request_id, user_id=None, guest_subject_id=None):
+    """N184: 预占配额前预检 prev_request_id 的主体归属。
+
+    规则与 save_kundoku 完全一致（共用 _assert_prev_request_allowed），不合法时
+    抛同样的 ValueError；不写库。"""
+    if prev_request_id is None:
+        return
+    with _LOCK:
+        conn = get_conn()
+        try:
+            _assert_prev_request_allowed(conn, prev_request_id, user_id, guest_subject_id)
+        finally:
+            conn.close()
+
+
 def save_kundoku(hakubun: str, kaeriten_text: str, kakikudashi: str,
                  ocr_hakubun=None, prev_request_id=None,
                  user_id=None, guest_subject_id=None) -> int:
@@ -730,24 +769,8 @@ def save_kundoku(hakubun: str, kaeriten_text: str, kakikudashi: str,
             if user_id is not None and guest_subject_id is not None:
                 raise ValueError("只能指定一个主体：user_id 或 guest_subject_id，不能两者都设")
 
-            # 2. 校验 prev_request_id 跨主体引用
-            if prev_request_id is not None:
-                cur = conn.execute(
-                    "SELECT user_id, guest_subject_id FROM requests WHERE id = ?",
-                    (int(prev_request_id),))
-                prev_row = cur.fetchone()
-                if prev_row is not None:
-                    prev_uid, prev_gsid = prev_row
-                    # 旧记录可能两者都为 NULL（N162 前的数据），不允许引用
-                    if prev_uid is not None:
-                        if user_id is None or int(user_id) != int(prev_uid):
-                            raise ValueError("prev_request_id 跨主体引用被拒绝")
-                    elif prev_gsid is not None:
-                        if guest_subject_id is None or guest_subject_id != prev_gsid:
-                            raise ValueError("prev_request_id 跨主体引用被拒绝")
-                    else:
-                        # 旧记录无主体，不允许新有主体记录引用
-                        raise ValueError("prev_request_id 指向旧无主体记录，跨主体引用被拒绝")
+            # 2. 校验 prev_request_id 跨主体引用（N184 起与预占前预检共用同一函数）
+            _assert_prev_request_allowed(conn, prev_request_id, user_id, guest_subject_id)
 
             # 3. 插入请求记录
             if user_id is not None:

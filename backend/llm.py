@@ -43,6 +43,12 @@ SINGLE_CALL_MAX_TOKENS = 1024
 GLOSSARY_MAX_TOKENS = 4096
 DAILY_CUMULATIVE_MAX_CALLS = 500
 
+# N184: Guardrail 拒否メッセージの接頭辞。modern_translate / glossary は
+# Guardrail 拒否を例外で外に出さずエラー項目に畳んで返すので、呼び出し元
+# （main.py の配額精算）は結果にこの接頭辞が現れるかで拒否を判別する。
+GUARDRAIL_ERR_PREFIX = "LLM Guardrail Error"
+MODERN_LLM_FAILED_PREFIX = "LLM 呼び出し失敗"
+
 # 内存级日累计计数器
 _daily_guardrail_state = {
     "date": "",
@@ -63,7 +69,7 @@ def _check_and_update_guardrail(prompt_len: int):
 
     if prompt_len > SINGLE_CALL_MAX_CHARS:
         msg = (
-            f"LLM Guardrail Error: Single call input length ({prompt_len} chars) "
+            f"{GUARDRAIL_ERR_PREFIX}: Single call input length ({prompt_len} chars) "
             f"exceeds limit ({SINGLE_CALL_MAX_CHARS} chars)."
         )
         logger.error(msg)
@@ -76,13 +82,36 @@ def _check_and_update_guardrail(prompt_len: int):
 
     if _daily_guardrail_state["calls"] >= DAILY_CUMULATIVE_MAX_CALLS:
         msg = (
-            f"LLM Guardrail Error: Daily cumulative calls ({_daily_guardrail_state['calls']}) "
+            f"{GUARDRAIL_ERR_PREFIX}: Daily cumulative calls ({_daily_guardrail_state['calls']}) "
             f"reached limit ({DAILY_CUMULATIVE_MAX_CALLS})."
         )
         logger.error(msg)
         raise RuntimeError(msg)
 
     _daily_guardrail_state["calls"] += 1
+
+
+def guardrail_rejected(modern, glossary_items) -> bool:
+    """N184: 現代語訳と語釈が両方とも Cost Guardrail に拒否されたかを判定。
+
+    modern_translate は失敗時 "LLM 呼び出し失敗: <repr(e)>" を、glossary は
+    source="llm-error"・meaning=repr(e) の項目を返す（どちらも例外を外に出さ
+    ない）。片方でも成形していれば False——提供できたものがあるので配額は
+    消費される。kana / hentai 経路は LLM 出力だけが成果物なので、両方とも
+    拒否なら何も生産していないとみなす。
+    """
+    modern_rejected = (
+        isinstance(modern, str)
+        and modern.startswith(MODERN_LLM_FAILED_PREFIX)
+        and GUARDRAIL_ERR_PREFIX in modern)
+    glossary_rejected = (
+        isinstance(glossary_items, list)
+        and len(glossary_items) > 0
+        and all(isinstance(h, dict)
+                and h.get("source") == "llm-error"
+                and GUARDRAIL_ERR_PREFIX in str(h.get("meaning", ""))
+                for h in glossary_items))
+    return modern_rejected and glossary_rejected
 
 
 # N169: kana 模式（訓読体/仮名文）两个模板共用的说明段——原文已是訓読体或
@@ -334,7 +363,7 @@ def modern_translate(hakubun: str, kakikudashi: str, input_mode: str = "kanbun")
         kw = {"model_override": override, "timeout": _hentai_timeout()} if override else {}
         return sanitize_llm_text(_chat([{"role": "user", "content": prompt}], **kw))
     except Exception as e:
-        return "LLM 呼び出し失敗: %r" % (e,)
+        return "%s: %r" % (MODERN_LLM_FAILED_PREFIX, e)
 
 
 def _extract_json(content: str):
