@@ -42,6 +42,7 @@ from backend import db, llm, auth
 from backend.kundoku_rules import merge_proper_nouns, normalize_shinjitai, style_fix_with_hakubun
 from backend.ocr_postfix import fix_kanji_confusions, postprocess_line
 from backend.ocr_engine import get_engine, is_available
+from backend.proper_nouns import parse_protected  # N190b: 专名表・切分前保护
 from backend.auth import get_client_subject, count_effective_chars
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -466,7 +467,7 @@ def _kundoku_line_timed(line: str, merge: bool, seg: dict):
         seg["cache_hit"] = seg.get("cache_hit", 0) + 1
         return _SENT_CACHE[key]
     t = _now_ms()
-    entry = ENGINE(line)
+    entry = parse_protected(ENGINE, line)    # N190b: 含专名表的词时在 MeCab 切分段保护
     seg["engine"] = seg.get("engine", 0) + _now_ms() - t
     if merge:
         t = _now_ms()
@@ -508,7 +509,7 @@ def _kundoku_result_for(text: str, merge: bool, ortho: bool, use_cache: bool, se
         kakikudashi = "\n".join(kk_parts)
     else:
         t = _now_ms()
-        entry = ENGINE(text)
+        entry = parse_protected(ENGINE, text)    # N190b: 同上（整段路径）
         seg["engine"] += _now_ms() - t
         if merge:
             t = _now_ms()
