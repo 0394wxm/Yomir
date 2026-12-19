@@ -488,8 +488,6 @@ def glossary(hakubun: str, kakikudashi: str = "", input_mode: str = "kanbun") ->
             prompt = GLOSSARY_PROMPT_TEMPLATE.format(
                 hakubun=hakubun, kakikudashi=kakikudashi, lexicon_hits=lexicon_lines
             )
-        if readings_hint:
-            prompt += "\n\n参考（語釈で得た読み。万葉仮名は表音文字なので、読みに従って解釈すること）：\n" + readings_hint
         override = _hentai_model() if input_mode == "hentai" else None
         kw = {"max_tokens": _glossary_max_tokens()}
         if override:
