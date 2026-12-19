@@ -74,7 +74,7 @@ def test_ruby_short_tail_echo(client):
     assert body["kakikudashi"] != ""
     assert body["kakikudashi"] == normalize_shinjitai(RUBY_SHORT_TAIL)
     assert body["kaeriten_text"] == ""  # 白文直出分支不做插助词训読
-    assert "N84" in body["note"]
+    assert "ルビ注記を除去" in body["note"] and "N84" not in body["note"]
 
 
 def test_ruby_long_tail_engine_rerun(client):
@@ -86,7 +86,7 @@ def test_ruby_long_tail_engine_rerun(client):
     assert body["kakikudashi"] != ""
     assert body["kaeriten_text"] != ""  # 分段重跑分支有返り点
     assert any("\u3041" <= c <= "\u309f" for c in body["kakikudashi"])
-    assert "N84" in body["note"]
+    assert "ルビ注記を除去" in body["note"] and "N84" not in body["note"]
     assert body["hakubun"] == RUBY_LONG  # 白文原样保留（含夹注）
 
 

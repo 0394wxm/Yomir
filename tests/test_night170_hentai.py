@@ -122,7 +122,7 @@ def test_hentai_response_shape(client):
     assert body["glossary"] == mock_glossary
     assert body["request_id"] is not None
     assert "変体漢文" in body["note"]
-    mt.assert_called_once_with(text, text, input_mode="hentai")
+    mt.assert_called_once_with(text, text, readings_hint="夜久毛＝やくも", input_mode="hentai")
     gl.assert_called_once_with(text, text, input_mode="hentai")
 
 

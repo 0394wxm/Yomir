@@ -68,9 +68,9 @@ def test_modern_and_glossary_run_in_parallel(monkeypatch):
     monkeypatch.setattr(main.llm, "modern_translate", slow_modern)
     monkeypatch.setattr(main.llm, "glossary", slow_glossary)
     t0 = time.monotonic()
-    modern, glossary = main._modern_and_glossary("夜久毛多都", "夜久毛多都", input_mode="hentai")
+    modern, glossary = main._modern_and_glossary("夜久毛多都", "夜久毛多都", input_mode="kana")  # N189: hentai は読み再利用のため直列、並行は kana で検証
     elapsed = time.monotonic() - t0
-    assert modern == "訳:hentai"
+    assert modern == "訳:kana"
     assert glossary == [{"word": "x"}]
     assert elapsed < 0.55  # 直列なら 0.6s 以上かかる
 

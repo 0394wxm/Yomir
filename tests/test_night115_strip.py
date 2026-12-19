@@ -149,7 +149,7 @@ def client():
 
 
 def test_residue_rows_annotation_stripped_end_to_end(client):
-    """两残渣行：got 無注记 span・d 224→155／36→23・hakubun 返原文・note 带 N116。"""
+    """两残渣行：got 無注记 span・d 224→155／36→23・hakubun 返原文・note 日文且不带内部代号。"""
     rows = _load_rows("night111_results_8165.json")
     for rid, (d0, d1) in RESIDUE_IDS.items():
         r = client.post("/api/kundoku", json={"text": rows[rid]["hakubun"]})
@@ -158,7 +158,7 @@ def test_residue_rows_annotation_stripped_end_to_end(client):
         assert body["text_type"] == "kanbun", rid
         assert body["hakubun"] == rows[rid]["hakubun"], rid   # 拍板③ 返原文
         assert not RUBY_SPAN_RE.search(body["kakikudashi"]), rid   # I6
-        assert "N116" in body["note"], rid
+        assert "ルビ注記を除去" in body["note"] and "N116" not in body["note"], rid
         # 归档侧 d0（剥前・night111 実測）が前提、剥後 d1 は設計予測値
         assert _lev(_norm(rows[rid]["udkundoku_kakikudashi"]),
                     _norm(rows[rid]["expected_kakikudashi"])) == d0, rid
