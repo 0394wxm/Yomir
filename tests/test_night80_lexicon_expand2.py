@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from backend.glossary_lexicon import GLOSSARY_LEXICON  # noqa: E402
 from backend.glossary_lexicon_extra2 import (  # noqa: E402
-    LEXICON_EXTRA2, LEXICON_EXTRA2_SOURCE, find_in_lexicon2)
+    LEXICON_EXTRA2, LEXICON_EXTRA2_SOURCE, N191_RACE_WASH, find_in_lexicon2)
 
 N_BASE = 498  # N127 死条目 2 削除（old 209→207・core 500→498）
 N_N79 = 324
@@ -32,8 +32,11 @@ N_N129 = 538  # N129 批1-4（cumulative）
 N_N132 = 1    # N132 無爲
 N_N137 = 3    # N137 Jisho.org 3 条
 N_N175 = 290  # N175 Kaggle 語釈清洗 290 条
-N_EXTRA = N_N79 + N_N80 + N_N82 + N_N89 + N_N129 + N_N132 + N_N137 + N_N175
-N_TOTAL = N_BASE + N_EXTRA  # 2361
+N_N191 = 195  # N191 NEC ZCode race 池語釈清洗 195 条
+N_EXTRA = N_N79 + N_N80 + N_N82 + N_N89 + N_N129 + N_N132 + N_N137 + N_N175 + N_N191
+N_TOTAL = N_BASE + N_EXTRA  # 2556
+
+_N191_WORDS = {w for w, _r, _m in N191_RACE_WASH}  # N191 race 池单汉字词条（≥2 字格式锁豁免）
 
 _EXTRA2_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                             "backend", "glossary_lexicon_extra2.py")
@@ -48,8 +51,8 @@ def test_base_lexicon_unchanged_498():
 
 
 def test_extra2_size_and_total():
-    assert len(LEXICON_EXTRA2) == N_EXTRA == 1863
-    assert N_TOTAL == 2361
+    assert len(LEXICON_EXTRA2) == N_EXTRA == 2058
+    assert N_TOTAL == 2556
 
 
 def test_source_string_mentions_both_waves():
@@ -73,7 +76,7 @@ def test_n80_representative_entries_with_readings():
 def test_extra2_format():
     for e in LEXICON_EXTRA2:
         w, r, m = e.get("word"), e.get("reading"), e.get("meaning")
-        assert isinstance(w, str) and len(w) >= 2, "word 必须 ≥2 字: %r" % e
+        assert isinstance(w, str) and (len(w) >= 2 or w in _N191_WORDS), "word 必须 ≥2 字（N191 race 池单汉字词条除外）: %r" % e
         assert isinstance(r, str) and r.strip(), "reading 空: %r" % e
         assert isinstance(m, str) and m.strip(), "meaning 空: %r" % e
         assert e.get("kind") in ("content", "function"), "kind 不合法: %r" % e
@@ -98,6 +101,8 @@ def test_n80_dual_evidence_gate_full():
     missing = []
     n80_hits = 0
     for e in LEXICON_EXTRA2:
+        if e["word"] in _N191_WORDS:
+            continue  # N191 race 池条目（无判定底稿・不在本门校验范围）
         d = decs.get(e["word"])
         if d is None:
             continue  # N79 条目（night79 底稿由 test_night79 全量断言覆盖）

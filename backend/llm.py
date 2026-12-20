@@ -456,7 +456,7 @@ def _salvage_glossary_entries(content: str) -> list:
 
 
 def glossary(hakubun: str, kakikudashi: str = "", input_mode: str = "kanbun") -> list:
-    """語釈。无 key 时查 2361 条文语词库；查不到留空。
+    """語釈。无 key 时查 2556 条文语词库；查不到留空。
 
     N169: input_mode="kana" 时原文为訓読体，提示词改用 kana 模板。
     kanbun 模式行为与提示词一字不变。

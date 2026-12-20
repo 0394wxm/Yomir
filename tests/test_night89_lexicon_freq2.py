@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from backend.glossary_lexicon import GLOSSARY_LEXICON  # noqa: E402
 from backend.glossary_lexicon_extra2 import (  # noqa: E402
-    LEXICON_EXTRA2, LEXICON_EXTRA2_SOURCE, find_in_lexicon2)
+    LEXICON_EXTRA2, LEXICON_EXTRA2_SOURCE, N191_RACE_WASH, find_in_lexicon2)
 
 N_N79 = 324
 N_N80 = 261
@@ -31,8 +31,11 @@ N_N129 = 538
 N_N132 = 1
 N_N137 = 3
 N_N175 = 290  # N175 Kaggle 語釈清洗 290 条
-N_EXTRA = N_N79 + N_N80 + N_N82 + N_N89 + N_N129 + N_N132 + N_N137 + N_N175  # 1863
-N_TOTAL = 498 + N_EXTRA  # 2361
+N_N191 = 195  # N191 NEC ZCode race 池語釈清洗 195 条
+N_EXTRA = N_N79 + N_N80 + N_N82 + N_N89 + N_N129 + N_N132 + N_N137 + N_N175 + N_N191  # 2058
+N_TOTAL = 498 + N_EXTRA  # 2556
+
+_N191_WORDS = {w for w, _r, _m in N191_RACE_WASH}  # N191 race 池单汉字词条（双证据门豁免）
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _EXTRA2_PATH = os.path.join(ROOT, "backend", "glossary_lexicon_extra2.py")
@@ -47,8 +50,8 @@ def test_base_lexicon_unchanged_498():
 
 
 def test_extra2_size_and_total():
-    assert len(LEXICON_EXTRA2) == 1863
-    assert N_TOTAL == 2361
+    assert len(LEXICON_EXTRA2) == 2058
+    assert N_TOTAL == 2556
 
 
 def test_source_string_mentions_all_waves():
@@ -90,6 +93,8 @@ def test_n89_dual_evidence_gate_full():
     missing = []
     n89_hits = 0
     for e in LEXICON_EXTRA2:
+        if e["word"] in _N191_WORDS:
+            continue  # N191 race 池条目（无判定底稿・不在本门校验范围）
         d = decs.get(e["word"])
         if d is None:
             continue  # N79/N80/N82 条目（各自底稿由 test_night79/80/82 全量断言覆盖）

@@ -79,9 +79,9 @@ def test_lexicon_counts_unchanged_no_deletion():
     assert gl._OLD_SIZE == 207
     assert len(gl.GLOSSARY_LEXICON) == 498
     assert len(gle.as_dicts()) == 291
-    assert len(LEXICON_EXTRA2) == 1863
-    assert len(_ORDERED_ALL) == 2361
-    assert len({e["word"] for e in _ORDERED_ALL}) == 2361   # 词头全唯一
+    assert len(LEXICON_EXTRA2) == 2058
+    assert len(_ORDERED_ALL) == 2556
+    assert len({e["word"] for e in _ORDERED_ALL}) == 2556   # 词头全唯一
 
 
 def test_known_dead_entries_kept_pending_human_review():

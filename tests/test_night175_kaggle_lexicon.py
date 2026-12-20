@@ -22,8 +22,8 @@ def _by_word(word):
 def test_n175_counts():
     assert len(N175_CONTENT) == 269
     assert len(N175_FUNCTION) == 21
-    assert len(LEXICON_EXTRA2) == 1863
-    assert len(_ORDERED_ALL) == 2361
+    assert len(LEXICON_EXTRA2) == 2058
+    assert len(_ORDERED_ALL) == 2556
 
 
 def test_n175_no_duplicates_with_existing():

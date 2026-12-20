@@ -23,14 +23,17 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from backend.glossary_lexicon import GLOSSARY_LEXICON, find_in_lexicon  # noqa: E402
 from backend.glossary_lexicon_extra2 import (  # noqa: E402
     LEXICON_EXTRA2, LEXICON_EXTRA2_SOURCE, N175_CONTENT, N175_FUNCTION,
-    find_in_lexicon2)
+    N191_RACE_WASH, find_in_lexicon2)
 
 N_BASE = 498  # N127 死条目 2 削除（old 209→207・core 500→498）
 N_N129 = 538  # N129 批1-4（cumulative）
 N_N132 = 1    # N132 無爲（1529->2068）
 N_N137 = 3    # N137 Jisho.org 3 条
 N_N175 = 290  # N175 Kaggle 語釈清洗 290 条
-N_EXTRA = 1031 + N_N129 + N_N132 + N_N137 + N_N175
+N_N191 = 195  # N191 NEC ZCode race 池語釈清洗 195 条
+N_EXTRA = 1031 + N_N129 + N_N132 + N_N137 + N_N175 + N_N191
+
+_N191_WORDS = {w for w, _r, _m in N191_RACE_WASH}  # N191 race 池单汉字词条（≥2 字格式锁豁免）
 
 _EXTRA2_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                             "backend", "glossary_lexicon_extra2.py")
@@ -46,13 +49,13 @@ def test_base_lexicon_unchanged_498():
 
 def test_extra2_size_and_total():
     assert len(LEXICON_EXTRA2) == N_EXTRA
-    assert N_BASE + N_EXTRA == 2361  # N129 批1-4 + N132 + N137
+    assert N_BASE + N_EXTRA == 2556  # N129 批1-4 + N132 + N137 + N191 195
 
 
 def test_extra2_format():
     for e in LEXICON_EXTRA2:
         w, r, m = e.get("word"), e.get("reading"), e.get("meaning")
-        assert isinstance(w, str) and len(w) >= 2, "word 必须 ≥2 字: %r" % e
+        assert isinstance(w, str) and (len(w) >= 2 or w in _N191_WORDS), "word 必须 ≥2 字（N191 race 池单汉字词条除外）: %r" % e
         assert isinstance(r, str) and r.strip(), "reading 空: %r" % e
         assert isinstance(m, str) and m.strip(), "meaning 空: %r" % e
         assert e.get("kind") in ("content", "function"), "kind 不合法: %r" % e
@@ -120,9 +123,12 @@ def test_every_entry_has_dual_evidence():
     # N175 条目来源为 Kaggle 批量生成＋逐条清洗（见 LEXICON_EXTRA2_SOURCE），
     # 无 weblio＋语料双证据底稿，不在本门校验范围；其余条目全量校验不变。
     n175_words = {w for w, _r, _m in N175_CONTENT + N175_FUNCTION}
+    # N191 条目来源为 NEC ZCode race 池生成＋審査＋人工通読清洗（见 LEXICON_EXTRA2_SOURCE），
+    # 无 weblio＋语料双证据底稿，不在本门校验范围；其余条目全量校验不变。
+    n191_words = {w for w, _r, _m in N191_RACE_WASH}
     missing = []
     for e in LEXICON_EXTRA2:
-        if e["word"] in n175_words:
+        if e["word"] in n175_words or e["word"] in n191_words:
             continue
         d = decs.get(e["word"])
         if d is None:
