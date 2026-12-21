@@ -188,7 +188,9 @@ def test_kana_daily_cap_guardrail_refunds_quota(client, subjects, monkeypatch):
     assert r.status_code == 200
     body = r.json()
     assert body["text_type"] == "kana"
-    assert "Daily cumulative calls" in body["modern"]
+    # N193: 内部例外不透传，modern 只剩失败前缀+guardrail 标记
+    assert body["modern"].startswith(llm.MODERN_LLM_FAILED_PREFIX)
+    assert "Daily cumulative calls" not in body["modern"]
     assert body["glossary"][0]["source"] == "llm-error"
 
     st = db.get_quota_status("guest_ip", sid)

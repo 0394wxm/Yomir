@@ -43,6 +43,16 @@ SINGLE_CALL_MAX_TOKENS = 1024
 GLOSSARY_MAX_TOKENS = 4096
 DAILY_CUMULATIVE_MAX_CALLS = 500
 
+
+def _daily_max_calls() -> int:
+    """N193: 日累计调用上限。env KANBUN_LLM_DAILY_MAX_CALLS 可覆盖
+    （共通テスト冲刺期生产设 3000），默认 500，下限 1，非法值回落 500。"""
+    try:
+        return max(1, int(os.environ.get(
+            "KANBUN_LLM_DAILY_MAX_CALLS", str(DAILY_CUMULATIVE_MAX_CALLS))))
+    except ValueError:
+        return DAILY_CUMULATIVE_MAX_CALLS
+
 # N184: Guardrail 拒否メッセージの接頭辞。modern_translate / glossary は
 # Guardrail 拒否を例外で外に出さずエラー項目に畳んで返すので、呼び出し元
 # （main.py の配額精算）は結果にこの接頭辞が現れるかで拒否を判別する。
@@ -83,10 +93,11 @@ def _check_and_update_guardrail(prompt_len: int):
             _daily_guardrail_state["date"] = today_str
             _daily_guardrail_state["calls"] = 0
 
-        if _daily_guardrail_state["calls"] >= DAILY_CUMULATIVE_MAX_CALLS:
+        daily_max = _daily_max_calls()
+        if _daily_guardrail_state["calls"] >= daily_max:
             msg = (
                 f"{GUARDRAIL_ERR_PREFIX}: Daily cumulative calls ({_daily_guardrail_state['calls']}) "
-                f"reached limit ({DAILY_CUMULATIVE_MAX_CALLS})."
+                f"reached limit ({daily_max})."
             )
             logger.error(msg)
             raise RuntimeError(msg)
@@ -368,7 +379,12 @@ def modern_translate(hakubun: str, kakikudashi: str, input_mode: str = "kanbun",
         kw = {"model_override": override, "timeout": _hentai_timeout()} if override else {}
         return sanitize_llm_text(_chat([{"role": "user", "content": prompt}], **kw))
     except Exception as e:
-        return "%s: %r" % (MODERN_LLM_FAILED_PREFIX, e)
+        # N193: 内部例外はログのみ。guardrail 拒否だけ接頭辞を残す
+        # （N184 の配額返却判定が接頭辞を見るため）。
+        logger.warning("modern_translate failed: %r", e)
+        if GUARDRAIL_ERR_PREFIX in str(e):
+            return "%s: %s" % (MODERN_LLM_FAILED_PREFIX, GUARDRAIL_ERR_PREFIX)
+        return "%s（現代語訳を取得できませんでした）" % MODERN_LLM_FAILED_PREFIX
 
 
 def _extract_json(content: str):
@@ -519,4 +535,19 @@ def glossary(hakubun: str, kakikudashi: str = "", input_mode: str = "kanbun") ->
             return best_salvage
         raise last_err
     except Exception as e:
-        return [{"word": "(LLM 調用失敗)", "reading": "", "meaning": repr(e), "source": "llm-error"}]
+        # N193: LLM 失敗で語釈欄を空にしない——計算済みの詞庫 hits に退化。
+        # guardrail 拒否だけは llm-error 項目を返す（N184 の配額返却判定用）。
+        # 内部例外はログのみ、meaning に repr を透传しない。
+        logger.warning("glossary LLM failed, lexicon fallback: %r", e)
+        if GUARDRAIL_ERR_PREFIX in str(e):
+            return [{"word": "(LLM 調用失敗)", "reading": "",
+                     "meaning": GUARDRAIL_ERR_PREFIX, "source": "llm-error"}]
+        try:
+            hits = find_in_lexicon2(
+                (hakubun or "") + " " + (kakikudashi or ""), max_hits=5, **lex_kw)
+        except Exception:
+            hits = []
+        if hits:
+            return hits
+        return [{"word": "(LLM 調用失敗)", "reading": "",
+                 "meaning": "語釈を取得できませんでした", "source": "llm-error"}]
