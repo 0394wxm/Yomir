@@ -496,6 +496,7 @@ export default function App() {
   // D7: 批量 OCR 进度
   const [batch, setBatch] = useState<BatchProgress | null>(null)
   const [batchFiles, setBatchFiles] = useState<File[]>([])
+  const [singleFileName, setSingleFileName] = useState('')
   const [batchErr, setBatchErr] = useState('')
   // N154: 入口 D 整本導入（NDL PID）
   const [importPid, setImportPid] = useState('')
@@ -1457,31 +1458,41 @@ export default function App() {
             </div>
             <details className="entry capability">
               <summary>くずし字 OCR — 史料画像から白文へ</summary>
-              <input
-                type="file"
-                accept="image/*"
-                onChange={(e) => {
-                  const f = e.target.files?.[0]
-                  if (f) void handleUpload(f)
-                }}
-                disabled={ocrBusy}
-              />
+              <label className="filepick">
+                <span className="filepick-btn">ファイルを選択</span>
+                <span className="muted small">{singleFileName || '選択されていません'}</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  hidden
+                  onChange={(e) => {
+                    const f = e.target.files?.[0]
+                    if (f) { setSingleFileName(f.name); void handleUpload(f) }
+                  }}
+                  disabled={ocrBusy}
+                />
+              </label>
               {ocrBusy && <p className="muted">OCR 処理中…（初回はモデルの読み込みがあるため、しばらくお待ちください）</p>}
               {ocrNote && <p className={ocrNote.startsWith(OCR_DONE_PREFIX) || ocrNote.startsWith(BATCH_OCR_DONE_PREFIX) ? 'muted' : 'warn'}>{ocrNote}</p>}
             </details>
             <details className="entry capability">
               <summary>一括 OCR — 複数ページをまとめて（講義・翻刻作業に）</summary>
-              <input
-                type="file"
-                accept="image/*"
-                multiple
-                onChange={(e) => {
-                  setBatchFiles(Array.from(e.target.files ?? []))
-                  setBatch(null)
-                  setBatchErr('')
-                }}
-                disabled={batch !== null && (batch.status === 'running' || batch.status === 'loading' || batch.status === 'queued')}
-              />
+              <label className="filepick">
+                <span className="filepick-btn">ファイルを選択（複数可）</span>
+                <span className="muted small">{batchFiles.length > 0 ? `${batchFiles.length} 枚選択中` : '選択されていません'}</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  hidden
+                  onChange={(e) => {
+                    setBatchFiles(Array.from(e.target.files ?? []))
+                    setBatch(null)
+                    setBatchErr('')
+                  }}
+                  disabled={batch !== null && (batch.status === 'running' || batch.status === 'loading' || batch.status === 'queued')}
+                />
+              </label>
               <div className="row">
                 <button
                   onClick={runBatchOcr}

@@ -609,3 +609,8 @@ details.capability { border-top: 1px solid #e3e3e3; padding-top: 0.3rem; }
 .entries { grid-template-columns: 1fr; }
 button.chip { background: transparent; color: #8a6d3b; border: 1px solid #8a6d3b; margin-top: 0; }
 button.chip:hover { background: #f3ead8; }
+
+/* N197: 自前ファイル選択（ブラウザ言語依存の表示を避ける） */
+.filepick { display: inline-flex; align-items: center; gap: 0.6rem; cursor: pointer; margin-top: 0.4rem; }
+.filepick-btn { border: 1px solid #8a6d3b; color: #8a6d3b; border-radius: 4px; padding: 0.3rem 0.8rem; font-size: 0.9rem; background: #fff; }
+.filepick:hover .filepick-btn { background: #f3ead8; }
