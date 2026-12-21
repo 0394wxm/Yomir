@@ -604,3 +604,8 @@ button.ghost.small {
 button.chip { padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.85rem; }
 details.capability > summary { cursor: pointer; font-weight: 600; padding: 0.4rem 0; }
 details.capability { border-top: 1px solid #e3e3e3; padding-top: 0.3rem; }
+
+/* N194b: 入口单列——主入口全宽，能力卡全宽堆叠；chip 改描边 */
+.entries { grid-template-columns: 1fr; }
+button.chip { background: transparent; color: #8a6d3b; border: 1px solid #8a6d3b; margin-top: 0; }
+button.chip:hover { background: #f3ead8; }

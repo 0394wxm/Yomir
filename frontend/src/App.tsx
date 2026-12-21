@@ -1431,13 +1431,10 @@ export default function App() {
               <h3>漢文を貼るだけ</h3>
               <p className="muted small">過去問の漢文も、史料の変体漢文・候文も、そのまま貼ってください。</p>
               <div className="example-chips">
-                <span className="chip-label">受験生</span>
                 <button type="button" className="chip" onClick={() => setInputText('子曰、學而時習之、不亦説乎。有朋自遠方來、不亦樂乎。人不知而不慍、不亦君子乎。')}>論語・学而</button>
                 <button type="button" className="chip" onClick={() => setInputText('天將降大任於是人也、必先苦其心志、勞其筋骨、餓其體膚、空乏其身、行拂亂其所爲、所以動心忍性、曾益其所不能。')}>孟子・告子下</button>
-                <span className="chip-label">研究者</span>
                 <button type="button" className="chip" onClick={() => setInputText('治承四年八月十七日、源頼朝伊豆國に於て兵を擧ぐ。北條時政以下、相模武藏の勇士馳せ參ずる者多しと云々。')}>吾妻鏡（変体漢文）</button>
                 <button type="button" className="chip" onClick={() => setInputText('御機嫌能く御座候哉、恐悦至極に存じ候。然らば來月上旬、御出陣の由承り候間、拙者も供奉仕るべく候。')}>戦国候文</button>
-                <span className="chip-label">愛好者</span>
                 <button type="button" className="chip" onClick={() => { const el = document.getElementById('entry-book') as HTMLDetailsElement | null; if (el) { el.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'center' }) } }}>NDL の古籍を一冊 EPUB に ↓</button>
               </div>
               <textarea
