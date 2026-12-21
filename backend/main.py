@@ -1272,8 +1272,9 @@ async def ocr_batch(request: Request, files: list[UploadFile]):
                 "elapsed_sec": r["elapsed_sec"],
             })
         except Exception as e:
+            logger.exception("batch ocr failed on %r", f.filename)  # N192b
             results.append({"file": f.filename or "", "hakubun": "", "status": "ocr_error",
-                            "note": "%r" % (e,)})
+                            "note": "OCR 処理に失敗しました。画像を確認して再度お試しください。"})
     return {
         "n": len(results),
         "total_elapsed_sec": round(time.time() - t0, 1),
@@ -1392,7 +1393,7 @@ def _run_batch_job(job_id, files):
                 except Exception as e:
                     logger.exception("batch ocr failed on %r", name)
                     item = {"file": name, "hakubun": "", "status": "ocr_error",
-                            "note": "%r" % (e,)}
+                            "note": "OCR 処理に失敗しました。画像を確認して再度お試しください。"}  # N192b
 
             with _JOBS_LOCK:
                 job["results"].append(item)
@@ -1408,7 +1409,7 @@ def _run_batch_job(job_id, files):
         logger.exception("batch job %s crashed", job_id)
         with _JOBS_LOCK:
             job["status"] = "error"
-            job["error"] = "%r" % (e,)
+            job["error"] = "OCR 処理に失敗しました。画像を確認して再度お試しください。"  # N192b: 内部例外はログのみ
 
 
 @app.post("/api/ocr/batch/async")
@@ -1615,7 +1616,8 @@ def _run_book_import_job_inner(job_id: str):
                 r = ocr.recognize_bytes(data)
             except Exception as e:
                 n_skip += 1
-                doc += ["## p%03d" % page_num, "", "(OCR 失败: %r)" % (e,), ""]
+                logger.exception("book import ocr failed p%d", page_num)  # N192b
+                doc += ["## p%03d" % page_num, "", "(OCR 処理に失敗しました。)", ""]
                 page_info = {
                     "page": page_num,
                     "status": "ocr_error",
@@ -1623,7 +1625,7 @@ def _run_book_import_job_inner(job_id: str):
                     "hakubun": "",
                     "kaeriten_text": "",
                     "kakikudashi": "",
-                    "error": str(e),
+                    "error": "OCR 処理に失敗しました。",  # N192b
                 }
                 with _BOOK_JOBS_LOCK:
                     job["pages"].append(page_info)
@@ -1715,7 +1717,7 @@ def _run_book_import_job_inner(job_id: str):
         logger.exception("book import job %s failed", job_id)
         with _BOOK_JOBS_LOCK:
             job["status"] = "error"
-            job["error"] = str(e)
+            job["error"] = "取り込み処理に失敗しました。時間をおいて再度お試しください。"  # N192b
 
 
 @app.post("/api/books/import", status_code=202)
@@ -1901,7 +1903,7 @@ async def ocr(file: UploadFile, request: Request = None):
         raise
     except Exception as e:
         logger.exception("ocr failed")
-        return {"hakubun": "", "status": "ocr_error", "note": "OCR 处理失败: %r" % (e,)}
+        return {"hakubun": "", "status": "ocr_error", "note": "OCR 処理に失敗しました。画像を確認して再度お試しください。"}  # N192b
     return {
         "hakubun": postprocess_line(result["text"]),
         "status": "ok",
