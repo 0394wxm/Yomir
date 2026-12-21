@@ -526,9 +526,15 @@ export default function App() {
   const accountRef = useRef<HTMLDivElement>(null)
   const accountIconRef = useRef<HTMLButtonElement>(null)
 
+  function scrollToId(id: string) {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   function sendToHakubun() {
     setErrMsg('')
     setHakubun(inputText.trim())
+    // N196: 送ったら白文欄へ自動スクロール
+    requestAnimationFrame(() => scrollToId('hakubun-card'))
   }
 
   // N163：登出后清空前端私有历史/job 数据并回到访客视图（§6）。
@@ -915,6 +921,8 @@ export default function App() {
         if (data.request_id) setLastRequestId(data.request_id)
         setErrMsg('')
       }
+      // N196: 結果が出たら出力欄へ自動スクロール
+      requestAnimationFrame(() => scrollToId('output-pane'))
     } catch {
       setResult(null)
       setErrMsg(NETWORK_ERROR)
@@ -1600,7 +1608,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="card">
+        <section className="card" id="hakubun-card">
           <h2>白文（編集可）</h2>
           <textarea
             value={hakubun}
@@ -1677,7 +1685,7 @@ export default function App() {
         )}
       </div>
 
-      <section className="card output-pane">
+      <section className="card output-pane" id="output-pane">
         <h2>出力</h2>
         <div className="row export-row">
           <button className="ghost" onClick={copyResult} disabled={!result}>コピー</button>
