@@ -124,7 +124,9 @@ def test_async_batch_reports_error_per_file(client, monkeypatch):
         time.sleep(0.02)
     assert s["status"] == "done"          # 单文件失败不算作业失败
     assert s["results"][0]["status"] == "ocr_error"
-    assert "onnx exploded" in s["results"][0]["note"]
+    # N192b: 内部例外は note に透传しない
+    assert "onnx exploded" not in s["results"][0]["note"]
+    assert "OCR 処理に失敗しました" in s["results"][0]["note"]
 
 
 def test_async_batch_missing_runtime_is_job_error(client, monkeypatch):

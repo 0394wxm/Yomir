@@ -43,7 +43,8 @@ def test_glossary_bad_json_twice_returns_error_and_logs(fake_chat, caplog):
     calls = fake_chat([BAD_JSON, BAD_JSON])
     with caplog.at_level(logging.WARNING, logger="kanbun.llm"):
         out = llm.glossary("夜久毛多都", "", input_mode="hentai")
-    assert out[0]["source"] == "llm-error"
+    # N193: LLM 失敗時は詞庫 hits に退化（夜久毛多都→多 等）
+    assert out and all(h.get("source") != "llm-error" for h in out)
     assert calls == ["kundoku", "kundoku"]
     assert "glossary JSON parse failed" in caplog.text
     assert "夜久毛" in caplog.text  # 原文断片がログに残る

@@ -96,8 +96,8 @@ def test_salvage_returns_most_complete_attempt(fake_chat):
 def test_salvage_empty_still_returns_error_item(fake_chat):
     fake_chat([TRUNCATED_0, TRUNCATED_0])
     out = llm.glossary("夜久毛多都", "", input_mode="hentai")
-    assert out[0]["word"] == "(LLM 調用失敗)"
-    assert out[0]["source"] == "llm-error"
+    # N193: salvage 空でも詞庫 hits に退化、エラー項目にはならない
+    assert out and all(h.get("source") != "llm-error" for h in out)
 
 
 def test_glossary_templates_require_compact_json():
