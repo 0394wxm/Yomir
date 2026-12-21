@@ -49,7 +49,9 @@ DAILY_CUMULATIVE_MAX_CALLS = 500
 GUARDRAIL_ERR_PREFIX = "LLM Guardrail Error"
 MODERN_LLM_FAILED_PREFIX = "LLM 呼び出し失敗"
 
-# 内存级日累计计数器
+# 内存级日累计计数器（N192: 锁保护，高并发下限额不被竞态突破）
+import threading as _threading
+_daily_guardrail_lock = _threading.Lock()
 _daily_guardrail_state = {
     "date": "",
     "calls": 0,
@@ -76,19 +78,20 @@ def _check_and_update_guardrail(prompt_len: int):
         raise ValueError(msg)
 
     today_str = datetime.date.today().isoformat()
-    if _daily_guardrail_state["date"] != today_str:
-        _daily_guardrail_state["date"] = today_str
-        _daily_guardrail_state["calls"] = 0
+    with _daily_guardrail_lock:
+        if _daily_guardrail_state["date"] != today_str:
+            _daily_guardrail_state["date"] = today_str
+            _daily_guardrail_state["calls"] = 0
 
-    if _daily_guardrail_state["calls"] >= DAILY_CUMULATIVE_MAX_CALLS:
-        msg = (
-            f"{GUARDRAIL_ERR_PREFIX}: Daily cumulative calls ({_daily_guardrail_state['calls']}) "
-            f"reached limit ({DAILY_CUMULATIVE_MAX_CALLS})."
-        )
-        logger.error(msg)
-        raise RuntimeError(msg)
+        if _daily_guardrail_state["calls"] >= DAILY_CUMULATIVE_MAX_CALLS:
+            msg = (
+                f"{GUARDRAIL_ERR_PREFIX}: Daily cumulative calls ({_daily_guardrail_state['calls']}) "
+                f"reached limit ({DAILY_CUMULATIVE_MAX_CALLS})."
+            )
+            logger.error(msg)
+            raise RuntimeError(msg)
 
-    _daily_guardrail_state["calls"] += 1
+        _daily_guardrail_state["calls"] += 1
 
 
 def guardrail_rejected(modern, glossary_items) -> bool:

@@ -148,6 +148,19 @@ def _origin_allowlisted(origin_or_referer: str) -> bool:
     return origin_base in allowed
 
 
+def _hostname(hostport: str) -> str:
+    """剥掉 :port 只留主机名（IPv6 字面量原样返回）。
+
+    N192: Origin/Referer 与 Host 的比对必须按主机名精确相等——旧实现
+    host.startswith(origin_host) 允许前缀域名（如 kundokucho.co 对
+    kundokucho.com）绕过。端口差异（代理场景）由剥 port 容忍。
+    """
+    h = (hostport or "").strip().lower()
+    if h.count(":") == 1:
+        return h.rsplit(":", 1)[0]
+    return h
+
+
 def verify_csrf_and_origin(request: Request):
     """状态变更请求校验 CSRF Token 与 Origin/Referer Header。"""
     if request.method in ("GET", "HEAD", "OPTIONS"):
@@ -165,7 +178,7 @@ def verify_csrf_and_origin(request: Request):
         # 代理场景：Origin 和 Host 端口不同但都是本地（127.0.0.1 或 localhost），允许
         origin_is_local = origin_host.startswith("127.0.0.1:") or origin_host.startswith("localhost:")
         host_is_local = host.startswith("127.0.0.1:") or host.startswith("localhost:")
-        if (host and origin_host != host and not host.startswith(origin_host)
+        if (host and _hostname(origin_host) != _hostname(host)
                 and not (origin_is_local and host_is_local)
                 and not _origin_allowlisted(origin)):
             logger.warning("CSRF check failed: Origin %r mismatch Host %r", origin, host)
@@ -175,7 +188,7 @@ def verify_csrf_and_origin(request: Request):
         # 代理场景：Referer 和 Host 端口不同但都是本地，允许
         referer_is_local = referer_host.startswith("127.0.0.1:") or referer_host.startswith("localhost:")
         host_is_local = host.startswith("127.0.0.1:") or host.startswith("localhost:")
-        if (host and referer_host != host and not host.startswith(referer_host)
+        if (host and _hostname(referer_host) != _hostname(host)
                 and not (referer_is_local and host_is_local)
                 and not _origin_allowlisted(referer)):
             logger.warning("CSRF check failed: Referer %r mismatch Host %r", referer, host)
@@ -366,6 +379,12 @@ def _hmac_secret() -> str:
     val = os.environ.get("KANBUN_IP_SECRET", "").strip()
     if val:
         return val
+    # N192: 生产形态（挂 Web 或开放注册）缺密钥直接 fail-fast，
+    # 不许静默退化成源码硬编码默认值（访客限流可被伪造绕过）。
+    if os.environ.get("KANBUN_SERVE_WEB", "").strip() in ("1", "true", "yes", "on") \
+            or os.environ.get("KANBUN_REGISTRATION_ENABLED", "").strip() in ("1", "true", "yes", "on"):
+        raise RuntimeError(
+            "KANBUN_IP_SECRET 未配置：生产部署必须注入访客 IP HMAC 密钥")
     # 仅作开发/测试使用，生产必须部署注入环境变量，严禁写入仓库
     return "test-secret-key-only-for-development-do-not-use-in-production"
 

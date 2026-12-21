@@ -219,8 +219,6 @@ class OCREngine:
                      phase ∈ {"detect", "recognize"}；不传则与旧行为完全一致。
         """
         np = self._np
-        from ndl_parser import convert_to_xml_string3
-        from reading_order.xy_cut.eval import eval_xml
         from PIL import Image
 
         if order is None:
@@ -229,7 +227,16 @@ class OCREngine:
             order = os.environ.get("KANBUN_OCR_ORDER", "cluster")
 
         start = time.time()
-        pil_image = Image.open(io.BytesIO(data)).convert("RGB")
+        # N192: 像素炸弹防护——20MB 文件可解压成数亿像素。先读 header
+        # 尺寸，超上限（4000 万像素，约 6325x6325，史料扫描足够）直接拒。
+        _probe = Image.open(io.BytesIO(data))
+        if _probe.width * _probe.height > 40_000_000:
+            raise ValueError(
+                "画像が大きすぎます（%dx%d）。解像度を下げて再度お試しください。"
+                % (_probe.width, _probe.height))
+        pil_image = _probe.convert("RGB")
+        from ndl_parser import convert_to_xml_string3
+        from reading_order.xy_cut.eval import eval_xml
         img = np.array(pil_image)
         img_h, img_w = img.shape[:2]
         imgname = "upload"

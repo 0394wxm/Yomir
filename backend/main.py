@@ -539,6 +539,7 @@ def kundoku(
     ortho: bool = Query(default=True, description="是否对書き下し文做旧字体→新字体显示转换"),
     cache: bool = Query(default=True, description="NIGHT7: 行级缓存（改过的行才重算）；false 走整段路径"),
 ):
+    auth.verify_csrf_and_origin(request)  # N192
     text = (req.text or "").strip()
     if not text:
         raise HTTPException(status_code=400, detail="text 为空，请先输入白文")
@@ -587,7 +588,7 @@ def kundoku(
                 except Exception as e:
                     db.release_quota(event_key)
                     logger.exception("kundoku failed on tail %r", tail[:50])
-                    raise HTTPException(status_code=500, detail="訓読処理失敗: %r" % (e,))
+                    raise HTTPException(status_code=500, detail="訓読処理に失敗しました。時間をおいて再度お試しください。")  # N192: 内部例外はログのみ
                 db.commit_quota(event_key)
                 if not kakikudashi:
                     # 引擎对尾段返空（249 行实测未出现）：退回白文直出兜底
@@ -766,7 +767,7 @@ def kundoku(
     except Exception as e:
         db.release_quota(event_key)
         logger.exception("kundoku failed on %r", text[:50])
-        raise HTTPException(status_code=500, detail="訓読処理失敗: %r" % (e,))
+        raise HTTPException(status_code=500, detail="訓読処理に失敗しました。時間をおいて再度お試しください。")  # N192: 内部例外はログのみ
     db.commit_quota(event_key)
 
     # 現代語訳 / 語釈：适配层在 backend/llm.py。
@@ -1159,6 +1160,7 @@ def export_epub_raw(req: ExportRequest, request: Request):
 
     N168 N2: 单章上限 20000 字符（413）、IP 限速 10/60s（429）。
     """
+    auth.verify_csrf_and_origin(request)  # N192
     # N168 N2: IP 限速 10/60s
     client_ip = auth.get_client_ip(request)
     ip_key = f"epub_ip:{client_ip}"
@@ -1224,6 +1226,7 @@ async def ocr_batch(request: Request, files: list[UploadFile]):
     N168 P7: IP 限速 60 张/60s（按图片数权重记账），整请求拒绝 429。
     N168 P8: 非图片文件按 per-file status="unsupported_type" 标记（请求仍 200）。
     """
+    auth.verify_csrf_and_origin(request)  # N192
     if not files:
         raise HTTPException(status_code=400, detail="files 为空")
     if len(files) > 20:
@@ -1416,6 +1419,7 @@ async def ocr_batch_async(request: Request, files: list[UploadFile]):
     N168 P7: IP 限速 60 张/60s（按图片数权重记账），整请求拒绝 429，不建作业。
     N168 P8: 非图片文件 415，建作业前拒绝并点名文件。
     """
+    auth.verify_csrf_and_origin(request)  # N192
     if not files:
         raise HTTPException(status_code=400, detail="files 为空")
     if len(files) > 20:
@@ -1509,6 +1513,7 @@ def ocr_batch_progress(job_id: str, request: Request):
 @app.post("/api/ocr/batch/{job_id}/cancel")
 def ocr_batch_cancel(job_id: str, request: Request):
     """D7: 请求取消作业。当前这张图跑完后停止，已在跑的推理不打断。"""
+    auth.verify_csrf_and_origin(request)  # N192
     with _JOBS_LOCK:
         job = _JOBS.get(job_id)
         if job is None:
@@ -1532,10 +1537,22 @@ class BookImportRequest(BaseModel):
 _BOOK_JOBS = {}
 _BOOK_JOBS_LOCK = threading.Lock()
 _BOOK_JOB_KEEP = 20
+# N192: 整本导入防滥用——单作业页数上限（limit=0 全巻も同上限で打ち切り）、
+# 全局并发上限、同一主体同时只许一个进行中作业、IP 限速。
+_BOOK_IMPORT_MAX_PAGES = 100
+_BOOK_JOB_SEMAPHORE = threading.BoundedSemaphore(2)
 _BOOK_JOB_TTL_SEC = 3600
 
 
 def _run_book_import_job(job_id: str):
+    # N192: 并发信号量在端点 acquire、此处 finally release。
+    try:
+        _run_book_import_job_inner(job_id)
+    finally:
+        _BOOK_JOB_SEMAPHORE.release()
+
+
+def _run_book_import_job_inner(job_id: str):
     with _BOOK_JOBS_LOCK:
         job = _BOOK_JOBS.get(job_id)
         if not job:
@@ -1561,6 +1578,11 @@ def _run_book_import_job(job_id: str):
             img_urls = img_urls[start:]
         if limit:
             img_urls = img_urls[:limit]
+        elif len(img_urls) > _BOOK_IMPORT_MAX_PAGES:
+            # N192: limit=0（全巻）も上限で打ち切り、summary に明示。
+            img_urls = img_urls[:_BOOK_IMPORT_MAX_PAGES]
+            with _BOOK_JOBS_LOCK:
+                job["truncated"] = True
 
         with _BOOK_JOBS_LOCK:
             job["total"] = len(img_urls)
@@ -1698,17 +1720,42 @@ def _run_book_import_job(job_id: str):
 
 @app.post("/api/books/import", status_code=202)
 def book_import(req: BookImportRequest, request: Request):
+    auth.verify_csrf_and_origin(request)  # N192
     pid = (req.pid or "").strip()
     if not pid or not pid.isdigit():
         raise HTTPException(status_code=400, detail="PID は数字のみで入力してください")
     if req.limit is None or req.limit < 0:
         raise HTTPException(status_code=400, detail="limit 必须是非负整数")
+    if req.limit > _BOOK_IMPORT_MAX_PAGES:  # N192
+        raise HTTPException(
+            status_code=400,
+            detail="limit は最大 %d ページまでです（分割して取り込んでください）"
+                   % _BOOK_IMPORT_MAX_PAGES)
     if req.start is None or req.start < 0:
         raise HTTPException(status_code=400, detail="start 必须是非负整数")
 
     # N162: 记录创建者主体
     subject = auth.get_client_subject(request)
     owner_type, owner_id = (subject[0], subject[1]) if subject else (None, None)
+
+    # N192: IP 限速 3 件/時（整本导入是重作业，匿名滥用面最大）
+    client_ip = auth.get_client_ip(request)
+    import_key = f"book_import_ip:{client_ip}"
+    if auth.RATE_LIMITER.is_rate_limited(import_key, max_attempts=3, window_seconds=3600):
+        raise HTTPException(status_code=429, detail="取り込みリクエストが多すぎます。時間をおいて再度お試しください。")
+    # N192: 同一主体同时只许一个进行中作业 + 全局并发上限
+    with _BOOK_JOBS_LOCK:
+        for v in _BOOK_JOBS.values():
+            if (v.get("owner_type"), v.get("owner_id")) == (owner_type, owner_id) \
+                    and v["status"] in ("queued", "running"):
+                raise HTTPException(
+                    status_code=429,
+                    detail="進行中の取り込みジョブがあります。完了後に再度お試しください。")
+    if not _BOOK_JOB_SEMAPHORE.acquire(blocking=False):
+        raise HTTPException(
+            status_code=429,
+            detail="取り込みジョブが混み合っています。時間をおいて再度お試しください。")
+    auth.RATE_LIMITER.record_attempt(import_key)
 
     job_id = uuid.uuid4().hex[:12]
     job = {
@@ -1803,6 +1850,7 @@ def book_import_result(job_id: str, request: Request):
 
 @app.post("/api/books/import/{job_id}/cancel")
 def book_import_cancel(job_id: str, request: Request):
+    auth.verify_csrf_and_origin(request)  # N192
     with _BOOK_JOBS_LOCK:
         job = _BOOK_JOBS.get(job_id)
         if job is None:
@@ -1822,6 +1870,7 @@ async def ocr(file: UploadFile, request: Request = None):
     """
     # N162: 频率限制（每 IP 每分钟最多 10 次 OCR 请求）
     if request:
+        auth.verify_csrf_and_origin(request)  # N192
         client_ip = auth.get_client_ip(request)
         if client_ip:
             rate_key = f"ocr_ip:{client_ip}"
