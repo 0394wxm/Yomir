@@ -1128,7 +1128,7 @@ export default function App() {
     const parts: string[] = []
     parts.push('【返り点付き原文】\n' + (result.kaeriten_text_raw || result.kaeriten_text || '—').trim())
     parts.push('【書き下し文】\n' + (result.kakikudashi || '—').trim())
-    parts.push('【現代語訳】\n' + ((result.modern || 'LLM 未接続（準備中）') as string).trim())
+    parts.push('【現代語訳】\n' + ((result.modern || '（現代語訳なし）') as string).trim())
     if (result.glossary.length > 0) {
       parts.push('【語釈】\n' + result.glossary.map((g) => `${g.word}（${g.reading || ''}）：${g.meaning}`).join('\n'))
     }
@@ -1418,7 +1418,7 @@ export default function App() {
 
         <h1>訓読帖</h1>
         <p className="hero-tagline">史料の漢文を、訓読の初稿に。</p>
-        <p className="hero-sub">返り点・書き下し文・現代語訳・語釈を一度に。変体漢文・候文・くずし字にも対応。貼って訓読は登録なしで。整本导入は登録で一冊分。</p>
+        <p className="hero-sub">返り点・書き下し文・現代語訳・語釈を一度に。変体漢文・候文・くずし字にも対応。貼って訓読は登録なしで。一冊まるごと取り込みは登録で一冊分。</p>
         {engine === 'loading' && <p className="warn engine-status">訓読エンジンを読み込み中…（初回は約 10〜30 秒かかります。完了後すぐに訓読できます）</p>}
         {engine === 'failed' && <p className="error engine-status">訓読エンジンを準備できませんでした。しばらくしてからページを再読み込みしてください。</p>}
       </header>
@@ -1518,7 +1518,7 @@ export default function App() {
             </details>
             {/* 入口 D：整本导入（NDL PID） */}
             <details className="entry capability" id="entry-book">
-              <summary>整本导入 — NDL の古籍を一冊まるごと、縦書き EPUB に（登録で一冊分）</summary>
+              <summary>一冊まるごと取り込み — NDL の古籍を縦書き EPUB に（登録で一冊分）</summary>
               <div className="row" style={{ gap: '8px', flexWrap: 'wrap', alignItems: 'flex-end' }}>
                 <div style={{ flex: '1 1 100%', minWidth: '0' }}>
                   <label style={{ display: 'block', fontSize: '0.8rem', color: '#666', marginBottom: '2px' }}>NDL 資料 PID（数字のみ）</label>
@@ -1703,7 +1703,7 @@ export default function App() {
           </div>
           <div className="out">
             <h3>③ 現代語訳</h3>
-            <pre className="placeholder">{result?.modern || 'LLM 未接続（準備中）'}</pre>
+            <pre className="placeholder">{result?.modern || '訓読すると、ここに現代語訳が表示されます。'}</pre>
             <p className="muted small">{DISCLAIMER}</p>
           </div>
           <div className="out">
@@ -1718,7 +1718,7 @@ export default function App() {
                 ))}
               </ul>
             ) : (
-              <pre className="placeholder">LLM 未接続（準備中）</pre>
+              <pre className="placeholder">訓読すると、ここに語釈が表示されます。</pre>
             )}
             <p className="muted small">{DISCLAIMER}</p>
           </div>
