@@ -1417,6 +1417,8 @@ export default function App() {
         </div>
 
         <h1>訓読帖</h1>
+        <p className="hero-tagline">史料の漢文を、訓読の初稿に。</p>
+        <p className="hero-sub">返り点・書き下し文・現代語訳・語釈を一度に。変体漢文・候文・くずし字にも対応。貼って訓読は登録なしで。整本导入は登録で一冊分。</p>
         {engine === 'loading' && <p className="warn engine-status">訓読エンジンを読み込み中…（初回は約 10〜30 秒かかります。完了後すぐに訓読できます）</p>}
         {engine === 'failed' && <p className="error engine-status">訓読エンジンを準備できませんでした。しばらくしてからページを再読み込みしてください。</p>}
       </header>
@@ -1425,8 +1427,19 @@ export default function App() {
         <section className="card">
           <h2>入力</h2>
           <div className="entries">
-            <div className="entry">
-              <h3>入力方法 A：漢文テキストを貼り付け</h3>
+            <div className="entry entry-primary">
+              <h3>漢文を貼るだけ</h3>
+              <p className="muted small">過去問の漢文も、史料の変体漢文・候文も、そのまま貼ってください。</p>
+              <div className="example-chips">
+                <span className="chip-label">受験生</span>
+                <button type="button" className="chip" onClick={() => setInputText('子曰、學而時習之、不亦説乎。有朋自遠方來、不亦樂乎。人不知而不慍、不亦君子乎。')}>論語・学而</button>
+                <button type="button" className="chip" onClick={() => setInputText('天將降大任於是人也、必先苦其心志、勞其筋骨、餓其體膚、空乏其身、行拂亂其所爲、所以動心忍性、曾益其所不能。')}>孟子・告子下</button>
+                <span className="chip-label">研究者</span>
+                <button type="button" className="chip" onClick={() => setInputText('治承四年八月十七日、源頼朝伊豆國に於て兵を擧ぐ。北條時政以下、相模武藏の勇士馳せ參ずる者多しと云々。')}>吾妻鏡（変体漢文）</button>
+                <button type="button" className="chip" onClick={() => setInputText('御機嫌能く御座候哉、恐悦至極に存じ候。然らば來月上旬、御出陣の由承り候間、拙者も供奉仕るべく候。')}>戦国候文</button>
+                <span className="chip-label">愛好者</span>
+                <button type="button" className="chip" onClick={() => { const el = document.getElementById('entry-book') as HTMLDetailsElement | null; if (el) { el.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'center' }) } }}>NDL の古籍を一冊 EPUB に ↓</button>
+              </div>
               <textarea
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
@@ -1437,8 +1450,8 @@ export default function App() {
                 → 白文へ送る
               </button>
             </div>
-            <div className="entry">
-              <h3>入力方法 B：画像をアップロード（くずし字）</h3>
+            <details className="entry capability">
+              <summary>くずし字 OCR — 史料画像から白文へ</summary>
               <input
                 type="file"
                 accept="image/*"
@@ -1450,9 +1463,9 @@ export default function App() {
               />
               {ocrBusy && <p className="muted">OCR 処理中…（初回はモデルの読み込みがあるため、しばらくお待ちください）</p>}
               {ocrNote && <p className={ocrNote.startsWith(OCR_DONE_PREFIX) || ocrNote.startsWith(BATCH_OCR_DONE_PREFIX) ? 'muted' : 'warn'}>{ocrNote}</p>}
-            </div>
-            <div className="entry">
-              <h3>入力方法 C：一括アップロード（複数枚・進捗表示あり）</h3>
+            </details>
+            <details className="entry capability">
+              <summary>一括 OCR — 複数ページをまとめて（講義・翻刻作業に）</summary>
               <input
                 type="file"
                 accept="image/*"
@@ -1505,10 +1518,10 @@ export default function App() {
                 </div>
               )}
               {batchErr && <p className="error">{batchErr}</p>}
-            </div>
+            </details>
             {/* 入口 D：整本导入（NDL PID） */}
-            <div className="entry">
-              <h3>入力方法 D：一冊まるごと取り込み（NDL PID）</h3>
+            <details className="entry capability" id="entry-book">
+              <summary>整本导入 — NDL の古籍を一冊まるごと、縦書き EPUB に（登録で一冊分）</summary>
               <div className="row" style={{ gap: '8px', flexWrap: 'wrap', alignItems: 'flex-end' }}>
                 <div style={{ flex: '1 1 100%', minWidth: '0' }}>
                   <label style={{ display: 'block', fontSize: '0.8rem', color: '#666', marginBottom: '2px' }}>NDL 資料 PID（数字のみ）</label>
@@ -1586,7 +1599,7 @@ export default function App() {
                 </div>
               )}
               {importErr && <p className="error">{importErr}</p>}
-            </div>
+            </details>
           </div>
         </section>
 

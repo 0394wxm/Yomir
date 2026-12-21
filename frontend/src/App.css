@@ -594,3 +594,13 @@ button.ghost.small {
 .entry { min-width: 0; }
 .quota-inline { font-size: 0.9rem; color: #5c4a2a; white-space: nowrap; cursor: help; }
 @media (max-width: 900px) { .output-pane { height: auto; } }
+
+/* N194: 首屏简化——Hero + 示例 chips + 能力卡折叠 */
+.hero-tagline { font-size: 1.25rem; font-weight: 600; margin: 0.2rem 0; }
+.hero-sub { color: #555; margin: 0.2rem 0 0.8rem; max-width: 42rem; }
+.example-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.5rem 0; }
+.chip-label { font-size: 0.8rem; color: #777; margin-left: 0.4rem; }
+.chip-label:first-child { margin-left: 0; }
+button.chip { padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.85rem; }
+details.capability > summary { cursor: pointer; font-weight: 600; padding: 0.4rem 0; }
+details.capability { border-top: 1px solid #e3e3e3; padding-top: 0.3rem; }
