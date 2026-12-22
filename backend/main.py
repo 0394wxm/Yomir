@@ -542,12 +542,12 @@ def kundoku(
     auth.verify_csrf_and_origin(request)  # N192
     text = (req.text or "").strip()
     if not text:
-        raise HTTPException(status_code=400, detail="text 为空，请先输入白文")
+        raise HTTPException(status_code=400, detail="白文が空です。漢文を入力してください。")
 
     # N162: 解析主体——已登录会员按账号、未登录访客按 IP HMAC
     subject = get_client_subject(request)
     if subject is None:
-        raise HTTPException(status_code=401, detail="无法判定主体身份")
+        raise HTTPException(status_code=401, detail="利用者を確認できませんでした。ページを再読み込みしてください。")
     subject_type, subject_id, limit_chars = subject
 
     # N168 N8: 单请求有效字符上限 10000（NFC 去空白，与配额同一口径）
@@ -575,11 +575,11 @@ def kundoku(
                 # N162: 配额预占——尾段进引擎前
                 effective_chars = count_effective_chars(tail)
                 if effective_chars == 0:
-                    raise HTTPException(status_code=400, detail="text 有效字符为空（仅含空白），请先输入白文")
+                    raise HTTPException(status_code=400, detail="白文が空です（空白のみ）。漢文を入力してください。")
                 event_key, q_limit, q_used, q_reset = db.reserve_quota(subject_type, subject_id, effective_chars)
                 if event_key is None:
                     raise HTTPException(status_code=429, detail={
-                        "message": "本日额度已用尽",
+                        "message": "本日の文字数上限に達しました",
                         "limit": q_limit, "used": q_used,
                         "requested": effective_chars, "reset_at": q_reset})
                 try:
@@ -609,6 +609,7 @@ def kundoku(
                     prev_request_id=req.prev_request_id,
                     user_id=(int(subject_id) if subject_type == "user" else None),
                     guest_subject_id=(subject_id if subject_type == "guest_ip" else None),
+                modern=modern, glossary=glossary,
                 )
             except Exception:
                 logger.exception("db save failed (API 照常返回)")
@@ -632,11 +633,11 @@ def kundoku(
         # 配额同引擎分支口径预占/结算，落库照 N84 尾段路径形状。
         effective_chars = count_effective_chars(text)
         if effective_chars == 0:
-            raise HTTPException(status_code=400, detail="text 有效字符为空（仅含空白），请先输入白文")
+            raise HTTPException(status_code=400, detail="白文が空です（空白のみ）。漢文を入力してください。")
         event_key, q_limit, q_used, q_reset = db.reserve_quota(subject_type, subject_id, effective_chars)
         if event_key is None:
             raise HTTPException(status_code=429, detail={
-                "message": "本日额度已用尽",
+                "message": "本日の文字数上限に達しました",
                 "limit": q_limit, "used": q_used,
                 "requested": effective_chars, "reset_at": q_reset})
         try:
@@ -644,7 +645,7 @@ def kundoku(
         except Exception:
             db.release_quota(event_key)
             logger.exception("kundoku failed on kana text %r", text[:50])
-            raise HTTPException(status_code=500, detail="訓読処理失敗: LLM 呼び出しエラー")
+            raise HTTPException(status_code=500, detail="訓読処理に失敗しました。時間をおいて再度お試しください。")
         _settle_quota_after_llm(event_key, modern, glossary)
         request_id = None
         t = _now_ms()
@@ -655,6 +656,7 @@ def kundoku(
                 prev_request_id=req.prev_request_id,
                 user_id=(int(subject_id) if subject_type == "user" else None),
                 guest_subject_id=(subject_id if subject_type == "guest_ip" else None),
+            modern=modern, glossary=glossary,
             )
         except Exception:
             logger.exception("db save failed (API 照常返回)")
@@ -680,11 +682,11 @@ def kundoku(
     if detect_hentai_kanbun(text):
         effective_chars = count_effective_chars(text)
         if effective_chars == 0:
-            raise HTTPException(status_code=400, detail="text 有效字符为空（仅含空白），请先输入白文")
+            raise HTTPException(status_code=400, detail="白文が空です（空白のみ）。漢文を入力してください。")
         event_key, q_limit, q_used, q_reset = db.reserve_quota(subject_type, subject_id, effective_chars)
         if event_key is None:
             raise HTTPException(status_code=429, detail={
-                "message": "本日额度已用尽",
+                "message": "本日の文字数上限に達しました",
                 "limit": q_limit, "used": q_used,
                 "requested": effective_chars, "reset_at": q_reset})
         try:
@@ -692,7 +694,7 @@ def kundoku(
         except Exception:
             db.release_quota(event_key)
             logger.exception("kundoku failed on hentai text %r", text[:50])
-            raise HTTPException(status_code=500, detail="訓読処理失敗: LLM 呼び出しエラー")
+            raise HTTPException(status_code=500, detail="訓読処理に失敗しました。時間をおいて再度お試しください。")
         _settle_quota_after_llm(event_key, modern, glossary)
         request_id = None
         t = _now_ms()
@@ -703,6 +705,7 @@ def kundoku(
                 prev_request_id=req.prev_request_id,
                 user_id=(int(subject_id) if subject_type == "user" else None),
                 guest_subject_id=(subject_id if subject_type == "guest_ip" else None),
+            modern=modern, glossary=glossary,
             )
         except Exception:
             logger.exception("db save failed (API 照常返回)")
@@ -726,7 +729,7 @@ def kundoku(
     if ENGINE is None:
         raise HTTPException(
             status_code=503,
-            detail="udkundoku 引擎未加载成功: %s；请先运行 python -I tools/make_qkana_shim.py 并重启" % (ENGINE_ERROR or "unknown"),
+            detail="訓読エンジンを準備できませんでした。しばらくしてから再度お試しください。",
         )
 
     # N116：engine 分支行若含 ruby 夹注，先剥掉含假名的全角（…）span 再进规则链
@@ -742,7 +745,7 @@ def kundoku(
     # N162: 配额预占必须在引擎调用前完成
     effective_chars = count_effective_chars(text)
     if effective_chars == 0:
-        raise HTTPException(status_code=400, detail="text 有效字符为空（仅含空白），请先输入白文")
+        raise HTTPException(status_code=400, detail="白文が空です（空白のみ）。漢文を入力してください。")
     # N184: 跨主体 prev_request_id（N162 拒绝规则）改在预占之前判定。此前要到落库
     # 那一步（commit 之后）才 400，被拒绝的请求也照扣全额；现在先弹掉，预占根本
     # 不发生，引擎也不白跑。kana / hentai 分支落库时吞掉 ValueError，维持原样。
@@ -757,7 +760,7 @@ def kundoku(
     event_key, q_limit, q_used, q_reset = db.reserve_quota(subject_type, subject_id, effective_chars)
     if event_key is None:
         raise HTTPException(status_code=429, detail={
-            "message": "本日额度已用尽",
+            "message": "本日の文字数上限に達しました",
             "limit": q_limit, "used": q_used,
             "requested": effective_chars, "reset_at": q_reset})
 
@@ -785,6 +788,7 @@ def kundoku(
             prev_request_id=req.prev_request_id,
             user_id=(int(subject_id) if subject_type == "user" else None),
             guest_subject_id=(subject_id if subject_type == "guest_ip" else None),
+        modern=modern, glossary=glossary,
         )
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
@@ -824,7 +828,7 @@ def history(
     if subject is not None:
         stype, sid, _ = subject
         return {"items": db.get_history(limit, subject_type=stype, subject_id=sid)}
-    raise HTTPException(status_code=401, detail="无法判定主体身份")
+    raise HTTPException(status_code=401, detail="利用者を確認できませんでした。ページを再読み込みしてください。")
 
 
 @app.get("/api/quota")
@@ -832,7 +836,7 @@ def quota_status(request: Request):
     """N162: 返回当前主体今日 UTC 配额状态。"""
     subject = auth.get_client_subject(request)
     if subject is None:
-        raise HTTPException(status_code=401, detail="无法判定主体身份")
+        raise HTTPException(status_code=401, detail="利用者を確認できませんでした。ページを再読み込みしてください。")
     stype, sid, _ = subject
     return db.get_quota_status(stype, sid)
 
@@ -1113,7 +1117,7 @@ def export_epub(
 
     subject = auth.get_client_subject(request)
     if subject is None:
-        raise HTTPException(status_code=401, detail="无法判定主体身份")
+        raise HTTPException(status_code=401, detail="利用者を確認できませんでした。ページを再読み込みしてください。")
     stype, sid = subject[0], subject[1]
 
     if ids.strip():

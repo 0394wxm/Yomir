@@ -217,6 +217,8 @@ interface HistoryItem {
   created_at: string
   kaeriten_text?: string
   kakikudashi?: string
+  modern?: string
+  glossary?: { word: string; reading?: string; meaning?: string }[]
 }
 
 // N163: 认证/配额 UI（§6 前后端边界）
@@ -488,6 +490,7 @@ export default function App() {
   const [hakubun, setHakubun] = useState('')
   const [result, setResult] = useState<KundokuResult | null>(null)
   const [busy, setBusy] = useState(false)
+  const [busySec, setBusySec] = useState(0)  // N198: 訓読待ち経過秒（卡死と区別）
   const [errMsg, setErrMsg] = useState('')
   // NIGHT7: 历史翻回
   const [historyItems, setHistoryItems] = useState<HistoryItem[]>([])
@@ -850,11 +853,18 @@ export default function App() {
       return
     }
     setBusy(true)
+    setBusySec(0)
     setErrMsg('')
+    // N198: 無期限の「訓読中…」を防ぐ。サーバ側予算は最悪でも
+    // hentai 直列 120+120 秒のため、260 秒で打ち切って再試行を促す。
+    const ctrl = new AbortController()
+    const abortTimer = setTimeout(() => ctrl.abort(), 260_000)
+    const tickTimer = setInterval(() => setBusySec((v) => v + 1), 1000)
     try {
       const res = await apiFetch('/api/kundoku', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        signal: ctrl.signal,
         body: JSON.stringify({
           text,
           ocr_hakubun: ocrHakubun,
@@ -924,10 +934,14 @@ export default function App() {
       }
       // N196: 結果が出たら出力欄へ自動スクロール
       requestAnimationFrame(() => scrollToId('output-pane'))
-    } catch {
+    } catch (e) {
       setResult(null)
-      setErrMsg(NETWORK_ERROR)
+      setErrMsg(e instanceof DOMException && e.name === 'AbortError'
+        ? '応答が長くかかりすぎたため打ち切りました。時間をおいて再度お試しください。'
+        : NETWORK_ERROR)
     } finally {
+      clearTimeout(abortTimer)
+      clearInterval(tickTimer)
       setBusy(false)
     }
   }
@@ -1231,13 +1245,13 @@ export default function App() {
 
   function restoreHistory(item: HistoryItem) {
     setHakubun(item.hakubun)
-    if (item.kaeriten_text && item.kakikudashi) {
+    if (item.kakikudashi) {
       setResult({
         hakubun: item.hakubun,
-        kaeriten_text: item.kaeriten_text,
+        kaeriten_text: item.kaeriten_text || '',
         kakikudashi: item.kakikudashi,
-        modern: '',
-        glossary: [],
+        modern: item.modern || '',
+        glossary: item.glossary || [],
         request_id: item.id,
       })
       setLastRequestId(item.id)
@@ -1550,6 +1564,9 @@ export default function App() {
                     placeholder="例：9973821"
                     style={{ width: '100%', padding: '8px', fontSize: '1rem', border: '1px solid #bbb', borderRadius: '4px', boxSizing: 'border-box' }}
                   />
+                  {importPid.trim() !== '' && !/^\d+$/.test(importPid.trim()) && (
+                    <p className="error" style={{ margin: '4px 0 0' }}>PID は数字のみで入力してください（例：9973821）。</p>
+                  )}
                 </div>
                 <div style={{ flex: '1 1 0', minWidth: '0' }}>
                   <label style={{ display: 'block', fontSize: '0.8rem', color: '#666', marginBottom: '2px' }}>limit（任意）</label>
@@ -1629,7 +1646,7 @@ export default function App() {
           />
           <div className="row">
             <button onClick={runKundoku} disabled={busy || !hakubun.trim()}>
-              {busy ? '訓読中…' : '訓読'}
+              {busy ? `訓読中…（${busySec}秒${busySec >= 20 ? '・LLM応答待ち' : ''}）` : '訓読'}
             </button>
             <button className="ghost" onClick={loadHistory}>履歴（前の結果を呼び出す）</button>
           </div>

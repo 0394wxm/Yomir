@@ -19,6 +19,7 @@ import datetime
 import json
 import logging
 import os
+import time
 
 from backend.glossary_lexicon import LEXICON_SOURCE, find_in_lexicon
 from backend.glossary_lexicon_extra2 import find_in_lexicon2
@@ -295,9 +296,15 @@ def _chat(messages, timeout=60, model_override=None, max_tokens=None):
 
     prompt_len = sum(len(m.get("content", "")) for m in messages)
     _check_and_update_guardrail(prompt_len)
-    req_kw = {"timeout": timeout}
-    if max_tokens:
-        req_kw["max_tokens"] = max_tokens
+    # N198: timeout は試行ごとの上限ではなく _chat 全体の予算。
+    # 従来は override→主→fallback の各試行が満額 timeout を持ち、
+    # hentai 直列 2 呼び出しで最悪 720 秒「訓読中…」が続いた。
+    _deadline = time.monotonic() + timeout
+    def _req_kw():
+        kw = {"timeout": max(1, round(_deadline - time.monotonic()))}
+        if max_tokens:
+            kw["max_tokens"] = max_tokens
+        return kw
 
     # 1. 主路由 (Switchyard)
     base = os.environ.get("KANBUN_LLM_BASE_URL", DEFAULT_BASE_URL)
@@ -305,7 +312,7 @@ def _chat(messages, timeout=60, model_override=None, max_tokens=None):
 
     if model_override and model_override != model:
         try:
-            return _chat_request(base, model_override, api_key, messages, **req_kw)
+            return _chat_request(base, model_override, api_key, messages, **_req_kw())
         except Exception as e:
             logger.warning(
                 f"Hentai LLM call failed ({base}, {model_override}): {e!r}. "
@@ -313,7 +320,7 @@ def _chat(messages, timeout=60, model_override=None, max_tokens=None):
             )
 
     try:
-        return _chat_request(base, model, api_key, messages, **req_kw)
+        return _chat_request(base, model, api_key, messages, **_req_kw())
     except Exception as e:
         logger.warning(
             f"Switchyard LLM call failed ({base}, {model}): {e!r}. Falling back to Kaggle gemini-3..."
@@ -325,7 +332,7 @@ def _chat(messages, timeout=60, model_override=None, max_tokens=None):
         fb_api_key = os.environ.get("KANBUN_LLM_FALLBACK_API_KEY", api_key)
 
         try:
-            return _chat_request(fb_base, fb_model, fb_api_key, messages, **req_kw)
+            return _chat_request(fb_base, fb_model, fb_api_key, messages, **_req_kw())
         except Exception as fb_err:
             logger.error(
                 f"Fallback Kaggle LLM call also failed ({fb_base}, {fb_model}): {fb_err!r}"

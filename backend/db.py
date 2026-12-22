@@ -15,6 +15,7 @@ auth_sessions: id, user_id(FK), token_hash(UNIQUE), created_at_utc, last_seen_at
 email_tokens : id, user_id(FK), purpose(verify|password_reset), token_hash(UNIQUE),
                created_at_utc, expires_at_utc, consumed_at_utc
 """
+import json
 import os
 import sqlite3
 import threading
@@ -62,6 +63,11 @@ def init_db():
                 conn.execute("ALTER TABLE requests ADD COLUMN ocr_hakubun TEXT")
             if not _column_exists(conn, "requests", "prev_request_id"):
                 conn.execute("ALTER TABLE requests ADD COLUMN prev_request_id INTEGER")
+            # N198 履歴完全復元：現代語訳・語釈も results に保存（旧行は NULL）
+            if not _column_exists(conn, "results", "modern"):
+                conn.execute("ALTER TABLE results ADD COLUMN modern TEXT")
+            if not _column_exists(conn, "results", "glossary_json"):
+                conn.execute("ALTER TABLE results ADD COLUMN glossary_json TEXT")
             # Night 161 认证表（幂等：全部 CREATE TABLE IF NOT EXISTS，旧数据不动）
             conn.execute(
                 "CREATE TABLE IF NOT EXISTS users ("
@@ -364,6 +370,17 @@ def revoke_unused_email_tokens(user_id: int, purpose: str):
             conn.close()
 
 
+def _parse_glossary_json(raw):
+    """N198: results.glossary_json を list に戻す。旧行 NULL・壊れた値は []。"""
+    if not raw:
+        return []
+    try:
+        val = json.loads(raw)
+    except (ValueError, TypeError):
+        return []
+    return val if isinstance(val, list) else []
+
+
 def get_history(limit: int = 20, subject_type=None, subject_id=None):
     """按 id 倒序返回最近请求及其訓読结果（翻回上一条用）。
 
@@ -382,14 +399,14 @@ def get_history(limit: int = 20, subject_type=None, subject_id=None):
                 params.append(int(limit))
                 cur = conn.execute(
                     "SELECT r.id, r.hakubun, r.ocr_hakubun, r.prev_request_id, r.created_at,"
-                    " s.kaeriten_text, s.kakikudashi"
+                    " s.kaeriten_text, s.kakikudashi, s.modern, s.glossary_json"
                     " FROM requests r LEFT JOIN results s ON s.request_id = r.id"
                     + where +
                     " ORDER BY r.id DESC LIMIT ?", tuple(params))
             else:
                 cur = conn.execute(
                     "SELECT r.id, r.hakubun, r.ocr_hakubun, r.prev_request_id, r.created_at,"
-                    " s.kaeriten_text, s.kakikudashi"
+                    " s.kaeriten_text, s.kakikudashi, s.modern, s.glossary_json"
                     " FROM requests r LEFT JOIN results s ON s.request_id = r.id"
                     " ORDER BY r.id DESC LIMIT ?", (int(limit),))
             rows = cur.fetchall()
@@ -400,6 +417,8 @@ def get_history(limit: int = 20, subject_type=None, subject_id=None):
             "id": row[0], "hakubun": row[1], "ocr_hakubun": row[2],
             "prev_request_id": row[3], "created_at": row[4],
             "kaeriten_text": row[5], "kakikudashi": row[6],
+            "modern": row[7] or "",
+            "glossary": _parse_glossary_json(row[8]),
         }
         for row in rows
     ]
@@ -430,7 +449,7 @@ def get_requests_by_ids(ids, subject_type=None, subject_id=None):
                 params = ids
             cur = conn.execute(
                 "SELECT r.id, r.hakubun, r.ocr_hakubun, r.prev_request_id, r.created_at,"
-                " s.kaeriten_text, s.kakikudashi"
+                " s.kaeriten_text, s.kakikudashi, s.modern, s.glossary_json"
                 " FROM requests r LEFT JOIN results s ON s.request_id = r.id"
                 " WHERE r.id IN (%s)" % qmarks + where +
                 " ORDER BY r.id ASC", tuple(params))
@@ -442,6 +461,8 @@ def get_requests_by_ids(ids, subject_type=None, subject_id=None):
             "id": row[0], "hakubun": row[1], "ocr_hakubun": row[2],
             "prev_request_id": row[3], "created_at": row[4],
             "kaeriten_text": row[5], "kakikudashi": row[6],
+            "modern": row[7] or "",
+            "glossary": _parse_glossary_json(row[8]),
         }
         for row in rows
     ]
@@ -753,7 +774,8 @@ def check_prev_request_owner(prev_request_id, user_id=None, guest_subject_id=Non
 
 def save_kundoku(hakubun: str, kaeriten_text: str, kakikudashi: str,
                  ocr_hakubun=None, prev_request_id=None,
-                 user_id=None, guest_subject_id=None) -> int:
+                 user_id=None, guest_subject_id=None,
+                 modern: str = "", glossary=None) -> int:
     """一次訓読成功后落库，返回 request id。
 
     N162: 新增 user_id / guest_subject_id。新记录必须且只能设置一个主体。
@@ -790,9 +812,10 @@ def save_kundoku(hakubun: str, kaeriten_text: str, kakikudashi: str,
                     (hakubun, ocr_hakubun, prev_request_id, now))
             rid = cur.lastrowid
             conn.execute(
-                "INSERT INTO results (request_id, kaeriten_text, kakikudashi, created_at)"
-                " VALUES (?, ?, ?, ?)",
-                (rid, kaeriten_text, kakikudashi, now))
+                "INSERT INTO results (request_id, kaeriten_text, kakikudashi, modern, glossary_json, created_at)"
+                " VALUES (?, ?, ?, ?, ?, ?)",
+                (rid, kaeriten_text, kakikudashi, modern or "",
+                 json.dumps(glossary or [], ensure_ascii=False), now))
             conn.commit()
             return rid
         finally:
