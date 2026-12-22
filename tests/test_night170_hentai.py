@@ -157,7 +157,7 @@ def test_hentai_quota_exceeded_does_not_call_llm(client, subjects):
 
     assert r.status_code == 429
     detail = r.json()["detail"]
-    assert detail["message"] == "本日额度已用尽"
+    assert detail["message"] == "本日の文字数上限に達しました"
     assert detail["limit"] == 5000
     assert detail["used"] == 5000
     assert detail["requested"] == db.count_effective_chars(text)

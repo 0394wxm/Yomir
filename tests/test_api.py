@@ -64,7 +64,7 @@ def test_kundoku_classic(client):
 def test_kundoku_empty_text(client):
     r = client.post("/api/kundoku", json={"text": "   "})
     assert r.status_code == 400
-    assert "text 为空" in r.json()["detail"]
+    assert "白文が空です" in r.json()["detail"]
 
 
 def test_kana_routing(client):

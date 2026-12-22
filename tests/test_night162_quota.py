@@ -80,7 +80,7 @@ def test_kundoku_empty_effective_chars_returns_400(client):
     # 仅空白的 text 会被 .strip() 为空，先被前置检查拦截
     res = client.post("/api/kundoku", json={"text": "   \n\t\u3000  "})
     assert res.status_code == 400
-    assert "text 为空" in res.json()["detail"]
+    assert "白文が空です" in res.json()["detail"]
 
 
 # ---------------------------------------------------------------------------
@@ -274,7 +274,7 @@ def test_quota_exceeded_returns_429(client, subjects):
     res = client.post("/api/kundoku", json={"text": "王顧左右而言他王顧"}, headers=h)
     assert res.status_code == 429
     detail = res.json()["detail"]
-    assert detail["message"] == "本日额度已用尽"
+    assert detail["message"] == "本日の文字数上限に達しました"
     assert detail["limit"] == 5000
     assert detail["used"] == 4995
     assert detail["requested"] == 9  # 9 个有效字符
