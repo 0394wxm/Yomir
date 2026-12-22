@@ -19,6 +19,7 @@ import datetime
 import json
 import logging
 import os
+import threading
 import time
 
 from backend.glossary_lexicon import LEXICON_SOURCE, find_in_lexicon
@@ -281,7 +282,39 @@ def _glossary_max_tokens() -> int:
         return GLOSSARY_MAX_TOKENS
 
 
+# N199: LLM 同時呼び出し上限（並発闸）。10 並発訓読=20 呼び出しが
+# 無料池の RPM 硬頂に当たって 503→fallback 直列待ちの尾を作るため、
+# アプリ側で同時数を絞って順番待ちさせる。env で調整可、既定 4。
+_LLM_SEMAPHORE = None
+_LLM_SEMAPHORE_LOCK = threading.Lock()
+
+def _llm_semaphore():
+    global _LLM_SEMAPHORE
+    if _LLM_SEMAPHORE is None:
+        with _LLM_SEMAPHORE_LOCK:
+            if _LLM_SEMAPHORE is None:
+                try:
+                    n = max(1, int(os.environ.get("KANBUN_LLM_CONCURRENCY", "4")))
+                except ValueError:
+                    n = 4
+                _LLM_SEMAPHORE = threading.BoundedSemaphore(n)
+    return _LLM_SEMAPHORE
+
+
 def _chat(messages, timeout=60, model_override=None, max_tokens=None):
+    # 待ち時間は timeout 予算に含めない（予算は獲得後から）。
+    # 待ち上限は timeout*3、超えたら降級に回す（無期限待ち防止）。
+    sem = _llm_semaphore()
+    if not sem.acquire(timeout=max(30, timeout * 3)):
+        raise RuntimeError("LLM concurrency queue timeout")
+    try:
+        return _chat_inner(messages, timeout=timeout,
+                           model_override=model_override, max_tokens=max_tokens)
+    finally:
+        sem.release()
+
+
+def _chat_inner(messages, timeout=60, model_override=None, max_tokens=None):
     """LLM 调用入口：Cost Guardrail + Switchyard 主路由 + Kaggle gemini-3 Fallback。
 
     N171: model_override 非空时先试该模型（hentai 模式走 kundoku 强模型），
