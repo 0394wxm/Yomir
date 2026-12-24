@@ -614,3 +614,23 @@ button.chip:hover { background: #f3ead8; }
 .filepick { display: inline-flex; align-items: center; gap: 0.6rem; cursor: pointer; margin-top: 0.4rem; }
 .filepick-btn { border: 1px solid #8a6d3b; color: #8a6d3b; border-radius: 4px; padding: 0.3rem 0.8rem; font-size: 0.9rem; background: #fff; }
 .filepick:hover .filepick-btn { background: #f3ead8; }
+
+/* N200: 使い方ガイド（product tour）遮罩 + 高亮框 + 説明カード */
+.tour-overlay { position: fixed; inset: 0; z-index: 1000; }
+.tour-highlight {
+  position: fixed; border-radius: 8px; pointer-events: none;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.55);
+  outline: 2px solid #c9a227; outline-offset: 0;
+  transition: top 0.25s ease, left 0.25s ease, width 0.25s ease, height 0.25s ease;
+}
+.tour-card {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  width: min(22rem, calc(100vw - 2rem));
+  background: #fff; color: #222; border-radius: 10px;
+  padding: 1rem 1.1rem; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+.tour-card h3 { margin: 0.1rem 0 0.4rem; font-size: 1.05rem; }
+.tour-card p { margin: 0.2rem 0; line-height: 1.55; }
+.tour-step-count { color: #888; font-size: 0.8rem; margin: 0; }
+.tour-actions { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 0.8rem; }
+.tour-actions button { margin-top: 0; }
