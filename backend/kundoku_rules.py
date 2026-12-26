@@ -1298,25 +1298,90 @@ def style_guard_followup(text: str, hakubun: str = "") -> str:
 # 落とす。白文護欄＋文頭位置の保守パターンのみ。未は既対応のため対象外。
 # 実測（2026-12-18 live）：應知此事→「此の事を知るべし」（応に欠落）等。
 # ---------------------------------------------------------------------------
+def _reorder_imada_clause(clause: str) -> str:
+    """保守的に「…を未だ…ざる」を「未だ…を…ざる」へ語順修正する（白文に未があるときのみ呼ぶ）。"""
+    m = re.search(r"(.+?を)未だ(.+)", clause)
+    if not m:
+        return clause
+    before, after = m.group(1), m.group(2)
+    # 主題「は」や副詞「猶お」がある場合はその直後に移動し、なければ節頭に置く
+    m_head = re.match(r"^((?:猶お|なお|尚お|且つ|亦た|吾は|我は|人は|子曰く、\s*[^は、。]+は|[^は、。]{1,4}は))", before)
+    if m_head:
+        prefix = m_head.group(1)
+        rest = before[len(prefix):]
+        return f"{prefix}未だ{rest}{after}"
+    return f"未だ{before}{after}"
+
+
+def style_classical_idioms_round6(text: str, hakubun: str = "") -> str:
+    """Round 6: 高頻度の漢文定型表現に対する保守的・白文護欄つき補正。"""
+    if not text or not hakubun:
+        return text
+    hb = re.sub(r"\s+", "", hakubun)
+    t = text
+    # 1. 為…所 受身（例：為人所笑 → 人が笑う所にたり → 人の笑う所と為る）
+    if ("為" in hb or "爲" in hb) and "所" in hb:
+        t = re.sub(r"([一-龥ァ-ヶ]+)が([一-龥ぁ-ゖ]+?)所にたり", r"\1の\2所と為る", t)
+    # 2. 既而（既に而して → 既にして）
+    if "既而" in hb or "旣而" in hb:
+        t = t.replace("既に而して", "既にして")
+    # 3. 於是（是に → 是に於いて；二重付与防止）
+    if "於是" in hb:
+        t = re.sub(r"(?<![於お])是に(?!於いて)", "是に於いて", t)
+    # 4. 使民以時 型（XをしてYを以せしむ → Xを使うにYを以てす）
+    if "使" in hb and "以" in hb:
+        t = re.sub(r"([一-龥]+)をして([一-龥]+)を以せしむ", r"\1を使うに\2を以てす", t)
+    return t
+
+
 def style_saidoku_w(text: str, hakubun: str = "") -> str:
     if not text or not hakubun:
         return text
     h = hakubun.strip()
     t = text
-    # 応・須・宜：文頭の再読字＋出力がべしで終わる → 第一読を文頭に補う
+    # 応・須・宜：文頭および文中（句読点後等）の再読字＋出力に「べし」 → 第一読を補う
     for ch, first in (("應", "応に"), ("応", "応に"), ("須", "須く"), ("宜", "宜しく")):
         if h.startswith(ch) and first not in t and "べし" in t:
             t = first + t
             break
-    # 将：文頭将＋出力に将に/まさに無し → 将にを補う
-    if h[:1] in ("将", "將") and "将に" not in t and "まさに" not in t:
-        t = "将に" + t
-    # 当：出力の「当して」を「当に」に直し、べしが無ければ文末に補う
+    else:
+        for ch, first in (("應", "応に"), ("応", "応に"), ("須", "須く"), ("宜", "宜しく")):
+            if ch in h and first not in t:
+                if ch in ("應", "応") and "応えて" in t:
+                    t = t.replace("応えて", "応に", 1)
+                elif ch == "須" and "須つべし" in t:
+                    # 例：「速りて其が変すと察して須つべし、」→「須く速りて其が変すと察してべし、」を避け節頭へ
+                    lines = t.split("\n")
+                    for idx, ln in enumerate(lines):
+                        if "須つべし" in ln and "須く" not in ln:
+                            lines[idx] = "須く" + ln.replace("須つべし", "べし", 1)
+                            break
+                    t = "\n".join(lines)
+                elif "べし" in t and not any(x in t for x in ("応に", "須く", "宜しく")):
+                    t = first + t
+                    break
+    # 将：文頭将、または文中将＋「んとす」出力＋将に/まさに無し → 将にを補う
+    if "将に" not in t and "まさに" not in t:
+        if h[:1] in ("将", "將"):
+            t = "将に" + t
+        elif ("将" in h or "將" in h) and "んとす" in t:
+            m_wa = re.match(r"^([^、。]{1,4}は)", t)
+            if m_wa:
+                t = m_wa.group(1) + "将に" + t[len(m_wa.group(1)):]
+            else:
+                t = "将に" + t
+    # 当：出力の「当して」／「当す」を「当に」＋「べし」形に補正
     if "當" in h or "当" in h:
         if "当して" in t or "當して" in t:
             t = t.replace("当して", "当に", 1).replace("當して", "当に", 1)
             if "べし" not in t:
                 t = t.rstrip("。") + "べし。"
+        elif re.search(r"[当當]す(?=[、。,\s]|$)", t) and "当に" not in t and "まさに" not in t:
+            t = re.sub(r"[当當]す(?=[、。,\s]|$)", "当にすべし", t, count=1)
+    # 未：白文に「未」があり、「…を未だ…」語順になっている節を保守的に修正
+    if "未" in h and "を未だ" in t:
+        parts = re.split(r"([。\n])", t)
+        t = "".join(_reorder_imada_clause(p) if i % 2 == 0 else p for i, p in enumerate(parts))
     # 蓋：蓋し/けだしが既にあれば何もしない（エンジン対応済みを確認）
     return t
 
@@ -1349,6 +1414,7 @@ def style_fix_with_hakubun(text: str, hakubun: str) -> str:
     t = style_kana_to_kanji_u(t, hakubun)   # N104 Rule U
     t = style_kana_to_kanji_v(t, hakubun)   # N119 Rule V（項 7 嗟や→嗟乎・拍板夜）
     t = style_guard_followup(t, hakubun)    # N111 守り字後继字機構（链尾追加・N106 §1.2 差し替え接続）
+    t = style_classical_idioms_round6(t, hakubun)  # Round 6 高頻度定型句補正
     t = style_saidoku_w(t, hakubun)         # N182 Rule W 再読文字第一読補完
     return t
 

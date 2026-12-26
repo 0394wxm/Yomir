@@ -417,7 +417,13 @@ def modern_translate(hakubun: str, kakikudashi: str, input_mode: str = "kanbun",
         else:
             prompt = MODERN_PROMPT_TEMPLATE.format(hakubun=hakubun, kakikudashi=kakikudashi)
         if readings_hint:
-            prompt += "\n\n参考（語釈で得た読み。万葉仮名は表音文字なので、読みに従って解釈すること）：\n" + readings_hint
+            prompt += (
+                "\n\n必須ルール（語釈で得た読み。万葉仮名は表音文字であり漢字の意味ではない）：\n"
+                + readings_hint
+                + "\n- 上記の読みに必ず従って意味を解釈し、自然で正確な現代日本語に訳すこと。"
+                "\n- 読みが分かっている万葉仮名（例：可奈比沼＝かなひぬ、許藝乞菜＝こぎいでな 等）を"
+                "そのまま未解読の漢字表記で残したり、漢字の字面から別義に直訳したりしないこと。"
+            )
         override = _hentai_model() if input_mode == "hentai" else None
         kw = {"model_override": override, "timeout": _hentai_timeout()} if override else {}
         return sanitize_llm_text(_chat([{"role": "user", "content": prompt}], **kw))
