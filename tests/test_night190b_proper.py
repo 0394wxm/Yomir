@@ -46,7 +46,7 @@ ROWS = [
     ("幕府軍", "幕府軍与官軍戦于伏見",
      "幕の府軍は官の軍とも伏見に戦す", "幕府軍は官の軍とも伏見に戦す"),
     ("大任", "天将降大任於是人也",
-     "天は大なりて任すに是の人に降さんとするなり", "天は将に大任に是の人に降さんとするなり"),  # round6: 句中将→将に
+     "天は将に大なりて任すに是の人に降さんとするなり", "天は将に大任に是の人に降さんとするなり"),  # round6: 句中将→将に（表有無どちらも）
     ("奨率", "奨率三軍北定中原",
      "奨率して三軍は北に中原を定む", "三軍が北に中原を定めるを奨率す"),  # round6: 奨率 名詞→動詞
     ("中原", "北定中原",
@@ -189,10 +189,10 @@ def test_golden_sample_no_regression(client, monkeypatch):
     assert not worse, [(i, before[i], after[i]) for i in worse]
     changed = {i: (before[i], after[i]) for i in after if before[i] != after[i]}
     assert changed == {"rongo1602-1": (64, 61)}, changed
-    # round6（saidoku 放宽＋定型句）で両側とも +7（NEC 実測 2026-12-26）。
-    # 将 guard 厳格化後に再測してずれたら実測値へ更新すること。
-    assert sum(before.values()) == 2940
-    assert sum(after.values()) == 2937
+    # round6（saidoku 放宽＋定型句＋将 guard 厳格化）で両側とも +3
+    # （NEC 実測 2026-12-26: before 2936 / after 2933）。
+    assert sum(before.values()) == 2936
+    assert sum(after.values()) == 2933
 
 
 # ---------------------------------------------------------------- 4. 纯函数
