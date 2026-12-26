@@ -278,7 +278,7 @@ def test_followmap_chain_order_unchanged():
     # style_fix_with_hakubun の呼び出し順序：既存規則の順序維持＋機構は U の直後（链尾）
     # （hakubun を取らない前段 3 個 style_modern_kana/style_drop_wa_before_iwaku/
     #   style_dedup_shite_soshite_guarded は対象外＝E 相当の style_kore_to_shi 以降
-    #   19 個＝N119 Rule V 追加で 18→19）
+    #   21 個＝N119 Rule V 18→19、N182 Rule W 19→20、round6 定型句 20→21）
     src = inspect.getsource(style_fix_with_hakubun)
     order = [name for name in re.findall(r"t = (style_\w+)\(t, hakubun\)", src)]
     assert order == [
@@ -292,7 +292,8 @@ def test_followmap_chain_order_unchanged():
         "style_kana_to_kanji_s", "style_kana_to_kanji_t",    # S / T
         "style_kana_to_kanji_u", "style_kana_to_kanji_v",    # U / N119 Rule V（項 7）
         "style_guard_followup",                              # N111 機構
-            "style_saidoku_w",                                   # N182 Rule W（链尾）
+        "style_classical_idioms_round6",                     # round6 定型句
+        "style_saidoku_w",                                   # N182 Rule W（链尾）
     ]
     # chain 併用：U（ことなかれ）→機構（ことなき）の同一 chain・対位はこと系 token 全体
     out = style_fix_with_hakubun("掃くことなかれ。欺すことなきなり。", "掃莫花莫之")

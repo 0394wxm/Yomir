@@ -135,3 +135,14 @@ def test_proper_nouns_shoritsu_is_verb():
     assert proper_nouns._KINDS["動詞"][1] == "VERB"
     assert set(proper_nouns.PROPER_NOUNS.values()) <= set(proper_nouns._KINDS)
     assert len(proper_nouns.PROPER_NOUNS) == 11
+
+
+def test_saidoku_w_sho_noun_compound_no_insert():
+    # 将帥（名詞）の将は再読字ではない：んとすがあっても将にを挿入しない
+    hb = "武王曰、敵之地勢、我士卒心傷、将帥恐懼、戦則不勝。"
+    raw = "武王曰く、敵の地の勢、我の士は卒して心を傷む、懼するを帥恐せんとす、戦して則ち勝たず。"
+    assert style_saidoku_w(raw, hb) == raw
+    # 将軍も同様
+    hb2 = "将軍欲行。"
+    raw2 = "将軍は行かんとす。"
+    assert style_saidoku_w(raw2, hb2) == raw2

@@ -1361,15 +1361,17 @@ def style_saidoku_w(text: str, hakubun: str = "") -> str:
                     t = first + t
                     break
     # 将：文頭将、または文中将＋「んとす」出力＋将に/まさに無し → 将にを補う
+    # 名詞複合（将帥/将軍/将士/将来/大将等）の将は再読字ではないので除外。
+    # 文中将は主題「は」の直後にのみ補う（無ければ文頭への誤挿入を避けて何もしない）。
     if "将に" not in t and "まさに" not in t:
-        if h[:1] in ("将", "將"):
+        if h[:1] in ("将", "將") and not re.match(r"[将將](?:帥|軍|士|来|來)", h):
             t = "将に" + t
-        elif ("将" in h or "將" in h) and "んとす" in t:
-            m_wa = re.match(r"^([^、。]{1,4}は)", t)
-            if m_wa:
-                t = m_wa.group(1) + "将に" + t[len(m_wa.group(1)):]
-            else:
-                t = "将に" + t
+        elif "んとす" in t:
+            h_nounless = re.sub(r"[将將](?:帥|軍|士|来|來)|[大主名上中少]将", "", h)
+            if "将" in h_nounless or "將" in h_nounless:
+                m_wa = re.match(r"^([^、。\n]{1,4}は)", t)
+                if m_wa:
+                    t = m_wa.group(1) + "将に" + t[len(m_wa.group(1)):]
     # 当：出力の「当して」／「当す」を「当に」＋「べし」形に補正
     if "當" in h or "当" in h:
         if "当して" in t or "當して" in t:
