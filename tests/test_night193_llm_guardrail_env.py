@@ -45,7 +45,7 @@ def test_glossary_llm_failure_falls_back_to_lexicon(monkeypatch):
     monkeypatch.setattr(llm, "_chat", boom)
     out = llm.glossary("學而時習之、不亦説乎", "学びて時に之を習う")
     assert out, "词库 hits 应兜底返回"
-    assert all(h.get("source") != "llm-error" for h in out)
+    assert all(h.get("source") == "lexicon-fallback" for h in out)
     assert "secret-detail" not in str(out)
 
 

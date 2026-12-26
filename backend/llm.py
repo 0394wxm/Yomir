@@ -615,6 +615,7 @@ def glossary(hakubun: str, kakikudashi: str = "", input_mode: str = "kanbun", ti
         except Exception:
             hits = []
         if hits:
-            return hits
+            # 失敗時の詞庫退化であることを呼び出し側（hentai note）へ伝える
+            return [{**h, "source": "lexicon-fallback"} for h in hits]
         return [{"word": "(LLM 調用失敗)", "reading": "",
                  "meaning": "語釈を取得できませんでした", "source": "llm-error"}]

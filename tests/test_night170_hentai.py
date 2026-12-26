@@ -122,6 +122,7 @@ def test_hentai_response_shape(client):
     assert body["glossary"] == mock_glossary
     assert body["request_id"] is not None
     assert "変体漢文" in body["note"]
+    assert "読み解析がタイムアウト" not in body["note"]
     # round7: hentai 直列 2 呼び出しは総予算を共有し timeout_override が付く
     # （glossary=総予算の 55%、modern=残余。実測値は経過時間で揺れるため範囲で固定）
     mt.assert_called_once()
@@ -135,6 +136,19 @@ def test_hentai_response_shape(client):
     assert args == (text, text)
     assert kwargs["input_mode"] == "hentai"
     assert 10 <= kwargs["timeout_override"] <= 120
+
+
+def test_hentai_glossary_fallback_note(client):
+    """語釈が詞庫 fallback に落ちたら note で直訳の可能性を明示する。"""
+    text = POSITIVE["susanoo_song"]
+    mock_glossary = [{"word": "月", "reading": "つき", "meaning": "月",
+                      "source": "lexicon-fallback"}]
+    with mock.patch("backend.main.llm.modern_translate", return_value="mock modern"), \
+         mock.patch("backend.main.llm.glossary", return_value=mock_glossary):
+        r = client.post("/api/kundoku", json={"text": text})
+    assert r.status_code == 200
+    assert "万葉仮名の読み解析がタイムアウトしたため、現代語訳が" \
+           "字面どおりの直訳になっている可能性があります。" in r.json()["note"]
 
 
 def test_hentai_request_consumes_quota(client, subjects):

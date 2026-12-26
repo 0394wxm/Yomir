@@ -729,7 +729,12 @@ def kundoku(
             request_id=request_id,
             text_type="hentai",
             note="変体漢文・万葉仮名と判定したため訓読変換は行わず、原文をそのまま表示し、"
-                 "現代語訳と語釈のみ提供しています。" + DISCLAIMER,
+                 "現代語訳と語釈のみ提供しています。"
+                 + ("万葉仮名の読み解析がタイムアウトしたため、現代語訳が"
+                    "字面どおりの直訳になっている可能性があります。"
+                    if any(g.get("source") in ("lexicon-fallback", "llm-error")
+                           for g in glossary) else "")
+                 + DISCLAIMER,
         )
 
     if ENGINE is None:
