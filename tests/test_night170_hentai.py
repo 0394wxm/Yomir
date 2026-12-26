@@ -122,8 +122,19 @@ def test_hentai_response_shape(client):
     assert body["glossary"] == mock_glossary
     assert body["request_id"] is not None
     assert "変体漢文" in body["note"]
-    mt.assert_called_once_with(text, text, readings_hint="夜久毛＝やくも", input_mode="hentai")
-    gl.assert_called_once_with(text, text, input_mode="hentai")
+    # round7: hentai 直列 2 呼び出しは総予算を共有し timeout_override が付く
+    # （glossary=総予算の 55%、modern=残余。実測値は経過時間で揺れるため範囲で固定）
+    mt.assert_called_once()
+    args, kwargs = mt.call_args
+    assert args == (text, text)
+    assert kwargs["readings_hint"] == "夜久毛＝やくも"
+    assert kwargs["input_mode"] == "hentai"
+    assert 10 <= kwargs["timeout_override"] <= 120
+    gl.assert_called_once()
+    args, kwargs = gl.call_args
+    assert args == (text, text)
+    assert kwargs["input_mode"] == "hentai"
+    assert 10 <= kwargs["timeout_override"] <= 120
 
 
 def test_hentai_request_consumes_quota(client, subjects):
