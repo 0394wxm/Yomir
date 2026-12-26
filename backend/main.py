@@ -71,11 +71,17 @@ def _modern_and_glossary(hakubun, kakikudashi, input_mode=None):
     if input_mode == "hentai":
         # N189: 万葉仮名は表音漢字を modern が固有名詞と誤読するため、
         # 語釈（読み）を先に取り、modern のプロンプトに読み情報を渡す。
-        glossary = llm.glossary(hakubun, kakikudashi, **kw)
+        # Round 7: 直列 2 呼び出しが各 120s 満額消費するのを防ぐため全体予算を共有する。
+        total_budget = llm._hentai_timeout()
+        deadline = time.monotonic() + total_budget
+        glossary_budget = max(10, int(total_budget * 0.55))
+        glossary = llm.glossary(hakubun, kakikudashi, timeout_override=glossary_budget, **kw)
         readings = "、".join(
             "%s＝%s" % (g.get("word", ""), g.get("reading", ""))
             for g in glossary if g.get("word") and g.get("reading"))
-        modern = llm.modern_translate(hakubun, kakikudashi, readings_hint=readings, **kw)
+        modern_budget = max(10, int(deadline - time.monotonic()))
+        modern = llm.modern_translate(
+            hakubun, kakikudashi, readings_hint=readings, timeout_override=modern_budget, **kw)
         return modern, glossary
     with ThreadPoolExecutor(max_workers=2) as pool:
         f_modern = pool.submit(llm.modern_translate, hakubun, kakikudashi, **kw)

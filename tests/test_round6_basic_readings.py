@@ -71,9 +71,10 @@ def test_saidoku_w_2d_combined_su_and_o():
         "応えて早く之に備するを為す。"
     )
     out = style_saidoku_w(raw, hb)
-    assert "須く速りて其が変すと察してべし、" in out
+    assert "須く速りて其が変すと察すべし、" in out
+    assert "察してべし" not in out
     assert "須つべし" not in out
-    assert "応に早く之に備するを為す。" in out
+    assert "応に早く之に備するを為すべし。" in out
     assert "応えて" not in out
     assert style_saidoku_w(out, hb) == out
 

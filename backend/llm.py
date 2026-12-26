@@ -194,6 +194,8 @@ _HENTAI_MODE_CONTEXT = (
     "（漢字を音だけに用いた表記。万葉集の歌など）で、純漢文の白文ではない。"
     "書き下し文への変換は行わないこと。"
     "万葉仮名の部分は漢字の意味ではなく音で読み解くこと。"
+    "語釈に挙げられていない万葉仮名（助動詞・助詞の音写など。例：世武登＝せむと）も"
+    "未解読のまま漢字表記で残さず、必ず音から現代日本語に訳すこと。"
 )
 # N170: hentai 模式的現代語訳模板（{hakubun} 槽填原文、書き下し文槽不出现）
 MODERN_PROMPT_TEMPLATE_HENTAI = (
@@ -396,7 +398,7 @@ def sanitize_llm_text(text: str) -> str:
         t = "\n".join(lines[1:])
     return t.strip()
 
-def modern_translate(hakubun: str, kakikudashi: str, input_mode: str = "kanbun", readings_hint: str = "") -> str:
+def modern_translate(hakubun: str, kakikudashi: str, input_mode: str = "kanbun", readings_hint: str = "", timeout_override: int = None) -> str:
     """現代語訳。无 key 时走离线 mock，返回占位字符串。
 
     N169: input_mode="kana" 时原文为訓読体或仮名文（かな混じり），没有白文/書き下し文
@@ -425,7 +427,12 @@ def modern_translate(hakubun: str, kakikudashi: str, input_mode: str = "kanbun",
                 "そのまま未解読の漢字表記で残したり、漢字の字面から別義に直訳したりしないこと。"
             )
         override = _hentai_model() if input_mode == "hentai" else None
-        kw = {"model_override": override, "timeout": _hentai_timeout()} if override else {}
+        kw = {}
+        if override:
+            kw["model_override"] = override
+            kw["timeout"] = max(1, int(timeout_override)) if timeout_override is not None else _hentai_timeout()
+        elif timeout_override is not None:
+            kw["timeout"] = max(1, int(timeout_override))
         return sanitize_llm_text(_chat([{"role": "user", "content": prompt}], **kw))
     except Exception as e:
         # N193: 内部例外はログのみ。guardrail 拒否だけ接頭辞を残す
@@ -523,7 +530,7 @@ def _salvage_glossary_entries(content: str) -> list:
     return entries
 
 
-def glossary(hakubun: str, kakikudashi: str = "", input_mode: str = "kanbun") -> list:
+def glossary(hakubun: str, kakikudashi: str = "", input_mode: str = "kanbun", timeout_override: int = None) -> list:
     """語釈。无 key 时查 2559 条文语词库；查不到留空。
 
     N169: input_mode="kana" 时原文为訓読体，提示词改用 kana 模板。
@@ -557,16 +564,27 @@ def glossary(hakubun: str, kakikudashi: str = "", input_mode: str = "kanbun") ->
                 hakubun=hakubun, kakikudashi=kakikudashi, lexicon_hits=lexicon_lines
             )
         override = _hentai_model() if input_mode == "hentai" else None
+        total_timeout = max(1, int(timeout_override)) if timeout_override is not None else (_hentai_timeout() if override else 60)
         kw = {"max_tokens": _glossary_max_tokens()}
         if override:
-            kw.update({"model_override": override, "timeout": _hentai_timeout()})
+            kw["model_override"] = override
         # N173: 強モデルが稀に畸形 JSON を返す（2026-12-16 実測 char 83 で破断）。
         # parse 失敗時のみ 1 回だけ再試行し、原文断片をログに残す。
-        # _chat 自体の例外（超时等）は再試行せず従来通りエラー項目を返す。
+        # Round 7: 2 回の試行で総予算 total_timeout を共有し、残余 < 5s なら再試行しない。
+        _retry_deadline = time.monotonic() + total_timeout
         last_err = None
         best_salvage = []
         for attempt in range(2):
-            content = _chat([{"role": "user", "content": prompt}], **kw).strip()
+            remaining = _retry_deadline - time.monotonic()
+            if attempt > 0 and remaining < 5:
+                logger.warning(
+                    "glossary retry skipped (remaining=%.1fs < 5s, mode=%s)",
+                    remaining, input_mode)
+                break
+            call_kw = dict(kw)
+            if override or timeout_override is not None:
+                call_kw["timeout"] = max(1, round(remaining))
+            content = _chat([{"role": "user", "content": prompt}], **call_kw).strip()
             try:
                 return _extract_json(content)
             except ValueError as e:

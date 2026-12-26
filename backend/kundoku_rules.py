@@ -1350,11 +1350,15 @@ def style_saidoku_w(text: str, hakubun: str = "") -> str:
                 if ch in ("應", "応") and "応えて" in t:
                     t = t.replace("応えて", "応に", 1)
                 elif ch == "須" and "須つべし" in t:
-                    # 例：「速りて其が変すと察して須つべし、」→「須く速りて其が変すと察してべし、」を避け節頭へ
+                    # 例：「速りて其が変すと察して須つべし、」→「須く速りて其が変すと察すべし、」
                     lines = t.split("\n")
                     for idx, ln in enumerate(lines):
                         if "須つべし" in ln and "須く" not in ln:
-                            lines[idx] = "須く" + ln.replace("須つべし", "べし", 1)
+                            if "して須つべし" in ln:
+                                fixed = ln.replace("して須つべし", "すべし", 1)
+                            else:
+                                fixed = ln.replace("須つべし", "べし", 1)
+                            lines[idx] = "須く" + fixed
                             break
                     t = "\n".join(lines)
                 elif "べし" in t and not any(x in t for x in ("応に", "須く", "宜しく")):
@@ -1384,6 +1388,13 @@ def style_saidoku_w(text: str, hakubun: str = "") -> str:
     if "未" in h and "を未だ" in t:
         parts = re.split(r"([。\n])", t)
         t = "".join(_reorder_imada_clause(p) if i % 2 == 0 else p for i, p in enumerate(parts))
+    # 応：行が「応に」を含み「為す。」で終わる場合のみ保守的に「べし。」を補う（二重付与防止）
+    if ("應" in h or "応" in h) and "応に" in t:
+        lines = t.split("\n")
+        for idx, ln in enumerate(lines):
+            if "応に" in ln and "べし" not in ln and ln.endswith("為す。"):
+                lines[idx] = ln[:-1] + "べし。"
+        t = "\n".join(lines)
     # 蓋：蓋し/けだしが既にあれば何もしない（エンジン対応済みを確認）
     return t
 
