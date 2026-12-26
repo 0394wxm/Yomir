@@ -157,9 +157,9 @@ def test_chain_order_and_neighbors_untouched():
     # Rule T（べからず族）＋Rule U（なかれ）＋C1 併用＝链序不変
     out = style_fix_with_hakubun("断絶するべからず。掃くことなかれ。之がため奈何。", "不可斷絕掃花莫為")
     assert out == "断絶する可からず。掃くこと莫かれ。之為奈何。"
-    # kokyo09-5 行型（N104 変差 1 行＝拍板許容・U 挙動不変＝N99 変差集合不拡大）
+    # kokyo09-5 行型（round9: 莫…於 最上級は「こと莫し」が正・禁止誤読「莫かれ」を補正）
     assert style_fix_with_hakubun("父を厳して大なりて天を配すことなかれ。", "嚴父莫大於配天。") == \
-        "父を厳して大なりて天を配すこと莫かれ。"
+        "父を厳して大なりて天を配すこと莫し。"
     # U の禁区（本夜も一字不動）：がため の U 側非発火（U は なかれ 1 键のみ）
     assert style_kana_to_kanji_u_like("武王がために備えしむ。", "莫") == "武王がために備えしむ。"
 

@@ -168,7 +168,8 @@ def test_residue_rows_annotation_stripped_end_to_end(client):
 
 def test_engine_rows_without_annotation_byte_identical(client):
     """scope 外 engine 行（非注记）got 与 night111 归档逐位一致＝新增变差 0。
-    round6 定型句例外：rongo1442-1 の「既に而して」→「既にして」（既而）のみ許容。"""
+    round6 定型句例外：rongo1442-1 の「既に而して」→「既にして」（既而）のみ許容。
+    round9 例外：rikutou26-5 の「こと莫かれ」→「こと莫し」（莫…於 最上級補正）。"""
     # rikutou26-5 は 4000 归档外（N111 記録）＝8165 归档から取る
     rows = _load_rows("night111_results_8165.json")
     picked = [r for r in ["rongo1442-1", "rikutou26-5"] if r in rows]
@@ -180,6 +181,8 @@ def test_engine_rows_without_annotation_byte_identical(client):
         expected = rows[rid]["udkundoku_kakikudashi"]
         if rid == "rongo1442-1":
             expected = expected.replace("既に而して", "既にして")
+        if rid == "rikutou26-5":
+            expected = expected.replace("こと莫かれ", "こと莫し")
         assert body["kakikudashi"] == expected, rid
         assert body["hakubun"] == rows[rid]["hakubun"], rid
         assert "N116" not in body["note"], rid
