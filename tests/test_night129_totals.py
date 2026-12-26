@@ -24,8 +24,9 @@ N_N132 = 1            # N132 無爲 1 条
 N_N137 = 3            # N137 Jisho.org 3 条
 N_N175 = 290  # N175 Kaggle 語釈清洗 290 条
 N_N191 = 195  # N191 NEC ZCode race 池語釈清洗 195 条
-N_EXTRA2 = N_EXTRA2_PRE + N_N129 + N_N132 + N_N137 + N_N175 + N_N191   # 2058
-N_TOTAL = 1529 + N_N129 + N_N132 + N_N137 + N_N175 + N_N191            # 2556
+N_N201 = 3    # N201 論語・学而 3 条
+N_EXTRA2 = N_EXTRA2_PRE + N_N129 + N_N132 + N_N137 + N_N175 + N_N191 + N_N201   # 2061
+N_TOTAL = 1529 + N_N129 + N_N132 + N_N137 + N_N175 + N_N191 + N_N201            # 2559
 
 
 def test_n129_lexicon_totals():

@@ -22,8 +22,8 @@ TARGETS = ("既往不咎", "駟不及舌", "粒粒皆辛苦")
 
 
 def test_n137_lexicon_counts():
-    assert len(LEXICON_EXTRA2) == 2058
-    assert len(_ORDERED_ALL) == 2556
+    assert len(LEXICON_EXTRA2) == 2061
+    assert len(_ORDERED_ALL) == 2559
 
 
 def test_n137_registered_entries_exist_and_correct():

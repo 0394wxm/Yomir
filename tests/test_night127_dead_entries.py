@@ -71,8 +71,8 @@ def test_lexicon_size_1529():
     assert gl._OLD_SIZE == 207  # 209→207＝死条目 2 削除
     assert len(GLOSSARY_LEXICON) == 498
     assert len(as_dicts()) == 291
-    assert len(LEXICON_EXTRA2) == 2058  # 1031＋N129 批1-4 538＋N132 1＋N137 3＋N175 290＋N191 195
-    assert len(_ORDERED_ALL) == 2556  # 1529＋N129 批1-4 538＋N132 1＋N137 3＋N175 290＋N191 195
+    assert len(LEXICON_EXTRA2) == 2061  # 1031＋N129 批1-4 538＋N132 1＋N137 3＋N175 290＋N191 195＋N201 3
+    assert len(_ORDERED_ALL) == 2559  # 1529＋N129 批1-4 538＋N132 1＋N137 3＋N175 290＋N191 195＋N201 3
 
 
 def test_keep_mono_okasu_lock():
